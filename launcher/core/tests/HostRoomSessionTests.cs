@@ -1,6 +1,9 @@
 using System;
 using System.Collections.Generic;
+using System.Net;
+using System.Net.Sockets;
 using System.Reflection;
+using System.Text;
 using System.Threading;
 
 namespace Windy10v10AI.Launcher.Tests
@@ -15,6 +18,11 @@ namespace Windy10v10AI.Launcher.Tests
             CloseFollowsTheLastHeartbeat();
             SettlementStateFollowsTheCurrentGame();
             ProbesAndExcludedPlayersStayOutOfTheRoster();
+            FullRoomTurnsAwayExtraJoins();
+            FullRoomStillTakesProbesAndRejoins();
+            EndedPlayersFreeTheirSlot();
+            JoinerStopsWhenTheRoomIsFull();
+            RejectedJoinerIsAnsweredWhereItSendsFrom();
             Console.WriteLine("PASS shared host room lifecycle, polling and retry");
         }
         static Dictionary<string, object> Opened()
@@ -168,6 +176,188 @@ namespace Windy10v10AI.Launcher.Tests
                 var players = (long[])room.Snapshot()["players"];
                 Check(players.Length == 1 && players[0] == 789, "heartbeat includes only current guests");
             }
+        }
+        // 代替加入者，记下房主发来的「已满」包
+        sealed class Listener : IDisposable
+        {
+            readonly UdpClient socket = new UdpClient(new IPEndPoint(IPAddress.Loopback, 0));
+            readonly List<string> full = new List<string>();
+            public Listener()
+            {
+                Platform.KeepPrivate(socket.Client);
+                new Thread(() =>
+                {
+                    try
+                    {
+                        while (true)
+                        {
+                            var from = new IPEndPoint(IPAddress.Any, 0);
+                            var data = socket.Receive(ref from);
+                            if (data.Length > 1 && data[0] == Packet.Full) lock (full) full.Add(Encoding.ASCII.GetString(data, 1, data.Length - 1));
+                        }
+                    }
+                    catch (Exception) { }
+                })
+                { IsBackground = true }.Start();
+            }
+            public string Candidate { get { return PathType.Lan + ":127.0.0.1:" + ((IPEndPoint)socket.Client.LocalEndPoint).Port; } }
+            public bool Received(string token) { lock (full) return full.Contains(token); }
+            public void Dispose() { socket.Close(); }
+        }
+        static Dictionary<string, object> Join(string id, long steam, bool probe, Listener listener)
+        {
+            return new Dictionary<string, object> { { "joinId", id }, { "joinToken", id + "-token" }, { "steamId", steam }, { "probe", probe }, { "candidates", new object[] { listener.Candidate } } };
+        }
+        // 上限 4，房主加两名玩家在房里，每次轮询交出 joins 里排着的加入
+        static HostRoomSession FullRoom(List<object> joins)
+        {
+            var room = new HostRoomSession(new HostTunnel(0), new HostRoster(), body =>
+            {
+                var reply = Opened(); reply["joins"] = joins.ToArray(); joins.Clear(); return reply;
+            }, () => DateTime.UtcNow);
+            room.Configure(false, 4);
+            room.Open(new Dictionary<string, object>(), 123, true);
+            room.Roster.Add(new RosterEntry { Key = "a", SteamId = 201, Status = PlayerStatus.InRoom });
+            room.Roster.Add(new RosterEntry { Key = "b", SteamId = 202, Status = PlayerStatus.Loading });
+            return room;
+        }
+        static bool Pending(HostRoomSession room, string token)
+        {
+            var joinIds = (Dictionary<string, string>)typeof(HostTunnel).GetField("joinIds", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(room.Tunnel);
+            lock (typeof(HostTunnel).GetField("sync", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(room.Tunnel)) return joinIds.ContainsKey(token);
+        }
+        static void FullRoomTurnsAwayExtraJoins()
+        {
+            var joins = new List<object>();
+            using (var first = new Listener()) using (var second = new Listener()) using (var third = new Listener()) using (var host = new Listener())
+            using (var room = FullRoom(joins))
+            {
+                joins.AddRange(new object[] { Join("j1", 301, false, first), Join("j2", 302, false, second), Join("j3", 303, false, third) });
+                room.Poll();
+                Check(room.Roster.ActiveCount() == 4 && room.Roster.Find("j1") != null && room.Roster.Find("j2") == null && room.Roster.Find("j3") == null, "only the free slot is taken by simultaneous joins");
+                Wait(() => second.Received("j2-token") && third.Received("j3-token"), "joins beyond the limit are told the room is full");
+                Check(!first.Received("j1-token") && Pending(room, "j1-token") && !Pending(room, "j2-token") && !Pending(room, "j3-token"), "rejected joins open no session");
+                joins.Add(Join("j4", 123, false, host));
+                room.Reopen(); room.Poll();
+                Check(room.Roster.ActiveCount() == 4 && room.Roster.Find("j4") == null, "a join with the host's Steam ID cannot take a full room");
+                Wait(() => host.Received("j4-token"), "the host's Steam ID is told the room is full");
+            }
+        }
+        static void FullRoomStillTakesProbesAndRejoins()
+        {
+            var joins = new List<object>();
+            using (var probe = new Listener()) using (var rejoin = new Listener()) using (var room = FullRoom(joins))
+            {
+                room.Roster.Add(new RosterEntry { Key = "c", SteamId = 203, Status = PlayerStatus.InRoom });
+                joins.AddRange(new object[] { Join("p1", 0, true, probe), Join("r1", 202, false, rejoin) });
+                room.Poll();
+                Check(Pending(room, "p1-token") && room.Roster.Find("p1") == null, "a probe still measures a full room without a roster slot");
+                Check(room.Roster.ActiveCount() == 4 && room.Roster.Find("r1") != null && room.Roster.Find("b") == null, "a player rejoining takes back their own row in a full room");
+                Thread.Sleep(500);
+                Check(!probe.Received("p1-token") && !rejoin.Received("r1-token"), "probes and rejoins are not told the room is full");
+            }
+        }
+        static void EndedPlayersFreeTheirSlot()
+        {
+            foreach (var ended in new[] { PlayerStatus.Left, PlayerStatus.Failed })
+            {
+                var joins = new List<object>();
+                using (var late = new Listener()) using (var room = FullRoom(joins))
+                {
+                    room.Roster.Add(new RosterEntry { Key = "c", SteamId = 203, Status = PlayerStatus.InRoom });
+                    room.Roster.SetStatus("c", ended);
+                    joins.Add(Join("n1", 304, false, late));
+                    room.Poll();
+                    Check(room.Roster.Find("n1") != null && room.Roster.ActiveCount() == 4, "a player who ended as " + ended + " no longer holds a slot");
+                }
+            }
+            var kickJoins = new List<object>();
+            using (var late = new Listener()) using (var room = FullRoom(kickJoins))
+            {
+                room.Roster.Add(new RosterEntry { Key = "c", SteamId = 203, Status = PlayerStatus.InRoom });
+                room.Kick("c");
+                kickJoins.Add(Join("n2", 305, false, late));
+                room.Poll();
+                Check(room.Roster.Find("n2") != null && room.Roster.ActiveCount() == 4, "a kicked player no longer holds a slot");
+            }
+        }
+        static void SendFull(UdpClient sender, IPEndPoint to, string token)
+        {
+            var packet = Encoding.ASCII.GetBytes(" " + token);
+            packet[0] = Packet.Full;
+            sender.Send(packet, packet.Length, to);
+        }
+        static IPEndPoint Address(Tunnel tunnel)
+        {
+            var socket = (UdpClient)typeof(Tunnel).GetField("Socket", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(tunnel);
+            return new IPEndPoint(IPAddress.Loopback, ((IPEndPoint)socket.Client.LocalEndPoint).Port);
+        }
+        static void JoinerStopsWhenTheRoomIsFull()
+        {
+            using (var sender = new UdpClient(new IPEndPoint(IPAddress.Loopback, 0)))
+            using (var join = new JoinTunnel())
+            {
+                Platform.KeepPrivate(sender.Client);
+                join.Start();
+                var hosts = new List<Candidate> { new Candidate(PathType.Lan, (IPEndPoint)sender.Client.LocalEndPoint) };
+                string path = "unset";
+                var connect = new Thread(() => path = join.Connect("mine-token", hosts, null));
+                connect.Start();
+                SendFull(sender, Address(join), "other-token");
+                Check(!connect.Join(1000) && !join.Full, "another join's full packet does not stop this handshake");
+                SendFull(sender, Address(join), "mine-token");
+                Check(connect.Join(2000) && path == null && join.Full && !join.Kicked, "a joiner turned away for a full room stops before its handshake times out");
+            }
+            using (var sender = new UdpClient(new IPEndPoint(IPAddress.Loopback, 0)))
+            {
+                Platform.KeepPrivate(sender.Client);
+                JoinTunnel created = null;
+                var options = new JoinRoomSessionOptions
+                {
+                    CreateTunnel = () => created = new JoinTunnel(),
+                    Gather = tunnel => new List<Candidate>(),
+                    JoinRoom = (code, body) =>
+                    {
+                        // 房主可能在加入者开始握手之前就已经拒绝
+                        SendFull(sender, Address(created), "early-token");
+                        Thread.Sleep(200);
+                        return new Dictionary<string, object> { { "joinToken", "early-token" }, { "hostCandidates", new object[] { PathType.Lan + ":127.0.0.1:" + ((IPEndPoint)sender.Client.LocalEndPoint).Port } } };
+                    },
+                };
+                using (var session = new JoinRoomSession(options))
+                {
+                    session.Prepare(null, CancellationToken.None);
+                    session.Open("ABCDEF", 456, null, CancellationToken.None);
+                    string code = null;
+                    try { session.Connect(CancellationToken.None); }
+                    catch (RoomError error) { code = error.Code; }
+                    Check(code == "room_full", "a join turned away before its handshake ends as room full");
+                }
+            }
+            Check(JoinRoomSession.ErrorText("room_full") == Strings.RoomFull, "a full room shows the room full message");
+        }
+        static void RejectedJoinerIsAnsweredWhereItSendsFrom()
+        {
+            using (var host = new HostTunnel(0))
+            using (var joiner = new UdpClient(new IPEndPoint(IPAddress.Loopback, 0)))
+            {
+                Platform.KeepPrivate(joiner.Client);
+                joiner.Client.ReceiveTimeout = 2000;
+                host.Start();
+                host.Reject("late-token", new List<Candidate>());
+                var hello = Encoding.ASCII.GetBytes(" late-token");
+                hello[0] = Packet.Hello;
+                joiner.Send(hello, hello.Length, Address(host));
+                var from = new IPEndPoint(IPAddress.Any, 0);
+                var reply = joiner.Receive(ref from);
+                Check(reply[0] == Packet.Full && Encoding.ASCII.GetString(reply, 1, reply.Length - 1) == "late-token", "a rejected joiner reaching the host from an unlisted address is told the room is full");
+            }
+        }
+        static void Wait(Func<bool> ready, string failure)
+        {
+            var deadline = DateTime.UtcNow.AddSeconds(5);
+            while (DateTime.UtcNow < deadline) { if (ready()) return; Thread.Sleep(20); }
+            throw new Exception(failure);
         }
         static void Reject(Action action, string message) { try { action(); } catch { return; } throw new Exception(message); }
         static void Check(bool condition, string message) { if (!condition) throw new Exception(message); }

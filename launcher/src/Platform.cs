@@ -16,6 +16,9 @@ namespace Windy10v10AI.Launcher
         // The account Steam is signed in with, as the 32-bit ID the game API uses; 0 when Steam is not running
         public static long SteamAccountId()
         {
+            // 供本机测试
+            long fake;
+            if (!string.IsNullOrEmpty(Environment.GetEnvironmentVariable("WINDY_API")) && long.TryParse(Environment.GetEnvironmentVariable("WINDY_STEAM_ID"), out fake) && fake > 0) return fake;
             var value = Registry.GetValue(@"HKEY_CURRENT_USER\Software\Valve\Steam\ActiveProcess", "ActiveUser", null);
             return value is int ? (uint)(int)value : 0;
         }

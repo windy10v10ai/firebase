@@ -7,12 +7,12 @@ import { LauncherReleaseDto } from './dto/launcher-release.dto';
 
 // 发布新版启动器时与 web 的 LAUNCHER_VERSION、LAUNCHER_MAC_VERSION 一起改，哈希取自 web/public/downloads 下的 exe 与 ZIP
 export const LAUNCHER_RELEASE: LauncherReleaseDto = {
-  version: '0.9.0',
-  sha256: '20478d307076513ae1719f92db6cbd09df8ca7144cc2c57425a58f319db04d4d',
+  version: '0.9.1',
+  sha256: '02ed6d4a657e39be0f70b7b18bbd63f9d514daf2e56b5c91dff8ddffb74edb0d',
 };
 export const LAUNCHER_MAC_RELEASE: LauncherReleaseDto | undefined = {
-  version: '0.9.0',
-  sha256: '8d0dfa22500a8982ea0368457c59067bbdbd2311832f43e6121c9fa0277663c4',
+  version: '0.9.1',
+  sha256: '6d1e020175f626f8cfe67dbff926d2e2cb977569e90576e257f522db67af5e2c',
 };
 export const LAUNCHER_VERSION_CACHE_SECONDS = 3600;
 

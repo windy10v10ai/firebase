@@ -212,9 +212,15 @@ namespace Windy10v10AI.Launcher
             var probe = join.TryGetValue("probe", out value) && true.Equals(value);
             var steamId = join.TryGetValue("steamId", out value) && value != null ? Convert.ToInt64(value) : 0;
             if (!probe && kicked.Contains(steamId)) return;
-            if (!probe) Roster.Add(new RosterEntry { Key = id, SteamId = steamId, Name = Field(join, "personaName") ?? Strings.Player, AvatarUrl = Field(join, "avatarUrl"), Status = PlayerStatus.Connecting });
             var peers = new List<Candidate>();
             foreach (string candidate in (object[])join["candidates"]) peers.Add(Candidate.Parse(candidate));
+            // 后端按上次心跳的人数判满，两次心跳之间放行的人要按当下名单再判一次
+            if (!probe && Roster.ActiveCountWithout(steamId) >= maxPlayers)
+            {
+                Tunnel.Reject((string)join["joinToken"], peers);
+                return;
+            }
+            if (!probe) Roster.Add(new RosterEntry { Key = id, SteamId = steamId, Name = Field(join, "personaName") ?? Strings.Player, AvatarUrl = Field(join, "avatarUrl"), Status = PlayerStatus.Connecting });
             Tunnel.AddJoin(id, (string)join["joinToken"], peers, probe, RelayTicket.Read(join));
         }
         void Joined(string id, string path, string relay, int elapsedMs)

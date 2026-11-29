@@ -148,6 +148,12 @@ namespace Windy10v10AI.Launcher
             lock (sync) return entries.FindAll(e => e.Status != PlayerStatus.Failed && e.Status != PlayerStatus.Left).Count;
         }
 
+        // 同一玩家重进会替换自己原来的行，判满时不把那一行算进去
+        public int ActiveCountWithout(long steamId)
+        {
+            lock (sync) return entries.FindAll(e => e.Status != PlayerStatus.Failed && e.Status != PlayerStatus.Left && (e.IsHost || steamId == 0 || e.SteamId != steamId)).Count;
+        }
+
         public int GuestCount()
         {
             lock (sync) return entries.FindAll(e => !e.IsHost && e.Status != PlayerStatus.Failed && e.Status != PlayerStatus.Left).Count;
