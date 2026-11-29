@@ -189,6 +189,7 @@
       "title": "Changelog",
       "latest": "Latest",
       "entries": {
+        "v0_9_1": ["Fixed rooms sometimes taking in more players than the player limit"],
         "v0_9_0": [
           "Added support for the anime edition map"
         ],
