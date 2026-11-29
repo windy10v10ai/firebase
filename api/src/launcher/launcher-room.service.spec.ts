@@ -545,7 +545,6 @@ describe('LauncherRoomService', () => {
       playerCount: 3,
     });
 
-    // 只剩 4004 待确认：3 + 1 < 5
     await expect(service.join(room.code, { ...JOINER, steamId: 6006 })).resolves.toBeDefined();
   });
 

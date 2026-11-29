@@ -214,10 +214,10 @@ namespace Windy10v10AI.Launcher
             if (!probe && kicked.Contains(steamId)) return;
             var peers = new List<Candidate>();
             foreach (string candidate in (object[])join["candidates"]) peers.Add(Candidate.Parse(candidate));
-            // The API counts players from the last heartbeat, so joins it let through in between are checked against the live roster
+            // 后端按上次心跳的人数判满，两次心跳之间放行的人要按当下名单再判一次
             if (!probe && Roster.ActiveCountWithout(steamId) >= maxPlayers)
             {
-                Tunnel.Reject((string)join["joinToken"], peers, RelayTicket.Read(join));
+                Tunnel.Reject((string)join["joinToken"], peers);
                 return;
             }
             if (!probe) Roster.Add(new RosterEntry { Key = id, SteamId = steamId, Name = Field(join, "personaName") ?? Strings.Player, AvatarUrl = Field(join, "avatarUrl"), Status = PlayerStatus.Connecting });

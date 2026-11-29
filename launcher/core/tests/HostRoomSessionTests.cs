@@ -22,6 +22,7 @@ namespace Windy10v10AI.Launcher.Tests
             FullRoomStillTakesProbesAndRejoins();
             EndedPlayersFreeTheirSlot();
             JoinerStopsWhenTheRoomIsFull();
+            RejectedJoinerIsAnsweredWhereItSendsFrom();
             Console.WriteLine("PASS shared host room lifecycle, polling and retry");
         }
         static Dictionary<string, object> Opened()
@@ -176,7 +177,7 @@ namespace Windy10v10AI.Launcher.Tests
                 Check(players.Length == 1 && players[0] == 789, "heartbeat includes only current guests");
             }
         }
-        // A joiner stand-in that records the Full packets the host sends to it
+        // 代替加入者，记下房主发来的「已满」包
         sealed class Listener : IDisposable
         {
             readonly UdpClient socket = new UdpClient(new IPEndPoint(IPAddress.Loopback, 0));
@@ -207,7 +208,7 @@ namespace Windy10v10AI.Launcher.Tests
         {
             return new Dictionary<string, object> { { "joinId", id }, { "joinToken", id + "-token" }, { "steamId", steam }, { "probe", probe }, { "candidates", new object[] { listener.Candidate } } };
         }
-        // Limit 4 with the host and two guests in the room; each poll hands over whatever is queued in joins
+        // 上限 4，房主加两名玩家在房里，每次轮询交出 joins 里排着的加入
         static HostRoomSession FullRoom(List<object> joins)
         {
             var room = new HostRoomSession(new HostTunnel(0), new HostRoster(), body =>
@@ -280,6 +281,17 @@ namespace Windy10v10AI.Launcher.Tests
                 Check(room.Roster.Find("n2") != null && room.Roster.ActiveCount() == 4, "a kicked player no longer holds a slot");
             }
         }
+        static void SendFull(UdpClient sender, IPEndPoint to, string token)
+        {
+            var packet = Encoding.ASCII.GetBytes(" " + token);
+            packet[0] = Packet.Full;
+            sender.Send(packet, packet.Length, to);
+        }
+        static IPEndPoint Address(Tunnel tunnel)
+        {
+            var socket = (UdpClient)typeof(Tunnel).GetField("Socket", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(tunnel);
+            return new IPEndPoint(IPAddress.Loopback, ((IPEndPoint)socket.Client.LocalEndPoint).Port);
+        }
         static void JoinerStopsWhenTheRoomIsFull()
         {
             using (var sender = new UdpClient(new IPEndPoint(IPAddress.Loopback, 0)))
@@ -287,25 +299,59 @@ namespace Windy10v10AI.Launcher.Tests
             {
                 Platform.KeepPrivate(sender.Client);
                 join.Start();
-                var socket = (UdpClient)typeof(Tunnel).GetField("Socket", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(join);
-                var to = new IPEndPoint(IPAddress.Loopback, ((IPEndPoint)socket.Client.LocalEndPoint).Port);
-                foreach (var token in new[] { "other-token", "mine-token" })
-                {
-                    var packet = Encoding.ASCII.GetBytes(" " + token);
-                    packet[0] = Packet.Full;
-                    sender.Send(packet, packet.Length, to);
-                }
-                Thread.Sleep(200);
-                var started = DateTime.UtcNow;
-                var path = join.Connect("mine-token", new List<Candidate> { new Candidate(PathType.Lan, (IPEndPoint)sender.Client.LocalEndPoint) }, null);
-                Check(path == null && join.Full && !join.Kicked && (DateTime.UtcNow - started).TotalSeconds < 2, "a joiner turned away for a full room stops before its handshake times out");
+                var hosts = new List<Candidate> { new Candidate(PathType.Lan, (IPEndPoint)sender.Client.LocalEndPoint) };
+                string path = "unset";
+                var connect = new Thread(() => path = join.Connect("mine-token", hosts, null));
+                connect.Start();
+                SendFull(sender, Address(join), "other-token");
+                Check(!connect.Join(1000) && !join.Full, "another join's full packet does not stop this handshake");
+                SendFull(sender, Address(join), "mine-token");
+                Check(connect.Join(2000) && path == null && join.Full && !join.Kicked, "a joiner turned away for a full room stops before its handshake times out");
             }
-            using (var join = new JoinTunnel())
+            using (var sender = new UdpClient(new IPEndPoint(IPAddress.Loopback, 0)))
             {
-                join.Start();
-                Check(!join.Full, "a joiner is not full before the host says so");
+                Platform.KeepPrivate(sender.Client);
+                JoinTunnel created = null;
+                var options = new JoinRoomSessionOptions
+                {
+                    CreateTunnel = () => created = new JoinTunnel(),
+                    Gather = tunnel => new List<Candidate>(),
+                    JoinRoom = (code, body) =>
+                    {
+                        // 房主可能在加入者开始握手之前就已经拒绝
+                        SendFull(sender, Address(created), "early-token");
+                        Thread.Sleep(200);
+                        return new Dictionary<string, object> { { "joinToken", "early-token" }, { "hostCandidates", new object[] { PathType.Lan + ":127.0.0.1:" + ((IPEndPoint)sender.Client.LocalEndPoint).Port } } };
+                    },
+                };
+                using (var session = new JoinRoomSession(options))
+                {
+                    session.Prepare(null, CancellationToken.None);
+                    session.Open("ABCDEF", 456, null, CancellationToken.None);
+                    string code = null;
+                    try { session.Connect(CancellationToken.None); }
+                    catch (RoomError error) { code = error.Code; }
+                    Check(code == "room_full", "a join turned away before its handshake ends as room full");
+                }
             }
             Check(JoinRoomSession.ErrorText("room_full") == Strings.RoomFull, "a full room shows the room full message");
+        }
+        static void RejectedJoinerIsAnsweredWhereItSendsFrom()
+        {
+            using (var host = new HostTunnel(0))
+            using (var joiner = new UdpClient(new IPEndPoint(IPAddress.Loopback, 0)))
+            {
+                Platform.KeepPrivate(joiner.Client);
+                joiner.Client.ReceiveTimeout = 2000;
+                host.Start();
+                host.Reject("late-token", new List<Candidate>());
+                var hello = Encoding.ASCII.GetBytes(" late-token");
+                hello[0] = Packet.Hello;
+                joiner.Send(hello, hello.Length, Address(host));
+                var from = new IPEndPoint(IPAddress.Any, 0);
+                var reply = joiner.Receive(ref from);
+                Check(reply[0] == Packet.Full && Encoding.ASCII.GetString(reply, 1, reply.Length - 1) == "late-token", "a rejected joiner reaching the host from an unlisted address is told the room is full");
+            }
         }
         static void Wait(Func<bool> ready, string failure)
         {
