@@ -148,6 +148,12 @@ namespace Windy10v10AI.Launcher
             lock (sync) return entries.FindAll(e => e.Status != PlayerStatus.Failed && e.Status != PlayerStatus.Left).Count;
         }
 
+        // The count once a joiner takes back its own row, so rejoining a full room never adds a player
+        public int ActiveCountWithout(long steamId)
+        {
+            lock (sync) return entries.FindAll(e => e.Status != PlayerStatus.Failed && e.Status != PlayerStatus.Left && (e.IsHost || steamId == 0 || e.SteamId != steamId)).Count;
+        }
+
         public int GuestCount()
         {
             lock (sync) return entries.FindAll(e => !e.IsHost && e.Status != PlayerStatus.Failed && e.Status != PlayerStatus.Left).Count;

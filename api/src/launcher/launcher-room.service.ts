@@ -228,8 +228,14 @@ export class LauncherRoomService {
     if (room.mapVersion && dto.mapVersion && room.mapVersion !== dto.mapVersion) {
       throw new ConflictException({ code: 'map_mismatch' });
     }
-    // 测试连通不占名额：满员的房间也要量出延迟，有人离开后才能直接加入
-    if (!dto.probe && room.maxPlayers && (room.playerCount ?? 0) >= room.maxPlayers) {
+    // 测试连通不占名额：满员的房间也要量出延迟，有人离开后才能直接加入。
+    // 房主隔几秒才上报一次人数，已放行但还没被房主确认的人也要算上，否则同时加入的人会一起被放进去
+    if (
+      !dto.probe &&
+      room.maxPlayers &&
+      (room.playerCount ?? 0) + (await this.countPendingJoins(room, dto.steamId, now)) >=
+        room.maxPlayers
+    ) {
       throw new ConflictException({ code: 'room_full' });
     }
 
@@ -457,6 +463,19 @@ export class LauncherRoomService {
     } catch {
       return {};
     }
+  }
+
+  private async countPendingJoins(room: LauncherRoom, steamId: number, now: Date): Promise<number> {
+    const counted = new Set([
+      room.hostSteamId,
+      steamId,
+      ...(room.players ?? []).map((player) => player.steamId),
+      ...(room.kickedSteamIds ?? []),
+    ]);
+    const joins = await this.findRoomJoins(room, now);
+    return new Set(
+      joins.filter((join) => !join.probe && !counted.has(join.steamId)).map((join) => join.steamId),
+    ).size;
   }
 
   private async findRoomJoins(room: LauncherRoom, now: Date): Promise<LauncherRoomJoin[]> {

@@ -212,9 +212,15 @@ namespace Windy10v10AI.Launcher
             var probe = join.TryGetValue("probe", out value) && true.Equals(value);
             var steamId = join.TryGetValue("steamId", out value) && value != null ? Convert.ToInt64(value) : 0;
             if (!probe && kicked.Contains(steamId)) return;
-            if (!probe) Roster.Add(new RosterEntry { Key = id, SteamId = steamId, Name = Field(join, "personaName") ?? Strings.Player, AvatarUrl = Field(join, "avatarUrl"), Status = PlayerStatus.Connecting });
             var peers = new List<Candidate>();
             foreach (string candidate in (object[])join["candidates"]) peers.Add(Candidate.Parse(candidate));
+            // The API counts players from the last heartbeat, so joins it let through in between are checked against the live roster
+            if (!probe && Roster.ActiveCountWithout(steamId) >= maxPlayers)
+            {
+                Tunnel.Reject((string)join["joinToken"], peers, RelayTicket.Read(join));
+                return;
+            }
+            if (!probe) Roster.Add(new RosterEntry { Key = id, SteamId = steamId, Name = Field(join, "personaName") ?? Strings.Player, AvatarUrl = Field(join, "avatarUrl"), Status = PlayerStatus.Connecting });
             Tunnel.AddJoin(id, (string)join["joinToken"], peers, probe, RelayTicket.Read(join));
         }
         void Joined(string id, string path, string relay, int elapsedMs)

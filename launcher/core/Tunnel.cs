@@ -39,6 +39,8 @@ namespace Windy10v10AI.Launcher
         public const byte Caps = 16;
         // The host's one settlement state for this game, so joiners show the same result; older launchers ignore it
         public const byte Settlement = 17;
+        // The join token the host turned away because its room is full, so the joiner stops before its handshake times out; older launchers ignore it
+        public const byte Full = 18;
     }
 
     // Recent round trip and loss on one route; Rtt is -1 when every reply was lost, Samples is 0 before anything was measured.
@@ -109,7 +111,7 @@ namespace Windy10v10AI.Launcher
         protected const int KeepaliveMs = 10000;
         // Dota itself drops a silent connection after about 30 seconds
         protected const int SilenceMs = 30000;
-        const int HelloIntervalMs = 200;
+        protected const int HelloIntervalMs = 200;
         const int MaxLanCandidates = 6;
         const int RelayRetryMs = 500;
         // Forty echoes resolve loss to two and a half percent, fine enough to tell relays apart once loss is priced into their score
@@ -522,6 +524,34 @@ namespace Windy10v10AI.Launcher
             { IsBackground = true }.Start();
         }
 
+        // Tells a joiner the room is full without opening a session for it; repeated because the joiner has not reached us yet and any packet may be lost
+        public void Reject(string token, List<Candidate> candidates, RelayTicket relay)
+        {
+            if (relay != null)
+            {
+                new Thread(() =>
+                {
+                    IPEndPoint control;
+                    var session = ClaimRelay(relay, out control);
+                    if (session != null) lock (candidates) candidates.Add(new Candidate(PathType.Relay, session));
+                })
+                { IsBackground = true }.Start();
+            }
+            new Thread(() =>
+            {
+                var payload = Encoding.ASCII.GetBytes(token);
+                var deadline = DateTime.UtcNow.AddMilliseconds(HandshakeMs);
+                while (!Closed && DateTime.UtcNow < deadline)
+                {
+                    Candidate[] round;
+                    lock (candidates) round = candidates.ToArray();
+                    foreach (var target in round) Send(Packet.Full, payload, target.EndPoint);
+                    Thread.Sleep(HelloIntervalMs);
+                }
+            })
+            { IsBackground = true }.Start();
+        }
+
         // Ping results per joiner since the last call, each with the route in use when it was taken
         public List<Dictionary<string, object>> TakeQuality()
         {
@@ -929,9 +959,17 @@ namespace Windy10v10AI.Launcher
         // Limits from the API for choosing between the direct route and the relay; null leaves the handshake's route alone
         public RouteThresholds Thresholds;
 
+        // The host may turn the join away before Connect sets the token, so every rejected token is kept
+        readonly HashSet<string> rejected = new HashSet<string>();
+
         public bool Checking
         {
             get { lock (sync) return checking; }
+        }
+
+        public bool Full
+        {
+            get { lock (sync) return token != null && rejected.Contains(token); }
         }
 
         // Returns the path type that connected, or null when nothing answered in the handshake window
@@ -1030,7 +1068,7 @@ namespace Windy10v10AI.Launcher
             {
                 lock (sync)
                 {
-                    if (Kicked || reached.ContainsValue(PathType.Lan)) return true;
+                    if (Kicked || rejected.Contains(token) || reached.ContainsValue(PathType.Lan)) return true;
                     if (preferRelay && reached.ContainsValue(PathType.Relay)) return true;
                     var now = DateTime.UtcNow;
                     foreach (var type in reached.Values)
@@ -1517,6 +1555,12 @@ namespace Windy10v10AI.Launcher
                 if (data[0] == Packet.Pong)
                 {
                     OnPong(data, from);
+                    return;
+                }
+                // Matched by token, since a rejected joiner never completes a handshake that would name the host's address
+                if (data[0] == Packet.Full)
+                {
+                    rejected.Add(ReadToken(data));
                     return;
                 }
                 if (data[0] == Packet.Kicked && (from.Equals(host) || reached.ContainsKey(from)))
