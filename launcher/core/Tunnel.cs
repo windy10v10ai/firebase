@@ -39,6 +39,8 @@ namespace Windy10v10AI.Launcher
         public const byte Caps = 16;
         // The host's one settlement state for this game, so joiners show the same result; older launchers ignore it
         public const byte Settlement = 17;
+        // 房间已满时房主带上被拒的 join token 发给加入者，让它不必等到握手超时；旧版启动器忽略
+        public const byte Full = 18;
     }
 
     // Recent round trip and loss on one route; Rtt is -1 when every reply was lost, Samples is 0 before anything was measured.
@@ -109,7 +111,7 @@ namespace Windy10v10AI.Launcher
         protected const int KeepaliveMs = 10000;
         // Dota itself drops a silent connection after about 30 seconds
         protected const int SilenceMs = 30000;
-        const int HelloIntervalMs = 200;
+        protected const int HelloIntervalMs = 200;
         const int MaxLanCandidates = 6;
         const int RelayRetryMs = 500;
         // Forty echoes resolve loss to two and a half percent, fine enough to tell relays apart once loss is priced into their score
@@ -411,6 +413,8 @@ namespace Windy10v10AI.Launcher
         // Route checks waiting for the next poll, and the last one per joiner so the repeated copies are counted once
         readonly List<Dictionary<string, object>> routeChecks = new List<Dictionary<string, object>>();
         readonly Dictionary<string, string> lastRouteCheck = new Dictionary<string, string>();
+        // 被拒的 token 与它的握手窗口结束时间
+        readonly Dictionary<string, DateTime> rejected = new Dictionary<string, DateTime>();
 
         // joinId, the reported path or null when the handshake failed, the relay address used when the path is relay, and milliseconds taken
         public event Action<string, string, string, int> JoinFinished;
@@ -518,6 +522,33 @@ namespace Windy10v10AI.Launcher
                 }
                 var handler = JoinFinished;
                 if (handler != null && !Closed && !kicked) handler(joinId, path == null ? null : PathType.Report(path), path == PathType.Relay ? relayAddress : null, (int)(DateTime.UtcNow - started).TotalMilliseconds);
+            })
+            { IsBackground = true }.Start();
+        }
+
+        // 告诉加入者房间已满，不为它建会话。对方此时还没连上，包可能丢，所以在握手窗口内反复发；
+        // 不认领中转，中转认领一次只能进行一个，会拖慢同一房间里正常加入的人
+        public void Reject(string token, List<Candidate> candidates)
+        {
+            var deadline = DateTime.UtcNow.AddMilliseconds(HandshakeMs);
+            lock (sync)
+            {
+                var expired = new List<string>();
+                foreach (var pair in rejected)
+                {
+                    if (pair.Value < DateTime.UtcNow) expired.Add(pair.Key);
+                }
+                foreach (var key in expired) rejected.Remove(key);
+                rejected[token] = deadline;
+            }
+            new Thread(() =>
+            {
+                var payload = Encoding.ASCII.GetBytes(token);
+                while (!Closed && DateTime.UtcNow < deadline)
+                {
+                    foreach (var target in candidates) Send(Packet.Full, payload, target.EndPoint);
+                    Thread.Sleep(HelloIntervalMs);
+                }
             })
             { IsBackground = true }.Start();
         }
@@ -634,7 +665,13 @@ namespace Windy10v10AI.Launcher
                 if (data[0] == Packet.Hello || data[0] == Packet.Ack)
                 {
                     var token = ReadToken(data);
-                    if (!joinIds.ContainsKey(token)) return;
+                    if (!joinIds.ContainsKey(token))
+                    {
+                        // 加入者的实际地址可能不在它登记的候选里，按握手包的来源再回一次
+                        DateTime until;
+                        if (rejected.TryGetValue(token, out until) && DateTime.UtcNow < until) Send(Packet.Full, Encoding.ASCII.GetBytes(token), from);
+                        return;
+                    }
                     verified[from] = token;
                     if (data[0] == Packet.Hello) Send(Packet.Ack, Encoding.ASCII.GetBytes(token), from);
                     return;
@@ -929,9 +966,17 @@ namespace Windy10v10AI.Launcher
         // Limits from the API for choosing between the direct route and the relay; null leaves the handshake's route alone
         public RouteThresholds Thresholds;
 
+        // 房主可能在 Connect 设好 token 之前就拒绝，所以收到的被拒 token 都先记下
+        readonly HashSet<string> rejected = new HashSet<string>();
+
         public bool Checking
         {
             get { lock (sync) return checking; }
+        }
+
+        public bool Full
+        {
+            get { lock (sync) return token != null && rejected.Contains(token); }
         }
 
         // Returns the path type that connected, or null when nothing answered in the handshake window
@@ -1030,7 +1075,7 @@ namespace Windy10v10AI.Launcher
             {
                 lock (sync)
                 {
-                    if (Kicked || reached.ContainsValue(PathType.Lan)) return true;
+                    if (Kicked || rejected.Contains(token) || reached.ContainsValue(PathType.Lan)) return true;
                     if (preferRelay && reached.ContainsValue(PathType.Relay)) return true;
                     var now = DateTime.UtcNow;
                     foreach (var type in reached.Values)
@@ -1517,6 +1562,12 @@ namespace Windy10v10AI.Launcher
                 if (data[0] == Packet.Pong)
                 {
                     OnPong(data, from);
+                    return;
+                }
+                // 被拒的加入者没握过手、不知道房主的地址，只能按 token 认
+                if (data[0] == Packet.Full)
+                {
+                    rejected.Add(ReadToken(data));
                     return;
                 }
                 if (data[0] == Packet.Kicked && (from.Equals(host) || reached.ContainsKey(from)))

@@ -125,6 +125,7 @@ namespace Windy10v10AI.Launcher
             foreach (var peer in (object[])answer["hostCandidates"]) peers.Add(Candidate.Parse((string)peer));
             var path = current.Connect((string)answer["joinToken"], peers, RelayTicket.Read(answer));
             cancellation.ThrowIfCancellationRequested();
+            if (current.Full) throw new RoomError("room_full");
             if (current.Kicked) throw new RoomError("kicked_by_host");
             if (path == null) throw new RoomError("connect_failed");
             current.Thresholds = RouteThresholds.Read(answer);

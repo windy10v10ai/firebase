@@ -510,6 +510,44 @@ describe('LauncherRoomService', () => {
     });
   });
 
+  it('上报人数未满但加上还没被房主确认的加入已满时，新的加入返回 room_full', async () => {
+    const room = await service.host({ ...HOST, maxPlayers: 4, playerCount: 3 });
+
+    await service.join(room.code, { ...JOINER, steamId: 3003 });
+
+    await expect(service.join(room.code, { ...JOINER, steamId: 4004 })).rejects.toMatchObject({
+      status: 409,
+      response: { code: 'room_full' },
+    });
+    await expect(service.join(room.code, { ...JOINER, steamId: 3003 })).resolves.toBeDefined();
+  });
+
+  it('测试连通的加入记录不算待确认人数', async () => {
+    const room = await service.host({ ...HOST, maxPlayers: 4, playerCount: 3 });
+
+    await service.join(room.code, { ...JOINER, steamId: 3003, probe: true });
+
+    await expect(service.join(room.code, { ...JOINER, steamId: 4004 })).resolves.toBeDefined();
+  });
+
+  it('已在房里、被移出、房主本人与重复的加入记录不计入待确认人数', async () => {
+    const room = await service.host({ ...HOST, maxPlayers: 5, playerCount: 2 });
+
+    for (const steamId of [HOST.steamId, 3003, 4004, 4004, 5005]) {
+      await service.join(room.code, { ...JOINER, steamId });
+    }
+    await service.host({
+      ...HOST,
+      code: room.code,
+      token: room.token,
+      players: [3003],
+      kickedSteamIds: [5005],
+      playerCount: 3,
+    });
+
+    await expect(service.join(room.code, { ...JOINER, steamId: 6006 })).resolves.toBeDefined();
+  });
+
   it('房间缺省按原版，新旧启动器按各自的版本看到房间，跨版加入返回 edition_mismatch', async () => {
     const original = await service.host({
       ...HOST,
