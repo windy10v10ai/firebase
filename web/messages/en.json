@@ -46,8 +46,7 @@
     },
     "intro": {
       "title": "Sign in to see your own data",
-      "description": "Sign in with Steam to see your match record, Battle Points and Member Points, and to spend attribute points, reset them and awaken heroes.",
-      "privacy": "You type your password on Steam's own site; we only receive your Steam ID."
+      "description": "Sign in with Steam to see your match record, Battle Points and Member Points, and to spend attribute points, reset them and awaken heroes."
     },
     "summary": {
       "profileLink": "Profile",
@@ -1037,6 +1036,7 @@
     "loginShort": "Sign in",
     "loginTooltip": "Redirects to Steam's official login page. We only get your Steam ID.",
     "acceleratorHint": "New tab won't load? Turn on your <b>accelerator</b> for <b>Steam</b>.",
+    "acceleratorTrigger": "Page won't load?",
     "loggedInAs": "ID {uid}",
     "signOut": "Sign out",
     "callback": {

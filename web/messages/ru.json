@@ -46,8 +46,7 @@
     },
     "intro": {
       "title": "Войдите, чтобы увидеть свои данные",
-      "description": "Войдите через Steam, чтобы видеть статистику матчей, Battle Points и Member Points, распределять и сбрасывать очки атрибутов и пробуждать героев.",
-      "privacy": "Пароль вводится на сайте Steam, мы получаем только ваш Steam ID."
+      "description": "Войдите через Steam, чтобы видеть статистику матчей, Battle Points и Member Points, распределять и сбрасывать очки атрибутов и пробуждать героев."
     },
     "summary": {
       "profileLink": "Профиль",
@@ -1037,6 +1036,7 @@
     "loginShort": "Войти",
     "loginTooltip": "Откроется официальная страница входа Steam. Мы получаем только ваш Steam ID.",
     "acceleratorHint": "Новая вкладка не открывается? Включите <b>ускоритель</b> для <b>Steam</b>.",
+    "acceleratorTrigger": "Страница не открывается?",
     "loggedInAs": "ID {uid}",
     "signOut": "Выйти",
     "callback": {

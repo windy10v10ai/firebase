@@ -46,8 +46,7 @@
     },
     "intro": {
       "title": "登录查看自己的数据",
-      "description": "用 Steam 登录，就能在网站上看战绩、勇士与会员积分，并给英雄属性加点、洗点、解锁觉醒。",
-      "privacy": "密码输在 Steam 官网，本站只拿到你的 Steam ID"
+      "description": "用 Steam 登录，就能在网站上看战绩、勇士与会员积分，并给英雄属性加点、洗点、解锁觉醒。"
     },
     "summary": {
       "profileLink": "个人主页",
@@ -1031,6 +1030,7 @@
     "loginShort": "登录",
     "loginTooltip": "跳转到 Steam 官方页面登录，网站只获取你的 Steam ID",
     "acceleratorHint": "跳转的页面打不开？记得用 <b>加速器</b> 加速 <b>Steam</b>",
+    "acceleratorTrigger": "页面打不开？",
     "loggedInAs": "ID {uid}",
     "signOut": "退出",
     "callback": {

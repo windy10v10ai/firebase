@@ -30,15 +30,15 @@ const SHINE_STYLE = `
   top: 0;
   bottom: 0;
   left: 0;
-  width: 40%;
+  width: 35%;
   pointer-events: none;
-  background: linear-gradient(105deg, transparent, rgba(255, 255, 255, 0.5), transparent);
-  transform: translateX(-150%) skewX(-18deg);
-  animation: event-gift-shine 3s ease-out infinite;
+  background: rgba(255, 255, 255, 0.35);
+  transform: translateX(-180%) skewX(-20deg);
+  animation: event-gift-shine 3.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
 }
 @keyframes event-gift-shine {
-  0% { transform: translateX(-150%) skewX(-18deg); }
-  40%, 100% { transform: translateX(350%) skewX(-18deg); }
+  0%, 70% { transform: translateX(-180%) skewX(-20deg); }
+  100% { transform: translateX(380%) skewX(-20deg); }
 }
 @media (prefers-reduced-motion: reduce) {
   .event-gift-button::after { display: none; }
@@ -164,10 +164,10 @@ export default function EventGiftRow({ info, steamId, onClaimed }: EventGiftRowP
           </span>
         ) : (
           <Button
-            variant="cta"
+            variant="secondary"
             onClick={onClick}
             loading={pending}
-            className="event-gift-button relative min-h-12 w-full shrink-0 overflow-hidden px-7 text-base shadow-[0_8px_22px_-6px_var(--color-cta-glow)] @sm:w-auto lg:min-h-12"
+            className="event-gift-button relative min-h-12 w-full shrink-0 overflow-hidden rounded-[10px] border-line-strong bg-transparent px-6 text-[15px] font-medium text-heading shadow-[0_4px_14px_color-mix(in_srgb,var(--color-cta)_35%,transparent)] @sm:w-auto lg:min-h-12"
           >
             {pending ? null : <Gift className="size-[18px] shrink-0" aria-hidden="true" />}
             {pending ? t('pending') : t('action')}

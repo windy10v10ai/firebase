@@ -61,9 +61,8 @@ export default function LoginBanner() {
       ) : null}
 
       <SteamLoginButton variant="glass" />
-      <div className="flex flex-col items-start gap-2">
-        <AcceleratorHint />
-        <p className="text-sm text-muted">{t('privacy')}</p>
+      <div className="flex justify-center">
+        <AcceleratorHint variant="popover" />
       </div>
     </section>
   );

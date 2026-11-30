@@ -107,7 +107,7 @@ export default function InfoPopover({
           className={`absolute top-full z-20 mt-2 max-w-[calc(100vw-2rem)] rounded-[10px] border border-line-strong bg-panel-raised shadow-lg ${
             compact
               ? 'w-max px-2.5 py-1.5 text-xs whitespace-nowrap text-content'
-              : 'w-72 p-4 text-sm'
+              : 'w-72 p-4 text-sm text-content'
           }`}
         >
           {children}

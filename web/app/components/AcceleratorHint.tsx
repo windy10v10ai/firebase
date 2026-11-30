@@ -3,8 +3,10 @@
 import { TriangleAlert } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 
+import InfoPopover from './InfoPopover';
+
 interface AcceleratorHintProps {
-  variant?: 'inline' | 'tooltip';
+  variant?: 'inline' | 'tooltip' | 'popover';
 }
 
 /** 国内网络访问 Steam 常打不开登录跳转的页面，按界面语言判断是否提示，不用 IP 或地区库 */
@@ -17,6 +19,23 @@ export default function AcceleratorHint({ variant = 'inline' }: AcceleratorHintP
   }
 
   const text = t.rich('acceleratorHint', { b: (chunks) => <b>{chunks}</b> });
+
+  if (variant === 'popover') {
+    return (
+      <InfoPopover
+        label={t('acceleratorTrigger')}
+        className="inline-flex items-center gap-1 text-xs text-muted transition-colors hover:text-heading"
+        trigger={
+          <>
+            <TriangleAlert className="size-3.5 shrink-0 text-warning" aria-hidden="true" />
+            {t('acceleratorTrigger')}
+          </>
+        }
+      >
+        {text}
+      </InfoPopover>
+    );
+  }
 
   if (variant === 'tooltip') {
     return (
