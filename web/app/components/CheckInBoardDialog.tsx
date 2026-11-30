@@ -236,13 +236,15 @@ interface Flight {
   flip: CheckInFlip | null;
   /** 大奖日的牌背带金边 */
   prize: boolean;
+  /** 手机上弹层只占屏幕下半，大牌对准签到板中心而不是视口中心 */
+  center: { x: number; y: number };
 }
 
 function prefersReducedMotion(): boolean {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
-/** 大牌在视口正中，这个位移加缩放能把它对到格子上 */
+/** 这个位移加缩放能把签到板中央的大牌对到格子上 */
 function cellTransform(from: DOMRect, card: DOMRect): string {
   const dx = from.left + from.width / 2 - (card.left + card.width / 2);
   const dy = from.top + from.height / 2 - (card.top + card.height / 2);
@@ -266,23 +268,25 @@ function BigCard({
     ? `is-open ${rare ? 'is-rare' : ''}`
     : `is-lifted ${pending ? 'is-charging' : ''}`;
   return (
-    <div
-      className="fixed inset-0 z-30 flex items-center justify-center bg-black/45"
-      onClick={opened ? onTap : undefined}
-    >
-      <div ref={cardRef} className="check-in-cards relative">
-        <div className="check-in-slot">
-          {opened ? (
-            <span
-              className={`check-in-glow ${rare || opened.prize ? 'is-rare' : ''}`}
-              aria-hidden="true"
-            />
-          ) : null}
-          <div className={`check-in-card ${state} ${flight.prize ? 'is-prize' : ''}`}>
-            <span className="check-in-card-face check-in-card-back" />
-            {opened ? <CardFront flip={opened} /> : null}
+    <div className="fixed inset-0 z-30 bg-black/45" onClick={opened ? onTap : undefined}>
+      <div
+        className="absolute -translate-x-1/2 -translate-y-1/2"
+        style={{ left: flight.center.x, top: flight.center.y }}
+      >
+        <div ref={cardRef} className="check-in-cards relative">
+          <div className="check-in-slot">
+            {opened ? (
+              <span
+                className={`check-in-glow ${rare || opened.prize ? 'is-rare' : ''}`}
+                aria-hidden="true"
+              />
+            ) : null}
+            <div className={`check-in-card ${state} ${flight.prize ? 'is-prize' : ''}`}>
+              <span className="check-in-card-face check-in-card-back" />
+              {opened ? <CardFront flip={opened} /> : null}
+            </div>
+            {rare ? <RareTag /> : null}
           </div>
-          {rare ? <RareTag /> : null}
         </div>
       </div>
     </div>
@@ -294,6 +298,7 @@ function DialogBody({ steamId, board, onClose, onFlipped }: Omit<CheckInBoardDia
   const queryClient = useQueryClient();
   const rewardText = useRewardText();
   const cardRef = useRef<HTMLDivElement>(null);
+  const albumRef = useRef<HTMLDivElement>(null);
   const tapRef = useRef<(() => void) | null>(null);
   const [flight, setFlight] = useState<Flight | null>(null);
   const [flightN, setFlightN] = useState<number | null>(null);
@@ -343,7 +348,9 @@ function DialogBody({ steamId, board, onClose, onFlipped }: Omit<CheckInBoardDia
       return;
     }
     const from = cell.getBoundingClientRect();
-    setFlight({ flip: null, prize: todayPrize(board) !== null });
+    const album = albumRef.current?.getBoundingClientRect() ?? from;
+    const center = { x: album.left + album.width / 2, y: album.top + album.height / 2 };
+    setFlight({ flip: null, prize: todayPrize(board) !== null, center });
     setFlightN(n);
     setPending(true);
     setFailed(false);
@@ -363,7 +370,7 @@ function DialogBody({ steamId, board, onClose, onFlipped }: Omit<CheckInBoardDia
       }
       setResult(flip);
       setPending(false);
-      setFlight({ flip, prize: flip.prize !== undefined });
+      setFlight({ flip, prize: flip.prize !== undefined, center });
       onFlipped(player);
       await Promise.race([wait(REVEAL_HOLD_MS), new Promise<void>((r) => (tapRef.current = r))]);
       tapRef.current = null;
@@ -422,7 +429,9 @@ function DialogBody({ steamId, board, onClose, onFlipped }: Omit<CheckInBoardDia
       </div>
 
       <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto px-4 pt-2 pb-4 [scrollbar-width:none] md:px-6 md:pb-5">
-        <Album board={board} fresh={stamped} hiddenN={flightN} onToday={() => void onToday()} />
+        <div ref={albumRef}>
+          <Album board={board} fresh={stamped} hiddenN={flightN} onToday={() => void onToday()} />
+        </div>
         {full ? <CompleteBanner /> : null}
         {failed && !checkedToday ? errorLine(t('failed')) : null}
         {unconfirmed ? errorLine(t('unconfirmed')) : null}
