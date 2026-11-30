@@ -1107,6 +1107,15 @@
     "profileStats": "征战 {matches, number} 场，胜率 {winRate, number, percent}，来看看你的战绩",
     "profileNoMatches": "来看看 {name} 的战绩，你的战绩也在这里"
   },
+  "searchSnippet": {
+    "homeName": "DOTA2 10v10 AI 自定义地图",
+    "home": "和 AI 打 10v10 的 DOTA2 自定义地图。查看战绩、给英雄加属性、解锁觉醒，用启动器开局更稳。",
+    "abilities": "Windy10v10AI 里能抽到的全部技能，附说明与数值。",
+    "items": "Windy10v10AI 的商店物品与抽奖物品，按价格和稀有度分档。",
+    "launch": "下载 Windy10v10AI 启动器，选好难度直接开局，也能开房和朋友一起玩。",
+    "membership": "Windy10v10AI 会员的福利与订阅方式。",
+    "leaderboard": "Windy10v10AI 玩家排行榜。"
+  },
   "feedback": {
     "title": "反馈问题 / 建议",
     "intro": "游戏里遇到的问题，用<launcher>启动器</launcher>反馈可以附带游戏日志，更快找到原因。",

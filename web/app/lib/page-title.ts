@@ -16,15 +16,22 @@ export function canonical(path: string): Metadata {
   return { alternates: { canonical: `${SITE_ORIGIN}${path}` } };
 }
 
-/**
- * 按当前语言取页面名作为标签页标题，品牌后缀由上层 layout 的模板拼接；
- * 传入路径的是要被搜索引擎收录的公开页面
- */
-export function pageTitle(namespace: string, key: string, canonicalPath?: string) {
+/** 要被搜索引擎收录的公开页；snippet 是搜索结果摘要在 searchSnippet 下的 key */
+type PublicPage = { path: string; snippet?: string };
+
+/** 按当前语言取页面名作为标签页标题，品牌后缀由上层 layout 的模板拼接 */
+export function pageTitle(namespace: string, key: string, page?: PublicPage) {
   return async (): Promise<Metadata> => {
     const t = await getTranslations(namespace);
     // 字符串形式的 title 会让下层路由丢掉模板，带下层页面的 layout 也要能拼上后缀
     const title = { default: t(key), template: TITLE_TEMPLATE };
-    return canonicalPath ? { title, ...canonical(canonicalPath) } : { title };
+    if (!page) {
+      return { title };
+    }
+    // 没有专属摘要的页面不写 description，沿用根 layout 的网站介绍
+    const snippet = page.snippet
+      ? { description: (await getTranslations('searchSnippet'))(page.snippet) }
+      : {};
+    return { title, ...snippet, ...canonical(page.path) };
   };
 }

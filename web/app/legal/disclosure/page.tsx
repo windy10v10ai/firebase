@@ -3,7 +3,7 @@ import { useTranslations } from 'next-intl';
 import DataTable from '../../components/DataTable';
 import { pageTitle } from '../../lib/page-title';
 
-export const generateMetadata = pageTitle('disclosure', 'title', '/legal/disclosure');
+export const generateMetadata = pageTitle('disclosure', 'title', { path: '/legal/disclosure' });
 
 interface DisclosureItem {
   title: string;

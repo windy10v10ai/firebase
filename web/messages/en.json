@@ -1113,6 +1113,15 @@
     "profileStats": "Played {matches, plural, one {# game} other {# games}} with a {winRate, number, percent} win rate. Check out your stats",
     "profileNoMatches": "See {name}’s stats. Yours are here too"
   },
+  "searchSnippet": {
+    "homeName": "Dota 2 10v10 AI Custom Map",
+    "home": "A Dota 2 custom map where you play 10v10 against AI. Check your stats, upgrade hero attributes, unlock awakenings, and start smoother games with the launcher.",
+    "abilities": "Every ability you can draw in Windy10v10AI, with descriptions and values.",
+    "items": "Shop and lottery items in Windy10v10AI, sorted by price and rarity.",
+    "launch": "Get the Windy10v10AI launcher. Pick a difficulty and start, or host a room for your friends.",
+    "membership": "Windy10v10AI membership benefits and how to subscribe.",
+    "leaderboard": "Windy10v10AI player leaderboard."
+  },
   "feedback": {
     "title": "Report / Suggest",
     "intro": "For problems in the game, reporting from the <launcher>launcher</launcher> can attach game logs, so we find the cause faster.",
