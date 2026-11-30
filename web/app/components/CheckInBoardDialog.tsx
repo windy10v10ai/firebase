@@ -3,7 +3,7 @@
 /* eslint-disable @next/next/no-img-element -- 积分图标是本地静态小图，不必过 next/image 优化器 */
 
 import { useQueryClient } from '@tanstack/react-query';
-import { CircleAlert, Crown, LoaderCircle, Ticket, X } from 'lucide-react';
+import { CircleAlert, Crown, Ticket, X } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
 
@@ -25,13 +25,17 @@ import { usePrizeName, usePrizeSentence, type PrizeLike } from './use-check-in-t
 interface CheckInBoardDialogProps {
   open: boolean;
   steamId: string;
-  board: CheckInBoard;
+  /** 玩家信息还没到时为 null，弹层先摆签到板骨架 */
+  board: CheckInBoard | null;
   onClose: () => void;
   onFlipped: (player: PlayerInfo) => void;
 }
 
 const CARD_COUNT = 3;
 const BOARD_COLUMNS = 7;
+const MIN_CHARGE_MS = 600;
+
+const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
 
 const CORNERS = [
   'top-[3px] left-[3px]',
@@ -45,20 +49,12 @@ function PrizeIcon({ prize, className }: { prize: Pick<CheckInPrize, 'type'>; cl
   return <Icon className={className} aria-hidden="true" />;
 }
 
-function Album({ board, fresh }: { board: CheckInBoard; fresh: boolean }) {
-  const t = useTranslations('checkInBoard');
+function Album({ board, fresh }: { board: CheckInBoard | null; fresh: boolean }) {
   const sentence = usePrizeSentence();
-  const count = board.flips.length;
-  const prize = todayPrize(board);
-  const next = nextPrize(board);
-  const plaque =
-    count >= CHECK_IN_BOARD_SIZE
-      ? t('complete')
-      : prize
-        ? sentence.today(prize)
-        : next
-          ? sentence.next(next.prize, next.days)
-          : null;
+  const count = board?.flips.length ?? 0;
+  const prize = board ? todayPrize(board) : null;
+  const next = board ? nextPrize(board) : null;
+  const plaque = prize ? sentence.today(prize) : next ? sentence.next(next.prize, next.days) : null;
 
   return (
     <div className="check-in-album">
@@ -91,7 +87,7 @@ function Album({ board, fresh }: { board: CheckInBoard; fresh: boolean }) {
           <div key={row} className="check-in-shelf grid grid-cols-7 gap-1.5">
             {Array.from({ length: BOARD_COLUMNS }, (_, column) => {
               const n = row * BOARD_COLUMNS + column + 1;
-              return (
+              return board ? (
                 <BoardCell
                   key={n}
                   n={n}
@@ -100,6 +96,8 @@ function Album({ board, fresh }: { board: CheckInBoard; fresh: boolean }) {
                   today={!board.checkedToday && n === count + 1}
                   fresh={fresh && n === count}
                 />
+              ) : (
+                <div key={n} className="check-in-cell check-in-cell-empty animate-pulse" />
               );
             })}
           </div>
@@ -208,7 +206,7 @@ function Cards({
             : opened
               ? `is-open ${rare ? 'is-rare' : ''}`
               : mine
-                ? 'is-lifted'
+                ? `is-lifted ${pending ? 'is-charging' : ''}`
                 : 'is-gone';
         return (
           <div
@@ -229,14 +227,7 @@ function Cards({
               aria-label={picked === null ? label(index) : undefined}
               className={`check-in-card ${state} ${prizeDay ? 'is-prize' : ''}`}
             >
-              <span className="check-in-card-face check-in-card-back">
-                {mine && pending ? (
-                  <LoaderCircle
-                    className="size-[26px] animate-spin text-heading"
-                    aria-hidden="true"
-                  />
-                ) : null}
-              </span>
+              <span className="check-in-card-face check-in-card-back" />
               {opened ? <CardFront flip={opened} /> : null}
             </button>
             {rare ? <RareTag /> : null}
@@ -315,16 +306,17 @@ function DialogBody({ steamId, board, onClose, onFlipped }: Omit<CheckInBoardDia
   const [failed, setFailed] = useState(false);
   const [unconfirmed, setUnconfirmed] = useState(false);
 
-  const count = board.flips.length;
-  const lastFlip = board.flips.at(-1) ?? null;
+  const count = board?.flips.length ?? 0;
+  const lastFlip = board?.flips.at(-1) ?? null;
   const full = count >= CHECK_IN_BOARD_SIZE;
-  const showCards = (!board.checkedToday && !full) || revealed;
+  const checkedToday = board?.checkedToday ?? false;
+  const showCards = (board !== null && !checkedToday && !full) || revealed;
   // 翻完后签到板已更新成「今天已签」，大奖牌要看刚翻开的那条记录
-  const dayPrize = revealed ? (lastFlip?.prize ?? null) : todayPrize(board);
+  const dayPrize = revealed ? (lastFlip?.prize ?? null) : board ? todayPrize(board) : null;
   const status =
     revealed && lastFlip
       ? t('resultLive', { reward: rewardText(lastFlip) })
-      : failed && !board.checkedToday
+      : failed && !checkedToday
         ? t('failed')
         : unconfirmed
           ? t('unconfirmed')
@@ -339,7 +331,8 @@ function DialogBody({ steamId, board, onClose, onFlipped }: Omit<CheckInBoardDia
     setFailed(false);
     setUnconfirmed(false);
     try {
-      const player = await flipCheckInBoard(steamId);
+      // 蓄力动画至少播一小会儿，结果来得再快也不会一闪而过
+      const [player] = await Promise.all([flipCheckInBoard(steamId), wait(MIN_CHARGE_MS)]);
       if (!player.checkInBoard) {
         throw new Error('missing check-in board');
       }
@@ -425,10 +418,10 @@ function DialogBody({ steamId, board, onClose, onFlipped }: Omit<CheckInBoardDia
             <TodayCard flip={lastFlip} />
           ) : null}
 
-          {failed && !board.checkedToday ? errorLine(t('failed')) : null}
+          {failed && !checkedToday ? errorLine(t('failed')) : null}
           {unconfirmed ? errorLine(t('unconfirmed')) : null}
 
-          {board.checkedToday && lastFlip?.prize && (revealed || !full) ? (
+          {checkedToday && lastFlip?.prize && (revealed || !full) ? (
             <p className="text-center text-sm text-content">{t('total', { count })}</p>
           ) : null}
 
