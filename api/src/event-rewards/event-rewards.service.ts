@@ -2,15 +2,16 @@ import { ConflictException, ForbiddenException, Injectable } from '@nestjs/commo
 import { BaseFirestoreRepository } from 'fireorm';
 import { InjectRepository } from 'nestjs-fireorm';
 
+import { MembersService } from '../members/members.service';
 import { PlayerService } from '../player/player.service';
 
-import { WebCompensationDto } from './dto/web-compensation.dto';
+import { EventGiftDto } from './dto/event-gift.dto';
 import { EventReward } from './entities/event-reward.entity';
 
-// 网站领取的补偿独立于开局发奖的活动位，两者可以同时进行、互不覆盖
-const WEB_COMPENSATION_START = new Date('2026-11-19T00:00:00.000Z');
-const WEB_COMPENSATION_END = new Date('2026-11-30T23:59:59.999Z');
-const WEB_COMPENSATION_SEASON_POINT = 5000;
+// 网站领取的活动礼物独立于开局发奖的活动位，两者可以同时进行、互不覆盖
+const EVENT_GIFT_START = new Date('2026-12-01T00:00:00.000Z');
+const EVENT_GIFT_END = new Date('2026-12-31T23:59:59.999Z');
+const EVENT_GIFT_MEMBER_DAYS = 7;
 
 @Injectable()
 export class EventRewardsService {
@@ -18,44 +19,42 @@ export class EventRewardsService {
     @InjectRepository(EventReward)
     private readonly eventRewardsRepository: BaseFirestoreRepository<EventReward>,
     private readonly playerService: PlayerService,
+    private readonly membersService: MembersService,
   ) {}
 
-  /** 网站补偿的领取状态，领取期以外返回 undefined */
-  async getWebCompensation(
-    steamId: number,
-    now = new Date(),
-  ): Promise<WebCompensationDto | undefined> {
-    if (!isWebCompensationOpen(now)) {
+  /** 网站活动礼物的领取状态，领取期以外返回 undefined */
+  async getEventGift(steamId: number, now = new Date()): Promise<EventGiftDto | undefined> {
+    if (!isEventGiftOpen(now)) {
       return undefined;
     }
     const reward = await this.eventRewardsRepository.findById(steamId.toString());
     return {
-      seasonPoint: WEB_COMPENSATION_SEASON_POINT,
-      claimed: Boolean(reward?.compensation20261119),
+      claimed: Boolean(reward?.anniversary6),
+      memberDays: EVENT_GIFT_MEMBER_DAYS,
     };
   }
 
-  /** 在网站上领取补偿，每个账号限一次 */
-  async claimWebCompensation(steamId: number, now = new Date()): Promise<void> {
-    if (!isWebCompensationOpen(now)) {
-      throw new ForbiddenException('compensation_closed');
+  /** 在网站上领取活动礼物，每个账号限一次 */
+  async claimEventGift(steamId: number, now = new Date()): Promise<void> {
+    if (!isEventGiftOpen(now)) {
+      throw new ForbiddenException('event_gift_closed');
     }
     const id = steamId.toString();
     const reward = await this.eventRewardsRepository.findById(id);
-    if (reward?.compensation20261119) {
-      throw new ConflictException('compensation_claimed');
+    if (reward?.anniversary6) {
+      throw new ConflictException('event_gift_claimed');
     }
 
-    await this.playerService.upsertAddPoint(
-      steamId,
-      { seasonPointTotal: WEB_COMPENSATION_SEASON_POINT },
-      { reason: 'event_reward' },
-    );
+    // 响应要返回玩家信息，新账号此时还没有玩家档案
+    await this.playerService.getOrNewPlayerBySteamId(steamId);
+    await this.membersService.addGiftDays(steamId, EVENT_GIFT_MEMBER_DAYS, {
+      reason: 'event_reward',
+    });
     if (reward) {
-      reward.compensation20261119 = true;
+      reward.anniversary6 = true;
       await this.eventRewardsRepository.update(reward);
     } else {
-      await this.eventRewardsRepository.create({ id, steamId, compensation20261119: true });
+      await this.eventRewardsRepository.create({ id, steamId, anniversary6: true });
     }
   }
 
@@ -94,6 +93,6 @@ export class EventRewardsService {
   }
 }
 
-function isWebCompensationOpen(now: Date): boolean {
-  return now >= WEB_COMPENSATION_START && now <= WEB_COMPENSATION_END;
+function isEventGiftOpen(now: Date): boolean {
+  return now >= EVENT_GIFT_START && now <= EVENT_GIFT_END;
 }

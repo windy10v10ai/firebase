@@ -12,7 +12,7 @@ import { PlayerPropertyService } from '../../player-property/player-property.ser
 import { PlayerInfoDto } from '../dto/player-info.dto';
 
 export type PlayerInfoInclude =
-  'member' | 'property' | 'setting' | 'statsLifetime' | 'heroAwakening' | 'compensation';
+  'member' | 'property' | 'setting' | 'statsLifetime' | 'heroAwakening' | 'eventGift';
 
 @Injectable()
 export class PlayerDtoAssembler {
@@ -38,7 +38,7 @@ export class PlayerDtoAssembler {
     dto.useableLevel = this.calculateUseableLevel(dto);
     this.calculateUseablePoints(dto);
 
-    const [properties, playerSetting, member, statsLifetime, heroAwakenings, compensation] =
+    const [properties, playerSetting, member, statsLifetime, heroAwakenings, eventGift] =
       await Promise.all([
         include.includes('property') ? this.playerPropertyService.findBySteamId(+player.id) : null,
         include.includes('setting')
@@ -51,8 +51,8 @@ export class PlayerDtoAssembler {
         include.includes('heroAwakening')
           ? this.playerHeroAwakeningService.findBySteamId(+player.id)
           : null,
-        include.includes('compensation')
-          ? this.eventRewardsService.getWebCompensation(+player.id)
+        include.includes('eventGift')
+          ? this.eventRewardsService.getEventGift(+player.id)
           : undefined,
       ]);
 
@@ -69,8 +69,8 @@ export class PlayerDtoAssembler {
     if (include.includes('statsLifetime')) {
       dto.statsLifetime = statsLifetime ?? undefined;
     }
-    if (compensation) {
-      dto.compensation = compensation;
+    if (eventGift) {
+      dto.eventGift = eventGift;
     }
     if (include.includes('heroAwakening')) {
       dto.awakenedHeroes = (heroAwakenings ?? []).map(({ heroName }) => heroName);

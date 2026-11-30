@@ -90,11 +90,11 @@ export class PlayerInfoController {
   }
 
   @AllowWeb()
-  @Post(':steamId/compensation')
-  @ApiOperation({ summary: 'Claim the one-time web compensation' })
-  async claimCompensation(@Param('steamId', ParseIntPipe) steamId: number): Promise<PlayerInfoDto> {
-    await this.eventRewardsService.claimWebCompensation(steamId);
-    return this.playerInfoService.findPlayerInfoBySteamId(steamId, ['member', 'compensation']);
+  @Post(':steamId/event-gift')
+  @ApiOperation({ summary: 'Claim the one-time web event gift' })
+  async claimEventGift(@Param('steamId', ParseIntPipe) steamId: number): Promise<PlayerInfoDto> {
+    await this.eventRewardsService.claimEventGift(steamId);
+    return this.playerInfoService.findPlayerInfoBySteamId(steamId, ['member', 'eventGift']);
   }
 
   @AllowWeb()

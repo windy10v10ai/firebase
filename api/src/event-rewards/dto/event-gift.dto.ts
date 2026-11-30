@@ -1,8 +1,8 @@
 import { ApiProperty } from '@nestjs/swagger';
 
-export class WebCompensationDto {
-  @ApiProperty()
-  seasonPoint: number;
+export class EventGiftDto {
   @ApiProperty()
   claimed: boolean;
+  @ApiProperty()
+  memberDays: number;
 }

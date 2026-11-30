@@ -1094,17 +1094,15 @@
     "detailNote": "Up to 7 makeup days; forfeited once membership expires",
     "failed": "Check-in failed, please try again"
   },
-  "compensation": {
-    "title": "Battle Points compensation",
-    "available": "Claim <points>{amount}</points> Battle Points by Nov 30",
-    "action": "Claim",
+  "eventGift": {
+    "title": "6th Anniversary",
+    "available": "A gift for you: <b>7 days of Membership</b>. Claim by December 31",
+    "action": "Claim gift",
     "pending": "Claiming…",
     "done": "Claimed",
-    "arrived": "Received",
-    "oncePerAccount": "One claim per account",
-    "detail": "Battle Points",
+    "claimedText": "Claimed. Thanks for being with us",
     "failed": "Claim failed, please try again",
-    "loginHint": "Log in to claim <points>{amount}</points> Battle Points as compensation, by Nov 30"
+    "loginHint": "6th Anniversary: log in to claim <b>7 days of Membership</b>. Claim by December 31"
   },
   "shareCard": {
     "siteDescription": "Official site of the DOTA2 10v10 AI custom map: stats, attributes and hero awakening",

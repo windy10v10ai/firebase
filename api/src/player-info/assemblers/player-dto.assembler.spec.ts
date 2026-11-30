@@ -18,7 +18,7 @@ function makeAssembler(): PlayerDtoAssembler {
     { findBySteamId: jest.fn().mockResolvedValue(null) } as unknown as PlayerStatsLifetimeService,
     { findBySteamId: jest.fn().mockResolvedValue([]) } as unknown as PlayerHeroAwakeningService,
     {
-      getWebCompensation: jest.fn().mockResolvedValue(undefined),
+      getEventGift: jest.fn().mockResolvedValue(undefined),
     } as unknown as EventRewardsService,
   );
 }

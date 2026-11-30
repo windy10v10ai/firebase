@@ -184,6 +184,40 @@ export class MembersService {
     throw new InternalServerErrorException('Invalid member level');
   }
 
+  /** 按天数赠送会员：已是有效会员则在原等级上顺延，否则从今天起开通高级会员，不送积分、不折算。 */
+  async addGiftDays(steamId: number, days: number, source: PointChangeSource): Promise<MemberDto> {
+    const before = await this.findOne(steamId);
+    // updateMemberExpireDate 会原地修改传入的记录，留一份写入前的快照给会员记录表
+    const snapshot = before ? { ...before } : undefined;
+    const resetPeriodStart = !this.isMemberValid(before);
+
+    const member = resetPeriodStart
+      ? await this.updateMemberExpireDate(
+          before,
+          steamId,
+          this.getTodayDate(),
+          days,
+          MemberLevel.PREMIUM,
+          resetPeriodStart,
+        )
+      : await this.updateMemberExpireDate(
+          before,
+          steamId,
+          before.expireDate,
+          days,
+          before.level,
+          resetPeriodStart,
+        );
+    // 记录表按月记购买量，赠送没有对应的月数
+    await this.bigQueryService.recordMemberChange(
+      { steamId, month: 0, level: member.level },
+      snapshot,
+      member,
+      source,
+    );
+    return member;
+  }
+
   async updateMemberExpireDate(
     existMember: Member | null,
     steamId: number,
