@@ -1,4 +1,5 @@
 import {
+  BadRequestException,
   Body,
   Controller,
   Delete,
@@ -105,8 +106,14 @@ export class PlayerInfoController {
     if (serverType !== SERVER_TYPE.WEB) {
       throw new ForbiddenException();
     }
-    await this.checkInBoardService.checkIn(steamId);
-    return this.playerInfoService.findPlayerInfoBySteamId(steamId, ['member', 'checkInBoard']);
+    const board = await this.checkInBoardService.checkIn(steamId);
+    const info = await this.playerInfoService.findPlayerInfoBySteamId(steamId, [
+      'member',
+      'checkInBoard',
+    ]);
+    // 以本次写入的签到板为准，响应期间跨过 UTC 0 点也不会读成另一天的板
+    info.checkInBoard = board;
+    return info;
   }
 
   @AllowWeb()
@@ -118,7 +125,10 @@ export class PlayerInfoController {
     @CurrentServerType() serverType: SERVER_TYPE,
   ): Promise<PlayerInfoDto> {
     await this.playerPropertyService.upgrade({ steamId, ...dto }, serverType);
-    return this.playerInfoService.findPlayerInfoBySteamId(steamId, ['property']);
+    return this.playerInfoService.findPlayerInfoBySteamId(
+      steamId,
+      serverType === SERVER_TYPE.WEB ? ['property', 'checkInBoard'] : ['property'],
+    );
   }
 
   @AllowWeb()
@@ -126,11 +136,21 @@ export class PlayerInfoController {
   @ApiOperation({ summary: 'Reset player properties' })
   async resetPlayerProperty(
     @Param('steamId', ParseIntPipe) steamId: number,
-    @Query('useMemberPoint', ParseBoolPipe) useMemberPoint: boolean,
+    @Query('useMemberPoint', new ParseBoolPipe({ optional: true }))
+    useMemberPoint: boolean | undefined,
     @Query('useVoucher', new ParseBoolPipe({ optional: true })) useVoucher: boolean | undefined,
     @CurrentServerType() serverType: SERVER_TYPE,
   ): Promise<PlayerInfoDto> {
-    await this.playerPropertyService.reset(steamId, useMemberPoint, serverType, useVoucher);
+    // 只有用券时可以不传 useMemberPoint；旧版 API 把它当必填，网站回滚后用券请求会被直接拒绝
+    if (useMemberPoint === undefined && !useVoucher) {
+      throw new BadRequestException();
+    }
+    await this.playerPropertyService.reset(
+      steamId,
+      useMemberPoint ?? false,
+      serverType,
+      useVoucher,
+    );
     return this.playerInfoService.findPlayerInfoBySteamId(
       steamId,
       serverType === SERVER_TYPE.WEB ? ['property', 'checkInBoard'] : ['property'],

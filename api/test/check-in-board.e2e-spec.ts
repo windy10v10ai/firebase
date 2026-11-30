@@ -8,7 +8,7 @@ import { Member, MemberLevel } from '../src/members/entities/members.entity';
 import { PlayerService } from '../src/player/player.service';
 
 import { createIdTokenForSteamId } from './util/util-auth';
-import { get, initTest, mockDate, post, restoreDate } from './util/util-http';
+import { get, initTest, mockDate, post, put, restoreDate } from './util/util-http';
 import { addPlayerProperty, createPlayer, getPlayer } from './util/util-player';
 
 const NOW = '2026-12-04T08:00:00.000Z';
@@ -71,15 +71,17 @@ describe('6 周年签到板 (e2e)', () => {
   });
 
   async function web(
-    method: 'get' | 'post' | 'delete',
+    method: 'get' | 'post' | 'put' | 'delete',
     url: string,
     tokenSteamId: number,
     time = NOW,
+    body?: object,
   ) {
     const idToken = await createIdTokenForSteamId(tokenSteamId);
     mockedTime = time;
     mockDate(time);
-    return request(app.getHttpServer())[method](url).set('Authorization', `Bearer ${idToken}`);
+    const req = request(app.getHttpServer())[method](url).set('Authorization', `Bearer ${idToken}`);
+    return body ? req.send(body) : req;
   }
 
   const checkIn = (steamId: number, time = NOW) => web('post', boardUrl(steamId), steamId, time);
@@ -154,6 +156,26 @@ describe('6 周年签到板 (e2e)', () => {
       expect(response.body.checkInBoard.flips).toHaveLength(1);
     });
 
+    it('写入后跨过 UTC 0 点：响应仍是刚写入的签到板，不是「今天未签」', async () => {
+      const steamId = 710000007;
+      await createPlayer(app, { steamId });
+      const create = boardRepository.create.bind(boardRepository);
+      jest.spyOn(boardRepository, 'create').mockImplementation(async (item) => {
+        const created = await create(item);
+        mockDate('2026-12-05T00:00:01.000Z');
+        return created;
+      });
+
+      try {
+        const response = expectStatus(await checkIn(steamId, '2026-12-04T23:59:59.000Z'), 201);
+
+        expect(response.body.checkInBoard.checkedToday).toBe(true);
+        expect(response.body.checkInBoard.flips).toHaveLength(1);
+      } finally {
+        jest.mocked(boardRepository.create).mockRestore();
+      }
+    });
+
     it('开放前：403，info 不带签到板', async () => {
       const steamId = 710000004;
       await createPlayer(app, { steamId });
@@ -215,6 +237,25 @@ describe('6 周年签到板 (e2e)', () => {
         expect(member.periodStartDate).toEqual(resetPeriod ? TODAY : day(-60));
       },
     );
+
+    it.each([
+      [20, 1],
+      [28, 3],
+    ])('第 %i 次送 %i 天会员', async (at, days) => {
+      const steamId = 710000170 + at;
+      await createPlayer(app, { steamId });
+      await seedBoard(steamId, at - 1);
+      await seedMember(steamId, MemberLevel.NORMAL, day(10));
+
+      const response = expectStatus(await checkIn(steamId), 201);
+
+      expect(response.body.checkInBoard.flips[at - 1].prize).toEqual({
+        type: 'memberDays',
+        amount: days,
+      });
+      const member = await membersRepository.findById(steamId.toString());
+      expect(member.expireDate).toEqual(day(10 + days));
+    });
 
     it('不是大奖格的签到不送会员', async () => {
       const steamId = 710000150;
@@ -303,7 +344,7 @@ describe('6 周年签到板 (e2e)', () => {
 
   describe('洗点券', () => {
     const resetWithVoucher = (steamId: number, time = NOW) =>
-      web('delete', `${propertyUrl(steamId)}?useMemberPoint=false&useVoucher=true`, steamId, time);
+      web('delete', `${propertyUrl(steamId)}?useVoucher=true`, steamId, time);
 
     it('抵扣成功：只扣券，积分不动，加点清零', async () => {
       const steamId = 710000300;
@@ -353,6 +394,32 @@ describe('6 周年签到板 (e2e)', () => {
       expect(response.body.resetVoucher).toBe(1);
 
       expectStatus(await resetWithVoucher(steamId, '2027-02-10T08:00:00.000Z'), 200);
+    });
+
+    it('useMemberPoint 与 useVoucher 都不传：400，不扣券不扣积分', async () => {
+      const steamId = 710000305;
+      await createPlayer(app, { steamId, seasonPointTotal: 100000 });
+      await addPlayerProperty(app, steamId, 'property_cooldown_percentage', 2);
+      await playerService.addResetVoucher(steamId, 1);
+
+      expectStatus(await web('delete', propertyUrl(steamId), steamId), 400);
+
+      const player = await getPlayer(app, steamId);
+      expect(player.usedLevel).toBe(2);
+      expect(player.resetVoucher).toBe(1);
+    });
+
+    it('本人加点的响应仍带洗点券，游戏服务器的加点响应不带', async () => {
+      const steamId = 710000306;
+      await createPlayer(app, { steamId, seasonPointTotal: 100000 });
+      await playerService.addResetVoucher(steamId, 1);
+      const body = { name: 'property_cooldown_percentage', level: 1 };
+
+      const self = expectStatus(await web('put', propertyUrl(steamId), steamId, NOW, body), 200);
+      expect(self.body.resetVoucher).toBe(1);
+
+      const game = expectStatus(await put(app, propertyUrl(steamId), body), 200);
+      expect(game.body.resetVoucher).toBeUndefined();
     });
 
     it('不带 useVoucher 的积分洗点照旧，券不动', async () => {

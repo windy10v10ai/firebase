@@ -7,7 +7,7 @@ export interface CheckInFlip {
   day: string;
   type: CheckInFlipType;
   amount: number;
-  /** 这次刚好是大奖格才有，记下当时实际发放的内容 */
+  /** 这次刚好是大奖格才有，保留当月奖项，改表后历史仍可读 */
   prize?: { type: CheckInPrizeType; amount: number };
 }
 

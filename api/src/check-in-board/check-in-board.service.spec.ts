@@ -83,8 +83,10 @@ describe('CheckInBoardService', () => {
   });
 
   it('首签：建板、发勇士积分，不是大奖格不发别的', async () => {
-    await service.checkIn(1, new Date('2026-12-01T00:00:00Z'), () => 0);
+    const board = await service.checkIn(1, new Date('2026-12-01T00:00:00Z'), () => 0);
 
+    expect(board).toMatchObject({ period: '2026-12', checkedToday: true });
+    expect(board.flips).toHaveLength(1);
     expect(repository.create).toHaveBeenCalledWith({
       id: '1_2026-12',
       steamId: 1,

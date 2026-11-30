@@ -63,17 +63,11 @@ export class CheckInBoardService {
     }
     const period = toPeriod(now);
     const board = await this.boardRepository.findById(boardId(steamId, period));
-    const flips = board?.flips ?? [];
-    return {
-      period,
-      checkedToday: flips[flips.length - 1]?.day === toDay(now),
-      flips,
-      prizes: [...getPrizes(period)],
-    };
+    return toBoardDto(period, board?.flips ?? [], now);
   }
 
-  /** 翻一张牌完成今天的签到，奖励由服务器抽取。 */
-  async checkIn(steamId: number, now = new Date(), random = Math.random): Promise<void> {
+  /** 翻一张牌完成今天的签到，奖励由服务器抽取，返回刚写入的签到板。 */
+  async checkIn(steamId: number, now = new Date(), random = Math.random): Promise<CheckInBoardDto> {
     if (now < CHECK_IN_BOARD_START) {
       throw new ForbiddenException('check_in_closed');
     }
@@ -100,11 +94,12 @@ export class CheckInBoardService {
     }
 
     // 先落签到板再发奖：发奖中途出错最多少给一次，不会重复发
+    const nextFlips = [...flips, flip];
     if (board) {
-      board.flips = [...flips, flip];
+      board.flips = nextFlips;
       await this.boardRepository.update(board);
     } else {
-      await this.boardRepository.create({ id, steamId, period, flips: [flip] });
+      await this.boardRepository.create({ id, steamId, period, flips: nextFlips });
     }
 
     try {
@@ -118,6 +113,7 @@ export class CheckInBoardService {
       });
       throw error;
     }
+    return toBoardDto(period, nextFlips, now);
   }
 
   private async grant(steamId: number, flip: CheckInFlip): Promise<void> {
@@ -135,6 +131,15 @@ export class CheckInBoardService {
       await this.playerService.addResetVoucher(steamId, flip.prize.amount);
     }
   }
+}
+
+function toBoardDto(period: string, flips: CheckInFlip[], now: Date): CheckInBoardDto {
+  return {
+    period,
+    checkedToday: flips[flips.length - 1]?.day === toDay(now),
+    flips,
+    prizes: [...getPrizes(period)],
+  };
 }
 
 function boardId(steamId: number, period: string): string {
