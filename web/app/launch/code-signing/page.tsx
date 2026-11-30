@@ -5,7 +5,7 @@ import Section from '../../components/Section';
 import { pageTitle } from '../../lib/page-title';
 import { LAUNCHER_BUILD_URL, LAUNCHER_MAINTAINER_URL, LAUNCHER_SOURCE_URL } from '../launcher';
 
-export const generateMetadata = pageTitle('codeSigning', 'title');
+export const generateMetadata = pageTitle('codeSigning', 'title', { path: '/launch/code-signing' });
 
 const external = (href: string) => {
   const ExternalLink = (chunks: React.ReactNode) => (

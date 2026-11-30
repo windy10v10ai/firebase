@@ -403,7 +403,7 @@
   "disclosure": {
     "title": "Business Disclosure",
     "description": "According to the requirements of the Specified Commercial Transactions Act, we hereby disclose the following business information.",
-    "lastUpdate": "Last updated: September 12, 2026",
+    "lastUpdate": "Last updated: November 30, 2026",
     "items": {
       "legalName": {
         "title": "Legal Name",
@@ -437,7 +437,7 @@
         "title": "Exchanges and returns policy",
         "content": [
           "Membership Service Cancellation:",
-          "You can cancel your membership subscription at any time in your account settings",
+          "You can cancel your membership subscription at any time on the payment platform",
           "After cancellation, you can continue to use the service until the end of your current subscription period",
           "Used membership services are non-refundable",
           "Special Circumstances:",
@@ -447,16 +447,16 @@
       "serviceTime": {
         "title": "Delivery times",
         "content": [
-          "Membership service is available immediately after successful subscription payment. When it takes effect inside the game depends on how the game is launched; see \"When data takes effect\" on this site"
+          "Membership service is available immediately after successful payment"
         ]
       },
       "paymentMethods": {
         "title": "Accepted Payment Methods",
         "content": [
           "Alipay",
-          "WeChat Pay",
+          "Afdian",
           "Stripe",
-          "PayPal",
+          "Ko-fi",
           "Note: available payment methods and settlement currency vary by payment platform"
         ]
       },
@@ -1100,7 +1100,7 @@
     "action": "Claim",
     "pending": "Claiming…",
     "done": "Claimed",
-    "arrived": "Received, takes effect next game",
+    "arrived": "Received",
     "oncePerAccount": "One claim per account",
     "detail": "Battle Points",
     "failed": "Claim failed, please try again",
@@ -1112,6 +1112,15 @@
     "profileHeadline": "{name}’s 10v10 AI stats",
     "profileStats": "Played {matches, plural, one {# game} other {# games}} with a {winRate, number, percent} win rate. Check out your stats",
     "profileNoMatches": "See {name}’s stats. Yours are here too"
+  },
+  "searchSnippet": {
+    "homeName": "Dota 2 10v10 AI Custom Map",
+    "home": "A PVE Dota 2 custom map where 10 players team up against 10 crazy AI bots. 4+3 ability draft. Check your stats, upgrade hero attributes, unlock awakenings, and start steadier games with the launcher.",
+    "abilities": "Every ability you can draw in Windy10v10AI, with descriptions and values.",
+    "items": "Shop and lottery items in Windy10v10AI, sorted by price and rarity.",
+    "launch": "Get the Windy10v10AI launcher for smoother, lag-free games. Play solo or host a room for your friends.",
+    "membership": "Windy10v10AI membership benefits and how to subscribe.",
+    "leaderboard": "Windy10v10AI player leaderboard."
   },
   "feedback": {
     "title": "Report / Suggest",

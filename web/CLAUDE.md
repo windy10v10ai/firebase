@@ -57,14 +57,9 @@ Next.js 前端，部署在 Firebase App Hosting（windy10v10ai.com）。全仓�
 
 ## 文案里的开局方式
 
-理由见 [docs/web/README.md](../docs/web/README.md) 的「开局方式与命名」，取值见[根目录 CLAUDE.md](../.claude/CLAUDE.md) 的「用语」。
+用词与入口写法见[根目录 CLAUDE.md](../.claude/CLAUDE.md) 的「用语」，理由见 [docs/web/README.md](../docs/web/README.md) 的「开局方式与命名」。
 
-- **动作名只用「从游廊开局」「用启动器开局」**，不拿连接状态当动作名，不写「用在线模式开局」；对比表里简化成「游廊 / 启动器」
-- **「离线」「在线」只说连接状态**，用在解释数据新旧与 `/launch` 的对比表里；「本地主机」「服务器主机」只说主机，不指代连接状态
-- **入口不上状态词**：页脚、首页卡、提示条说怎么开局、什么时候在游戏内生效，哪种方式是离线只在 `/launch` 解释
-- **生效时机只说「下一局生效」**，不分开局方式；离线局沿用地图更新时的数据，只在 `/launch` 对比表下说明。不写「立即生效」「回游戏点刷新」
-- **完整规则只写在 `/launch`**，别的页面不重写开局方式与生效时机
-- **不向玩家解释连不上的原因，也不列游戏内暂缺的功能**，只说游廊开局「偶尔可能连不上」
+- **两种开局方式的对比只写在 `/launch`**，别的页面放一句提示加链接
 - **启动器的版本号只改 `app/launch/launcher.ts` 一处**：发新版时把 exe 以 `Windy10v10AI-<version>.exe` 放进 `public/downloads/`，删掉旧版文件；Mac 的 DMG 与 ZIP（`Windy10v10AI-<version>-macos-arm64.dmg` / `.zip`）不进 git，上传到桶 `windy10v10ai-launcher` 的 `mac/` 目录，由 `next.config.ts` 转发到 `/downloads/` 下。下载链接与页面上的版本跟着变；`LAUNCHER_MAC_VERSION` 为 `null` 时页面不显示 Mac tab。玩家存下来的名字由 `next.config.ts` 的 `Content-Disposition` 按扩展名固定为 `Windy10v10AI.exe` / `Windy10v10AI.dmg`
 
 ## 加载态
@@ -91,6 +86,7 @@ Next.js 前端，部署在 Firebase App Hosting（windy10v10ai.com）。全仓�
 - **语言清单只写在 `i18n/locales.ts`**：代码、单字标记、母语名在同一处，新增语言改这一个数组，探测、cookie 校验、切换列表跟着变
 - **新语言可以只译一部分**，`messages/<locale>.json` 缺的 key 由 `i18n/messages.ts` 合并英文补上；**`messages/en.json` 必须齐全**，它是兜底的那一份，缺 key 就没有东西可回落
 - **新页面要设标签页标题**：页面名取自现有的 i18n key（通常是导航文案），用 `app/lib/page-title.ts` 的 `pageTitle(namespace, key)` 生成 `generateMetadata`，品牌后缀由模板拼接，不手写。客户端页面导不出 metadata，在同目录加一个只返回 `children` 的 `layout.tsx` 来挂。标题格式的理由见 [docs/web/README.md](../docs/web/README.md)「其他页面决定」
+- **要被搜到的新公开页**：`pageTitle` 第三个参数传 `{ path, snippet }`，生成规范地址与搜索结果摘要（三种语言写在 `searchSnippet` 下），并把路径加进 `app/sitemap.ts`；理由见同一节
 - **分享卡片的标签由根 layout 统一给出**，新页面不用写；要给某个页面换卡片时，`openGraph` / `twitter` 会整块覆盖上层，`siteName`、`images` 要带全。数据只能来自匿名读接口，字段限于访客能看的，规则与理由见 [docs/web/README.md](../docs/web/README.md)「链接分享卡片」
 - **组件里取语言用 `useLocale()`，cookie 名用 `LOCALE_COOKIE`**，不写字面量
 - **语言控件不得超过 44px 宽**：再宽在 375 会把头部这一行顶出视口
