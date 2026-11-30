@@ -43,6 +43,9 @@ export class Player {
   // 最近一次游戏开始时间
   @ApiProperty()
   lastMatchTime: Date;
+  // 洗点券张数，跨月保留
+  @ApiPropertyOptional()
+  resetVoucher?: number;
   // 个人主页默认公开，只有玩家主动关闭才会写入 true
   @ApiPropertyOptional()
   profileHidden?: boolean;

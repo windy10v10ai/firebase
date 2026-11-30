@@ -156,7 +156,11 @@ export class ProxyController {
   ): Promise<string> {
     validateRequestId(requestId);
     // 新玩家可能还没经过 game-start 建档，把「查无此人」当成「没有可选字段」，不算失败
-    const player = await this.findPlayerInfoOrUndefined(steamId, include);
+    // 签到板只给网站上的本人
+    const player = await this.findPlayerInfoOrUndefined(
+      steamId,
+      include.filter((item) => item !== 'checkInBoard'),
+    );
     return buildProxySuccessHtml(requestId, player ?? {});
   }
 

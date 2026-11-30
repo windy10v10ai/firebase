@@ -1,0 +1,142 @@
+import { ConflictException, ForbiddenException, Injectable } from '@nestjs/common';
+import { logger } from 'firebase-functions';
+import { BaseFirestoreRepository } from 'fireorm';
+import { InjectRepository } from 'nestjs-fireorm';
+
+import { MembersService } from '../members/members.service';
+import { PlayerService } from '../player/player.service';
+
+import {
+  BOARD_SIZE,
+  CHECK_IN_BOARD_START,
+  CheckInPrize,
+  DEFAULT_PRIZES,
+  FLIP_POOL,
+  FlipCard,
+  PRIZES_BY_PERIOD,
+} from './check-in-board.config';
+import { CheckInBoardDto } from './dto/check-in-board.dto';
+import { CheckInBoard, CheckInFlip } from './entities/check-in-board.entity';
+
+const CHECK_IN_BOARD_REASON = 'check_in_board';
+
+/** UTC 月份，YYYY-MM */
+export function toPeriod(now: Date): string {
+  return now.toISOString().slice(0, 7);
+}
+
+/** UTC 日期，YYYY-MM-DD */
+export function toDay(now: Date): string {
+  return now.toISOString().slice(0, 10);
+}
+
+export function getPrizes(period: string): readonly CheckInPrize[] {
+  return PRIZES_BY_PERIOD[period] ?? DEFAULT_PRIZES;
+}
+
+/** 按权重抽一张牌，random 返回 [0, 1)。 */
+export function pickFlipCard(random: () => number = Math.random): FlipCard {
+  const totalWeight = FLIP_POOL.reduce((sum, card) => sum + card.weight, 0);
+  let point = random() * totalWeight;
+  for (const card of FLIP_POOL) {
+    if (point < card.weight) {
+      return card;
+    }
+    point -= card.weight;
+  }
+  return FLIP_POOL[FLIP_POOL.length - 1];
+}
+
+@Injectable()
+export class CheckInBoardService {
+  constructor(
+    @InjectRepository(CheckInBoard)
+    private readonly boardRepository: BaseFirestoreRepository<CheckInBoard>,
+    private readonly playerService: PlayerService,
+    private readonly membersService: MembersService,
+  ) {}
+
+  /** 本月签到板与大奖表，功能未开放时返回 undefined。 */
+  async getBoard(steamId: number, now = new Date()): Promise<CheckInBoardDto | undefined> {
+    if (now < CHECK_IN_BOARD_START) {
+      return undefined;
+    }
+    const period = toPeriod(now);
+    const board = await this.boardRepository.findById(boardId(steamId, period));
+    const flips = board?.flips ?? [];
+    return {
+      period,
+      checkedToday: flips[flips.length - 1]?.day === toDay(now),
+      flips,
+      prizes: [...getPrizes(period)],
+    };
+  }
+
+  /** 翻一张牌完成今天的签到，奖励由服务器抽取。 */
+  async checkIn(steamId: number, now = new Date(), random = Math.random): Promise<void> {
+    if (now < CHECK_IN_BOARD_START) {
+      throw new ForbiddenException('check_in_closed');
+    }
+    const period = toPeriod(now);
+    const day = toDay(now);
+    const id = boardId(steamId, period);
+    const board = await this.boardRepository.findById(id);
+    const flips = board?.flips ?? [];
+    if (flips[flips.length - 1]?.day === day) {
+      throw new ConflictException('check_in_done');
+    }
+    if (flips.length >= BOARD_SIZE) {
+      throw new ConflictException('check_in_full');
+    }
+
+    // 新账号没有玩家档案，发奖和返回玩家信息都需要它
+    await this.playerService.getOrNewPlayerBySteamId(steamId);
+
+    const card = pickFlipCard(random);
+    const prize = getPrizes(period).find((item) => item.at === flips.length + 1);
+    const flip: CheckInFlip = { day, type: card.type, amount: card.amount };
+    if (prize) {
+      flip.prize = { type: prize.type, amount: prize.amount };
+    }
+
+    // 先落签到板再发奖：发奖中途出错最多少给一次，不会重复发
+    if (board) {
+      board.flips = [...flips, flip];
+      await this.boardRepository.update(board);
+    } else {
+      await this.boardRepository.create({ id, steamId, period, flips: [flip] });
+    }
+
+    try {
+      await this.grant(steamId, flip);
+    } catch (error) {
+      logger.error('[Check In Board] grant failed, needs manual compensation', {
+        steamId,
+        period,
+        flip,
+        error,
+      });
+      throw error;
+    }
+  }
+
+  private async grant(steamId: number, flip: CheckInFlip): Promise<void> {
+    const source = { reason: CHECK_IN_BOARD_REASON };
+    await this.playerService.upsertAddPoint(
+      steamId,
+      flip.type === 'season'
+        ? { seasonPointTotal: flip.amount }
+        : { memberPointTotal: flip.amount },
+      source,
+    );
+    if (flip.prize?.type === 'memberDays') {
+      await this.membersService.addGiftDays(steamId, flip.prize.amount, source);
+    } else if (flip.prize?.type === 'resetVoucher') {
+      await this.playerService.addResetVoucher(steamId, flip.prize.amount);
+    }
+  }
+}
+
+function boardId(steamId: number, period: string): string {
+  return `${steamId}_${period}`;
+}
