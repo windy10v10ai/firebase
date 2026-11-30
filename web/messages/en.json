@@ -46,8 +46,7 @@
     },
     "intro": {
       "title": "Sign in to see your own data",
-      "description": "Sign in with Steam to see your match record, Battle Points and Member Points, and to spend attribute points, reset them and awaken heroes.",
-      "privacy": "You type your password on Steam's own site; we only receive your Steam ID."
+      "description": "Sign in with Steam to see your match record, Battle Points and Member Points, and to spend attribute points, reset them and awaken heroes."
     },
     "summary": {
       "profileLink": "Profile",
@@ -1037,6 +1036,7 @@
     "loginShort": "Sign in",
     "loginTooltip": "Redirects to Steam's official login page. We only get your Steam ID.",
     "acceleratorHint": "New tab won't load? Turn on your <b>accelerator</b> for <b>Steam</b>.",
+    "acceleratorTrigger": "Page won't load?",
     "loggedInAs": "ID {uid}",
     "signOut": "Sign out",
     "callback": {
@@ -1094,17 +1094,15 @@
     "detailNote": "Up to 7 makeup days; forfeited once membership expires",
     "failed": "Check-in failed, please try again"
   },
-  "compensation": {
-    "title": "Battle Points compensation",
-    "available": "Claim <points>{amount}</points> Battle Points by Nov 30",
-    "action": "Claim",
+  "eventGift": {
+    "title": "6th Anniversary",
+    "available": "A gift for you: <b>7 days of Membership</b>. Claim by December 31",
+    "action": "Claim gift",
     "pending": "Claiming…",
     "done": "Claimed",
-    "arrived": "Received",
-    "oncePerAccount": "One claim per account",
-    "detail": "Battle Points",
+    "claimedText": "Claimed. Thanks for being with us",
     "failed": "Claim failed, please try again",
-    "loginHint": "Log in to claim <points>{amount}</points> Battle Points as compensation, by Nov 30"
+    "loginHint": "6th Anniversary: log in to claim <b>7 days of Membership</b>. Claim by December 31"
   },
   "shareCard": {
     "siteDescription": "Official site of the DOTA2 10v10 AI custom map: stats, attributes and hero awakening",

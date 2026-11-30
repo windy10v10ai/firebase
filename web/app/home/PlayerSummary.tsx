@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 
 import CheckInRow, { hasCheckIn } from '@/app/components/CheckInRow';
-import CompensationRow from '@/app/components/CompensationRow';
+import EventGiftRow from '@/app/components/EventGiftRow';
 import IdWithCopy from '@/app/components/IdWithCopy';
 import PlayerAvatar from '@/app/components/PlayerAvatar';
 import { memberStatusKey, type PlayerInfo } from '@/app/lib/player-info';
@@ -120,7 +120,7 @@ export default function PlayerSummary({ uid }: { uid: string }) {
 
         <CheckInRow info={info} steamId={uid} buttonVariant="cta" onClaimed={applyWrite} />
 
-        <CompensationRow info={info} steamId={uid} buttonVariant="cta" onClaimed={applyWrite} />
+        <EventGiftRow info={info} steamId={uid} onClaimed={applyWrite} />
 
         <Link href={profilePath} className="btn-glass h-11 gap-1 text-sm md:hidden">
           {t('profileLink')}

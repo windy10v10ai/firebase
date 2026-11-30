@@ -18,7 +18,7 @@ const PRIVATE_FIELDS = [
   'disconnectCount',
   'lastMatchTime',
   'checkIn',
-  'compensation',
+  'eventGift',
 ] as const;
 
 @Injectable()
