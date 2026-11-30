@@ -1115,8 +1115,6 @@
     "todayDone": "今日已签到",
     "action": "今日签到",
     "view": "查看签到板",
-    "pickHint": "选一张牌，完成今天的签到",
-    "cardLabel": "选第{n}张牌签到",
     "todayReward": "今日奖励",
     "unitSeason": "勇士积分",
     "unitMember": "会员积分",
@@ -1139,9 +1137,15 @@
       "memberDays": "{days}天会员",
       "resetVoucher": "洗点券"
     },
+    "tapToday": "点今天的格子签到",
+    "todayCell": "今天签到",
+    "todayCellPrize": "今天签到，领取{prize}",
     "prizeHint": "今天签到就能领取<m>{prize}</m>",
-    "prizeCardLabel": "签到领取{prize}",
-    "resultLive": "今日奖励：{reward}"
+    "resultLive": "今日奖励：{reward}",
+    "cellSeason": "第{n}次签到，获得{amount}勇士积分",
+    "cellMember": "第{n}次签到，获得{amount}会员积分",
+    "cellPrizeDone": "第{n}次签到，领取了{prize}",
+    "cellPrizeLocked": "累计签到{n}天，可以领取{prize}"
   },
   "shareCard": {
     "siteDescription": "DOTA2 10v10 AI 自定义地图官网：查看战绩、属性加点、英雄觉醒",

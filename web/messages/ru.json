@@ -1115,8 +1115,6 @@
     "todayDone": "Сегодня вы уже отметились",
     "action": "Отметиться сегодня",
     "view": "Открыть календарь наград",
-    "pickHint": "Выберите карту, чтобы отметиться за сегодня",
-    "cardLabel": "Выбрать карту {n} и отметиться",
     "todayReward": "Награда за сегодня",
     "unitSeason": "Battle Points",
     "unitMember": "Member Points",
@@ -1139,9 +1137,15 @@
       "memberDays": "{days, plural, one {# день} few {# дня} many {# дней} other {# дня}}",
       "resetVoucher": "Купон"
     },
+    "tapToday": "Нажмите на сегодняшнюю клетку, чтобы отметиться",
+    "todayCell": "Отметиться сегодня",
+    "todayCellPrize": "Отметиться сегодня и получить {prize}",
     "prizeHint": "Отметьтесь сегодня и получите <m>{prize}</m>",
-    "prizeCardLabel": "Отметиться и получить {prize}",
-    "resultLive": "Награда за сегодня: {reward}"
+    "resultLive": "Награда за сегодня: {reward}",
+    "cellSeason": "Отметка №{n}: {amount} Battle Points",
+    "cellMember": "Отметка №{n}: {amount} Member Points",
+    "cellPrizeDone": "Отметка №{n}: получено — {prize}",
+    "cellPrizeLocked": "Нужно {n, plural, one {# день} few {# дня} many {# дней} other {# дня}} отметок, чтобы получить {prize}"
   },
   "shareCard": {
     "siteDescription": "Официальный сайт пользовательской карты DOTA2 10v10 AI: статистика, атрибуты и пробуждение героев",

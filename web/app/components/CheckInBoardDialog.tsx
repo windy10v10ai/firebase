@@ -5,7 +5,7 @@
 import { useQueryClient } from '@tanstack/react-query';
 import { CircleAlert, Crown, Ticket, X } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import { useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
+import { useLayoutEffect, useRef, useState, type RefObject } from 'react';
 
 import { ApiError } from '@/app/lib/api';
 import { CHECK_IN_BOARD_SIZE, nextPrize, todayPrize } from '@/app/lib/check-in-board';
@@ -20,7 +20,7 @@ import { playerStateKey } from '@/app/lib/queries';
 import { GAME_ICON } from '@/config/game-icons';
 
 import BoardCell from './CheckInBoardCell';
-import { usePrizeName, usePrizeSentence, type PrizeLike } from './use-check-in-text';
+import { usePrizeName, usePrizeSentence } from './use-check-in-text';
 
 interface CheckInBoardDialogProps {
   open: boolean;
@@ -31,9 +31,9 @@ interface CheckInBoardDialogProps {
   onFlipped: (player: PlayerInfo) => void;
 }
 
-const CARD_COUNT = 3;
 const BOARD_COLUMNS = 7;
 const MIN_CHARGE_MS = 600;
+const REVEAL_HOLD_MS = 1200;
 
 const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
 
@@ -49,12 +49,31 @@ function PrizeIcon({ prize, className }: { prize: Pick<CheckInPrize, 'type'>; cl
   return <Icon className={className} aria-hidden="true" />;
 }
 
-function Album({ board, fresh }: { board: CheckInBoard | null; fresh: boolean }) {
+function Album({
+  board,
+  fresh,
+  hiddenN,
+  onToday,
+}: {
+  board: CheckInBoard | null;
+  fresh: boolean;
+  /** 大牌正从这一格飞出去 */
+  hiddenN: number | null;
+  onToday: () => void;
+}) {
+  const t = useTranslations('checkInBoard');
   const sentence = usePrizeSentence();
   const count = board?.flips.length ?? 0;
   const prize = board ? todayPrize(board) : null;
   const next = board ? nextPrize(board) : null;
-  const plaque = prize ? sentence.today(prize) : next ? sentence.next(next.prize, next.days) : null;
+  const canCheckIn = board !== null && !board.checkedToday && count < CHECK_IN_BOARD_SIZE;
+  const plaque = canCheckIn
+    ? prize
+      ? sentence.today(prize)
+      : t('tapToday')
+    : next
+      ? sentence.next(next.prize, next.days)
+      : null;
 
   return (
     <div className="check-in-album">
@@ -95,6 +114,8 @@ function Album({ board, fresh }: { board: CheckInBoard | null; fresh: boolean })
                   prize={board.prizes.find((item) => item.at === n)}
                   today={!board.checkedToday && n === count + 1}
                   fresh={fresh && n === count}
+                  onToday={onToday}
+                  hidden={n === hiddenN}
                 />
               ) : (
                 <div key={n} className="check-in-cell check-in-cell-empty animate-pulse" />
@@ -157,91 +178,6 @@ function RareTag() {
   return <span className="check-in-rare-tag">{t('rare')}</span>;
 }
 
-/** 今天已经签过、重新打开弹层时，摆出今天翻到的那张牌 */
-function TodayCard({ flip }: { flip: CheckInFlip }) {
-  const rare = flip.type === 'member' && !flip.prize;
-  return (
-    <div className="check-in-cards flex justify-center pt-2">
-      <div className="check-in-slot">
-        <div className={`check-in-card is-shown ${rare ? 'is-rare' : ''}`}>
-          <CardFront flip={flip} />
-        </div>
-        {rare ? <RareTag /> : null}
-        <span className="check-in-floor is-still" aria-hidden="true" />
-      </div>
-    </div>
-  );
-}
-
-function Cards({
-  picked,
-  pending,
-  flip,
-  prize,
-  onPick,
-}: {
-  picked: number | null;
-  pending: boolean;
-  flip: CheckInFlip | null;
-  /** 大奖当天只摆一张大奖牌，点开就是大奖 */
-  prize: PrizeLike | null;
-  onPick: (index: number) => void;
-}) {
-  const t = useTranslations('checkInBoard');
-  const prizeName = usePrizeName();
-  const prizeDay = prize !== null;
-  const label = (index: number) =>
-    prize
-      ? t('prizeCardLabel', { type: prize.type, prize: prizeName(prize) })
-      : t('cardLabel', { n: index + 1 });
-  return (
-    <div className="check-in-cards flex justify-center gap-3 lg:gap-3.5">
-      {Array.from({ length: prizeDay ? 1 : CARD_COUNT }, (_, index) => {
-        const mine = picked === index;
-        const opened = mine && flip ? flip : null;
-        const rare = opened?.type === 'member' && !opened.prize;
-        const state =
-          picked === null
-            ? 'is-closed'
-            : opened
-              ? `is-open ${rare ? 'is-rare' : ''}`
-              : mine
-                ? `is-lifted ${pending ? 'is-charging' : ''}`
-                : 'is-gone';
-        return (
-          <div
-            key={index}
-            className="check-in-slot"
-            style={{ '--d': `${index * 0.35}s` } as CSSProperties}
-          >
-            {opened ? (
-              <span
-                className={`check-in-glow ${rare || prizeDay ? 'is-rare' : ''}`}
-                aria-hidden="true"
-              />
-            ) : null}
-            <button
-              type="button"
-              disabled={picked !== null}
-              onClick={() => onPick(index)}
-              aria-label={picked === null ? label(index) : undefined}
-              className={`check-in-card ${state} ${prizeDay ? 'is-prize' : ''}`}
-            >
-              <span className="check-in-card-face check-in-card-back" />
-              {opened ? <CardFront flip={opened} /> : null}
-            </button>
-            {rare ? <RareTag /> : null}
-            <span
-              className={`check-in-floor ${picked === null ? '' : 'is-still'}`}
-              aria-hidden="true"
-            />
-          </div>
-        );
-      })}
-    </div>
-  );
-}
-
 function CompleteBanner() {
   const t = useTranslations('checkInBoard');
   return (
@@ -252,7 +188,7 @@ function CompleteBanner() {
   );
 }
 
-/** 签到弹层：手机是贴底的抽屉，签到板可滚、牌固定在底部；电脑是两栏的居中对话框 */
+/** 签到弹层：手机是贴底的抽屉，签到板可滚；电脑是居中的对话框。点签到板上「今天」那格签到 */
 export default function CheckInBoardDialog({
   open,
   steamId,
@@ -286,9 +222,9 @@ export default function CheckInBoardDialog({
         }
       }}
       aria-label={t('title')}
-      className="m-0 mt-auto max-h-[calc(100dvh-3rem)] w-full max-w-none overflow-hidden rounded-t-[14px] rounded-b-none border border-b-0 border-hero-panel-border bg-hero p-0 text-content backdrop:bg-black/60 open:flex open:flex-col md:m-auto md:w-[min(28rem,calc(100vw-2rem))] md:rounded-[14px] md:border-b lg:w-[min(57.5rem,calc(100vw-2rem))]"
+      className="m-0 mt-auto max-h-[calc(100dvh-3rem)] w-full max-w-none overflow-hidden rounded-t-[14px] rounded-b-none border border-b-0 border-hero-panel-border bg-hero p-0 text-content backdrop:bg-black/60 open:flex open:flex-col md:m-auto md:w-[min(30rem,calc(100vw-2rem))] md:rounded-[14px] md:border-b"
     >
-      {/* 内容随关闭卸载，翻牌状态不会带到下一次打开 */}
+      {/* 内容随关闭卸载，签到动画的状态不会带到下一次打开 */}
       {open ? (
         <DialogBody steamId={steamId} board={board} onClose={onClose} onFlipped={onFlipped} />
       ) : null}
@@ -296,50 +232,147 @@ export default function CheckInBoardDialog({
   );
 }
 
+interface Flight {
+  flip: CheckInFlip | null;
+  /** 大奖日的牌背带金边 */
+  prize: boolean;
+}
+
+function prefersReducedMotion(): boolean {
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
+/** 大牌在视口正中，这个位移加缩放能把它对到格子上 */
+function cellTransform(from: DOMRect, card: DOMRect): string {
+  const dx = from.left + from.width / 2 - (card.left + card.width / 2);
+  const dy = from.top + from.height / 2 - (card.top + card.height / 2);
+  return `translate(${dx}px, ${dy}px) scale(${from.width / card.width})`;
+}
+
+function BigCard({
+  flight,
+  pending,
+  onTap,
+  cardRef,
+}: {
+  flight: Flight;
+  pending: boolean;
+  onTap: () => void;
+  cardRef: RefObject<HTMLDivElement | null>;
+}) {
+  const opened = flight.flip;
+  const rare = opened?.type === 'member' && !opened.prize;
+  const state = opened
+    ? `is-open ${rare ? 'is-rare' : ''}`
+    : `is-lifted ${pending ? 'is-charging' : ''}`;
+  return (
+    <div
+      className="fixed inset-0 z-30 flex items-center justify-center bg-black/45"
+      onClick={opened ? onTap : undefined}
+    >
+      <div ref={cardRef} className="check-in-cards relative">
+        <div className="check-in-slot">
+          {opened ? (
+            <span
+              className={`check-in-glow ${rare || opened.prize ? 'is-rare' : ''}`}
+              aria-hidden="true"
+            />
+          ) : null}
+          <div className={`check-in-card ${state} ${flight.prize ? 'is-prize' : ''}`}>
+            <span className="check-in-card-face check-in-card-back" />
+            {opened ? <CardFront flip={opened} /> : null}
+          </div>
+          {rare ? <RareTag /> : null}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function DialogBody({ steamId, board, onClose, onFlipped }: Omit<CheckInBoardDialogProps, 'open'>) {
   const t = useTranslations('checkInBoard');
   const queryClient = useQueryClient();
   const rewardText = useRewardText();
-  const [picked, setPicked] = useState<number | null>(null);
-  const [revealed, setRevealed] = useState(false);
+  const cardRef = useRef<HTMLDivElement>(null);
+  const tapRef = useRef<(() => void) | null>(null);
+  const [flight, setFlight] = useState<Flight | null>(null);
+  const [flightN, setFlightN] = useState<number | null>(null);
+  const [stamped, setStamped] = useState(false);
   const [pending, setPending] = useState(false);
   const [failed, setFailed] = useState(false);
   const [unconfirmed, setUnconfirmed] = useState(false);
+  const [result, setResult] = useState<CheckInFlip | null>(null);
 
   const count = board?.flips.length ?? 0;
-  const lastFlip = board?.flips.at(-1) ?? null;
   const full = count >= CHECK_IN_BOARD_SIZE;
   const checkedToday = board?.checkedToday ?? false;
-  const showCards = (board !== null && !checkedToday && !full) || revealed;
-  // 翻完后签到板已更新成「今天已签」，大奖牌要看刚翻开的那条记录
-  const dayPrize = revealed ? (lastFlip?.prize ?? null) : board ? todayPrize(board) : null;
-  const status =
-    revealed && lastFlip
-      ? t('resultLive', { reward: rewardText(lastFlip) })
-      : failed && !checkedToday
-        ? t('failed')
-        : unconfirmed
-          ? t('unconfirmed')
-          : '';
+  const status = result
+    ? t('resultLive', { reward: rewardText(result) })
+    : failed && !checkedToday
+      ? t('failed')
+      : unconfirmed
+        ? t('unconfirmed')
+        : '';
 
-  const onPick = async (index: number) => {
-    if (picked !== null) {
+  // 进出时用位移加缩放对到格子上；减少动效时不飞，只淡入淡出
+  const moveCard = async (from: DOMRect, direction: 'in' | 'out') => {
+    const element = cardRef.current;
+    if (!element) {
       return;
     }
-    setPicked(index);
+    const reduced = prefersReducedMotion();
+    const center = { transform: 'translate(0px, 0px) scale(1)', opacity: 1 };
+    const away = reduced
+      ? { transform: center.transform, opacity: 0 }
+      : { transform: cellTransform(from, element.getBoundingClientRect()), opacity: 1 };
+    const animation = element.animate(direction === 'in' ? [away, center] : [center, away], {
+      duration: reduced ? 200 : 380,
+      easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
+      fill: 'both',
+    });
+    await animation.finished.catch(() => undefined);
+  };
+
+  const onToday = async () => {
+    if (flight || !board) {
+      return;
+    }
+    const n = count + 1;
+    const cell = document.querySelector(`dialog[open] [data-check-in-cell="${n}"] button`);
+    if (!cell) {
+      return;
+    }
+    const from = cell.getBoundingClientRect();
+    setFlight({ flip: null, prize: todayPrize(board) !== null });
+    setFlightN(n);
     setPending(true);
     setFailed(false);
     setUnconfirmed(false);
     try {
+      // 等大牌挂上去再量尺寸做飞行动画
+      await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
       // 蓄力动画至少播一小会儿，结果来得再快也不会一闪而过
-      const [player] = await Promise.all([flipCheckInBoard(steamId), wait(MIN_CHARGE_MS)]);
-      if (!player.checkInBoard) {
+      const [player] = await Promise.all([
+        flipCheckInBoard(steamId),
+        wait(MIN_CHARGE_MS),
+        moveCard(from, 'in'),
+      ]);
+      const flip = player.checkInBoard?.flips.at(-1);
+      if (!player.checkInBoard || !flip) {
         throw new Error('missing check-in board');
       }
-      setRevealed(true);
+      setResult(flip);
+      setPending(false);
+      setFlight({ flip, prize: flip.prize !== undefined });
       onFlipped(player);
+      await Promise.race([wait(REVEAL_HOLD_MS), new Promise<void>((r) => (tapRef.current = r))]);
+      tapRef.current = null;
+      // 签到板在揭晓时已更新，格子位置可能变了，缩回去之前重新量
+      const target = document.querySelector(`dialog[open] [data-check-in-cell="${n}"]`);
+      await moveCard(target?.getBoundingClientRect() ?? from, 'out');
+      setStamped(true);
     } catch (error) {
-      // 没拿到明确结果时先向服务器确认，确认期间牌保持禁用，免得重复签
+      // 没拿到明确结果时先向服务器确认，确认期间格子保持不可点，免得重复签
       try {
         await queryClient.refetchQueries(
           { queryKey: playerStateKey(steamId), type: 'active' },
@@ -347,12 +380,14 @@ function DialogBody({ steamId, board, onClose, onFlipped }: Omit<CheckInBoardDia
         );
         // 409 是别处先签过了，签到板刷新后会显示已签到
         setFailed(!(error instanceof ApiError && error.status === 409));
-        setPicked(null);
+        await moveCard(from, 'out');
       } catch {
         setUnconfirmed(true);
       }
     } finally {
       setPending(false);
+      setFlight(null);
+      setFlightN(null);
     }
   };
 
@@ -364,7 +399,7 @@ function DialogBody({ steamId, board, onClose, onFlipped }: Omit<CheckInBoardDia
   );
 
   return (
-    <div className="flex min-h-0 flex-1 flex-col lg:overflow-y-auto">
+    <div className="flex min-h-0 flex-1 flex-col">
       <div className="check-in-hero relative shrink-0">
         <span
           aria-hidden="true"
@@ -386,51 +421,25 @@ function DialogBody({ steamId, board, onClose, onFlipped }: Omit<CheckInBoardDia
         </div>
       </div>
 
-      <div className="flex min-h-0 flex-1 flex-col lg:grid lg:flex-none lg:grid-cols-[27.5rem_minmax(0,1fr)] lg:items-center lg:gap-4 lg:px-6 lg:pt-2 lg:pb-6">
-        <div className="relative flex min-h-0 flex-1 flex-col">
-          <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto px-4 pt-2 pb-3.5 [scrollbar-width:none] lg:overflow-visible lg:p-0">
-            <Album board={board} fresh={revealed} />
-            <p className="text-center text-xs text-muted lg:hidden">{t('refresh')}</p>
-          </div>
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-7 bg-[linear-gradient(transparent,var(--color-hero))] lg:hidden"
-          />
-        </div>
-
-        <div className="relative z-[1] flex flex-none flex-col gap-2.5 border-t border-white/7 bg-hero px-4 pt-4 pb-3.5 shadow-[0_-12px_24px_rgba(0,0,0,0.4)] lg:gap-4 lg:border-0 lg:bg-transparent lg:px-6 lg:py-0 lg:shadow-none">
-          {showCards ? (
-            <>
-              {picked === null && !dayPrize ? (
-                <p className="text-center text-sm text-content">{t('pickHint')}</p>
-              ) : null}
-              <Cards
-                picked={picked}
-                pending={pending}
-                flip={revealed ? lastFlip : null}
-                prize={dayPrize}
-                onPick={(index) => void onPick(index)}
-              />
-            </>
-          ) : full ? (
-            <CompleteBanner />
-          ) : lastFlip ? (
-            <TodayCard flip={lastFlip} />
-          ) : null}
-
-          {failed && !checkedToday ? errorLine(t('failed')) : null}
-          {unconfirmed ? errorLine(t('unconfirmed')) : null}
-
-          {checkedToday && lastFlip?.prize && (revealed || !full) ? (
-            <p className="text-center text-sm text-content">{t('total', { count })}</p>
-          ) : null}
-
-          <p className="hidden text-center text-xs text-muted lg:block">{t('refresh')}</p>
-          <p className="sr-only" aria-live="polite">
-            {status}
-          </p>
-        </div>
+      <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto px-4 pt-2 pb-4 [scrollbar-width:none] md:px-6 md:pb-5">
+        <Album board={board} fresh={stamped} hiddenN={flightN} onToday={() => void onToday()} />
+        {full ? <CompleteBanner /> : null}
+        {failed && !checkedToday ? errorLine(t('failed')) : null}
+        {unconfirmed ? errorLine(t('unconfirmed')) : null}
+        <p className="text-center text-xs text-muted">{t('refresh')}</p>
+        <p className="sr-only" aria-live="polite">
+          {status}
+        </p>
       </div>
+
+      {flight ? (
+        <BigCard
+          flight={flight}
+          pending={pending}
+          onTap={() => tapRef.current?.()}
+          cardRef={cardRef}
+        />
+      ) : null}
     </div>
   );
 }

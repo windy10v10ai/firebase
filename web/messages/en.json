@@ -1115,8 +1115,6 @@
     "todayDone": "Checked in today",
     "action": "Check in today",
     "view": "View check-in board",
-    "pickHint": "Pick a card to check in today",
-    "cardLabel": "Pick card {n} to check in",
     "todayReward": "Today's reward",
     "unitSeason": "Battle Points",
     "unitMember": "Member Points",
@@ -1139,9 +1137,15 @@
       "memberDays": "{days, plural, one {# day} other {# days}}",
       "resetVoucher": "Voucher"
     },
+    "tapToday": "Tap today's square to check in",
+    "todayCell": "Check in today",
+    "todayCellPrize": "Check in today to claim {prize}",
     "prizeHint": "Check in today to get <m>{prize}</m>",
-    "prizeCardLabel": "Check in to get {prize}",
-    "resultLive": "Today's reward: {reward}"
+    "resultLive": "Today's reward: {reward}",
+    "cellSeason": "Check-in #{n}: got {amount} Battle Points",
+    "cellMember": "Check-in #{n}: got {amount} Member Points",
+    "cellPrizeDone": "Check-in #{n}: claimed {prize}",
+    "cellPrizeLocked": "Check in {n, plural, one {# day} other {# days}} in total to claim {prize}"
   },
   "shareCard": {
     "siteDescription": "Official site of the DOTA2 10v10 AI custom map: stats, attributes and hero awakening",
