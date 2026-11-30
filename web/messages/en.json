@@ -403,7 +403,7 @@
   "disclosure": {
     "title": "Business Disclosure",
     "description": "According to the requirements of the Specified Commercial Transactions Act, we hereby disclose the following business information.",
-    "lastUpdate": "Last updated: September 12, 2026",
+    "lastUpdate": "Last updated: November 30, 2026",
     "items": {
       "legalName": {
         "title": "Legal Name",
@@ -453,10 +453,10 @@
       "paymentMethods": {
         "title": "Accepted Payment Methods",
         "content": [
-          "Alipay",
-          "WeChat Pay",
-          "Stripe",
-          "PayPal",
+          "Alipay (CNY)",
+          "Afdian (CNY)",
+          "Stripe (USD; card, Apple Pay, Google Pay)",
+          "Ko-fi (USD)",
           "Note: available payment methods and settlement currency vary by payment platform"
         ]
       },
