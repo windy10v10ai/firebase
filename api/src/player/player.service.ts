@@ -225,6 +225,22 @@ export class PlayerService {
     await this.playerRepository.update(player);
   }
 
+  async addResetVoucher(steamId: number, amount: number): Promise<void> {
+    const player = await this.getOrNewPlayerBySteamId(steamId);
+    player.resetVoucher = (player.resetVoucher ?? 0) + amount;
+    await this.playerRepository.update(player);
+  }
+
+  /** 扣一张洗点券，没有券时报 400。 */
+  async useResetVoucher(steamId: number): Promise<void> {
+    const player = await this.findBySteamId(steamId);
+    if (!player || (player.resetVoucher ?? 0) < 1) {
+      throw new BadRequestException();
+    }
+    player.resetVoucher = player.resetVoucher - 1;
+    await this.playerRepository.update(player);
+  }
+
   private generateNewPlayerEntity(steamId: number): Player {
     return {
       id: steamId.toString(),

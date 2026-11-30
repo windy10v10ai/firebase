@@ -130,17 +130,28 @@ export class PlayerPropertyService {
   }
 
   /**
-   * 重置玩家属性
+   * 重置玩家属性，useVoucher 时只消耗一张洗点券
    * 消耗赛季可用积分或会员可用积分（usedSeasonPoint/usedMemberPoint 增加，不影响积分总数和等级），
    * 删除 property 文档，并将 player.usedLevel 重置为 0
    */
-  async reset(steamId: number, useMemberPoint: boolean, serverType: SERVER_TYPE): Promise<void> {
+  async reset(
+    steamId: number,
+    useMemberPoint: boolean,
+    serverType: SERVER_TYPE,
+    useVoucher = false,
+  ): Promise<void> {
     const player = await this.playerService.findBySteamId(steamId);
     if (!player) {
       throw new BadRequestException();
     }
 
-    if (useMemberPoint) {
+    if (useVoucher) {
+      // 用券只扣券，绝不回落去扣积分；没加点时不浪费券
+      if ((await this.findBySteamId(steamId)).length === 0) {
+        throw new BadRequestException();
+      }
+      await this.playerService.useResetVoucher(steamId);
+    } else if (useMemberPoint) {
       const cost = RESET_PROPERTY_MEMBER_POINT_COST;
       const useableMemberPoint = (player.memberPointTotal ?? 0) - (player.usedMemberPoint ?? 0);
       if (useableMemberPoint < cost) {

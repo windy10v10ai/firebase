@@ -4,8 +4,8 @@ import { ChevronRight, Lock, ThumbsUp, Trophy } from 'lucide-react';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 
+import CheckInBoardRow from '@/app/components/CheckInBoardRow';
 import CheckInRow from '@/app/components/CheckInRow';
-import EventGiftRow from '@/app/components/EventGiftRow';
 import IdWithCopy from '@/app/components/IdWithCopy';
 import PlayerAvatar from '@/app/components/PlayerAvatar';
 import Skeleton from '@/app/components/ui/skeleton';
@@ -130,7 +130,7 @@ export default function PlayerCard({
         </div>
       </div>
       {isSelf ? <CheckInRow info={info} steamId={steamId} onClaimed={onPlayerWrite} /> : null}
-      {isSelf ? <EventGiftRow info={info} steamId={steamId} onClaimed={onPlayerWrite} /> : null}
+      {isSelf ? <CheckInBoardRow info={info} steamId={steamId} onFlipped={onPlayerWrite} /> : null}
       <div className="flex items-center justify-between gap-4 border-t border-line pt-4">
         <div className="flex items-center gap-1.5 text-content" title={t('conductNet')}>
           <ThumbsUp className="size-4 text-success" aria-hidden="true" />

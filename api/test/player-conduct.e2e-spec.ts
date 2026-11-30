@@ -1,6 +1,7 @@
 import { INestApplication } from '@nestjs/common';
 
 import { ConductType } from '../src/player/dto/conduct-player.dto';
+import { PlayerService } from '../src/player/player.service';
 
 import { initTest, mockDate, post, restoreDate } from './util/util-http';
 import { createPlayer, getPlayer } from './util/util-player';
@@ -44,6 +45,21 @@ describe('PlayerConduct (e2e)', () => {
       expect(result.body.conductPoint).toEqual(expectedPoint);
     },
   );
+
+  it('响应不带只给本人的洗点券', async () => {
+    mockDate('2026-05-01T00:00:00.000Z');
+    const from = 290000091;
+    const to = 290000092;
+    await createPlayer(app, { steamId: from });
+    await createPlayer(app, { steamId: to });
+    await app.get(PlayerService).addResetVoucher(to, 1);
+
+    const result = await conduct(app, from, to, ConductType.Commend);
+
+    expect(result.status).toEqual(201);
+    expect(result.body.resetVoucher).toBeUndefined();
+    expect((await getPlayer(app, to)).resetVoucher).toBe(1);
+  });
 
   it('7 天内重复相同类型：数据不变', async () => {
     mockDate('2026-05-01T00:00:00.000Z');

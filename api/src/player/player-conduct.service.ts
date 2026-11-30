@@ -21,7 +21,15 @@ export class PlayerConductService {
     private readonly playerConductRepository: BaseFirestoreRepository<PlayerConduct>,
   ) {}
 
+  /** 返回被评价玩家的公开信息，不含只给本人的洗点券。 */
   async conduct(dto: ConductPlayerDto): Promise<Player> {
+    const target = await this.applyConductRecord(dto);
+    const result = { ...target };
+    delete result.resetVoucher;
+    return result;
+  }
+
+  private async applyConductRecord(dto: ConductPlayerDto): Promise<Player> {
     const { fromSteamId, toSteamId, type } = dto;
     if (fromSteamId === toSteamId) {
       throw new BadRequestException('Cannot conduct yourself');
