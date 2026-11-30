@@ -441,22 +441,22 @@
           "After cancellation, you can continue to use the service until the end of your current subscription period",
           "Used membership services are non-refundable",
           "Special Circumstances:",
-          "For special circumstances, please contact us by email and we will handle them case by case"
+          "We will handle special circumstances on a case-by-case basis"
         ]
       },
       "serviceTime": {
         "title": "Delivery times",
         "content": [
-          "Membership service is available immediately after successful payment and takes effect in your next game"
+          "Membership service is available immediately after successful payment"
         ]
       },
       "paymentMethods": {
         "title": "Accepted Payment Methods",
         "content": [
-          "Alipay (CNY)",
-          "Afdian (CNY)",
-          "Stripe (USD; card, Apple Pay, Google Pay)",
-          "Ko-fi (USD)",
+          "Alipay",
+          "Afdian",
+          "Stripe",
+          "Ko-fi",
           "Note: available payment methods and settlement currency vary by payment platform"
         ]
       },
@@ -1100,7 +1100,7 @@
     "action": "Claim",
     "pending": "Claiming…",
     "done": "Claimed",
-    "arrived": "Received, takes effect next game",
+    "arrived": "Received",
     "oncePerAccount": "One claim per account",
     "detail": "Battle Points",
     "failed": "Claim failed, please try again",
