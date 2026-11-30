@@ -447,16 +447,16 @@
       "serviceTime": {
         "title": "Delivery times",
         "content": [
-          "Membership service is available immediately after successful payment and takes effect in your next game"
+          "Membership service is available immediately after successful payment"
         ]
       },
       "paymentMethods": {
         "title": "Accepted Payment Methods",
         "content": [
-          "Alipay (CNY)",
-          "Afdian (CNY)",
-          "Stripe (USD; card, Apple Pay, Google Pay)",
-          "Ko-fi (USD)",
+          "Alipay",
+          "Afdian",
+          "Stripe",
+          "Ko-fi",
           "Note: available payment methods and settlement currency vary by payment platform"
         ]
       },
