@@ -2,8 +2,10 @@
 
 /* eslint-disable @next/next/no-img-element -- 勇士积分图标是本地静态小图，不必过 next/image 优化器 */
 
-import { Check, Crown, Gem, Ticket } from 'lucide-react';
+import { Check, Crown, Ticket } from 'lucide-react';
 import { useTranslations } from 'next-intl';
+
+import { GAME_ICON } from '@/config/game-icons';
 
 import { usePrizeShortName } from './use-check-in-text';
 
@@ -219,18 +221,18 @@ export default function BoardCell({ n, flip, prize, today, fresh = false }: Boar
     );
   } else if (flip) {
     tone = 'check-in-cell-done';
-    content =
-      flip.type === 'member' ? (
-        <>
-          <Gem className="size-[13px] text-member" aria-hidden="true" />
-          <span className="text-member">{flip.amount}</span>
-        </>
-      ) : (
-        <>
-          <img src="/icons/battle-point.png" alt="" width={32} height={27} />
-          <span>{flip.amount}</span>
-        </>
-      );
+    const member = flip.type === 'member';
+    content = (
+      <>
+        <img
+          src={member ? GAME_ICON.memberPoint : GAME_ICON.battlePoint}
+          alt=""
+          width={32}
+          height={27}
+        />
+        <span className={member ? 'text-member' : ''}>{flip.amount}</span>
+      </>
+    );
   } else {
     tone = 'check-in-cell-empty';
     content = <span className="relative">{n}</span>;

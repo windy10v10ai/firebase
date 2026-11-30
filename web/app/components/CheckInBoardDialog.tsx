@@ -3,7 +3,7 @@
 /* eslint-disable @next/next/no-img-element -- 勇士积分图标是本地静态小图，不必过 next/image 优化器 */
 
 import { useQueryClient } from '@tanstack/react-query';
-import { CircleAlert, Crown, Gem, LoaderCircle, Sparkle, Ticket, X } from 'lucide-react';
+import { CircleAlert, Crown, LoaderCircle, Ticket, X } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
 
@@ -17,6 +17,7 @@ import {
   type PlayerInfo,
 } from '@/app/lib/player-info';
 import { playerStateKey } from '@/app/lib/queries';
+import { GAME_ICON } from '@/config/game-icons';
 
 import BoardCell, { BOARD_STYLE } from './CheckInBoardCell';
 import { usePrizeSentence } from './use-check-in-text';
@@ -140,38 +141,20 @@ const DIALOG_STYLE = `
   outline-offset: 3px;
 }
 .check-in-card-amount { font-size: calc(var(--card-w) * 0.3); }
-.check-in-rays {
-  position: absolute;
-  inset: -40%;
-  background: repeating-conic-gradient(from 0deg, rgba(255, 255, 255, 0.07) 0 8deg, transparent 8deg 22deg);
-  animation: check-in-spin 18s linear infinite;
-  pointer-events: none;
-}
-.is-rare > .check-in-rays {
-  background: repeating-conic-gradient(from 0deg, rgba(246, 218, 140, 0.16) 0 8deg, transparent 8deg 20deg);
-}
-.check-in-burst {
+.check-in-glow {
   position: absolute;
   left: 50%;
   top: 42%;
-  width: 170%;
+  width: 160%;
   aspect-ratio: 1;
   translate: -50% -50%;
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(255, 250, 240, 0.55), rgba(255, 230, 200, 0.18) 45%, transparent 70%);
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--color-season) 45%, transparent), transparent 70%);
   pointer-events: none;
-  animation: check-in-burst 0.55s ease-out both;
+  animation: check-in-glow 1.4s ease-out both;
 }
-.check-in-burst.is-rare {
-  background: radial-gradient(closest-side, rgba(246, 218, 140, 0.55), color-mix(in srgb, var(--color-member-strong) 18%, transparent) 45%, transparent 70%);
-  animation-name: check-in-burst-stay;
-}
-.check-in-spark {
-  position: absolute;
-  z-index: 2;
-  color: #f6da8c;
-  pointer-events: none;
-  animation: check-in-pop 0.4s ease-out 0.45s both;
+.check-in-glow.is-rare {
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--color-member-strong) 50%, transparent), transparent 70%);
 }
 .check-in-rare-tag {
   position: absolute;
@@ -200,12 +183,10 @@ const DIALOG_STYLE = `
 .check-in-floor.is-still { animation: none; opacity: 0.5; scale: 0.7 1; }
 .check-in-loot {
   position: relative;
-  overflow: hidden;
   border-radius: 12px;
   border: 1px solid color-mix(in srgb, var(--color-member-strong) 50%, transparent);
   background: linear-gradient(90deg, color-mix(in srgb, var(--color-member-strong) 22%, transparent), color-mix(in srgb, var(--color-cta) 6%, transparent));
 }
-.check-in-loot > .check-in-rays { inset: -200% -20%; }
 .check-in-loot-medal {
   background: linear-gradient(160deg, #f0c96a, #b08020);
   box-shadow: 0 0 18px color-mix(in srgb, var(--color-member-strong) 55%, transparent);
@@ -231,37 +212,24 @@ const DIALOG_STYLE = `
   0% { filter: none; }
   40%, 100% { filter: brightness(1.7) saturate(1.2); }
 }
-@keyframes check-in-burst {
-  0% { opacity: 0; scale: 0.6; }
-  40% { opacity: 1; scale: 1; }
-  100% { opacity: 0; scale: 1.1; }
-}
-@keyframes check-in-burst-stay {
-  0% { opacity: 0; scale: 0.6; }
-  40%, 100% { opacity: 1; scale: 1; }
+@keyframes check-in-glow {
+  0% { opacity: 0; scale: 0.7; }
+  35% { opacity: 1; scale: 1; }
+  100% { opacity: 0; scale: 1.05; }
 }
 @keyframes check-in-pop {
   0% { opacity: 0; scale: 0.4; }
   100% { opacity: 1; scale: 1; }
 }
-@keyframes check-in-spin { to { rotate: 1turn; } }
 @media (prefers-reduced-motion: reduce) {
   .check-in-card.is-closed, .check-in-card.is-open, .check-in-card.is-open .check-in-card-back,
-  .check-in-card.is-closed .check-in-card-back::after, .check-in-floor, .check-in-rays,
-  .check-in-burst, .check-in-spark, .check-in-rare-tag { animation: none; }
+  .check-in-card.is-closed .check-in-card-back::after, .check-in-floor,
+  .check-in-glow, .check-in-rare-tag { animation: none; }
+  .check-in-glow { display: none; }
   .check-in-card.is-closed .check-in-card-back::after { display: none; }
   .check-in-card.is-closed:hover { translate: none; scale: none; }
 }
 `;
-
-// 稀有牌四周的闪光：[左 %, 上 %, 尺寸 px]
-const SPARKS = [
-  [-8, 14, 14],
-  [86, 6, 10],
-  [92, 62, 16],
-  [-10, 72, 10],
-  [22, -4, 11],
-] as const;
 
 const CORNERS = [
   'top-[3px] left-[3px]',
@@ -341,13 +309,14 @@ function CardFront({ flip }: { flip: CheckInFlip }) {
   const rare = flip.type === 'member';
   return (
     <span className={`check-in-card-face check-in-card-front ${rare ? 'is-rare' : ''}`}>
-      <span className="check-in-rays" aria-hidden="true" />
       <span className="relative text-[11px] text-muted">{t('todayReward')}</span>
-      {rare ? (
-        <Gem className="relative size-7 text-member" aria-hidden="true" />
-      ) : (
-        <img src="/icons/battle-point.png" alt="" width={28} height={24} className="relative" />
-      )}
+      <img
+        src={rare ? GAME_ICON.memberPoint : GAME_ICON.battlePoint}
+        alt=""
+        width={32}
+        height={27}
+        className="relative w-7"
+      />
       <span className="check-in-card-amount relative leading-tight font-bold text-heading">
         +{flip.amount}
       </span>
@@ -358,23 +327,9 @@ function CardFront({ flip }: { flip: CheckInFlip }) {
   );
 }
 
-function RareExtras() {
+function RareTag() {
   const t = useTranslations('checkInBoard');
-  return (
-    <>
-      {SPARKS.map(([left, top, size]) => (
-        <Sparkle
-          key={`${left}-${top}`}
-          className="check-in-spark"
-          style={{ left: `${left}%`, top: `${top}%`, width: size, height: size }}
-          fill="currentColor"
-          strokeWidth={0}
-          aria-hidden="true"
-        />
-      ))}
-      <span className="check-in-rare-tag">{t('rare')}</span>
-    </>
-  );
+  return <span className="check-in-rare-tag">{t('rare')}</span>;
 }
 
 /** 今天已经签过、重新打开弹层时，摆出今天翻到的那张牌 */
@@ -386,7 +341,7 @@ function TodayCard({ flip }: { flip: CheckInFlip }) {
         <div className={`check-in-card is-shown ${rare ? 'is-rare' : ''}`}>
           <CardFront flip={flip} />
         </div>
-        {rare ? <RareExtras /> : null}
+        {rare ? <RareTag /> : null}
         <span className="check-in-floor is-still" aria-hidden="true" />
       </div>
     </div>
@@ -426,7 +381,7 @@ function Cards({
             style={{ '--d': `${index * 0.35}s` } as CSSProperties}
           >
             {opened ? (
-              <span className={`check-in-burst ${rare ? 'is-rare' : ''}`} aria-hidden="true" />
+              <span className={`check-in-glow ${rare ? 'is-rare' : ''}`} aria-hidden="true" />
             ) : null}
             <button
               type="button"
@@ -445,7 +400,7 @@ function Cards({
               </span>
               {opened ? <CardFront flip={opened} /> : null}
             </button>
-            {rare ? <RareExtras /> : null}
+            {rare ? <RareTag /> : null}
             <span
               className={`check-in-floor ${picked === null ? '' : 'is-still'}`}
               aria-hidden="true"
@@ -468,7 +423,6 @@ function PrizeBanner({
   const sentence = usePrizeSentence();
   return (
     <div className="check-in-loot flex items-center gap-3 px-3.5 py-3">
-      <span className="check-in-rays" aria-hidden="true" />
       <span className="check-in-loot-medal relative grid size-11 shrink-0 place-items-center rounded-full">
         <PrizeIcon prize={prize} className="size-[22px] text-primary-text" />
       </span>
@@ -484,7 +438,6 @@ function CompleteBanner() {
   const t = useTranslations('checkInBoard');
   return (
     <div className="check-in-loot flex flex-col items-center gap-1 p-4 text-center">
-      <span className="check-in-rays" aria-hidden="true" />
       <Crown className="relative size-[26px] text-member-strong" aria-hidden="true" />
       <span className="relative text-[17px] font-bold text-member">{t('complete')}</span>
     </div>

@@ -294,6 +294,7 @@
 | 概念 | 图标 |
 |---|---|
 | 勇士积分 | `public/icons/battle-point.png`，游戏内 `battlepass/pts_earned` |
+| 会员积分 | `public/icons/member-point.png`，游戏内 `battlepass/charge_point`，与勇士积分同款的金色版 |
 | 金钱 | `public/icons/gold.png`，来自 Dota 公开 CDN |
 | 英雄伤害 / 承受伤害 | `public/icons/hero-damage.png` / `damage-taken.png` |
 | 治疗 | `public/icons/healing.png` |

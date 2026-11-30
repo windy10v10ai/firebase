@@ -130,7 +130,9 @@ export default function PlayerCard({
         </div>
       </div>
       {isSelf ? <CheckInRow info={info} steamId={steamId} onClaimed={onPlayerWrite} /> : null}
-      {isSelf ? <CheckInBoardRow info={info} steamId={steamId} onFlipped={onPlayerWrite} /> : null}
+      {isSelf ? (
+        <CheckInBoardRow info={info} steamId={steamId} darkPanel onFlipped={onPlayerWrite} />
+      ) : null}
       <div className="flex items-center justify-between gap-4 border-t border-line pt-4">
         <div className="flex items-center gap-1.5 text-content" title={t('conductNet')}>
           <ThumbsUp className="size-4 text-success" aria-hidden="true" />
