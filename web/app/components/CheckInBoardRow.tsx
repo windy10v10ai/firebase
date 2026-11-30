@@ -1,6 +1,6 @@
 'use client';
 
-import { Check, PartyPopper } from 'lucide-react';
+import { Check, Gift, PartyPopper } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 
@@ -80,9 +80,20 @@ export default function CheckInBoardRow({
         </div>
       </div>
 
-      <Button variant="secondary" onClick={() => setDialogOpen(true)} className="min-h-12 w-full">
-        {full ? t('view') : signedToday ? t('todayDone') : t('action')}
-      </Button>
+      {full || signedToday ? (
+        <Button variant="secondary" onClick={() => setDialogOpen(true)} className="min-h-12 w-full">
+          {full ? t('view') : t('todayDone')}
+        </Button>
+      ) : (
+        <Button
+          variant="secondary"
+          onClick={() => setDialogOpen(true)}
+          className="min-h-12 w-full rounded-[10px] border-line-strong bg-transparent px-6 text-[15px] font-medium text-heading lg:min-h-12"
+        >
+          <Gift className="size-[18px] shrink-0" aria-hidden="true" />
+          {t('action')}
+        </Button>
+      )}
 
       <CheckInBoardDialog
         open={dialogOpen}
