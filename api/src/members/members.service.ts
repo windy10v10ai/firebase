@@ -184,7 +184,7 @@ export class MembersService {
     throw new InternalServerErrorException('Invalid member level');
   }
 
-  /** 按天数赠送会员：已是有效会员则在原等级上顺延，否则从今天起开通高级会员，不送积分、不折算。 */
+  /** 按天数赠送会员时长，有效会员保持原等级，不送积分。 */
   async addGiftDays(steamId: number, days: number, source: PointChangeSource): Promise<MemberDto> {
     const before = await this.findOne(steamId);
     // updateMemberExpireDate 会原地修改传入的记录，留一份写入前的快照给会员记录表

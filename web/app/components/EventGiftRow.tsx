@@ -103,8 +103,8 @@ export default function EventGiftRow({ info, steamId, onClaimed }: EventGiftRowP
   const [claimedLocal, setClaimedLocal] = useState(false);
   const [failed, setFailed] = useState(false);
 
-  // 数据到了却没有礼物状态，说明接口已经判定领取期结束，以接口为准
-  if (!isEventGiftOpen() || (info && !info.eventGift)) {
+  // 本地时钟只用来决定数据到达前要不要占位，数据到了以接口为准，设备时间不准也不影响领取
+  if (info ? !info.eventGift : !isEventGiftOpen()) {
     return null;
   }
 
@@ -117,9 +117,12 @@ export default function EventGiftRow({ info, steamId, onClaimed }: EventGiftRowP
     setFailed(false);
     try {
       const player = await claimEventGift(steamId);
-      burstConfetti(origin);
       setClaimedLocal(true);
       onClaimed(player);
+      // 礼物已经到账，彩带只是点缀，浏览器不支持动画时不能把成功显示成失败
+      try {
+        burstConfetti(origin);
+      } catch {}
     } catch (error) {
       // 别处先领过时接口回 409：照已领取显示，并重新取一次玩家数据，不当成失败
       if (error instanceof ApiError && error.status === 409) {
