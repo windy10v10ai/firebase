@@ -1017,6 +1017,19 @@ header[data-transparent] .header-divider {
     );
   }
 
+  .check-in-board-button::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 35%;
+    pointer-events: none;
+    background: rgba(255, 255, 255, 0.35);
+    transform: translateX(-180%) skewX(-20deg);
+    animation: check-in-board-shine 3.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .check-in-cell-fresh,
     .check-in-card.is-closed,
@@ -1030,6 +1043,7 @@ header[data-transparent] .header-divider {
     }
 
     .check-in-glow,
+    .check-in-board-button::after,
     .check-in-card.is-closed .check-in-card-back::after {
       display: none;
     }
@@ -1159,5 +1173,15 @@ header[data-transparent] .header-divider {
   100% {
     opacity: 1;
     scale: 1;
+  }
+}
+
+@keyframes check-in-board-shine {
+  0%,
+  70% {
+    transform: translateX(-180%) skewX(-20deg);
+  }
+  100% {
+    transform: translateX(380%) skewX(-20deg);
   }
 }

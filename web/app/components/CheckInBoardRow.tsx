@@ -22,6 +22,8 @@ interface CheckInBoardRowProps {
   steamId: string;
   /** 玩家信息查无此人：新账号还没开过游戏，照样可以签到 */
   notFound?: boolean;
+  /** 黑底面板上橙色光晕显得突兀，收弱 */
+  darkPanel?: boolean;
   onFlipped: (player: PlayerInfo) => void;
 }
 
@@ -30,6 +32,7 @@ export default function CheckInBoardRow({
   info,
   steamId,
   notFound = false,
+  darkPanel = false,
   onFlipped,
 }: CheckInBoardRowProps) {
   const t = useTranslations('checkInBoard');
@@ -88,7 +91,7 @@ export default function CheckInBoardRow({
         <Button
           variant="secondary"
           onClick={() => setDialogOpen(true)}
-          className="min-h-12 w-full rounded-[10px] border-line-strong px-6 text-[15px] font-medium text-heading lg:min-h-12"
+          className={`check-in-board-button relative min-h-12 w-full overflow-hidden rounded-[10px] border-line-strong px-6 text-[15px] font-medium text-heading lg:min-h-12 ${darkPanel ? 'shadow-[0_2px_10px_color-mix(in_srgb,var(--color-cta)_12%,transparent)]' : 'shadow-[0_4px_14px_color-mix(in_srgb,var(--color-cta)_35%,transparent)]'}`}
         >
           <Gift className="size-[18px] shrink-0" aria-hidden="true" />
           {t('action')}
