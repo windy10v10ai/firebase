@@ -89,9 +89,9 @@ export default function CheckInBoardRow({
         </Button>
       ) : (
         <Button
-          variant="secondary"
+          variant="event"
           onClick={() => setDialogOpen(true)}
-          className={`check-in-board-button relative min-h-12 w-full overflow-hidden rounded-[10px] border-line-strong px-6 text-[15px] font-medium text-heading lg:min-h-12 ${darkPanel ? 'shadow-[0_2px_10px_color-mix(in_srgb,var(--color-cta)_12%,transparent)]' : 'shadow-[0_4px_14px_color-mix(in_srgb,var(--color-cta)_35%,transparent)]'}`}
+          className={`w-full ${darkPanel ? 'btn-event-dark' : ''}`}
         >
           <Gift className="size-[18px] shrink-0" aria-hidden="true" />
           {t('action')}

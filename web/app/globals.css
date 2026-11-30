@@ -315,6 +315,43 @@
     @apply inline-flex h-[46px] items-center justify-center gap-2 rounded-lg border border-glass-border-strong bg-glass px-5 text-[15px] font-bold text-heading transition-colors hover:bg-glass-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link lg:h-12;
   }
 
+  /* 限时活动的入口：次按钮的底加扫光与橙色光晕，让活动在面板里一眼看到，又不和强调按钮抢 */
+  .btn-event {
+    @apply relative inline-flex min-h-12 items-center justify-center gap-2 overflow-hidden rounded-[10px] border border-line-strong bg-control px-6 text-[15px] font-medium text-heading shadow-[0_4px_14px_color-mix(in_srgb,var(--color-cta)_35%,transparent)] transition-[background-color,border-color,color,box-shadow] hover:bg-control-hover active:bg-control-active focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link;
+  }
+
+  .btn-event::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 35%;
+    pointer-events: none;
+    background: rgba(255, 255, 255, 0.35);
+    transform: translateX(-180%) skewX(-20deg);
+    animation: btn-event-shine 3.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  }
+
+  /* 黑底面板上橙色光晕显得突兀，收弱 */
+  .btn-event-dark {
+    @apply shadow-[0_2px_10px_color-mix(in_srgb,var(--color-cta)_12%,transparent)];
+  }
+
+  .btn-event:disabled {
+    @apply border-line bg-panel-soft text-faint shadow-none;
+  }
+
+  .btn-event:disabled::after {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .btn-event::after {
+      display: none;
+    }
+  }
+
   /* 游戏按钮：只给花勇士积分或会员积分的操作，取值照搬游戏内 buttons.less */
   .btn-member,
   .btn-season {
@@ -1017,19 +1054,6 @@ header[data-transparent] .header-divider {
     );
   }
 
-  .check-in-board-button::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: 0;
-    width: 35%;
-    pointer-events: none;
-    background: rgba(255, 255, 255, 0.35);
-    transform: translateX(-180%) skewX(-20deg);
-    animation: check-in-board-shine 3.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
-  }
-
   @media (prefers-reduced-motion: reduce) {
     .check-in-cell-fresh,
     .check-in-card.is-closed,
@@ -1043,7 +1067,6 @@ header[data-transparent] .header-divider {
     }
 
     .check-in-glow,
-    .check-in-board-button::after,
     .check-in-card.is-closed .check-in-card-back::after {
       display: none;
     }
@@ -1176,7 +1199,7 @@ header[data-transparent] .header-divider {
   }
 }
 
-@keyframes check-in-board-shine {
+@keyframes btn-event-shine {
   0%,
   70% {
     transform: translateX(-180%) skewX(-20deg);

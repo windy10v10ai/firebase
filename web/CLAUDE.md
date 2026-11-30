@@ -162,6 +162,7 @@ Next.js 前端，部署在 Firebase App Hosting（windy10v10ai.com）。全仓�
 | 花勇士积分，或与游戏里是同一个操作（加点、觉醒） | `.btn-season`，暂存一步用 `.btn-season-outline` |
 | 花会员积分 | `.btn-member` |
 | 一屏里最想让人点的操作（首页首屏领积分、`/launch` 的下载） | `.btn-cta` |
+| 限时活动的入口（如 6周年签到活动） | `.btn-event`（`Button` 的 `variant="event"`），黑底面板上加 `.btn-event-dark` |
 | 提交、重试、跳转、去外部平台订阅或付款 | `.btn-primary`，即 `Button` 的默认 `variant` |
 | 取消、次要操作 | `.btn-secondary` |
 | 与主按钮并排的返回、跳过 | `.btn-ghost` |
