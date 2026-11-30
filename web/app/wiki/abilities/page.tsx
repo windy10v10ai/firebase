@@ -7,7 +7,7 @@ import { abilityEntries } from '../entries';
 import { tierLabel } from '../tier';
 import WikiGrid from '../WikiGrid';
 
-export const generateMetadata = pageTitle('wiki', 'pageTitle.abilities');
+export const generateMetadata = pageTitle('wiki', 'pageTitle.abilities', '/wiki/abilities');
 
 const TIER_LABELS = Object.fromEntries([1, 2, 3, 4, 5].map((tier) => [tier, tierLabel(tier)]));
 

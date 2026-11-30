@@ -8,7 +8,7 @@ import { pageTitle } from '../lib/page-title';
 import { changelogKey, LAUNCHER_CHANGELOG } from './changelog';
 import LauncherDownload from './LauncherDownload';
 
-export const generateMetadata = pageTitle('launch', 'title');
+export const generateMetadata = pageTitle('launch', 'title', '/launch');
 
 interface Cell {
   mark: 'yes' | 'partial' | 'no';

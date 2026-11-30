@@ -1,6 +1,9 @@
 import Hero from './home/Hero';
 import HomeLinks from './home/HomeLinks';
 import PageCards from './home/PageCards';
+import { canonical } from './lib/page-title';
+
+export const metadata = canonical('/');
 
 export default function Home() {
   return (
