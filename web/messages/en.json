@@ -1132,7 +1132,7 @@
     "close": "Close",
     "loginHint": "Flip a card every day for points. Keep checking in to win days of membership and a reset voucher.",
     "prize": {
-      "memberDays": "{days, plural, one {# day} other {# days}} of membership",
+      "memberDays": "{days, plural, one {# day} other {# days}} of membership",
       "resetVoucher": "a reset voucher",
       "resetVouchers": "{count} reset vouchers"
     },

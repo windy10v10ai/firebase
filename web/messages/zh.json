@@ -1132,7 +1132,7 @@
     "close": "关闭",
     "loginHint": "每天翻牌拿积分，累计签到还能领会员和洗点券",
     "prize": {
-      "memberDays": "{days} 天会员",
+      "memberDays": "{days} 天会员",
       "resetVoucher": "洗点券",
       "resetVouchers": "洗点券 ×{count}"
     },
