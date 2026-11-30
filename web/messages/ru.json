@@ -273,7 +273,7 @@
     "status": {
       "loginTitle": "Войдите, чтобы увидеть подписку",
       "loginDescription": "Покупать подписку и Member Points можно после входа",
-      "none": "Нет подписки",
+      "none": "Нет Member",
       "noneDescription": "Оформите подписку, чтобы получить все бонусы ниже",
       "premium": "Premium-подписчик",
       "normal": "Подписчик",
@@ -736,7 +736,8 @@
       "battleShort": "У вас {have} доступных Battle Points, не хватает {need}.",
       "useMember": "Потратить {cost} доступных Member Points",
       "memberShort": "У вас {have} доступных Member Points, не хватает {need}.",
-      "cancel": "Отмена"
+      "cancel": "Отмена",
+      "useVoucher": "Использовать билет сброса (осталось: {count})"
     },
     "error": {
       "upgrade": "Улучшение не прошло — возможно, очки уже потрачены в другом месте. Страница показывает актуальное состояние, попробуйте снова.",
@@ -1082,27 +1083,47 @@
     }
   },
   "checkIn": {
-    "title": "Ежедневная отметка",
+    "title": "Ежедневные Member Points",
     "available": "Получить {amount} Member Points",
     "availableWithCatchUp": "Восстановлено дней: {days}, получить {amount} Member Points",
-    "action": "Отметиться",
+    "action": "Получить",
     "pending": "Отмечаемся…",
-    "done": "Отметка за сегодня получена",
-    "nextTime": "Снова доступно после 00:00 UTC",
+    "done": "Сегодня уже получено",
+    "nextTime": "Обновляется каждый день в 00:00 UTC",
     "detailDaily": "Сегодняшняя отметка",
     "detailCatchUp": "Восстановление ×{days} дн.",
     "detailNote": "Восстановить можно до 7 дней; после окончания подписки пропущенные отметки сгорают",
     "failed": "Не удалось отметиться, попробуйте снова"
   },
-  "eventGift": {
-    "title": "6 лет вместе",
-    "available": "Подарок для вас: <b>7 дней Member</b>. Забрать можно до 31 декабря",
-    "action": "Забрать подарок",
-    "pending": "Получение…",
-    "done": "Получено",
-    "claimedText": "Получено. Спасибо, что вы с нами",
-    "failed": "Не удалось получить, попробуйте ещё раз",
-    "loginHint": "6 лет вместе: войдите, чтобы получить <b>7 дней Member</b>. Забрать можно до 31 декабря"
+  "checkInBoard": {
+    "title": "Отметка к 6-летию",
+    "subtitle": "Спасибо, что вы с нами",
+    "progress": "Всего отметок: {count}",
+    "nextPrize": "{days, plural, one {Ещё # день} few {Ещё # дня} many {Ещё # дней} other {Ещё # дня}}, и вы получите: {prize}",
+    "todayDone": "Сегодня уже отмечено",
+    "action": "Отметиться за награду",
+    "view": "Открыть доску отметок",
+    "pickHint": "Откройте одну карту, чтобы отметиться за сегодня",
+    "cardLabel": "Открыть карту {n}",
+    "todayReward": "Награда за сегодня",
+    "unitSeason": "Battle Points",
+    "unitMember": "Member Points",
+    "gainSeason": "Вы получили {amount} Battle Points",
+    "gainMember": "Вы получили {amount} Member Points",
+    "prizeToday": "Всего отметок: {count}, дополнительно: {prize}",
+    "legendTitle": "Награды за отметки",
+    "legendDays": "{days, plural, one {# день} few {# дня} many {# дней} other {# дня}}",
+    "today": "Сегодня",
+    "complete": "Все 28 клеток заполнены",
+    "refresh": "Обновляется каждый день в 00:00 UTC",
+    "failed": "Не удалось отметиться, попробуйте снова",
+    "close": "Закрыть",
+    "loginHint": "Открывайте карту каждый день и получайте очки. За накопленные отметки дают Member и билет сброса.",
+    "prize": {
+      "memberDays": "{days, plural, one {# день} few {# дня} many {# дней} other {# дня}} Member",
+      "resetVoucher": "билет сброса",
+      "resetVouchers": "билеты сброса ×{count}"
+    }
   },
   "shareCard": {
     "siteDescription": "Официальный сайт пользовательской карты DOTA2 10v10 AI: статистика, атрибуты и пробуждение героев",

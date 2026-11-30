@@ -736,7 +736,8 @@
       "battleShort": "You have {have} usable battle points, {need} short.",
       "useMember": "Spend {cost} usable member points",
       "memberShort": "You have {have} usable member points, {need} short.",
-      "cancel": "Cancel"
+      "cancel": "Cancel",
+      "useVoucher": "Use a reset voucher ({count, plural, one {# left} other {# left}})"
     },
     "error": {
       "upgrade": "The upgrade did not go through — the points may already have been spent elsewhere. The page now shows the latest state; try again.",
@@ -1082,27 +1083,47 @@
     }
   },
   "checkIn": {
-    "title": "Daily check-in",
+    "title": "Daily member points",
     "available": "Claim {amount} member points",
     "availableWithCatchUp": "Includes {days} makeup day(s), claim {amount} member points",
-    "action": "Check in",
+    "action": "Claim",
     "pending": "Checking in…",
-    "done": "Checked in today",
-    "nextTime": "Available again after 00:00 UTC",
+    "done": "Claimed today",
+    "nextTime": "Resets every day at 00:00 UTC",
     "detailDaily": "Today's check-in",
     "detailCatchUp": "Makeup x{days} day(s)",
     "detailNote": "Up to 7 makeup days; forfeited once membership expires",
     "failed": "Check-in failed, please try again"
   },
-  "eventGift": {
-    "title": "6th Anniversary",
-    "available": "A gift for you: <b>7 days of Membership</b>. Claim by December 31",
-    "action": "Claim gift",
-    "pending": "Claiming…",
-    "done": "Claimed",
-    "claimedText": "Claimed. Thanks for being with us",
-    "failed": "Claim failed, please try again",
-    "loginHint": "6th Anniversary: log in to claim <b>7 days of Membership</b>. Claim by December 31"
+  "checkInBoard": {
+    "title": "6th Anniversary Check-in",
+    "subtitle": "Thanks for being with us",
+    "progress": "{count, plural, one {# day} other {# days}} checked in",
+    "nextPrize": "{days, plural, one {# more day} other {# more days}} to get {prize}",
+    "todayDone": "Checked in today",
+    "action": "Check in for rewards",
+    "view": "View check-in board",
+    "pickHint": "Flip a card to finish today's check-in",
+    "cardLabel": "Flip card {n}",
+    "todayReward": "Today's reward",
+    "unitSeason": "Battle Points",
+    "unitMember": "Member Points",
+    "gainSeason": "You got {amount} Battle Points",
+    "gainMember": "You got {amount} Member Points",
+    "prizeToday": "{count, plural, one {# day} other {# days}} checked in, bonus: {prize}",
+    "legendTitle": "Check-in rewards",
+    "legendDays": "{days} days",
+    "today": "Today",
+    "complete": "All 28 cells filled",
+    "refresh": "Resets every day at 00:00 UTC",
+    "failed": "Check-in failed, please try again",
+    "close": "Close",
+    "loginHint": "Flip a card every day for points. Keep checking in to win member days and a reset voucher.",
+    "prize": {
+      "memberDays": "{days, plural, one {# day} other {# days}} of membership",
+      "resetVoucher": "a reset voucher",
+      "resetVouchers": "{count} reset vouchers"
+    }
   },
   "shareCard": {
     "siteDescription": "Official site of the DOTA2 10v10 AI custom map: stats, attributes and hero awakening",

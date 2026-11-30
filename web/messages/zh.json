@@ -730,7 +730,8 @@
       "battleShort": "可用勇士积分 {have}，还差 {need}。",
       "useMember": "消耗 {cost} 可用会员积分",
       "memberShort": "可用会员积分 {have}，还差 {need}。",
-      "cancel": "取消"
+      "cancel": "取消",
+      "useVoucher": "使用洗点券（现有 {count} 张）"
     },
     "error": {
       "upgrade": "加点没成功，可用属性点可能已经被别处用掉了。页面已经刷新成最新状态，再试一次。",
@@ -1076,27 +1077,47 @@
     }
   },
   "checkIn": {
-    "title": "今日签到",
+    "title": "会员每日积分",
     "available": "可领 {amount} 会员积分",
     "availableWithCatchUp": "含补签 {days} 天，可领 {amount} 会员积分",
-    "action": "立即签到",
+    "action": "领取",
     "pending": "签到中…",
-    "done": "今天已签到",
-    "nextTime": "北京时间明天 08:00 后可再签",
+    "done": "今日已领",
+    "nextTime": "每天早上 8 点刷新（北京时间）",
     "detailDaily": "今日签到",
     "detailCatchUp": "补签 {days} 天",
     "detailNote": "补签最多 7 天，会员过期后作废",
     "failed": "签到失败，请重试"
   },
-  "eventGift": {
-    "title": "6 周年庆",
-    "available": "送你 <b>7 天会员</b>，12 月 31 日前可领",
-    "action": "领取礼物",
-    "pending": "领取中…",
-    "done": "已领取",
-    "claimedText": "已领取，感谢一路同行",
-    "failed": "领取失败，请重试",
-    "loginHint": "6 周年庆，登录即可领 <b>7 天会员</b>，领取截止 12 月 31 日"
+  "checkInBoard": {
+    "title": "6 周年签到",
+    "subtitle": "感谢一路同行",
+    "progress": "累计签到 {count} 天",
+    "nextPrize": "再签 {days} 天，就能领{prize}",
+    "todayDone": "今天已签到",
+    "action": "签到领奖励",
+    "view": "查看签到板",
+    "pickHint": "翻一张牌，完成今天的签到",
+    "cardLabel": "翻开第 {n} 张牌",
+    "todayReward": "今日奖励",
+    "unitSeason": "勇士积分",
+    "unitMember": "会员积分",
+    "gainSeason": "获得 {amount} 勇士积分",
+    "gainMember": "获得 {amount} 会员积分",
+    "prizeToday": "累计签到 {count} 天，额外获得 {prize}",
+    "legendTitle": "累计签到奖励",
+    "legendDays": "签满 {days} 天",
+    "today": "今天",
+    "complete": "28 格已集齐",
+    "refresh": "每天早上 8 点刷新（北京时间）",
+    "failed": "签到失败，请重试",
+    "close": "关闭",
+    "loginHint": "每天翻牌拿积分，累计签到还能领会员和洗点券",
+    "prize": {
+      "memberDays": "{days} 天会员",
+      "resetVoucher": "洗点券",
+      "resetVouchers": "洗点券 ×{count}"
+    }
   },
   "shareCard": {
     "siteDescription": "DOTA2 10v10 AI 自定义地图官网：查看战绩、属性加点、英雄觉醒",

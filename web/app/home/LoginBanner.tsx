@@ -1,11 +1,11 @@
 'use client';
 
-import { Gift, UserRound } from 'lucide-react';
+import { PartyPopper, UserRound } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
 import AcceleratorHint from '@/app/components/AcceleratorHint';
 import SteamLoginButton from '@/app/components/SteamLoginButton';
-import { isEventGiftOpen } from '@/app/lib/player-info';
+import { isCheckInBoardOpen } from '@/app/lib/player-info';
 
 import LevelTile from './LevelTile';
 
@@ -23,7 +23,7 @@ export default function LoginBanner() {
   const t = useTranslations('home.intro');
   const tSample = useTranslations('home.sample');
   const tSummary = useTranslations('home.summary');
-  const tEventGift = useTranslations('eventGift');
+  const tCheckIn = useTranslations('checkInBoard');
 
   return (
     <section className="hero-panel card-pad">
@@ -49,15 +49,14 @@ export default function LoginBanner() {
         <p className="text-xs text-muted">{tSample('note')}</p>
       </div>
 
-      {isEventGiftOpen() ? (
-        <p className="flex items-center gap-2.5 rounded-xl border border-hero-panel-border bg-hero-sample px-3.5 py-3 text-sm text-content">
-          <Gift className="size-[18px] shrink-0 text-member-strong" aria-hidden="true" />
-          <span>
-            {tEventGift.rich('loginHint', {
-              b: (chunks) => <span className="font-bold text-member">{chunks}</span>,
-            })}
-          </span>
-        </p>
+      {isCheckInBoardOpen() ? (
+        <div className="flex flex-col gap-0.5 rounded-xl border border-hero-panel-border bg-hero-sample px-3.5 py-3 text-sm">
+          <p className="flex items-center gap-2.5 font-bold text-heading">
+            <PartyPopper className="size-[18px] shrink-0 text-member-strong" aria-hidden="true" />
+            {tCheckIn('title')}
+          </p>
+          <p className="text-content">{tCheckIn('loginHint')}</p>
+        </div>
       ) : null}
 
       <SteamLoginButton variant="glass" />
