@@ -1,9 +1,9 @@
 import { useTranslations } from 'next-intl';
-import type { ReactNode } from 'react';
 
 import type { CheckInPrize } from '@/app/lib/player-info';
+import type { ReactNode } from 'react';
 
-type PrizeLike = Pick<CheckInPrize, 'type' | 'amount'>;
+export type PrizeLike = Pick<CheckInPrize, 'type' | 'amount'>;
 
 /** 大奖在界面上的叫法：会员天数、洗点券 */
 export function usePrizeName() {
@@ -14,6 +14,13 @@ export function usePrizeName() {
     }
     return prize.amount > 1 ? t('resetVouchers', { count: prize.amount }) : t('resetVoucher');
   };
+}
+
+/** 签到板大奖格下方贴签上的短名，格子窄，英俄文只写天数或券名 */
+export function usePrizeShortName() {
+  const t = useTranslations('checkInBoard.prizeShort');
+  return (prize: PrizeLike): string =>
+    prize.type === 'memberDays' ? t('memberDays', { days: prize.amount }) : t('resetVoucher');
 }
 
 /** 带大奖名的两句话，按大奖类型选句式：中文里数字开头的奖品名前要留空格 */
@@ -28,7 +35,11 @@ export function usePrizeSentence() {
         prize: prizeName(prize),
         m: (chunks) => <span className="text-member-strong">{chunks}</span>,
       }),
-    today: (prize: PrizeLike, count: number): string =>
-      t('prizeToday', { count, type: prize.type, prize: prizeName(prize) }),
+    today: (prize: PrizeLike): ReactNode =>
+      t.rich('prizeHint', {
+        type: prize.type,
+        prize: prizeName(prize),
+        m: (chunks) => <span className="text-member-strong">{chunks}</span>,
+      }),
   };
 }

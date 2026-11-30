@@ -1120,11 +1120,8 @@
     "todayReward": "今日奖励",
     "unitSeason": "勇士积分",
     "unitMember": "会员积分",
-    "prizeToday": "{type, select, memberDays {累计签到 {count} 天，额外获得 {prize}} other {累计签到 {count} 天，额外获得{prize}}}",
-    "legendTitle": "累计签到奖励",
-    "legendDays": "累计 {days} 天",
     "today": "今天",
-    "complete": "本月签到全部完成",
+    "complete": "本月卡册已集齐",
     "refresh": "每天早上 8 点刷新（北京时间）",
     "failed": "签到失败，请重试",
     "close": "关闭",
@@ -1135,7 +1132,16 @@
       "resetVouchers": "洗点券 ×{count}"
     },
     "title": "6 周年签到",
-    "unconfirmed": "暂时没能确认签到结果，请刷新页面查看"
+    "unconfirmed": "暂时没能确认签到结果，请刷新页面查看",
+    "rare": "稀有",
+    "total": "累计签到 {count} 天",
+    "prizeShort": {
+      "memberDays": "{days} 天会员",
+      "resetVoucher": "洗点券"
+    },
+    "prizeHint": "{type, select, memberDays {今天翻开就能领 <m>{prize}</m>} other {今天翻开就能领<m>{prize}</m>}}",
+    "prizeCardLabel": "{type, select, memberDays {翻开领取 {prize}} other {翻开领取{prize}}}",
+    "resultLive": "今日奖励：{reward}"
   },
   "shareCard": {
     "siteDescription": "DOTA2 10v10 AI 自定义地图官网：查看战绩、属性加点、英雄觉醒",

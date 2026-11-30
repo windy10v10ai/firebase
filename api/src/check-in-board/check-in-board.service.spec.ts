@@ -123,23 +123,27 @@ describe('CheckInBoardService', () => {
     );
   });
 
-  it('第 4 次签到：额外发 3 天会员，大奖记在当次记录里', async () => {
+  it('第 4 次签到：只发 3 天会员，不抽积分牌，记录里只有大奖', async () => {
     seed(3, '2026-12-03');
+    const random = jest.fn(() => 0);
 
-    await service.checkIn(1, now, () => 0);
+    await service.checkIn(1, now, random);
 
     expect(membersService.addGiftDays).toHaveBeenCalledWith(1, 3, { reason: 'check_in_board' });
+    expect(playerService.upsertAddPoint).not.toHaveBeenCalled();
+    expect(random).not.toHaveBeenCalled();
     const flips = repository.update.mock.calls[0][0].flips as CheckInFlip[];
     expect(flips).toHaveLength(4);
-    expect(flips[3].prize).toEqual({ type: 'memberDays', amount: 3 });
+    expect(flips[3]).toEqual({ day: '2026-12-04', prize: { type: 'memberDays', amount: 3 } });
   });
 
-  it('第 12 次签到：发洗点券', async () => {
+  it('第 12 次签到：只发洗点券，不发积分', async () => {
     seed(11, '2026-12-11');
 
     await service.checkIn(1, new Date('2026-12-12T08:00:00Z'), () => 0);
 
     expect(playerService.addResetVoucher).toHaveBeenCalledWith(1, 1);
+    expect(playerService.upsertAddPoint).not.toHaveBeenCalled();
     expect(membersService.addGiftDays).not.toHaveBeenCalled();
   });
 

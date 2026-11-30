@@ -5,8 +5,9 @@ import { CheckInFlipType, CheckInPrizeType } from '../check-in-board.config';
 export interface CheckInFlip {
   /** UTC 日期，YYYY-MM-DD */
   day: string;
-  type: CheckInFlipType;
-  amount: number;
+  /** 大奖格那次只发大奖、不翻积分牌，所以没有积分 */
+  type?: CheckInFlipType;
+  amount?: number;
   /** 这次刚好是大奖格才有，保留当月奖项，改表后历史仍可读 */
   prize?: { type: CheckInPrizeType; amount: number };
 }

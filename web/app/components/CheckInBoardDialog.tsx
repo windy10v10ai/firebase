@@ -1,23 +1,26 @@
 'use client';
 
-/* eslint-disable @next/next/no-img-element -- 头图与牌背是本地静态图，不必过 next/image 优化器 */
+/* eslint-disable @next/next/no-img-element -- 积分图标是本地静态小图，不必过 next/image 优化器 */
 
 import { useQueryClient } from '@tanstack/react-query';
-import { Gift, LoaderCircle, X } from 'lucide-react';
+import { CircleAlert, Crown, LoaderCircle, Ticket, X } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
 
 import { ApiError } from '@/app/lib/api';
-import { CHECK_IN_BOARD_SIZE, nextPrize } from '@/app/lib/check-in-board';
+import { CHECK_IN_BOARD_SIZE, nextPrize, todayPrize } from '@/app/lib/check-in-board';
 import {
   flipCheckInBoard,
   type CheckInBoard,
   type CheckInFlip,
+  type CheckInPrize,
   type PlayerInfo,
 } from '@/app/lib/player-info';
 import { playerStateKey } from '@/app/lib/queries';
+import { GAME_ICON } from '@/config/game-icons';
 
-import { usePrizeName, usePrizeSentence } from './use-check-in-text';
+import BoardCell from './CheckInBoardCell';
+import { usePrizeName, usePrizeSentence, type PrizeLike } from './use-check-in-text';
 
 interface CheckInBoardDialogProps {
   open: boolean;
@@ -28,107 +31,77 @@ interface CheckInBoardDialogProps {
 }
 
 const CARD_COUNT = 3;
+const BOARD_COLUMNS = 7;
 
-// 牌的漂浮与翻开动画只用在这个弹层里，不进全站样式
-const CARD_STYLE = `
-.check-in-card-closed {
-  animation: check-in-bob 2.4s ease-in-out infinite;
-  transition: translate 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s;
-}
-.check-in-card-closed:nth-child(2) { animation-delay: 0.3s; }
-.check-in-card-closed:nth-child(3) { animation-delay: 0.6s; }
-.check-in-card-closed:hover {
-  animation-play-state: paused;
-  translate: 0 -6px;
-  box-shadow: 0 10px 24px var(--color-cta-glow);
-}
-.check-in-card-open { animation: check-in-flip 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
-@keyframes check-in-bob {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-4px); }
-}
-@keyframes check-in-flip {
-  0% { transform: rotateY(90deg) scale(0.96); }
-  100% { transform: rotateY(0) scale(1); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .check-in-card-closed, .check-in-card-open { animation: none; }
-  .check-in-card-closed:hover { translate: none; }
-}
-`;
+const CORNERS = [
+  'top-[3px] left-[3px]',
+  'top-[3px] right-[3px] -scale-x-100',
+  'bottom-[3px] left-[3px] -scale-y-100',
+  'right-[3px] bottom-[3px] -scale-100',
+];
 
-function FlipUnit({ flip }: { flip: CheckInFlip }) {
+function PrizeIcon({ prize, className }: { prize: Pick<CheckInPrize, 'type'>; className: string }) {
+  const Icon = prize.type === 'memberDays' ? Crown : Ticket;
+  return <Icon className={className} aria-hidden="true" />;
+}
+
+function Album({ board, fresh }: { board: CheckInBoard; fresh: boolean }) {
   const t = useTranslations('checkInBoard');
-  return (
-    <span
-      className={`text-xs font-bold ${flip.type === 'season' ? 'text-season-light' : 'text-member'}`}
-    >
-      {t(flip.type === 'season' ? 'unitSeason' : 'unitMember')}
-    </span>
-  );
-}
-
-function BoardGrid({ board }: { board: CheckInBoard }) {
-  const t = useTranslations('checkInBoard');
+  const sentence = usePrizeSentence();
   const count = board.flips.length;
+  const prize = todayPrize(board);
+  const next = nextPrize(board);
+  const plaque =
+    count >= CHECK_IN_BOARD_SIZE
+      ? t('complete')
+      : prize
+        ? sentence.today(prize)
+        : next
+          ? sentence.next(next.prize, next.days)
+          : null;
 
   return (
-    <div className="grid grid-cols-7 gap-1.5">
-      {Array.from({ length: CHECK_IN_BOARD_SIZE }, (_, index) => {
-        const n = index + 1;
-        const flip = board.flips[index];
-        const prize = board.prizes.find((item) => item.at === n);
-        const isToday = !board.checkedToday && n === count + 1;
-        const tone = prize
-          ? flip
-            ? 'border-member-strong bg-member-strong text-primary-text'
-            : 'border-member-border bg-member-soft text-member'
-          : flip
-            ? 'border-season-border bg-season-soft text-season-light'
-            : 'border-line bg-panel-raised text-content';
-        return (
-          <div
-            key={n}
-            className={`flex aspect-[4/5] min-w-0 flex-col rounded-lg border p-1 text-center ${tone}`}
-          >
-            <span className="self-start text-[11px] leading-none">{n}</span>
-            <span className="flex flex-1 flex-col items-center justify-center gap-px">
-              {prize ? <Gift className="size-4" aria-hidden="true" /> : null}
-              {!prize && flip ? (
-                <span className="text-[11px] leading-tight font-medium">+{flip.amount}</span>
-              ) : null}
-              {isToday ? (
-                <span className="text-[10px] leading-tight whitespace-nowrap text-content">
-                  {t('today')}
-                </span>
-              ) : null}
-            </span>
-          </div>
-        );
-      })}
-    </div>
-  );
-}
-
-function PrizeLegend({ board }: { board: CheckInBoard }) {
-  const t = useTranslations('checkInBoard');
-  const prizeName = usePrizeName();
-  if (board.prizes.length === 0) {
-    return null;
-  }
-  const count = board.flips.length;
-  return (
-    <div className="flex flex-col gap-2 border-t border-line pt-2">
-      <span className="text-xs text-muted">{t('legendTitle')}</span>
-      <div className="grid grid-cols-4 gap-1.5">
-        {board.prizes.map((prize) => (
-          <div key={prize.at} className="flex flex-col items-center gap-px text-center">
-            <span className="text-[11px] text-muted">{t('legendDays', { days: prize.at })}</span>
-            <span
-              className={`text-xs font-bold ${count >= prize.at ? 'text-muted' : 'text-member'}`}
-            >
-              {prizeName(prize)}
-            </span>
+    <div className="check-in-album">
+      {CORNERS.map((position) => (
+        <svg
+          key={position}
+          viewBox="0 0 18 18"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth={1.2}
+          aria-hidden="true"
+          className={`check-in-album-corner ${position}`}
+        >
+          <path d="M1 12V1h11" />
+          <path d="M4 8V4h4" />
+          <rect
+            x="0.5"
+            y="0.5"
+            width="2"
+            height="2"
+            transform="rotate(45 1.5 1.5)"
+            fill="currentColor"
+            stroke="none"
+          />
+        </svg>
+      ))}
+      {plaque ? <p className="check-in-plaque">{plaque}</p> : null}
+      <div className="flex flex-col gap-[18px]">
+        {Array.from({ length: CHECK_IN_BOARD_SIZE / BOARD_COLUMNS }, (_, row) => (
+          <div key={row} className="check-in-shelf grid grid-cols-7 gap-1.5">
+            {Array.from({ length: BOARD_COLUMNS }, (_, column) => {
+              const n = row * BOARD_COLUMNS + column + 1;
+              return (
+                <BoardCell
+                  key={n}
+                  n={n}
+                  flip={board.flips[n - 1]}
+                  prize={board.prizes.find((item) => item.at === n)}
+                  today={!board.checkedToday && n === count + 1}
+                  fresh={fresh && n === count}
+                />
+              );
+            })}
           </div>
         ))}
       </div>
@@ -136,7 +109,159 @@ function PrizeLegend({ board }: { board: CheckInBoard }) {
   );
 }
 
-/** 签到弹层：手机是贴底的抽屉，平板起居中 */
+/** 翻到的奖励读出来是什么：大奖名，或「+数量 积分名」 */
+function useRewardText() {
+  const t = useTranslations('checkInBoard');
+  const prizeName = usePrizeName();
+  return (flip: CheckInFlip): string =>
+    flip.prize
+      ? prizeName(flip.prize)
+      : `+${flip.amount} ${t(flip.type === 'member' ? 'unitMember' : 'unitSeason')}`;
+}
+
+function CardFront({ flip }: { flip: CheckInFlip }) {
+  const t = useTranslations('checkInBoard');
+  const prizeName = usePrizeName();
+  if (flip.prize) {
+    return (
+      <span className="check-in-card-face check-in-card-front is-prize gap-1.5 px-2">
+        <span className="relative text-[11px] text-muted">{t('todayReward')}</span>
+        <PrizeIcon prize={flip.prize} className="relative size-8 text-member-strong" />
+        <span className="relative text-center text-sm leading-tight font-bold text-member">
+          {prizeName(flip.prize)}
+        </span>
+      </span>
+    );
+  }
+  const rare = flip.type === 'member';
+  return (
+    <span className={`check-in-card-face check-in-card-front ${rare ? 'is-rare' : ''}`}>
+      <span className="relative text-[11px] text-muted">{t('todayReward')}</span>
+      <img
+        src={rare ? GAME_ICON.memberPoint : GAME_ICON.battlePoint}
+        alt=""
+        width={32}
+        height={27}
+        className="relative w-7"
+      />
+      <span className="check-in-card-amount relative leading-tight font-bold text-heading">
+        +{flip.amount}
+      </span>
+      <span className={`relative text-xs font-bold ${rare ? 'text-member' : 'text-season-light'}`}>
+        {t(rare ? 'unitMember' : 'unitSeason')}
+      </span>
+    </span>
+  );
+}
+
+function RareTag() {
+  const t = useTranslations('checkInBoard');
+  return <span className="check-in-rare-tag">{t('rare')}</span>;
+}
+
+/** 今天已经签过、重新打开弹层时，摆出今天翻到的那张牌 */
+function TodayCard({ flip }: { flip: CheckInFlip }) {
+  const rare = flip.type === 'member' && !flip.prize;
+  return (
+    <div className="check-in-cards flex justify-center pt-2">
+      <div className="check-in-slot">
+        <div className={`check-in-card is-shown ${rare ? 'is-rare' : ''}`}>
+          <CardFront flip={flip} />
+        </div>
+        {rare ? <RareTag /> : null}
+        <span className="check-in-floor is-still" aria-hidden="true" />
+      </div>
+    </div>
+  );
+}
+
+function Cards({
+  picked,
+  pending,
+  flip,
+  prize,
+  onPick,
+}: {
+  picked: number | null;
+  pending: boolean;
+  flip: CheckInFlip | null;
+  /** 大奖当天只摆一张大奖牌，点开就是大奖 */
+  prize: PrizeLike | null;
+  onPick: (index: number) => void;
+}) {
+  const t = useTranslations('checkInBoard');
+  const prizeName = usePrizeName();
+  const prizeDay = prize !== null;
+  const label = (index: number) =>
+    prize
+      ? t('prizeCardLabel', { type: prize.type, prize: prizeName(prize) })
+      : t('cardLabel', { n: index + 1 });
+  return (
+    <div className="check-in-cards flex justify-center gap-3 lg:gap-3.5">
+      {Array.from({ length: prizeDay ? 1 : CARD_COUNT }, (_, index) => {
+        const mine = picked === index;
+        const opened = mine && flip ? flip : null;
+        const rare = opened?.type === 'member' && !opened.prize;
+        const state =
+          picked === null
+            ? 'is-closed'
+            : opened
+              ? `is-open ${rare ? 'is-rare' : ''}`
+              : mine
+                ? 'is-lifted'
+                : 'is-gone';
+        return (
+          <div
+            key={index}
+            className="check-in-slot"
+            style={{ '--d': `${index * 0.35}s` } as CSSProperties}
+          >
+            {opened ? (
+              <span
+                className={`check-in-glow ${rare || prizeDay ? 'is-rare' : ''}`}
+                aria-hidden="true"
+              />
+            ) : null}
+            <button
+              type="button"
+              disabled={picked !== null}
+              onClick={() => onPick(index)}
+              aria-label={picked === null ? label(index) : undefined}
+              className={`check-in-card ${state} ${prizeDay ? 'is-prize' : ''}`}
+            >
+              <span className="check-in-card-face check-in-card-back">
+                {mine && pending ? (
+                  <LoaderCircle
+                    className="size-[26px] animate-spin text-heading"
+                    aria-hidden="true"
+                  />
+                ) : null}
+              </span>
+              {opened ? <CardFront flip={opened} /> : null}
+            </button>
+            {rare ? <RareTag /> : null}
+            <span
+              className={`check-in-floor ${picked === null ? '' : 'is-still'}`}
+              aria-hidden="true"
+            />
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+function CompleteBanner() {
+  const t = useTranslations('checkInBoard');
+  return (
+    <div className="check-in-loot flex flex-col items-center gap-1 p-4 text-center">
+      <Crown className="relative size-[26px] text-member-strong" aria-hidden="true" />
+      <span className="relative text-[17px] font-bold text-member">{t('complete')}</span>
+    </div>
+  );
+}
+
+/** 签到弹层：手机是贴底的抽屉，签到板可滚、牌固定在底部；电脑是两栏的居中对话框 */
 export default function CheckInBoardDialog({
   open,
   steamId,
@@ -170,7 +295,7 @@ export default function CheckInBoardDialog({
         }
       }}
       aria-label={t('title')}
-      className="card-container m-0 mt-auto max-h-[calc(100dvh-3rem)] w-full max-w-none overflow-hidden rounded-t-[14px] rounded-b-none border-b-0 p-0 text-content backdrop:bg-black/60 open:flex open:flex-col md:m-auto md:w-[min(28rem,calc(100vw-2rem))] md:rounded-[10px] md:border-b"
+      className="m-0 mt-auto max-h-[calc(100dvh-3rem)] w-full max-w-none overflow-hidden rounded-t-[14px] rounded-b-none border border-b-0 border-hero-panel-border bg-hero p-0 text-content backdrop:bg-black/60 open:flex open:flex-col md:m-auto md:w-[min(28rem,calc(100vw-2rem))] md:rounded-[14px] md:border-b lg:w-[min(57.5rem,calc(100vw-2rem))]"
     >
       {/* 内容随关闭卸载，翻牌状态不会带到下一次打开 */}
       {open ? (
@@ -182,9 +307,8 @@ export default function CheckInBoardDialog({
 
 function DialogBody({ steamId, board, onClose, onFlipped }: Omit<CheckInBoardDialogProps, 'open'>) {
   const t = useTranslations('checkInBoard');
-  const sentence = usePrizeSentence();
-  const title = t('title');
   const queryClient = useQueryClient();
+  const rewardText = useRewardText();
   const [picked, setPicked] = useState<number | null>(null);
   const [revealed, setRevealed] = useState(false);
   const [pending, setPending] = useState(false);
@@ -192,10 +316,19 @@ function DialogBody({ steamId, board, onClose, onFlipped }: Omit<CheckInBoardDia
   const [unconfirmed, setUnconfirmed] = useState(false);
 
   const count = board.flips.length;
-  const lastFlip = board.flips.at(-1);
-  const next = nextPrize(board);
+  const lastFlip = board.flips.at(-1) ?? null;
   const full = count >= CHECK_IN_BOARD_SIZE;
   const showCards = (!board.checkedToday && !full) || revealed;
+  // 翻完后签到板已更新成「今天已签」，大奖牌要看刚翻开的那条记录
+  const dayPrize = revealed ? (lastFlip?.prize ?? null) : todayPrize(board);
+  const status =
+    revealed && lastFlip
+      ? t('resultLive', { reward: rewardText(lastFlip) })
+      : failed && !board.checkedToday
+        ? t('failed')
+        : unconfirmed
+          ? t('unconfirmed')
+          : '';
 
   const onPick = async (index: number) => {
     if (picked !== null) {
@@ -230,21 +363,16 @@ function DialogBody({ steamId, board, onClose, onFlipped }: Omit<CheckInBoardDia
     }
   };
 
+  const errorLine = (text: string) => (
+    <p className="flex items-center justify-center gap-1.5 text-center text-sm text-danger">
+      <CircleAlert className="size-4 shrink-0" aria-hidden="true" />
+      {text}
+    </p>
+  );
+
   return (
-    <div className="flex flex-col overflow-y-auto">
-      <style>{CARD_STYLE}</style>
-      <div className="relative h-40 shrink-0 bg-hero">
-        <img
-          src="/images/check-in/header.webp"
-          alt=""
-          width={1200}
-          height={400}
-          className="absolute inset-0 size-full object-cover object-left"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-[linear-gradient(180deg,transparent_0%,transparent_50%,var(--color-panel)_100%),linear-gradient(90deg,transparent_30%,rgba(18,12,10,0.55)_75%)]"
-        />
+    <div className="flex min-h-0 flex-1 flex-col lg:overflow-y-auto">
+      <div className="check-in-hero relative shrink-0">
         <span
           aria-hidden="true"
           className="pointer-events-none absolute top-2 left-1/2 h-1 w-9 -translate-x-1/2 rounded-full bg-white/35 md:hidden"
@@ -257,84 +385,58 @@ function DialogBody({ steamId, board, onClose, onFlipped }: Omit<CheckInBoardDia
         >
           <X className="size-5" aria-hidden="true" />
         </button>
-        <div className="absolute right-4 bottom-3 flex max-w-[calc(100%-11.5rem)] flex-col items-end gap-0.5 text-right">
-          <h2 className="text-xl font-bold text-heading">{title}</h2>
-          <span className="text-[13px] text-member">{t('subtitle')}</span>
-          {full ? (
-            <span className="text-[13px] text-content">{t('complete')}</span>
-          ) : next ? (
-            <span className="text-[13px] text-content">{sentence.next(next.prize, next.days)}</span>
-          ) : null}
+        <div className="absolute right-[60px] bottom-2 flex max-w-[calc(100%-12.5rem)] flex-col items-end text-right text-balance lg:right-4 lg:bottom-3.5 lg:max-w-none">
+          <h2 className="text-lg leading-tight font-black tracking-[0.04em] text-heading [text-shadow:0_2px_8px_rgba(0,0,0,0.8)] lg:text-[22px]">
+            {t('title')}
+          </h2>
+          <span className="text-xs text-member lg:text-[13px]">{t('subtitle')}</span>
         </div>
       </div>
 
-      <div className="flex flex-col gap-3 px-4 pt-1 pb-6">
-        <div className="flex flex-col gap-2 rounded-xl border border-line bg-panel-soft p-2.5">
-          <BoardGrid board={board} />
-          <PrizeLegend board={board} />
+      <div className="flex min-h-0 flex-1 flex-col lg:grid lg:flex-none lg:grid-cols-[27.5rem_minmax(0,1fr)] lg:items-center lg:gap-4 lg:px-6 lg:pt-2 lg:pb-6">
+        <div className="relative flex min-h-0 flex-1 flex-col">
+          <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto px-4 pt-2 pb-3.5 [scrollbar-width:none] lg:overflow-visible lg:p-0">
+            <Album board={board} fresh={revealed} />
+            <p className="text-center text-xs text-muted lg:hidden">{t('refresh')}</p>
+          </div>
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-7 bg-[linear-gradient(transparent,var(--color-hero))] lg:hidden"
+          />
         </div>
 
-        {showCards ? (
-          <>
-            {picked === null ? (
-              <p className="text-center text-sm text-content">{t('pickHint')}</p>
-            ) : null}
-            <div className="mx-auto grid w-full max-w-90 grid-cols-3 gap-3 [perspective:800px]">
-              {Array.from({ length: CARD_COUNT }, (_, index) => {
-                const mine = picked === index;
-                const opened = mine && revealed && lastFlip;
-                return opened ? (
-                  <div
-                    key={index}
-                    className="check-in-card-open flex aspect-[3/4] flex-col items-center justify-center gap-1 rounded-xl border border-member-strong bg-[radial-gradient(circle_at_50%_35%,rgba(240,122,42,0.3),rgba(24,24,27,0.95)_70%)]"
-                  >
-                    <span className="text-xs text-member">{t('todayReward')}</span>
-                    <span className="text-[26px] leading-tight font-bold text-heading">
-                      +{lastFlip.amount}
-                    </span>
-                    <FlipUnit flip={lastFlip} />
-                  </div>
-                ) : (
-                  <button
-                    key={index}
-                    type="button"
-                    disabled={picked !== null}
-                    onClick={() => void onPick(index)}
-                    aria-label={t('cardLabel', { n: index + 1 })}
-                    className={`relative flex aspect-[3/4] items-center justify-center overflow-hidden rounded-xl border border-member-border bg-panel-raised bg-cover bg-center p-0 shadow-[0_4px_12px_rgba(0,0,0,0.4)] ${
-                      picked === null
-                        ? 'check-in-card-closed'
-                        : mine
-                          ? ''
-                          : 'opacity-35 grayscale-[0.6]'
-                    }`}
-                    style={{ backgroundImage: 'url(/images/check-in/card-back.webp)' }}
-                  >
-                    {mine && pending ? (
-                      <LoaderCircle
-                        className="size-6 animate-spin text-heading"
-                        aria-hidden="true"
-                      />
-                    ) : null}
-                  </button>
-                );
-              })}
-            </div>
-          </>
-        ) : null}
+        <div className="relative z-[1] flex flex-none flex-col gap-2.5 border-t border-white/7 bg-hero px-4 pt-4 pb-3.5 shadow-[0_-12px_24px_rgba(0,0,0,0.4)] lg:gap-4 lg:border-0 lg:bg-transparent lg:px-6 lg:py-0 lg:shadow-none">
+          {showCards ? (
+            <>
+              {picked === null && !dayPrize ? (
+                <p className="text-center text-sm text-content">{t('pickHint')}</p>
+              ) : null}
+              <Cards
+                picked={picked}
+                pending={pending}
+                flip={revealed ? lastFlip : null}
+                prize={dayPrize}
+                onPick={(index) => void onPick(index)}
+              />
+            </>
+          ) : full ? (
+            <CompleteBanner />
+          ) : lastFlip ? (
+            <TodayCard flip={lastFlip} />
+          ) : null}
 
-        {failed && !board.checkedToday ? (
-          <p className="text-center text-sm text-danger">{t('failed')}</p>
-        ) : null}
-        {unconfirmed ? <p className="text-center text-sm text-danger">{t('unconfirmed')}</p> : null}
+          {failed && !board.checkedToday ? errorLine(t('failed')) : null}
+          {unconfirmed ? errorLine(t('unconfirmed')) : null}
 
-        {board.checkedToday && lastFlip?.prize ? (
-          <p className="rounded-[10px] border border-line bg-panel-soft px-3.5 py-3 text-sm">
-            {sentence.today(lastFlip.prize, count)}
+          {board.checkedToday && lastFlip?.prize && (revealed || !full) ? (
+            <p className="text-center text-sm text-content">{t('total', { count })}</p>
+          ) : null}
+
+          <p className="hidden text-center text-xs text-muted lg:block">{t('refresh')}</p>
+          <p className="sr-only" aria-live="polite">
+            {status}
           </p>
-        ) : null}
-
-        <p className="text-center text-[13px] text-muted">{t('refresh')}</p>
+        </div>
       </div>
     </div>
   );
