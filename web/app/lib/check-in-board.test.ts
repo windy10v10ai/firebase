@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { nextPrize } from './check-in-board';
+import { currentBoardRow, nextPrize } from './check-in-board';
 
 import type { CheckInBoard } from './player-info';
 
@@ -33,5 +33,23 @@ describe('nextPrize', () => {
 
   it('大奖都拿完了：没有下一个', () => {
     expect(nextPrize(boardWith(12))).toBeNull();
+  });
+});
+
+describe('currentBoardRow', () => {
+  it('还没签过：第一行', () => {
+    expect(currentBoardRow(boardWith(0))).toBe(0);
+  });
+
+  it('今天没签：看今天那格，第 8 格在第二行', () => {
+    expect(currentBoardRow(boardWith(7))).toBe(1);
+  });
+
+  it('今天签过：看刚签的那格，第 7 格仍在第一行', () => {
+    expect(currentBoardRow({ ...boardWith(7), checkedToday: true })).toBe(0);
+  });
+
+  it('签满：最后一行', () => {
+    expect(currentBoardRow(boardWith(28))).toBe(3);
   });
 });

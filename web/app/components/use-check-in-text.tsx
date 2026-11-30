@@ -16,6 +16,13 @@ export function usePrizeName() {
   };
 }
 
+/** 签到板大奖格下方贴签上的短名，格子窄，英俄文只写天数或券名 */
+export function usePrizeShortName() {
+  const t = useTranslations('checkInBoard.prizeShort');
+  return (prize: PrizeLike): string =>
+    prize.type === 'memberDays' ? t('memberDays', { days: prize.amount }) : t('resetVoucher');
+}
+
 /** 带大奖名的两句话，按大奖类型选句式：中文里数字开头的奖品名前要留空格 */
 export function usePrizeSentence() {
   const t = useTranslations('checkInBoard');
@@ -28,7 +35,7 @@ export function usePrizeSentence() {
         prize: prizeName(prize),
         m: (chunks) => <span className="text-member-strong">{chunks}</span>,
       }),
-    today: (prize: PrizeLike, count: number): string =>
-      t('prizeToday', { count, type: prize.type, prize: prizeName(prize) }),
+    gain: (prize: PrizeLike): string =>
+      t('prizeGain', { type: prize.type, prize: prizeName(prize) }),
   };
 }

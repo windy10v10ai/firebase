@@ -4,9 +4,15 @@ import { Check, Gift, PartyPopper } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 
-import { CHECK_IN_BOARD_SIZE, emptyCheckInBoard, nextPrize } from '@/app/lib/check-in-board';
+import {
+  CHECK_IN_BOARD_SIZE,
+  currentBoardRow,
+  emptyCheckInBoard,
+  nextPrize,
+} from '@/app/lib/check-in-board';
 import { isCheckInBoardOpen, type PlayerInfo } from '@/app/lib/player-info';
 
+import BoardCell, { BOARD_STYLE } from './CheckInBoardCell';
 import CheckInBoardDialog from './CheckInBoardDialog';
 import Button from './ui/button';
 import Skeleton from './ui/skeleton';
@@ -63,59 +69,72 @@ export default function CheckInBoardRow({
   }
 
   const signedToday = board?.checkedToday ?? false;
-  const full = (board?.flips.length ?? 0) >= CHECK_IN_BOARD_SIZE;
+  const count = board?.flips.length ?? 0;
+  const full = count >= CHECK_IN_BOARD_SIZE;
   const next = board ? nextPrize(board) : null;
+  const row = board ? currentBoardRow(board) : 0;
 
   return (
-    <div className="@container space-y-3 border-t border-line pt-4">
-      <style>{SHINE_STYLE}</style>
-      <div className="flex flex-col gap-3 @sm:flex-row @sm:items-center @sm:justify-between @sm:gap-4">
-        <div className="min-w-0">
-          <div className="flex items-center gap-2 text-heading">
-            <PartyPopper className="size-[18px] shrink-0 text-member-strong" aria-hidden="true" />
-            {t('title')}
-          </div>
-          <div className="mt-0.5 min-h-5 text-sm text-content">
-            {!board ? (
-              <Skeleton>{t('todayDone')}</Skeleton>
-            ) : full ? (
-              <span className="inline-flex items-center gap-1.5 text-success">
-                <Check className="size-4" aria-hidden="true" />
-                {t('complete')}
-              </span>
-            ) : signedToday ? (
-              <span className="inline-flex items-center gap-1.5 text-success">
-                <Check className="size-4" aria-hidden="true" />
-                {t('todayDone')}
-              </span>
-            ) : next ? (
-              sentence.next(next.prize, next.days)
-            ) : null}
-          </div>
+    <div className="flex flex-col gap-3 border-t border-line pt-4">
+      <style>{SHINE_STYLE + BOARD_STYLE}</style>
+      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+        <div className="flex items-center gap-2 text-heading">
+          <PartyPopper className="size-[18px] shrink-0 text-member-strong" aria-hidden="true" />
+          {t('title')}
         </div>
-        {!board ? (
-          <span className="flex min-h-12 shrink-0 items-center">
-            <Skeleton>{t('action')}</Skeleton>
-          </span>
-        ) : signedToday || full ? (
-          <Button
-            variant="secondary"
-            onClick={() => setDialogOpen(true)}
-            className="min-h-12 w-full shrink-0 @sm:w-auto"
-          >
-            {t('view')}
-          </Button>
-        ) : (
-          <Button
-            variant="secondary"
-            onClick={() => setDialogOpen(true)}
-            className="check-in-board-button relative min-h-12 w-full shrink-0 overflow-hidden rounded-[10px] border-line-strong bg-transparent px-6 text-[15px] font-medium text-heading shadow-[0_4px_14px_color-mix(in_srgb,var(--color-cta)_35%,transparent)] @sm:w-auto lg:min-h-12"
-          >
-            <Gift className="size-[18px] shrink-0" aria-hidden="true" />
-            {t('action')}
-          </Button>
-        )}
+        <span className="text-[13px] text-muted">
+          {!board ? (
+            <Skeleton>{t('todayDone')}</Skeleton>
+          ) : full || signedToday ? (
+            <span className="inline-flex items-center gap-1.5 text-sm font-medium text-success">
+              <Check className="size-4" aria-hidden="true" />
+              {t(full ? 'complete' : 'todayDone')}
+            </span>
+          ) : (
+            t('total', { count })
+          )}
+        </span>
       </div>
+
+      <div className="grid grid-cols-[repeat(7,minmax(0,3.375rem))] justify-between gap-1.5 pb-3">
+        {Array.from({ length: 7 }, (_, column) => {
+          const n = row * 7 + column + 1;
+          return board ? (
+            <BoardCell
+              key={n}
+              n={n}
+              flip={board.flips[n - 1]}
+              prize={board.prizes.find((item) => item.at === n)}
+              today={!signedToday && n === count + 1}
+            />
+          ) : (
+            <div key={n} className="check-in-cell check-in-cell-empty animate-pulse" />
+          );
+        })}
+      </div>
+
+      <p className="min-h-5 text-[13px] text-muted">
+        {next ? sentence.next(next.prize, next.days) : null}
+      </p>
+
+      {!board ? (
+        <span className="flex min-h-12 items-center justify-center">
+          <Skeleton>{t('action')}</Skeleton>
+        </span>
+      ) : signedToday || full ? (
+        <Button variant="secondary" onClick={() => setDialogOpen(true)} className="min-h-12 w-full">
+          {t('view')}
+        </Button>
+      ) : (
+        <Button
+          variant="secondary"
+          onClick={() => setDialogOpen(true)}
+          className="check-in-board-button relative min-h-12 w-full overflow-hidden rounded-[10px] border-line-strong bg-transparent px-6 text-[15px] font-medium text-heading shadow-[0_4px_14px_color-mix(in_srgb,var(--color-cta)_35%,transparent)] lg:min-h-12"
+        >
+          <Gift className="size-[18px] shrink-0" aria-hidden="true" />
+          {t('action')}
+        </Button>
+      )}
 
       {board ? (
         <CheckInBoardDialog
