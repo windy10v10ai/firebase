@@ -230,7 +230,10 @@ describe('6 周年签到板 (e2e)', () => {
 
         const flips = response.body.checkInBoard.flips;
         expect(flips).toHaveLength(4);
-        expect(flips[3].prize).toEqual({ type: 'memberDays', amount: 3 });
+        expect(flips[3]).toEqual({ day: '2026-12-04', prize: { type: 'memberDays', amount: 3 } });
+        const player = await getPlayer(app, steamId);
+        expect(player.seasonPointTotal).toBe(0);
+        expect(player.memberPointTotal).toBe(0);
         const member = await membersRepository.findById(steamId.toString());
         expect(member.level).toBe(expectedLevel);
         expect(member.expireDate).toEqual(day(expectedOffset));
@@ -249,10 +252,10 @@ describe('6 周年签到板 (e2e)', () => {
 
       const response = expectStatus(await checkIn(steamId), 201);
 
-      expect(response.body.checkInBoard.flips[at - 1].prize).toEqual({
-        type: 'memberDays',
-        amount: days,
-      });
+      const flip = response.body.checkInBoard.flips[at - 1];
+      expect(flip.prize).toEqual({ type: 'memberDays', amount: days });
+      expect(flip.amount).toBeUndefined();
+      expect((await getPlayer(app, steamId)).seasonPointTotal).toBe(0);
       const member = await membersRepository.findById(steamId.toString());
       expect(member.expireDate).toEqual(day(10 + days));
     });
@@ -268,7 +271,7 @@ describe('6 周年签到板 (e2e)', () => {
   });
 
   describe('大奖：第 12 次送洗点券', () => {
-    it('发 1 张洗点券，只在本人从网站查看时可见', async () => {
+    it('只发 1 张洗点券、不发积分，只在本人从网站查看时可见', async () => {
       const steamId = 710000160;
       await createPlayer(app, { steamId });
       await seedBoard(steamId, 11);
@@ -276,10 +279,13 @@ describe('6 周年签到板 (e2e)', () => {
       const response = expectStatus(await checkIn(steamId, '2026-12-12T08:00:00.000Z'), 201);
 
       expect(response.body.resetVoucher).toBe(1);
-      expect(response.body.checkInBoard.flips[11].prize).toEqual({
-        type: 'resetVoucher',
-        amount: 1,
+      expect(response.body.checkInBoard.flips[11]).toEqual({
+        day: '2026-12-12',
+        prize: { type: 'resetVoucher', amount: 1 },
       });
+      const player = await getPlayer(app, steamId);
+      expect(player.seasonPointTotal).toBe(0);
+      expect(player.memberPointTotal).toBe(0);
     });
   });
 

@@ -8,7 +8,7 @@ import { useTranslations } from 'next-intl';
 import { useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
 
 import { ApiError } from '@/app/lib/api';
-import { CHECK_IN_BOARD_SIZE, nextPrize } from '@/app/lib/check-in-board';
+import { CHECK_IN_BOARD_SIZE, nextPrize, todayPrize } from '@/app/lib/check-in-board';
 import {
   flipCheckInBoard,
   type CheckInBoard,
@@ -20,7 +20,7 @@ import { playerStateKey } from '@/app/lib/queries';
 import { GAME_ICON } from '@/config/game-icons';
 
 import BoardCell, { BOARD_STYLE } from './CheckInBoardCell';
-import { usePrizeSentence } from './use-check-in-text';
+import { usePrizeName, usePrizeSentence } from './use-check-in-text';
 
 interface CheckInBoardDialogProps {
   open: boolean;
@@ -123,6 +123,10 @@ const DIALOG_STYLE = `
 .check-in-card.is-open { animation: check-in-turn 0.55s both; }
 .check-in-card.is-open .check-in-card-back { animation: check-in-glare 0.55s both; }
 .check-in-card.is-rare { scale: 1.1; }
+.check-in-card.is-prize .check-in-card-back {
+  border-color: #c89a3a;
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.6), 0 0 16px color-mix(in srgb, var(--color-member-strong) 35%, transparent);
+}
 .check-in-card-front {
   transform: rotateY(180deg);
   border: 1.5px solid color-mix(in srgb, var(--color-season-light) 80%, transparent);
@@ -131,7 +135,7 @@ const DIALOG_STYLE = `
     linear-gradient(#2d2140, #170f22);
   box-shadow: 0 0 24px color-mix(in srgb, var(--color-season) 45%, transparent), 0 12px 26px rgba(0, 0, 0, 0.6);
 }
-.check-in-card-front.is-rare {
+.check-in-card-front.is-rare, .check-in-card-front.is-prize {
   border-color: var(--color-member-strong);
   background:
     radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--color-member-strong) 40%, transparent), transparent 62%),
@@ -186,10 +190,6 @@ const DIALOG_STYLE = `
   border-radius: 12px;
   border: 1px solid color-mix(in srgb, var(--color-member-strong) 50%, transparent);
   background: linear-gradient(90deg, color-mix(in srgb, var(--color-member-strong) 22%, transparent), color-mix(in srgb, var(--color-cta) 6%, transparent));
-}
-.check-in-loot-medal {
-  background: linear-gradient(160deg, #f0c96a, #b08020);
-  box-shadow: 0 0 18px color-mix(in srgb, var(--color-member-strong) 55%, transparent);
 }
 @keyframes check-in-bob {
   0%, 100% { transform: translateY(0); }
@@ -247,13 +247,16 @@ function Album({ board, fresh }: { board: CheckInBoard; fresh: boolean }) {
   const t = useTranslations('checkInBoard');
   const sentence = usePrizeSentence();
   const count = board.flips.length;
+  const prize = todayPrize(board);
   const next = nextPrize(board);
   const plaque =
     count >= CHECK_IN_BOARD_SIZE
       ? t('complete')
-      : next
-        ? sentence.next(next.prize, next.days)
-        : null;
+      : prize
+        ? sentence.today(prize)
+        : next
+          ? sentence.next(next.prize, next.days)
+          : null;
 
   return (
     <div className="check-in-album">
@@ -306,6 +309,18 @@ function Album({ board, fresh }: { board: CheckInBoard; fresh: boolean }) {
 
 function CardFront({ flip }: { flip: CheckInFlip }) {
   const t = useTranslations('checkInBoard');
+  const prizeName = usePrizeName();
+  if (flip.prize) {
+    return (
+      <span className="check-in-card-face check-in-card-front is-prize gap-1.5 px-2">
+        <span className="relative text-[11px] text-muted">{t('todayReward')}</span>
+        <PrizeIcon prize={flip.prize} className="relative size-8 text-member-strong" />
+        <span className="relative text-center text-sm leading-tight font-bold text-member">
+          {prizeName(flip.prize)}
+        </span>
+      </span>
+    );
+  }
   const rare = flip.type === 'member';
   return (
     <span className={`check-in-card-face check-in-card-front ${rare ? 'is-rare' : ''}`}>
@@ -334,7 +349,7 @@ function RareTag() {
 
 /** 今天已经签过、重新打开弹层时，摆出今天翻到的那张牌 */
 function TodayCard({ flip }: { flip: CheckInFlip }) {
-  const rare = flip.type === 'member';
+  const rare = flip.type === 'member' && !flip.prize;
   return (
     <div className="check-in-cards flex justify-center pt-2">
       <div className="check-in-slot">
@@ -352,20 +367,23 @@ function Cards({
   picked,
   pending,
   flip,
+  prizeDay,
   onPick,
 }: {
   picked: number | null;
   pending: boolean;
   flip: CheckInFlip | null;
+  /** 大奖当天只摆一张大奖牌，点开就是大奖 */
+  prizeDay: boolean;
   onPick: (index: number) => void;
 }) {
   const t = useTranslations('checkInBoard');
   return (
     <div className="check-in-cards flex justify-center gap-3 lg:gap-3.5">
-      {Array.from({ length: CARD_COUNT }, (_, index) => {
+      {Array.from({ length: prizeDay ? 1 : CARD_COUNT }, (_, index) => {
         const mine = picked === index;
         const opened = mine && flip ? flip : null;
-        const rare = opened?.type === 'member';
+        const rare = opened?.type === 'member' && !opened.prize;
         const state =
           picked === null
             ? 'is-closed'
@@ -381,14 +399,17 @@ function Cards({
             style={{ '--d': `${index * 0.35}s` } as CSSProperties}
           >
             {opened ? (
-              <span className={`check-in-glow ${rare ? 'is-rare' : ''}`} aria-hidden="true" />
+              <span
+                className={`check-in-glow ${rare || prizeDay ? 'is-rare' : ''}`}
+                aria-hidden="true"
+              />
             ) : null}
             <button
               type="button"
               disabled={picked !== null}
               onClick={() => onPick(index)}
               aria-label={picked === null ? t('cardLabel', { n: index + 1 }) : undefined}
-              className={`check-in-card ${state}`}
+              className={`check-in-card ${state} ${prizeDay ? 'is-prize' : ''}`}
             >
               <span className="check-in-card-face check-in-card-back">
                 {mine && pending ? (
@@ -408,28 +429,6 @@ function Cards({
           </div>
         );
       })}
-    </div>
-  );
-}
-
-function PrizeBanner({
-  prize,
-  count,
-}: {
-  prize: Pick<CheckInPrize, 'type' | 'amount'>;
-  count: number;
-}) {
-  const t = useTranslations('checkInBoard');
-  const sentence = usePrizeSentence();
-  return (
-    <div className="check-in-loot flex items-center gap-3 px-3.5 py-3">
-      <span className="check-in-loot-medal relative grid size-11 shrink-0 place-items-center rounded-full">
-        <PrizeIcon prize={prize} className="size-[22px] text-primary-text" />
-      </span>
-      <span className="relative flex min-w-0 flex-col leading-snug">
-        <span className="text-[13px] text-content">{t('total', { count })}</span>
-        <span className="text-[17px] font-bold text-member">{sentence.gain(prize)}</span>
-      </span>
     </div>
   );
 }
@@ -501,6 +500,8 @@ function DialogBody({ steamId, board, onClose, onFlipped }: Omit<CheckInBoardDia
   const lastFlip = board.flips.at(-1) ?? null;
   const full = count >= CHECK_IN_BOARD_SIZE;
   const showCards = (!board.checkedToday && !full) || revealed;
+  // 翻完后签到板已更新成「今天已签」，大奖牌要看刚翻开的那条记录
+  const prizeDay = revealed ? Boolean(lastFlip?.prize) : todayPrize(board) !== null;
 
   const onPick = async (index: number) => {
     if (picked !== null) {
@@ -581,13 +582,14 @@ function DialogBody({ steamId, board, onClose, onFlipped }: Omit<CheckInBoardDia
         <div className="relative z-[1] flex flex-none flex-col gap-2.5 border-t border-white/7 bg-hero px-4 pt-4 pb-3.5 shadow-[0_-12px_24px_rgba(0,0,0,0.4)] lg:gap-4 lg:border-0 lg:bg-transparent lg:px-6 lg:py-0 lg:shadow-none">
           {showCards ? (
             <>
-              {picked === null ? (
+              {picked === null && !prizeDay ? (
                 <p className="text-center text-sm text-content">{t('pickHint')}</p>
               ) : null}
               <Cards
                 picked={picked}
                 pending={pending}
                 flip={revealed ? lastFlip : null}
+                prizeDay={prizeDay}
                 onPick={(index) => void onPick(index)}
               />
             </>
@@ -600,9 +602,9 @@ function DialogBody({ steamId, board, onClose, onFlipped }: Omit<CheckInBoardDia
           {failed && !board.checkedToday ? errorLine(t('failed')) : null}
           {unconfirmed ? errorLine(t('unconfirmed')) : null}
 
-          {/* 签满后再打开只看集齐横幅，签满当天翻完那一下仍显示大奖 */}
+          {/* 签满后再打开只看集齐横幅，签满当天翻完那一下仍显示累计次数 */}
           {board.checkedToday && lastFlip?.prize && (revealed || !full) ? (
-            <PrizeBanner prize={lastFlip.prize} count={count} />
+            <p className="text-center text-sm text-content">{t('total', { count })}</p>
           ) : null}
 
           <p className="hidden text-center text-xs text-muted lg:block">{t('refresh')}</p>

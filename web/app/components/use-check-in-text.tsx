@@ -1,7 +1,7 @@
 import { useTranslations } from 'next-intl';
-import type { ReactNode } from 'react';
 
 import type { CheckInPrize } from '@/app/lib/player-info';
+import type { ReactNode } from 'react';
 
 type PrizeLike = Pick<CheckInPrize, 'type' | 'amount'>;
 
@@ -35,7 +35,11 @@ export function usePrizeSentence() {
         prize: prizeName(prize),
         m: (chunks) => <span className="text-member-strong">{chunks}</span>,
       }),
-    gain: (prize: PrizeLike): string =>
-      t('prizeGain', { type: prize.type, prize: prizeName(prize) }),
+    today: (prize: PrizeLike): ReactNode =>
+      t.rich('prizeHint', {
+        type: prize.type,
+        prize: prizeName(prize),
+        m: (chunks) => <span className="text-member-strong">{chunks}</span>,
+      }),
   };
 }

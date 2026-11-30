@@ -9,6 +9,7 @@ import {
   currentBoardRow,
   emptyCheckInBoard,
   nextPrize,
+  todayPrize,
 } from '@/app/lib/check-in-board';
 import { isCheckInBoardOpen, type PlayerInfo } from '@/app/lib/player-info';
 
@@ -75,6 +76,7 @@ export default function CheckInBoardRow({
   const count = board?.flips.length ?? 0;
   const full = count >= CHECK_IN_BOARD_SIZE;
   const next = board ? nextPrize(board) : null;
+  const prize = board ? todayPrize(board) : null;
   const row = board ? currentBoardRow(board) : 0;
 
   return (
@@ -117,7 +119,7 @@ export default function CheckInBoardRow({
       </div>
 
       <p className="min-h-5 text-[13px] text-muted">
-        {next ? sentence.next(next.prize, next.days) : null}
+        {prize ? sentence.today(prize) : next ? sentence.next(next.prize, next.days) : null}
       </p>
 
       {!board ? (

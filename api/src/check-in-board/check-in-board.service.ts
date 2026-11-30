@@ -65,7 +65,7 @@ export class CheckInBoardService {
     return toBoardDto(period, board?.flips ?? [], now);
   }
 
-  /** 翻一张牌完成今天的签到，奖励由服务器抽取，返回刚写入的签到板。 */
+  /** 完成今天的签到：大奖格只发大奖，其余由服务器抽一张积分牌，返回刚写入的签到板。 */
   async checkIn(steamId: number, now = new Date(), random = Math.random): Promise<CheckInBoardDto> {
     if (!isOpen(now)) {
       throw new ForbiddenException('check_in_closed');
@@ -85,11 +85,13 @@ export class CheckInBoardService {
     // 新账号没有玩家档案，发奖和返回玩家信息都需要它
     await this.playerService.getOrNewPlayerBySteamId(steamId);
 
-    const card = pickFlipCard(random);
     const prize = PRIZES.find((item) => item.at === flips.length + 1);
-    const flip: CheckInFlip = { day, type: card.type, amount: card.amount };
+    let flip: CheckInFlip;
     if (prize) {
-      flip.prize = { type: prize.type, amount: prize.amount };
+      flip = { day, prize: { type: prize.type, amount: prize.amount } };
+    } else {
+      const card = pickFlipCard(random);
+      flip = { day, type: card.type, amount: card.amount };
     }
 
     // 先落签到板再发奖：发奖中途出错最多少给一次，不会重复发
@@ -117,17 +119,18 @@ export class CheckInBoardService {
 
   private async grant(steamId: number, flip: CheckInFlip): Promise<void> {
     const source = { reason: CHECK_IN_BOARD_REASON };
-    await this.playerService.upsertAddPoint(
-      steamId,
-      flip.type === 'season'
-        ? { seasonPointTotal: flip.amount }
-        : { memberPointTotal: flip.amount },
-      source,
-    );
     if (flip.prize?.type === 'memberDays') {
       await this.membersService.addGiftDays(steamId, flip.prize.amount, source);
     } else if (flip.prize?.type === 'resetVoucher') {
       await this.playerService.addResetVoucher(steamId, flip.prize.amount);
+    } else if (flip.type && flip.amount) {
+      await this.playerService.upsertAddPoint(
+        steamId,
+        flip.type === 'season'
+          ? { seasonPointTotal: flip.amount }
+          : { memberPointTotal: flip.amount },
+        source,
+      );
     }
   }
 }

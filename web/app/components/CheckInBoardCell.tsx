@@ -117,6 +117,11 @@ export const BOARD_STYLE = `
     0 0 10px color-mix(in srgb, var(--color-member-strong) 16%, transparent);
   color: #f0d9a8;
 }
+.check-in-cell-prize.is-today {
+  border-color: rgba(255, 255, 255, 0.65);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.7), 0 0 12px color-mix(in srgb, var(--color-member-strong) 35%, transparent);
+  transform: translateY(-4px) rotate(-3deg);
+}
 .check-in-cell-prize.is-got {
   border-color: #fbe6a6;
   background: linear-gradient(160deg, #f6d77e, #c4952c 55%, #9c7019);
@@ -203,15 +208,13 @@ export default function BoardCell({ n, flip, prize, today, fresh = false }: Boar
 
   let tone: string;
   let content: ReactNode;
-  if (today) {
-    tone = 'check-in-cell-today';
-    content = <span className="check-in-cell-today-label">{t('today')}</span>;
-  } else if (prize) {
+  if (prize) {
     const PrizeIcon = prize.type === 'memberDays' ? Crown : Ticket;
-    tone = flip ? 'check-in-cell-prize is-got' : 'check-in-cell-prize';
+    tone = `check-in-cell-prize ${flip ? 'is-got' : ''} ${today ? 'is-today' : ''}`;
     content = (
       <>
         <PrizeIcon className="size-[18px]" aria-hidden="true" />
+        {today ? <span className="check-in-cell-today-label">{t('today')}</span> : null}
         {flip ? (
           <span className="check-in-cell-check">
             <Check className="size-2" strokeWidth={4} aria-hidden="true" />
@@ -219,6 +222,9 @@ export default function BoardCell({ n, flip, prize, today, fresh = false }: Boar
         ) : null}
       </>
     );
+  } else if (today) {
+    tone = 'check-in-cell-today';
+    content = <span className="check-in-cell-today-label">{t('today')}</span>;
   } else if (flip) {
     tone = 'check-in-cell-done';
     const member = flip.type === 'member';

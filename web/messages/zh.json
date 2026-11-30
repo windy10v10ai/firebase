@@ -1135,11 +1135,11 @@
     "unconfirmed": "暂时没能确认签到结果，请刷新页面查看",
     "rare": "稀有",
     "total": "累计签到 {count} 天",
-    "prizeGain": "{type, select, memberDays {额外获得 {prize}} other {额外获得{prize}}}",
     "prizeShort": {
       "memberDays": "{days} 天会员",
       "resetVoucher": "洗点券"
-    }
+    },
+    "prizeHint": "{type, select, memberDays {今天翻开就能领 <m>{prize}</m>} other {今天翻开就能领<m>{prize}</m>}}"
   },
   "shareCard": {
     "siteDescription": "DOTA2 10v10 AI 自定义地图官网：查看战绩、属性加点、英雄觉醒",

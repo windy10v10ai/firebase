@@ -40,8 +40,9 @@ export interface CheckInResult extends CheckInStatus {
 
 export interface CheckInFlip {
   day: string;
-  type: 'season' | 'member';
-  amount: number;
+  /** 大奖格那次只发大奖、不翻积分牌，所以没有积分 */
+  type?: 'season' | 'member';
+  amount?: number;
   prize?: { type: CheckInPrizeType; amount: number };
 }
 

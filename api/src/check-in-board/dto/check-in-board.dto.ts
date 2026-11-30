@@ -12,10 +12,10 @@ export class CheckInPrizeDto {
 export class CheckInFlipDto {
   @ApiProperty()
   day: string;
-  @ApiProperty({ enum: ['season', 'member'] })
-  type: CheckInFlipType;
-  @ApiProperty()
-  amount: number;
+  @ApiProperty({ required: false, enum: ['season', 'member'] })
+  type?: CheckInFlipType;
+  @ApiProperty({ required: false })
+  amount?: number;
   @ApiProperty({ required: false, type: CheckInPrizeDto })
   prize?: CheckInPrizeDto;
 }

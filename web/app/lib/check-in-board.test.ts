@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { currentBoardRow, nextPrize } from './check-in-board';
+import { currentBoardRow, nextPrize, todayPrize } from './check-in-board';
 
 import type { CheckInBoard } from './player-info';
 
@@ -51,5 +51,19 @@ describe('currentBoardRow', () => {
 
   it('签满：最后一行', () => {
     expect(currentBoardRow(boardWith(28))).toBe(3);
+  });
+});
+
+describe('todayPrize', () => {
+  it('今天要签的是大奖格：返回该大奖', () => {
+    expect(todayPrize(boardWith(3))).toEqual(PRIZES[0]);
+  });
+
+  it('今天要签的不是大奖格：null', () => {
+    expect(todayPrize(boardWith(2))).toBeNull();
+  });
+
+  it('今天已签：null', () => {
+    expect(todayPrize({ ...boardWith(4), checkedToday: true })).toBeNull();
   });
 });
