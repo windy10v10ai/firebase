@@ -145,15 +145,15 @@ describe('6 周年签到板 (e2e)', () => {
       expect(next.body.checkInBoard.flips).toHaveLength(2);
     });
 
-    it('换月重置：1 月是一块新板，12 月的记录不影响', async () => {
+    it('12 月 31 日 23:59 UTC 仍可签；结束后 403 且 info 不带签到板', async () => {
       const steamId = 710000003;
       await createPlayer(app, { steamId });
-      expectStatus(await checkIn(steamId, '2026-12-31T08:00:00.000Z'), 201);
+      expectStatus(await checkIn(steamId, '2026-12-31T23:59:00.000Z'), 201);
 
-      const response = expectStatus(await checkIn(steamId, '2027-01-01T00:00:00.000Z'), 201);
-
-      expect(response.body.checkInBoard.period).toBe('2027-01');
-      expect(response.body.checkInBoard.flips).toHaveLength(1);
+      const end = '2027-01-01T00:00:00.000Z';
+      expectStatus(await checkIn(steamId, end), 403);
+      const response = expectStatus(await info(steamId, end), 200);
+      expect(response.body.checkInBoard).toBeUndefined();
     });
 
     it('写入后跨过 UTC 0 点：响应仍是刚写入的签到板，不是「今天未签」', async () => {
@@ -384,16 +384,16 @@ describe('6 周年签到板 (e2e)', () => {
       expect((await getPlayer(app, steamId)).resetVoucher).toBe(1);
     });
 
-    it('跨月保留：2 月仍能看到并使用', async () => {
+    it('活动结束后保留：1 月仍能看到并使用', async () => {
       const steamId = 710000303;
       await createPlayer(app, { steamId, seasonPointTotal: 100000 });
       await addPlayerProperty(app, steamId, 'property_cooldown_percentage', 2);
       await playerService.addResetVoucher(steamId, 1);
 
-      const response = expectStatus(await info(steamId, '2027-02-10T08:00:00.000Z'), 200);
+      const response = expectStatus(await info(steamId, '2027-01-10T08:00:00.000Z'), 200);
       expect(response.body.resetVoucher).toBe(1);
 
-      expectStatus(await resetWithVoucher(steamId, '2027-02-10T08:00:00.000Z'), 200);
+      expectStatus(await resetWithVoucher(steamId, '2027-01-10T08:00:00.000Z'), 200);
     });
 
     it('useMemberPoint 与 useVoucher 都不传：400，不扣券不扣积分', async () => {

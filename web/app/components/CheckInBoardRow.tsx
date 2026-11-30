@@ -10,7 +10,7 @@ import { isCheckInBoardOpen, type PlayerInfo } from '@/app/lib/player-info';
 import CheckInBoardDialog from './CheckInBoardDialog';
 import Button from './ui/button';
 import Skeleton from './ui/skeleton';
-import { useBoardTitle, usePrizeSentence } from './use-check-in-text';
+import { usePrizeSentence } from './use-check-in-text';
 
 interface CheckInBoardRowProps {
   info: PlayerInfo | null;
@@ -43,7 +43,7 @@ const SHINE_STYLE = `
 }
 `;
 
-/** 首页与个人主页共用的签到板入口，开放前整行不渲染 */
+/** 首页与个人主页共用的签到板入口，活动期外整行不渲染 */
 export default function CheckInBoardRow({
   info,
   steamId,
@@ -56,9 +56,8 @@ export default function CheckInBoardRow({
 
   // 本地时钟只用来决定数据到达前要不要占位，数据到了以接口为准
   const open = isCheckInBoardOpen();
-  // 查无此人只在开放后才给首签入口，开放前的 404 是正常的
+  // 查无此人只在活动期内才给首签入口
   const board = info?.checkInBoard ?? (notFound && open ? emptyCheckInBoard() : null);
-  const { title } = useBoardTitle(board?.period);
   if (info ? !board : !open) {
     return null;
   }
@@ -74,11 +73,11 @@ export default function CheckInBoardRow({
         <div className="min-w-0">
           <div className="flex items-center gap-2 text-heading">
             <PartyPopper className="size-[18px] shrink-0 text-member-strong" aria-hidden="true" />
-            {title}
+            {t('title')}
           </div>
-          <div className="mt-0.5 text-sm text-content">
+          <div className="mt-0.5 min-h-5 text-sm text-content">
             {!board ? (
-              <Skeleton>{t('progress', { count: 0 })}</Skeleton>
+              <Skeleton>{t('todayDone')}</Skeleton>
             ) : full ? (
               <span className="inline-flex items-center gap-1.5 text-success">
                 <Check className="size-4" aria-hidden="true" />
@@ -89,12 +88,9 @@ export default function CheckInBoardRow({
                 <Check className="size-4" aria-hidden="true" />
                 {t('todayDone')}
               </span>
-            ) : (
-              t('progress', { count: board.flips.length })
-            )}
-          </div>
-          <div className="min-h-5 text-sm text-content">
-            {board && !full && !signedToday && next ? sentence.next(next.prize, next.days) : null}
+            ) : next ? (
+              sentence.next(next.prize, next.days)
+            ) : null}
           </div>
         </div>
         {!board ? (

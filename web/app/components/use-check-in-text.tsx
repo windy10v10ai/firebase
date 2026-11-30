@@ -1,6 +1,6 @@
 import { useTranslations } from 'next-intl';
+import type { ReactNode } from 'react';
 
-import { ANNIVERSARY_PERIOD, currentPeriod } from '@/app/lib/check-in-board';
 import type { CheckInPrize } from '@/app/lib/player-info';
 
 type PrizeLike = Pick<CheckInPrize, 'type' | 'amount'>;
@@ -21,19 +21,14 @@ export function usePrizeSentence() {
   const t = useTranslations('checkInBoard');
   const prizeName = usePrizeName();
   return {
-    next: (prize: PrizeLike, days: number): string =>
-      t('nextPrize', { days, type: prize.type, prize: prizeName(prize) }),
+    next: (prize: PrizeLike, days: number): ReactNode =>
+      t.rich('nextPrize', {
+        days,
+        type: prize.type,
+        prize: prizeName(prize),
+        m: (chunks) => <span className="text-member-strong">{chunks}</span>,
+      }),
     today: (prize: PrizeLike, count: number): string =>
       t('prizeToday', { count, type: prize.type, prize: prizeName(prize) }),
-  };
-}
-
-/** 12 月是 6 周年活动，其他月份叫每日签到 */
-export function useBoardTitle(period: string = currentPeriod()) {
-  const t = useTranslations('checkInBoard');
-  const anniversary = period === ANNIVERSARY_PERIOD;
-  return {
-    anniversary,
-    title: t(anniversary ? 'titleAnniversary' : 'title'),
   };
 }

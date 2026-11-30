@@ -8,12 +8,11 @@ import { PlayerService } from '../player/player.service';
 
 import {
   BOARD_SIZE,
+  CHECK_IN_BOARD_END,
   CHECK_IN_BOARD_START,
-  CheckInPrize,
-  DEFAULT_PRIZES,
   FLIP_POOL,
   FlipCard,
-  PRIZES_BY_PERIOD,
+  PRIZES,
 } from './check-in-board.config';
 import { CheckInBoardDto } from './dto/check-in-board.dto';
 import { CheckInBoard, CheckInFlip } from './entities/check-in-board.entity';
@@ -30,8 +29,8 @@ export function toDay(now: Date): string {
   return now.toISOString().slice(0, 10);
 }
 
-export function getPrizes(period: string): readonly CheckInPrize[] {
-  return PRIZES_BY_PERIOD[period] ?? DEFAULT_PRIZES;
+function isOpen(now: Date): boolean {
+  return now >= CHECK_IN_BOARD_START && now < CHECK_IN_BOARD_END;
 }
 
 /** 按权重抽一张牌，random 返回 [0, 1)。 */
@@ -56,9 +55,9 @@ export class CheckInBoardService {
     private readonly membersService: MembersService,
   ) {}
 
-  /** 本月签到板与大奖表，功能未开放时返回 undefined。 */
+  /** 签到板与大奖表，活动未开放或已结束时返回 undefined。 */
   async getBoard(steamId: number, now = new Date()): Promise<CheckInBoardDto | undefined> {
-    if (now < CHECK_IN_BOARD_START) {
+    if (!isOpen(now)) {
       return undefined;
     }
     const period = toPeriod(now);
@@ -68,7 +67,7 @@ export class CheckInBoardService {
 
   /** 翻一张牌完成今天的签到，奖励由服务器抽取，返回刚写入的签到板。 */
   async checkIn(steamId: number, now = new Date(), random = Math.random): Promise<CheckInBoardDto> {
-    if (now < CHECK_IN_BOARD_START) {
+    if (!isOpen(now)) {
       throw new ForbiddenException('check_in_closed');
     }
     const period = toPeriod(now);
@@ -87,7 +86,7 @@ export class CheckInBoardService {
     await this.playerService.getOrNewPlayerBySteamId(steamId);
 
     const card = pickFlipCard(random);
-    const prize = getPrizes(period).find((item) => item.at === flips.length + 1);
+    const prize = PRIZES.find((item) => item.at === flips.length + 1);
     const flip: CheckInFlip = { day, type: card.type, amount: card.amount };
     if (prize) {
       flip.prize = { type: prize.type, amount: prize.amount };
@@ -138,7 +137,7 @@ function toBoardDto(period: string, flips: CheckInFlip[], now: Date): CheckInBoa
     period,
     checkedToday: flips[flips.length - 1]?.day === toDay(now),
     flips,
-    prizes: [...getPrizes(period)],
+    prizes: [...PRIZES],
   };
 }
 

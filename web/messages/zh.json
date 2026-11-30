@@ -1110,10 +1110,8 @@
     "failed": "领取失败，请重试"
   },
   "checkInBoard": {
-    "title": "每日签到",
     "subtitle": "感谢一路同行",
-    "progress": "累计签到 {count} 天",
-    "nextPrize": "{type, select, memberDays {再签 {days} 天，就能领 {prize}} other {再签 {days} 天，就能领{prize}}}",
+    "nextPrize": "{type, select, memberDays {再签 {days} 天，就能领 <m>{prize}</m>} other {再签 {days} 天，就能领<m>{prize}</m>}}",
     "todayDone": "今天已签到",
     "action": "签到领奖励",
     "view": "查看签到板",
@@ -1136,7 +1134,7 @@
       "resetVoucher": "洗点券",
       "resetVouchers": "洗点券 ×{count}"
     },
-    "titleAnniversary": "6 周年签到",
+    "title": "6 周年签到",
     "unconfirmed": "暂时没能确认签到结果，请刷新页面查看"
   },
   "shareCard": {

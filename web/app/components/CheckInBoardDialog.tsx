@@ -17,7 +17,7 @@ import {
 } from '@/app/lib/player-info';
 import { playerStateKey } from '@/app/lib/queries';
 
-import { useBoardTitle, usePrizeName, usePrizeSentence } from './use-check-in-text';
+import { usePrizeName, usePrizeSentence } from './use-check-in-text';
 
 interface CheckInBoardDialogProps {
   open: boolean;
@@ -144,7 +144,7 @@ export default function CheckInBoardDialog({
   onClose,
   onFlipped,
 }: CheckInBoardDialogProps) {
-  const { title } = useBoardTitle(board.period);
+  const t = useTranslations('checkInBoard');
   const ref = useRef<HTMLDialogElement>(null);
 
   useLayoutEffect(() => {
@@ -169,7 +169,7 @@ export default function CheckInBoardDialog({
           onClose();
         }
       }}
-      aria-label={title}
+      aria-label={t('title')}
       className="card-container m-0 mt-auto max-h-[calc(100dvh-3rem)] w-full max-w-none overflow-hidden rounded-t-[14px] rounded-b-none border-b-0 p-0 text-content backdrop:bg-black/60 open:flex open:flex-col md:m-auto md:w-[min(28rem,calc(100vw-2rem))] md:rounded-[10px] md:border-b"
     >
       {/* 内容随关闭卸载，翻牌状态不会带到下一次打开 */}
@@ -183,7 +183,7 @@ export default function CheckInBoardDialog({
 function DialogBody({ steamId, board, onClose, onFlipped }: Omit<CheckInBoardDialogProps, 'open'>) {
   const t = useTranslations('checkInBoard');
   const sentence = usePrizeSentence();
-  const { anniversary, title } = useBoardTitle(board.period);
+  const title = t('title');
   const queryClient = useQueryClient();
   const [picked, setPicked] = useState<number | null>(null);
   const [revealed, setRevealed] = useState(false);
@@ -243,7 +243,7 @@ function DialogBody({ steamId, board, onClose, onFlipped }: Omit<CheckInBoardDia
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-[linear-gradient(180deg,rgba(18,12,10,0.15)_0%,rgba(18,12,10,0.8)_55%,var(--color-panel)_100%),linear-gradient(90deg,transparent_30%,rgba(18,12,10,0.55)_75%)]"
+          className="absolute inset-0 bg-[linear-gradient(180deg,transparent_0%,transparent_50%,var(--color-panel)_100%),linear-gradient(90deg,transparent_30%,rgba(18,12,10,0.55)_75%)]"
         />
         <span
           aria-hidden="true"
@@ -257,10 +257,9 @@ function DialogBody({ steamId, board, onClose, onFlipped }: Omit<CheckInBoardDia
         >
           <X className="size-5" aria-hidden="true" />
         </button>
-        <div className="absolute right-4 bottom-3 flex flex-col items-end gap-0.5 text-right">
+        <div className="absolute right-4 bottom-3 flex max-w-[calc(100%-11.5rem)] flex-col items-end gap-0.5 text-right">
           <h2 className="text-xl font-bold text-heading">{title}</h2>
-          {anniversary ? <span className="text-[13px] text-member">{t('subtitle')}</span> : null}
-          <span className="text-[13px] text-content">{t('progress', { count })}</span>
+          <span className="text-[13px] text-member">{t('subtitle')}</span>
           {full ? (
             <span className="text-[13px] text-content">{t('complete')}</span>
           ) : next ? (

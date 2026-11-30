@@ -1110,10 +1110,8 @@
     "failed": "Couldn't claim. Please try again."
   },
   "checkInBoard": {
-    "title": "Daily Check-in",
     "subtitle": "Thanks for being with us",
-    "progress": "{count, plural, one {# day} other {# days}} checked in",
-    "nextPrize": "{days, plural, one {Check in # more day to earn {prize}} other {Check in # more days to earn {prize}}}",
+    "nextPrize": "{days, plural, one {Check in # more day to earn <m>{prize}</m>} other {Check in # more days to earn <m>{prize}</m>}}",
     "todayDone": "Checked in today",
     "action": "Check in for rewards",
     "view": "View check-in board",
@@ -1136,7 +1134,7 @@
       "resetVoucher": "a reset voucher",
       "resetVouchers": "{count} reset vouchers"
     },
-    "titleAnniversary": "6th Anniversary Check-in",
+    "title": "6th Anniversary Check-in",
     "unconfirmed": "Couldn't confirm your check-in yet. Please refresh the page to see the result."
   },
   "shareCard": {

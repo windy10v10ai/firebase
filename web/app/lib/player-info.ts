@@ -142,10 +142,11 @@ export function claimCheckIn(steamId: string) {
 
 // 与 api 的 check-in-board.config.ts 同一个开放时间：页面据此在首帧就决定签到行出不出现，能不能签以接口为准
 const CHECK_IN_BOARD_START = Date.parse('2026-12-01T00:00:00.000Z');
+const CHECK_IN_BOARD_END = Date.parse('2027-01-01T00:00:00.000Z');
 
-/** 签到板是否已到开放时间 */
+/** 签到板是否在 12 月限时活动期内 */
 export function isCheckInBoardOpen(now = Date.now()): boolean {
-  return now >= CHECK_IN_BOARD_START;
+  return now >= CHECK_IN_BOARD_START && now < CHECK_IN_BOARD_END;
 }
 
 /** 翻牌签到，奖励由服务器决定，响应是带最新签到板的玩家信息 */

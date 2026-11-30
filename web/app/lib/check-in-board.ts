@@ -3,9 +3,6 @@ import type { CheckInBoard, CheckInPrize } from './player-info';
 /** 与 api 的 check-in-board.config.ts 的格数一致，只用来判断「已集齐」 */
 export const CHECK_IN_BOARD_SIZE = 28;
 
-/** 6 周年活动所在的月份，只有这个月的签到板用「6 周年」做标题 */
-export const ANNIVERSARY_PERIOD = '2026-12';
-
 /** 当前 UTC 月份，与接口的 period 同格式 */
 export function currentPeriod(now = new Date()): string {
   return now.toISOString().slice(0, 7);

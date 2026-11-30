@@ -82,6 +82,18 @@ describe('CheckInBoardService', () => {
     await expect(service.getBoard(1, new Date('2026-11-30T23:59:59Z'))).resolves.toBeUndefined();
   });
 
+  it('结束后：403，看不到签到板', async () => {
+    const end = new Date('2027-01-01T00:00:00Z');
+    await expect(service.checkIn(1, end)).rejects.toThrow(ForbiddenException);
+    expect(repository.create).not.toHaveBeenCalled();
+    await expect(service.getBoard(1, end)).resolves.toBeUndefined();
+  });
+
+  it('12 月 31 日 23:59 UTC 仍可签', async () => {
+    const board = await service.checkIn(1, new Date('2026-12-31T23:59:00Z'), () => 0);
+    expect(board.flips[0].day).toBe('2026-12-31');
+  });
+
   it('首签：建板、发勇士积分，不是大奖格不发别的', async () => {
     const board = await service.checkIn(1, new Date('2026-12-01T00:00:00Z'), () => 0);
 
