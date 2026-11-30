@@ -157,6 +157,7 @@
 | 花勇士积分，或与游戏里是同一个操作（加点、觉醒） | 游戏紫 `.btn-season`；暂存、还没提交的一步用 `.btn-season-outline` |
 | 花会员积分 | 游戏金 `.btn-member` |
 | 一屏里最想让人点的操作（首页首屏领积分、`/launch` 的下载） | 强调按钮 `.btn-cta` |
+| 限时活动的入口（如 6周年签到活动） | 活动按钮 `.btn-event`；压在黑底面板上加 `.btn-event-dark` |
 | 提交、重试、跳转、去外部平台订阅或付款 | 主按钮 `.btn-primary` |
 | 取消、次要操作 | 次按钮 `.btn-secondary` |
 | 与主按钮并排的返回、跳过 | 文字按钮 `.btn-ghost` |
@@ -164,6 +165,7 @@
 | 登录类的第三方入口 | 次按钮外观加品牌图标 |
 
 - **一屏的主按钮与强调按钮只放少数几个**：强调按钮是更醒目的主按钮，多了就分不出轻重；大多数页面用主按钮，只有真要把玩家往某个动作上推时才换强调按钮
+- **活动按钮一屏最多一个，只给限时活动的入口**：扫光和光晕是为了让活动在面板里一眼被看到；常驻功能用了会和强调按钮抢，也就不再像活动。减少动态效果时不扫光
 - 「会员相关就用金」不成立：会员页、激活页都跟会员有关，全用金只是把紫色的问题换成金色
 - **头部常驻的 Steam 登录用次按钮外观加单色 Steam 图标，不做专属设计**：Steam 的深色和网站底色几乎一样，做出来也认不出，认出是 Steam 靠图标；登录入口每页都在，用主色会和每一页自己的主操作抢。首页首屏的登录压在封面图上，用半透明次按钮加 Steam 图标，通栏放大；属性、觉醒预览横条里的登录按钮跟着横条放宽，手机上撑满整行
 
@@ -173,6 +175,7 @@
 |------|------|------|------|
 | 主按钮 | 底 `primary-from` → `primary-to` 渐变、边 `primary-border`、底边 `primary-border-bottom`、顶部内高光、黑字 `primary-text` | 底 `primary-hover-from` → `primary-hover-to` | 底 `primary-active` 纯色、无高光 |
 | 强调按钮 | 底 `cta`、边 `cta-border`、黑字 800、下方淡光晕 `cta-glow` | 底 `cta-hover` | 底 `cta-active`、无光晕 |
+| 活动按钮 | 底 `control`、边 `line-strong`、字 `heading` 15px / 500、圆角 10px、高 48px，左侧配图标；每 3.2 秒一道白色扫光，下方 `cta` 35% 光晕（黑底面板上 12%） | 底 `control-hover` | 底 `control-active` |
 | 次按钮 | 底 `control`、边 `line`、字 `content` | 底 `control-hover`、边 `line-strong`、字 `heading` | 底 `control-active` |
 | 文字按钮 | 透明、字 `content` | 底 `panel-soft`、字 `heading` | 底 `control-active` |
 | 危险按钮 | 边 `danger` 50%、底 `danger` 8%、字 `danger` | 底 `danger` 15% | 底 `danger` 22% |

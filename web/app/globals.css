@@ -315,6 +315,43 @@
     @apply inline-flex h-[46px] items-center justify-center gap-2 rounded-lg border border-glass-border-strong bg-glass px-5 text-[15px] font-bold text-heading transition-colors hover:bg-glass-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link lg:h-12;
   }
 
+  /* 限时活动的入口：次按钮的底加扫光与橙色光晕，让活动在面板里一眼看到，又不和强调按钮抢 */
+  .btn-event {
+    @apply relative inline-flex min-h-12 items-center justify-center gap-2 overflow-hidden rounded-[10px] border border-line-strong bg-control px-6 text-[15px] font-medium text-heading shadow-[0_4px_14px_color-mix(in_srgb,var(--color-cta)_35%,transparent)] transition-[background-color,border-color,color,box-shadow] hover:bg-control-hover active:bg-control-active focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link;
+  }
+
+  .btn-event::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 35%;
+    pointer-events: none;
+    background: rgba(255, 255, 255, 0.35);
+    transform: translateX(-180%) skewX(-20deg);
+    animation: btn-event-shine 3.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  }
+
+  /* 黑底面板上橙色光晕显得突兀，收弱 */
+  .btn-event-dark {
+    @apply shadow-[0_2px_10px_color-mix(in_srgb,var(--color-cta)_12%,transparent)];
+  }
+
+  .btn-event:disabled {
+    @apply border-line bg-panel-soft text-faint shadow-none;
+  }
+
+  .btn-event:disabled::after {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .btn-event::after {
+      display: none;
+    }
+  }
+
   /* 游戏按钮：只给花勇士积分或会员积分的操作，取值照搬游戏内 buttons.less */
   .btn-member,
   .btn-season {
@@ -616,26 +653,9 @@ header[data-transparent] .header-divider {
 
   .check-in-cell-done {
     border: 1px solid var(--check-in-season-border);
-    background:
-      radial-gradient(
-        circle at 50% 28%,
-        color-mix(in srgb, var(--color-season) 38%, transparent),
-        transparent 70%
-      ),
-      linear-gradient(var(--check-in-season-top), var(--check-in-season-bottom));
-    box-shadow:
-      inset 0 0 0 2px var(--check-in-season-edge),
-      inset 0 0 0 3px color-mix(in srgb, var(--color-season-light) 22%, transparent),
-      0 3px 7px rgba(0, 0, 0, 0.6);
+    background: linear-gradient(var(--check-in-season-top), var(--check-in-season-bottom));
+    box-shadow: inset 0 0 0 2px var(--check-in-season-edge);
     color: var(--check-in-season-text);
-  }
-
-  .check-in-cell-done::after {
-    content: '';
-    position: absolute;
-    inset: 0 0 55% 0;
-    background: linear-gradient(rgba(255, 255, 255, 0.1), transparent);
-    pointer-events: none;
   }
 
   .check-in-cell-done img {
@@ -652,18 +672,32 @@ header[data-transparent] .header-divider {
     color: var(--check-in-gold-text);
   }
 
+  /* 已领的大奖收进册里：平面收暗，只留金色描边与图标 */
   .check-in-cell-prize.is-got {
-    border-color: var(--check-in-gold-pale);
-    background: linear-gradient(
-      160deg,
-      var(--check-in-gold-light),
-      var(--check-in-gold-mid) 55%,
-      var(--check-in-gold-deep)
-    );
-    box-shadow:
-      inset 0 0 0 2px rgba(255, 255, 255, 0.22),
-      0 0 14px color-mix(in srgb, var(--color-member-strong) 50%, transparent);
-    color: var(--color-primary-text);
+    border-color: color-mix(in srgb, var(--color-member-strong) 70%, transparent);
+    background:
+      linear-gradient(var(--color-member-soft), var(--color-member-soft)),
+      var(--check-in-gold-bottom);
+    box-shadow: none;
+    color: var(--color-member-strong);
+  }
+
+  /* 能点的格子只在有鼠标时轻微提亮描边，不抬起不发光 */
+  button.check-in-cell {
+    width: 100%;
+    min-width: 0;
+    padding: 0;
+    font: inherit;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    button.check-in-cell-done:hover {
+      border-color: var(--color-season-light);
+    }
+
+    button.check-in-cell-prize:hover {
+      border-color: var(--check-in-gold-pale);
+    }
   }
 
   .check-in-cell-check {
@@ -675,14 +709,27 @@ header[data-transparent] .header-divider {
     height: 12px;
     place-items: center;
     border-radius: 50%;
-    background: var(--color-primary-text);
-    color: var(--check-in-gold-shine);
+    background: var(--color-member-strong);
+    color: var(--color-primary-text);
   }
 
   .check-in-cell-today {
     justify-content: flex-end;
     border: 1px solid color-mix(in srgb, var(--check-in-cream) 25%, transparent);
     background: url(/images/check-in/card-back.webp) center / cover;
+  }
+
+  /* 今天的格子是签到板上唯一能点的醒目格：轻微漂浮，描边带一圈柔光 */
+  .check-in-cell.is-tappable {
+    border-color: var(--color-cta-border);
+    box-shadow: 0 0 12px var(--color-cta-glow);
+    animation: check-in-cell-bob 2.6s ease-in-out infinite;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .check-in-cell.is-tappable:hover {
+      filter: brightness(1.15);
+    }
   }
 
   .check-in-cell-today-label {
@@ -726,9 +773,8 @@ header[data-transparent] .header-divider {
   }
 
   .check-in-ribbon.is-got {
-    border-color: var(--check-in-gold-pale);
-    background: linear-gradient(var(--check-in-gold-light), var(--check-in-gold-mid));
-    color: var(--color-primary-text);
+    border-color: color-mix(in srgb, var(--color-member-strong) 70%, transparent);
+    color: var(--color-member-strong);
   }
 
   .check-in-cell-fresh {
@@ -828,37 +874,6 @@ header[data-transparent] .header-divider {
       box-shadow 0.25s;
   }
 
-  .check-in-card.is-closed {
-    animation: check-in-bob 3s ease-in-out var(--d) infinite;
-  }
-
-  .check-in-card.is-closed .check-in-card-back::after {
-    content: '';
-    position: absolute;
-    inset: -20%;
-    background: linear-gradient(
-      115deg,
-      transparent 40%,
-      rgba(255, 255, 255, 0.28) 50%,
-      transparent 60%
-    );
-    transform: translateX(-120%);
-    animation: check-in-sheen 4.2s ease-in-out calc(var(--d) * 2) infinite;
-  }
-
-  .check-in-card.is-closed:hover {
-    animation-play-state: paused;
-    translate: 0 -10px;
-    scale: 1.03;
-  }
-
-  .check-in-card.is-closed:hover .check-in-card-back {
-    border-color: var(--color-cta-border);
-    box-shadow:
-      0 14px 30px rgba(0, 0, 0, 0.6),
-      0 0 22px var(--color-cta-glow);
-  }
-
   .check-in-card:focus-visible {
     outline: 2px solid var(--color-link);
     outline-offset: 4px;
@@ -875,18 +890,16 @@ header[data-transparent] .header-divider {
       0 0 0 1.5px rgba(255, 255, 255, 0.75);
   }
 
-  .check-in-card.is-gone {
-    opacity: 0.35;
-    filter: grayscale(0.6);
-    scale: 0.92;
+  .check-in-card.is-charging {
+    animation: check-in-charge 0.18s ease-in-out infinite;
   }
 
-  .check-in-card.is-open,
-  .check-in-card.is-shown {
-    transform: rotateY(180deg);
+  .check-in-card.is-charging .check-in-card-back {
+    animation: check-in-pulse 0.9s ease-in-out infinite;
   }
 
   .check-in-card.is-open {
+    transform: rotateY(180deg);
     animation: check-in-turn 0.55s both;
   }
 
@@ -984,20 +997,6 @@ header[data-transparent] .header-divider {
     animation: check-in-pop 0.4s ease-out 0.45s both;
   }
 
-  .check-in-floor {
-    width: 64px;
-    height: 8px;
-    border-radius: 50%;
-    background: radial-gradient(closest-side, rgba(0, 0, 0, 0.65), transparent);
-    animation: check-in-floor 3s ease-in-out var(--d) infinite;
-  }
-
-  .check-in-floor.is-still {
-    animation: none;
-    opacity: 0.5;
-    scale: 0.7 1;
-  }
-
   .check-in-loot {
     position: relative;
     border-radius: 12px;
@@ -1009,38 +1008,23 @@ header[data-transparent] .header-divider {
     );
   }
 
-  .check-in-board-button::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: 0;
-    width: 35%;
-    pointer-events: none;
-    background: rgba(255, 255, 255, 0.35);
-    transform: translateX(-180%) skewX(-20deg);
-    animation: check-in-board-shine 3.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
-  }
-
   @media (prefers-reduced-motion: reduce) {
     .check-in-cell-fresh,
-    .check-in-card.is-closed,
+    .check-in-cell.is-tappable,
+    .check-in-card.is-charging,
+    .check-in-card.is-charging .check-in-card-back,
     .check-in-card.is-open,
     .check-in-card.is-open .check-in-card-back,
-    .check-in-floor,
     .check-in-rare-tag {
       animation: none;
     }
 
-    .check-in-glow,
-    .check-in-card.is-closed .check-in-card-back::after,
-    .check-in-board-button::after {
+    .check-in-glow {
       display: none;
     }
 
-    .check-in-card.is-closed:hover {
-      translate: none;
-      scale: none;
+    .check-in-card.is-charging .check-in-card-back {
+      filter: brightness(1.4);
     }
   }
 }
@@ -1059,36 +1043,13 @@ header[data-transparent] .header-divider {
   }
 }
 
-@keyframes check-in-bob {
+@keyframes check-in-cell-bob {
   0%,
   100% {
     transform: translateY(0);
   }
   50% {
-    transform: translateY(-7px);
-  }
-}
-
-@keyframes check-in-floor {
-  0%,
-  100% {
-    transform: scaleX(1);
-    opacity: 1;
-  }
-  50% {
-    transform: scaleX(0.75);
-    opacity: 0.6;
-  }
-}
-
-@keyframes check-in-sheen {
-  0%,
-  55% {
-    transform: translateX(-120%);
-  }
-  85%,
-  100% {
-    transform: translateX(120%);
+    transform: translateY(-2px);
   }
 }
 
@@ -1103,6 +1064,26 @@ header[data-transparent] .header-divider {
   }
   100% {
     transform: rotateY(180deg);
+  }
+}
+
+@keyframes check-in-charge {
+  0%,
+  100% {
+    translate: -2px -12px;
+  }
+  50% {
+    translate: 2px -12px;
+  }
+}
+
+@keyframes check-in-pulse {
+  0%,
+  100% {
+    filter: brightness(1);
+  }
+  50% {
+    filter: brightness(1.6);
   }
 }
 
@@ -1142,7 +1123,7 @@ header[data-transparent] .header-divider {
   }
 }
 
-@keyframes check-in-board-shine {
+@keyframes btn-event-shine {
   0%,
   70% {
     transform: translateX(-180%) skewX(-20deg);

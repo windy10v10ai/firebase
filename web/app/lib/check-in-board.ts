@@ -31,10 +31,3 @@ export function todayPrize(board: CheckInBoard): CheckInPrize | null {
   }
   return board.prizes.find((item) => item.at === count + 1) ?? null;
 }
-
-/** 首页本周小卡显示签到板的哪一行（从 0 起），跟着今天要签或刚签的那一格 */
-export function currentBoardRow(board: CheckInBoard): number {
-  const count = board.flips.length;
-  const focus = board.checkedToday || count >= CHECK_IN_BOARD_SIZE ? count : count + 1;
-  return Math.min(Math.max(Math.ceil(focus / 7), 1), CHECK_IN_BOARD_SIZE / 7) - 1;
-}

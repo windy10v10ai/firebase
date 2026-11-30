@@ -23,7 +23,7 @@ export function usePrizeShortName() {
     prize.type === 'memberDays' ? t('memberDays', { days: prize.amount }) : t('resetVoucher');
 }
 
-/** 带大奖名的两句话，按大奖类型选句式：中文里数字开头的奖品名前要留空格 */
+/** 带大奖名的两句话 */
 export function usePrizeSentence() {
   const t = useTranslations('checkInBoard');
   const prizeName = usePrizeName();
@@ -33,6 +33,7 @@ export function usePrizeSentence() {
         days,
         type: prize.type,
         prize: prizeName(prize),
+        b: (chunks) => <b className="font-bold text-heading">{chunks}</b>,
         m: (chunks) => <span className="text-member-strong">{chunks}</span>,
       }),
     today: (prize: PrizeLike): ReactNode =>

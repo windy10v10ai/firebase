@@ -2,7 +2,8 @@ import { LoaderCircle } from 'lucide-react';
 
 import type { ComponentPropsWithoutRef } from 'react';
 
-type ButtonVariant = 'primary' | 'cta' | 'secondary' | 'ghost' | 'danger' | 'season' | 'member';
+type ButtonVariant =
+  'primary' | 'cta' | 'secondary' | 'ghost' | 'danger' | 'season' | 'member' | 'event';
 
 /** 跳去 Steam 的入口：次按钮外观加 Steam 图标，登录与创意工坊订阅共用 */
 export const STEAM_BUTTON_CLASS =
@@ -25,6 +26,7 @@ const VARIANT_CLASS: Record<ButtonVariant, string> = {
   danger: 'btn-danger',
   season: 'btn-season',
   member: 'btn-member',
+  event: 'btn-event',
 };
 
 interface ButtonProps extends ComponentPropsWithoutRef<'button'> {
