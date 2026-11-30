@@ -1100,7 +1100,7 @@
     "action": "Claim",
     "pending": "Claiming…",
     "done": "Claimed",
-    "arrived": "Received, takes effect next game",
+    "arrived": "Received",
     "oncePerAccount": "One claim per account",
     "detail": "Battle Points",
     "failed": "Claim failed, please try again",

@@ -1094,7 +1094,7 @@
     "action": "领取",
     "pending": "领取中…",
     "done": "已领取",
-    "arrived": "已到账，下一局生效",
+    "arrived": "已到账",
     "oncePerAccount": "每个账号限领一次",
     "detail": "勇士积分",
     "failed": "领取失败，请重试",
