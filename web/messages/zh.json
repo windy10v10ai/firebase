@@ -1139,7 +1139,9 @@
       "memberDays": "{days} 天会员",
       "resetVoucher": "洗点券"
     },
-    "prizeHint": "{type, select, memberDays {今天翻开就能领 <m>{prize}</m>} other {今天翻开就能领<m>{prize}</m>}}"
+    "prizeHint": "{type, select, memberDays {今天翻开就能领 <m>{prize}</m>} other {今天翻开就能领<m>{prize}</m>}}",
+    "prizeCardLabel": "{type, select, memberDays {翻开领取 {prize}} other {翻开领取{prize}}}",
+    "resultLive": "今日奖励：{reward}"
   },
   "shareCard": {
     "siteDescription": "DOTA2 10v10 AI 自定义地图官网：查看战绩、属性加点、英雄觉醒",

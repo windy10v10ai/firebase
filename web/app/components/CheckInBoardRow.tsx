@@ -13,7 +13,7 @@ import {
 } from '@/app/lib/check-in-board';
 import { isCheckInBoardOpen, type PlayerInfo } from '@/app/lib/player-info';
 
-import BoardCell, { BOARD_STYLE } from './CheckInBoardCell';
+import BoardCell from './CheckInBoardCell';
 import CheckInBoardDialog from './CheckInBoardDialog';
 import Button from './ui/button';
 import Skeleton from './ui/skeleton';
@@ -29,29 +29,6 @@ interface CheckInBoardRowProps {
   onFlipped: (player: PlayerInfo) => void;
 }
 
-// 扫光只在这个按钮上用，不进全站样式
-const SHINE_STYLE = `
-.check-in-board-button::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  width: 35%;
-  pointer-events: none;
-  background: rgba(255, 255, 255, 0.35);
-  transform: translateX(-180%) skewX(-20deg);
-  animation: check-in-board-shine 3.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
-}
-@keyframes check-in-board-shine {
-  0%, 70% { transform: translateX(-180%) skewX(-20deg); }
-  100% { transform: translateX(380%) skewX(-20deg); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .check-in-board-button::after { display: none; }
-}
-`;
-
 /** 首页与个人主页共用的签到板入口，活动期外整行不渲染 */
 export default function CheckInBoardRow({
   info,
@@ -66,7 +43,6 @@ export default function CheckInBoardRow({
 
   // 本地时钟只用来决定数据到达前要不要占位，数据到了以接口为准
   const open = isCheckInBoardOpen();
-  // 查无此人只在活动期内才给首签入口
   const board = info?.checkInBoard ?? (notFound && open ? emptyCheckInBoard() : null);
   if (info ? !board : !open) {
     return null;
@@ -81,7 +57,6 @@ export default function CheckInBoardRow({
 
   return (
     <div className="flex flex-col gap-3 border-t border-line pt-4">
-      <style>{SHINE_STYLE + BOARD_STYLE}</style>
       <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
         <div className="flex items-center gap-2 text-heading">
           <PartyPopper className="size-[18px] shrink-0 text-member-strong" aria-hidden="true" />

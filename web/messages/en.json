@@ -1134,12 +1134,14 @@
     "title": "6th Anniversary Check-in",
     "unconfirmed": "Couldn't confirm your check-in yet. Please refresh the page to see the result.",
     "rare": "Rare",
-    "total": "{count, plural, one {# day} other {# days}} checked in",
+    "total": "Days checked in: {count}",
     "prizeShort": {
       "memberDays": "{days, plural, one {# day} other {# days}}",
       "resetVoucher": "Voucher"
     },
-    "prizeHint": "Flip today's card to get <m>{prize}</m>"
+    "prizeHint": "Flip today's card to get <m>{prize}</m>",
+    "prizeCardLabel": "Flip to get {prize}",
+    "resultLive": "Today's reward: {reward}"
   },
   "shareCard": {
     "siteDescription": "Official site of the DOTA2 10v10 AI custom map: stats, attributes and hero awakening",

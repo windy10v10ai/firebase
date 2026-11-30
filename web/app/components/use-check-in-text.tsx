@@ -3,7 +3,7 @@ import { useTranslations } from 'next-intl';
 import type { CheckInPrize } from '@/app/lib/player-info';
 import type { ReactNode } from 'react';
 
-type PrizeLike = Pick<CheckInPrize, 'type' | 'amount'>;
+export type PrizeLike = Pick<CheckInPrize, 'type' | 'amount'>;
 
 /** 大奖在界面上的叫法：会员天数、洗点券 */
 export function usePrizeName() {

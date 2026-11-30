@@ -1,6 +1,6 @@
 'use client';
 
-/* eslint-disable @next/next/no-img-element -- 勇士积分图标是本地静态小图，不必过 next/image 优化器 */
+/* eslint-disable @next/next/no-img-element -- 积分图标是本地静态小图，不必过 next/image 优化器 */
 
 import { useQueryClient } from '@tanstack/react-query';
 import { CircleAlert, Crown, LoaderCircle, Ticket, X } from 'lucide-react';
@@ -19,8 +19,8 @@ import {
 import { playerStateKey } from '@/app/lib/queries';
 import { GAME_ICON } from '@/config/game-icons';
 
-import BoardCell, { BOARD_STYLE } from './CheckInBoardCell';
-import { usePrizeName, usePrizeSentence } from './use-check-in-text';
+import BoardCell from './CheckInBoardCell';
+import { usePrizeName, usePrizeSentence, type PrizeLike } from './use-check-in-text';
 
 interface CheckInBoardDialogProps {
   open: boolean;
@@ -32,204 +32,6 @@ interface CheckInBoardDialogProps {
 
 const CARD_COUNT = 3;
 const BOARD_COLUMNS = 7;
-
-// 头图、牌与奖励横幅的样式只用在这个弹层里，不进全站样式
-const DIALOG_STYLE = `
-.check-in-hero {
-  height: 96px;
-  background:
-    linear-gradient(90deg, transparent 38%, rgba(0, 0, 0, 0.5) 70%, rgba(0, 0, 0, 0.75)),
-    linear-gradient(180deg, transparent 50%, var(--color-hero) 100%),
-    url(/images/check-in/header.webp) -64px 22% / auto 200% no-repeat,
-    var(--color-hero);
-}
-@media (max-height: 699px) {
-  .check-in-hero { height: 72px; background-position: 0 0, 0 0, -40px 22%, 0 0; }
-}
-.check-in-cards { --card-w: 100px; perspective: 900px; }
-@media (max-height: 699px) {
-  .check-in-cards { --card-w: 88px; }
-}
-@media (min-width: 64rem) {
-  .check-in-hero {
-    height: 170px;
-    background-position: 0 0, 0 0, 0 18%, 0 0;
-    background-size: auto, auto, cover, auto;
-  }
-  .check-in-cards { --card-w: 120px; }
-}
-.check-in-slot {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-}
-.check-in-card {
-  position: relative;
-  z-index: 1;
-  display: block;
-  width: var(--card-w);
-  aspect-ratio: 3 / 4;
-  padding: 0;
-  border: 0;
-  background: none;
-  transform-style: preserve-3d;
-  transition: translate 0.25s cubic-bezier(0.16, 1, 0.3, 1), scale 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s, filter 0.25s;
-}
-.check-in-card-face {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 2px;
-  overflow: hidden;
-  border-radius: 10px;
-  backface-visibility: hidden;
-}
-.check-in-card-back {
-  border: 1px solid rgba(255, 214, 186, 0.25);
-  background: url(/images/check-in/card-back.webp) center / cover;
-  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.6);
-  transition: border-color 0.25s, box-shadow 0.25s;
-}
-.check-in-card.is-closed { animation: check-in-bob 3s ease-in-out var(--d) infinite; }
-.check-in-card.is-closed .check-in-card-back::after {
-  content: '';
-  position: absolute;
-  inset: -20%;
-  background: linear-gradient(115deg, transparent 40%, rgba(255, 240, 220, 0.28) 50%, transparent 60%);
-  transform: translateX(-120%);
-  animation: check-in-sheen 4.2s ease-in-out calc(var(--d) * 2) infinite;
-}
-.check-in-card.is-closed:hover {
-  animation-play-state: paused;
-  translate: 0 -10px;
-  scale: 1.03;
-}
-.check-in-card.is-closed:hover .check-in-card-back {
-  border-color: var(--color-cta-border);
-  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.6), 0 0 22px var(--color-cta-glow);
-}
-.check-in-card:focus-visible { outline: 2px solid var(--color-link); outline-offset: 4px; }
-.check-in-card.is-lifted { translate: 0 -12px; scale: 1.06; }
-.check-in-card.is-lifted .check-in-card-back {
-  box-shadow: 0 18px 30px rgba(0, 0, 0, 0.6), 0 0 0 1.5px rgba(255, 255, 255, 0.75);
-}
-.check-in-card.is-gone { opacity: 0.35; filter: grayscale(0.6); scale: 0.92; }
-.check-in-card.is-open, .check-in-card.is-shown { transform: rotateY(180deg); }
-.check-in-card.is-open { animation: check-in-turn 0.55s both; }
-.check-in-card.is-open .check-in-card-back { animation: check-in-glare 0.55s both; }
-.check-in-card.is-rare { scale: 1.1; }
-.check-in-card.is-prize .check-in-card-back {
-  border-color: #c89a3a;
-  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.6), 0 0 16px color-mix(in srgb, var(--color-member-strong) 35%, transparent);
-}
-.check-in-card-front {
-  transform: rotateY(180deg);
-  border: 1.5px solid color-mix(in srgb, var(--color-season-light) 80%, transparent);
-  background:
-    radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--color-season) 40%, transparent), transparent 62%),
-    linear-gradient(#2d2140, #170f22);
-  box-shadow: 0 0 24px color-mix(in srgb, var(--color-season) 45%, transparent), 0 12px 26px rgba(0, 0, 0, 0.6);
-}
-.check-in-card-front.is-rare, .check-in-card-front.is-prize {
-  border-color: var(--color-member-strong);
-  background:
-    radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--color-member-strong) 40%, transparent), transparent 62%),
-    linear-gradient(#3a2d14, #1a140a);
-  box-shadow: 0 0 24px color-mix(in srgb, var(--color-member-strong) 45%, transparent), 0 12px 26px rgba(0, 0, 0, 0.6);
-  outline: 1px solid rgba(246, 218, 140, 0.45);
-  outline-offset: 3px;
-}
-.check-in-card-amount { font-size: calc(var(--card-w) * 0.3); }
-.check-in-glow {
-  position: absolute;
-  left: 50%;
-  top: 42%;
-  width: 160%;
-  aspect-ratio: 1;
-  translate: -50% -50%;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, color-mix(in srgb, var(--color-season) 45%, transparent), transparent 70%);
-  pointer-events: none;
-  animation: check-in-glow 1.4s ease-out both;
-}
-.check-in-glow.is-rare {
-  background: radial-gradient(closest-side, color-mix(in srgb, var(--color-member-strong) 50%, transparent), transparent 70%);
-}
-.check-in-rare-tag {
-  position: absolute;
-  top: -15px;
-  left: 50%;
-  z-index: 2;
-  translate: -50% 0;
-  padding: 1px 8px;
-  border-radius: 999px;
-  background: linear-gradient(160deg, #f6da8c, #b8861f);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  white-space: nowrap;
-  color: var(--color-primary-text);
-  animation: check-in-pop 0.4s ease-out 0.45s both;
-}
-.check-in-floor {
-  width: 64px;
-  height: 8px;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.65), transparent);
-  animation: check-in-floor 3s ease-in-out var(--d) infinite;
-}
-.check-in-floor.is-still { animation: none; opacity: 0.5; scale: 0.7 1; }
-.check-in-loot {
-  position: relative;
-  border-radius: 12px;
-  border: 1px solid color-mix(in srgb, var(--color-member-strong) 50%, transparent);
-  background: linear-gradient(90deg, color-mix(in srgb, var(--color-member-strong) 22%, transparent), color-mix(in srgb, var(--color-cta) 6%, transparent));
-}
-@keyframes check-in-bob {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-7px); }
-}
-@keyframes check-in-floor {
-  0%, 100% { transform: scaleX(1); opacity: 1; }
-  50% { transform: scaleX(0.75); opacity: 0.6; }
-}
-@keyframes check-in-sheen {
-  0%, 55% { transform: translateX(-120%); }
-  85%, 100% { transform: translateX(120%); }
-}
-@keyframes check-in-turn {
-  0% { transform: rotateY(0); animation-timing-function: ease-in; }
-  40% { transform: rotateY(74deg); animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
-  100% { transform: rotateY(180deg); }
-}
-@keyframes check-in-glare {
-  0% { filter: none; }
-  40%, 100% { filter: brightness(1.7) saturate(1.2); }
-}
-@keyframes check-in-glow {
-  0% { opacity: 0; scale: 0.7; }
-  35% { opacity: 1; scale: 1; }
-  100% { opacity: 0; scale: 1.05; }
-}
-@keyframes check-in-pop {
-  0% { opacity: 0; scale: 0.4; }
-  100% { opacity: 1; scale: 1; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .check-in-card.is-closed, .check-in-card.is-open, .check-in-card.is-open .check-in-card-back,
-  .check-in-card.is-closed .check-in-card-back::after, .check-in-floor,
-  .check-in-glow, .check-in-rare-tag { animation: none; }
-  .check-in-glow { display: none; }
-  .check-in-card.is-closed .check-in-card-back::after { display: none; }
-  .check-in-card.is-closed:hover { translate: none; scale: none; }
-}
-`;
 
 const CORNERS = [
   'top-[3px] left-[3px]',
@@ -307,6 +109,16 @@ function Album({ board, fresh }: { board: CheckInBoard; fresh: boolean }) {
   );
 }
 
+/** 翻到的奖励读出来是什么：大奖名，或「+数量 积分名」 */
+function useRewardText() {
+  const t = useTranslations('checkInBoard');
+  const prizeName = usePrizeName();
+  return (flip: CheckInFlip): string =>
+    flip.prize
+      ? prizeName(flip.prize)
+      : `+${flip.amount} ${t(flip.type === 'member' ? 'unitMember' : 'unitSeason')}`;
+}
+
 function CardFront({ flip }: { flip: CheckInFlip }) {
   const t = useTranslations('checkInBoard');
   const prizeName = usePrizeName();
@@ -367,17 +179,23 @@ function Cards({
   picked,
   pending,
   flip,
-  prizeDay,
+  prize,
   onPick,
 }: {
   picked: number | null;
   pending: boolean;
   flip: CheckInFlip | null;
   /** 大奖当天只摆一张大奖牌，点开就是大奖 */
-  prizeDay: boolean;
+  prize: PrizeLike | null;
   onPick: (index: number) => void;
 }) {
   const t = useTranslations('checkInBoard');
+  const prizeName = usePrizeName();
+  const prizeDay = prize !== null;
+  const label = (index: number) =>
+    prize
+      ? t('prizeCardLabel', { type: prize.type, prize: prizeName(prize) })
+      : t('cardLabel', { n: index + 1 });
   return (
     <div className="check-in-cards flex justify-center gap-3 lg:gap-3.5">
       {Array.from({ length: prizeDay ? 1 : CARD_COUNT }, (_, index) => {
@@ -408,7 +226,7 @@ function Cards({
               type="button"
               disabled={picked !== null}
               onClick={() => onPick(index)}
-              aria-label={picked === null ? t('cardLabel', { n: index + 1 }) : undefined}
+              aria-label={picked === null ? label(index) : undefined}
               className={`check-in-card ${state} ${prizeDay ? 'is-prize' : ''}`}
             >
               <span className="check-in-card-face check-in-card-back">
@@ -490,6 +308,7 @@ export default function CheckInBoardDialog({
 function DialogBody({ steamId, board, onClose, onFlipped }: Omit<CheckInBoardDialogProps, 'open'>) {
   const t = useTranslations('checkInBoard');
   const queryClient = useQueryClient();
+  const rewardText = useRewardText();
   const [picked, setPicked] = useState<number | null>(null);
   const [revealed, setRevealed] = useState(false);
   const [pending, setPending] = useState(false);
@@ -501,7 +320,15 @@ function DialogBody({ steamId, board, onClose, onFlipped }: Omit<CheckInBoardDia
   const full = count >= CHECK_IN_BOARD_SIZE;
   const showCards = (!board.checkedToday && !full) || revealed;
   // 翻完后签到板已更新成「今天已签」，大奖牌要看刚翻开的那条记录
-  const prizeDay = revealed ? Boolean(lastFlip?.prize) : todayPrize(board) !== null;
+  const dayPrize = revealed ? (lastFlip?.prize ?? null) : todayPrize(board);
+  const status =
+    revealed && lastFlip
+      ? t('resultLive', { reward: rewardText(lastFlip) })
+      : failed && !board.checkedToday
+        ? t('failed')
+        : unconfirmed
+          ? t('unconfirmed')
+          : '';
 
   const onPick = async (index: number) => {
     if (picked !== null) {
@@ -545,7 +372,6 @@ function DialogBody({ steamId, board, onClose, onFlipped }: Omit<CheckInBoardDia
 
   return (
     <div className="flex min-h-0 flex-1 flex-col lg:overflow-y-auto">
-      <style>{BOARD_STYLE + DIALOG_STYLE}</style>
       <div className="check-in-hero relative shrink-0">
         <span
           aria-hidden="true"
@@ -582,14 +408,14 @@ function DialogBody({ steamId, board, onClose, onFlipped }: Omit<CheckInBoardDia
         <div className="relative z-[1] flex flex-none flex-col gap-2.5 border-t border-white/7 bg-hero px-4 pt-4 pb-3.5 shadow-[0_-12px_24px_rgba(0,0,0,0.4)] lg:gap-4 lg:border-0 lg:bg-transparent lg:px-6 lg:py-0 lg:shadow-none">
           {showCards ? (
             <>
-              {picked === null && !prizeDay ? (
+              {picked === null && !dayPrize ? (
                 <p className="text-center text-sm text-content">{t('pickHint')}</p>
               ) : null}
               <Cards
                 picked={picked}
                 pending={pending}
                 flip={revealed ? lastFlip : null}
-                prizeDay={prizeDay}
+                prize={dayPrize}
                 onPick={(index) => void onPick(index)}
               />
             </>
@@ -602,12 +428,14 @@ function DialogBody({ steamId, board, onClose, onFlipped }: Omit<CheckInBoardDia
           {failed && !board.checkedToday ? errorLine(t('failed')) : null}
           {unconfirmed ? errorLine(t('unconfirmed')) : null}
 
-          {/* 签满后再打开只看集齐横幅，签满当天翻完那一下仍显示累计次数 */}
           {board.checkedToday && lastFlip?.prize && (revealed || !full) ? (
             <p className="text-center text-sm text-content">{t('total', { count })}</p>
           ) : null}
 
           <p className="hidden text-center text-xs text-muted lg:block">{t('refresh')}</p>
+          <p className="sr-only" aria-live="polite">
+            {status}
+          </p>
         </div>
       </div>
     </div>
