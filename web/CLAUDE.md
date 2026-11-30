@@ -57,14 +57,9 @@ Next.js 前端，部署在 Firebase App Hosting（windy10v10ai.com）。全仓�
 
 ## 文案里的开局方式
 
-理由见 [docs/web/README.md](../docs/web/README.md) 的「开局方式与命名」，取值见[根目录 CLAUDE.md](../.claude/CLAUDE.md) 的「用语」。
+用词与入口写法见[根目录 CLAUDE.md](../.claude/CLAUDE.md) 的「用语」，理由见 [docs/web/README.md](../docs/web/README.md) 的「开局方式与命名」。
 
-- **动作名只用「从游廊开局」「用启动器开局」**，不拿连接状态当动作名，不写「用在线模式开局」；对比表里简化成「游廊 / 启动器」
-- **「离线」「在线」只说连接状态**，用在解释数据新旧与 `/launch` 的对比表里；「本地主机」「服务器主机」只说主机，不指代连接状态
-- **入口不上状态词**：页脚、首页卡、提示条说怎么开局、什么时候在游戏内生效，哪种方式是离线只在 `/launch` 解释
-- **生效时机只说「下一局生效」**，不分开局方式；离线局沿用地图更新时的数据，只在 `/launch` 对比表下说明。不写「立即生效」「回游戏点刷新」
-- **完整规则只写在 `/launch`**，别的页面不重写开局方式与生效时机
-- **不向玩家解释连不上的原因，也不列游戏内暂缺的功能**，只说游廊开局「偶尔可能连不上」
+- **两种开局方式的对比只写在 `/launch`**，别的页面放一句提示加链接
 - **启动器的版本号只改 `app/launch/launcher.ts` 一处**：发新版时把 exe 以 `Windy10v10AI-<version>.exe` 放进 `public/downloads/`，删掉旧版文件；Mac 的 DMG 与 ZIP（`Windy10v10AI-<version>-macos-arm64.dmg` / `.zip`）不进 git，上传到桶 `windy10v10ai-launcher` 的 `mac/` 目录，由 `next.config.ts` 转发到 `/downloads/` 下。下载链接与页面上的版本跟着变；`LAUNCHER_MAC_VERSION` 为 `null` 时页面不显示 Mac tab。玩家存下来的名字由 `next.config.ts` 的 `Content-Disposition` 按扩展名固定为 `Windy10v10AI.exe` / `Windy10v10AI.dmg`
 
 ## 加载态
