@@ -161,11 +161,8 @@ export function upgradeProperty(steamId: string, name: string, level: number) {
   });
 }
 
-/** useVoucher 为真时只扣一张洗点券，不扣积分 */
+/** 用洗点券时只传 useVoucher，不带积分参数，回滚到旧版 API 时请求会被直接拒绝而不是误扣积分 */
 export function resetProperties(steamId: string, useMemberPoint: boolean, useVoucher = false) {
-  const voucher = useVoucher ? '&useVoucher=true' : '';
-  return apiFetch<PlayerInfo>(
-    `/api/player/${steamId}/property?useMemberPoint=${useMemberPoint}${voucher}`,
-    { method: 'DELETE' },
-  );
+  const query = useVoucher ? 'useVoucher=true' : `useMemberPoint=${useMemberPoint}`;
+  return apiFetch<PlayerInfo>(`/api/player/${steamId}/property?${query}`, { method: 'DELETE' });
 }

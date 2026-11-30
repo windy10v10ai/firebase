@@ -4,13 +4,13 @@ import { Check, Gift, PartyPopper } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 
-import { EMPTY_CHECK_IN_BOARD, nextPrize } from '@/app/lib/check-in-board';
+import { CHECK_IN_BOARD_SIZE, emptyCheckInBoard, nextPrize } from '@/app/lib/check-in-board';
 import { isCheckInBoardOpen, type PlayerInfo } from '@/app/lib/player-info';
 
 import CheckInBoardDialog from './CheckInBoardDialog';
 import Button from './ui/button';
 import Skeleton from './ui/skeleton';
-import { usePrizeName } from './use-prize-name';
+import { useBoardTitle, usePrizeSentence } from './use-check-in-text';
 
 interface CheckInBoardRowProps {
   info: PlayerInfo | null;
@@ -43,7 +43,7 @@ const SHINE_STYLE = `
 }
 `;
 
-/** 首页与个人主页共用的 6 周年签到入口，开放前整行不渲染 */
+/** 首页与个人主页共用的签到板入口，开放前整行不渲染 */
 export default function CheckInBoardRow({
   info,
   steamId,
@@ -51,16 +51,20 @@ export default function CheckInBoardRow({
   onFlipped,
 }: CheckInBoardRowProps) {
   const t = useTranslations('checkInBoard');
-  const prizeName = usePrizeName();
+  const sentence = usePrizeSentence();
   const [dialogOpen, setDialogOpen] = useState(false);
 
   // 本地时钟只用来决定数据到达前要不要占位，数据到了以接口为准
-  const board = info?.checkInBoard ?? (notFound ? EMPTY_CHECK_IN_BOARD : null);
-  if (info ? !board : !notFound && !isCheckInBoardOpen()) {
+  const open = isCheckInBoardOpen();
+  // 查无此人只在开放后才给首签入口，开放前的 404 是正常的
+  const board = info?.checkInBoard ?? (notFound && open ? emptyCheckInBoard() : null);
+  const { title } = useBoardTitle(board?.period);
+  if (info ? !board : !open) {
     return null;
   }
 
   const signedToday = board?.checkedToday ?? false;
+  const full = (board?.flips.length ?? 0) >= CHECK_IN_BOARD_SIZE;
   const next = board ? nextPrize(board) : null;
 
   return (
@@ -68,13 +72,18 @@ export default function CheckInBoardRow({
       <style>{SHINE_STYLE}</style>
       <div className="flex flex-col gap-3 @sm:flex-row @sm:items-center @sm:justify-between @sm:gap-4">
         <div className="min-w-0">
-          <div className="flex items-center gap-2 text-content">
+          <div className="flex items-center gap-2 text-heading">
             <PartyPopper className="size-[18px] shrink-0 text-member-strong" aria-hidden="true" />
-            {t('title')}
+            {title}
           </div>
-          <div className="mt-0.5 text-sm text-muted">
+          <div className="mt-0.5 text-sm text-content">
             {!board ? (
               <Skeleton>{t('progress', { count: 0 })}</Skeleton>
+            ) : full ? (
+              <span className="inline-flex items-center gap-1.5 text-success">
+                <Check className="size-4" aria-hidden="true" />
+                {t('complete')}
+              </span>
             ) : signedToday ? (
               <span className="inline-flex items-center gap-1.5 text-success">
                 <Check className="size-4" aria-hidden="true" />
@@ -84,19 +93,15 @@ export default function CheckInBoardRow({
               t('progress', { count: board.flips.length })
             )}
           </div>
-          <div className="min-h-5 text-sm text-muted">
-            {!board
-              ? null
-              : !signedToday && next
-                ? t('nextPrize', { days: next.days, prize: prizeName(next.prize) })
-                : null}
+          <div className="min-h-5 text-sm text-content">
+            {board && !full && !signedToday && next ? sentence.next(next.prize, next.days) : null}
           </div>
         </div>
         {!board ? (
           <span className="flex min-h-12 shrink-0 items-center">
             <Skeleton>{t('action')}</Skeleton>
           </span>
-        ) : signedToday ? (
+        ) : signedToday || full ? (
           <Button
             variant="secondary"
             onClick={() => setDialogOpen(true)}
