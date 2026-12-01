@@ -541,7 +541,7 @@ export default function RecentMatchesCard({ steamId }: { steamId: string }) {
           {loaded.matches.map((match, index) => {
             const open = openRow === index;
             const groups = detailGroups(match);
-            const kda = `${match.kills} / ${match.deaths} / ${match.assists}`;
+            const kda = `${match.kills}/${match.deaths}/${match.assists}`;
             return (
               <li key={index}>
                 <button
@@ -578,9 +578,10 @@ export default function RecentMatchesCard({ steamId }: { steamId: string }) {
                       ) : null}
                     </span>
                     {/* 手机把结果交给色条，等级、时长与 K/D/A 挪到第二行 */}
-                    <span className="text-[11px] tabular-nums text-faint md:hidden">
-                      {t('levelShort', { n: match.level })} · {kda} ·{' '}
-                      {formatDuration(match.durationSec)}
+                    <span className="flex items-center gap-2.5 text-[11px] tabular-nums text-muted md:hidden">
+                      <span>{t('levelShort', { n: match.level })}</span>
+                      <span>{kda}</span>
+                      <span>{formatDuration(match.durationSec)}</span>
                     </span>
                   </span>
                   <span
