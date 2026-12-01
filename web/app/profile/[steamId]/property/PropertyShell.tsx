@@ -32,16 +32,16 @@ interface HeroProps {
 
 export function PropertyHero({ profileHref, seasonLevel, memberLevel, above }: HeroProps) {
   const t = useTranslations('property');
-  const chip = (label: string, value: number | null, colorClass: string) => {
+  const chip = (label: string, value: number | null, colorClass: string, href: string | null) => {
     const content = (
       <>
         {label}
         <b className={colorClass}>{value ?? <Skeleton>00</Skeleton>}</b>
-        {profileHref ? <ChevronRight className="size-3" aria-hidden="true" /> : null}
+        {href ? <ChevronRight className="size-3" aria-hidden="true" /> : null}
       </>
     );
-    return profileHref ? (
-      <Link href={profileHref} prefetch={false} className="pp-lv-chip">
+    return href ? (
+      <Link href={href} prefetch={false} className="pp-lv-chip">
         {content}
       </Link>
     ) : (
@@ -59,8 +59,8 @@ export function PropertyHero({ profileHref, seasonLevel, memberLevel, above }: H
       <h1 className="title-primary">{t('title')}</h1>
       <p className="pp-hero-intro">{t.rich('intro', { br: () => <br className="md:hidden" /> })}</p>
       <div className="flex flex-wrap gap-2">
-        {chip(t('points.battleLevel'), seasonLevel, 'is-season')}
-        {chip(t('points.memberLevel'), memberLevel, 'is-member')}
+        {chip(t('points.battleLevel'), seasonLevel, 'is-season', profileHref)}
+        {chip(t('points.memberLevel'), memberLevel, 'is-member', profileHref && '/membership')}
       </div>
     </PageHero>
   );
