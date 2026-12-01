@@ -660,9 +660,7 @@
       "normal": "Member",
       "expired": "Expired",
       "expireDate": "Valid until {date}",
-      "link": "Membership",
-      "premiumShort": "Premium",
-      "expireDateShort": "Until {date}"
+      "link": "Membership"
     },
     "entries": {
       "property": {
@@ -673,11 +671,11 @@
       },
       "awaken": {
         "title": "Hero Awakening",
-        "badge": "Awakened {awakened} / {total}"
+        "badge": "Awakened {awakened} of {total}"
       },
       "dailyTask": {
         "title": "Daily Tasks",
-        "badge": "Today {done} / {total}"
+        "badge": "{done, plural, one {# round} other {# rounds}} done today"
       },
       "leaderboard": {
         "title": "Leaderboard",

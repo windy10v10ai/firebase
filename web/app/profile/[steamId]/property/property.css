@@ -4,23 +4,22 @@
  * 手机与电脑是两套行排法，以 768 为界；两栏只在分组面板够宽时才开，不看屏幕宽度。
  */
 
-/* 暖色页面铺满屏宽，页头图才能到边：放开外壳的宽度上限与左右留白，不用 vw 撑出去 */
+/*
+ * 暖色页面铺满屏宽，页头图才能到边：放开外壳的宽度上限与上下左右留白，不用 vw 撑出去。
+ * 外壳改成纵向 flex 让暖色底撑到页脚，内容短（错误态、无权限）时下面不露出站点默认底色。
+ */
 main:has(.pp-page) {
+  display: flex;
+  flex-direction: column;
   max-width: none;
-  padding-inline: 0;
+  padding: 0;
 }
 
 .pp-page {
   position: relative;
-  margin-block: -1.5rem;
+  flex: 1 0 auto;
   background: var(--color-surface);
   color: var(--color-content);
-}
-
-@media (width >= 48rem) {
-  .pp-page {
-    margin-block: -2rem;
-  }
 }
 
 .pp-inner {

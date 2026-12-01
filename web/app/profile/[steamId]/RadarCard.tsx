@@ -98,7 +98,7 @@ export default function RadarCard({ steamId }: { steamId: string }) {
 
   return (
     <section className="card-container card-pad flex min-w-0 flex-col gap-3">
-      <div className="flex items-baseline justify-between gap-3">
+      <div className="pf-card-h flex items-baseline justify-between gap-3">
         <h2 className="title-secondary">{t('title')}</h2>
         <span className="shrink-0 text-xs whitespace-nowrap text-muted">
           {loaded ? (

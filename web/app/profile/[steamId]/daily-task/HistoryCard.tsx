@@ -7,9 +7,6 @@ import TaskSlot from './TaskSlot';
 
 import type { DailyTaskHistoryEntry, DailyTaskSnapshot } from '@/app/lib/daily-task';
 
-const GRID_CLASS = 'md:grid-cols-[72px_1fr_80px]';
-const ROW_CLASS = `grid grid-cols-2 gap-x-3 gap-y-1.5 border-t border-line px-3 py-2.5 md:items-center md:px-4 ${GRID_CLASS}`;
-
 /** `20260921` → `09-21`。只到月日，与游戏内一致 */
 function formatDayId(dayId: string): string {
   return /^\d{8}$/.test(dayId) ? `${dayId.slice(4, 6)}-${dayId.slice(6, 8)}` : dayId;
@@ -26,9 +23,9 @@ function windowStartDayId(today: string): string {
 
 function Stat({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <div className="min-w-0">
-      <dt className="text-xs text-muted">{label}</dt>
-      <dd className="mt-0.5 text-base font-bold text-heading">{children}</dd>
+    <div className="dt-stat">
+      <dt>{label}</dt>
+      <dd>{children}</dd>
     </div>
   );
 }
@@ -62,14 +59,15 @@ export default function HistoryCard({ snapshot }: { snapshot: DailyTaskSnapshot 
   const todayDone = snapshot ? Math.min(snapshot.completedTasks.length, ROUNDS_PER_DAY) : 0;
 
   return (
-    <section className="card-container pt-4 pb-2">
-      <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-3 px-3 md:px-4">
-        <h2 className="text-lg font-bold text-heading">{t('history')}</h2>
-        <div className="flex w-full flex-col gap-2 md:w-auto md:flex-row md:items-end md:gap-8">
-          <p className="text-xs font-bold text-heading md:pb-0.5">
-            {t('summary.title', { days: HISTORY_DAY_LIMIT })}
-          </p>
-          <dl className="grid grid-cols-2 gap-2 md:flex md:gap-8">
+    <section className="pp-gp dt-panel">
+      <div className="pp-gp-h">
+        <h2>{t('history')}</h2>
+      </div>
+
+      <div className="dt-body">
+        <div className="dt-sum">
+          <p>{t('summary.title', { days: HISTORY_DAY_LIMIT })}</p>
+          <dl>
             <Stat label={t('summary.days')}>
               {days === null ? <Skeleton>00</Skeleton> : t('summary.dayCount', { n: days })}
             </Stat>
@@ -80,68 +78,66 @@ export default function HistoryCard({ snapshot }: { snapshot: DailyTaskSnapshot 
             </Stat>
           </dl>
         </div>
-      </div>
 
-      <div
-        className={`mt-3 hidden px-3 pb-2 text-xs text-muted md:grid md:gap-3 md:px-4 ${GRID_CLASS}`}
-      >
-        <span>{t('columns.date')}</span>
-        <span>{t('columns.tasks')}</span>
-        <span className="text-right">{t('columns.points')}</span>
-      </div>
+        <div className="dt-hrow dt-hcols" aria-hidden="true">
+          <span>{t('columns.date')}</span>
+          <span className="dt-hcols-tasks">{t('columns.tasks')}</span>
+          <span className="text-right">{t('columns.points')}</span>
+        </div>
 
-      <ul className="mt-3 md:mt-0">
-        {snapshot === null || past === null
-          ? Array.from({ length: 3 }, (_, index) => (
-              <li key={index} className={ROW_CLASS}>
-                <Skeleton>00-00</Skeleton>
-                <span className="text-right md:order-3">
-                  <Skeleton>+000</Skeleton>
-                </span>
-                <div className="col-span-2 grid grid-cols-3 gap-2 md:order-2 md:col-span-1">
-                  {Array.from({ length: ROUNDS_PER_DAY }, (_, slot) => (
-                    <TaskSlot key={slot} task={null} fallback="loading" />
-                  ))}
-                </div>
-              </li>
-            ))
-          : [
-              <li key={snapshot.dayId} className={`${ROW_CLASS} bg-panel-soft`}>
-                <span className="text-sm font-bold text-heading">{t('today')}</span>
-                <span
-                  className={`text-right text-sm font-bold md:order-3 ${
-                    snapshot.todaySeasonPoint > 0 ? 'text-season' : 'text-muted'
-                  }`}
-                >
-                  {t('reward', { n: snapshot.todaySeasonPoint })}
-                </span>
-                <div className="col-span-2 grid grid-cols-3 gap-2 md:order-2 md:col-span-1">
-                  {Array.from({ length: ROUNDS_PER_DAY }, (_, slot) => (
-                    <TaskSlot
-                      key={slot}
-                      task={snapshot.completedTasks[slot] ?? null}
-                      fallback={slot === todayDone ? 'pending' : 'empty'}
-                    />
-                  ))}
-                </div>
-              </li>,
-              ...past.map((entry) => (
-                <li key={entry.dayId} className={ROW_CLASS}>
-                  <span className="text-sm text-content tabular-nums">
-                    {formatDayId(entry.dayId)}
-                  </span>
-                  <span className="text-right text-sm font-bold text-season md:order-3">
-                    {t('reward', { n: entry.seasonPoint })}
-                  </span>
-                  <div className="col-span-2 grid grid-cols-3 gap-2 md:order-2 md:col-span-1">
+        <ul>
+          {snapshot === null || past === null
+            ? Array.from({ length: 3 }, (_, index) => (
+                <li key={index} className="dt-hrow">
+                  <Skeleton>00-00</Skeleton>
+                  <div className="dt-slots">
                     {Array.from({ length: ROUNDS_PER_DAY }, (_, slot) => (
-                      <TaskSlot key={slot} task={entry.tasks[slot] ?? null} />
+                      <TaskSlot key={slot} task={null} fallback="loading" />
                     ))}
                   </div>
+                  <span className="dt-pts text-right">
+                    <Skeleton>+000</Skeleton>
+                  </span>
                 </li>
-              )),
-            ]}
-      </ul>
+              ))
+            : [
+                <li key={snapshot.dayId} className="dt-hrow is-now">
+                  <span className="text-sm font-bold text-heading">{t('today')}</span>
+                  <div className="dt-slots">
+                    {Array.from({ length: ROUNDS_PER_DAY }, (_, slot) => (
+                      <TaskSlot
+                        key={slot}
+                        task={snapshot.completedTasks[slot] ?? null}
+                        fallback={slot === todayDone ? 'pending' : 'empty'}
+                      />
+                    ))}
+                  </div>
+                  <span
+                    className={`dt-pts text-right text-sm font-bold ${
+                      snapshot.todaySeasonPoint > 0 ? 'text-season' : 'text-muted'
+                    }`}
+                  >
+                    {t('reward', { n: snapshot.todaySeasonPoint })}
+                  </span>
+                </li>,
+                ...past.map((entry) => (
+                  <li key={entry.dayId} className="dt-hrow">
+                    <span className="text-sm font-semibold text-heading tabular-nums">
+                      {formatDayId(entry.dayId)}
+                    </span>
+                    <div className="dt-slots">
+                      {Array.from({ length: ROUNDS_PER_DAY }, (_, slot) => (
+                        <TaskSlot key={slot} task={entry.tasks[slot] ?? null} />
+                      ))}
+                    </div>
+                    <span className="dt-pts text-right text-sm font-bold text-season">
+                      {t('reward', { n: entry.seasonPoint })}
+                    </span>
+                  </li>
+                )),
+              ]}
+        </ul>
+      </div>
     </section>
   );
 }
