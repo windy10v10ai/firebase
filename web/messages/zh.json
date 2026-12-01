@@ -686,9 +686,6 @@
     }
   },
   "property": {
-    "preview": {
-      "hint": "登录后加点"
-    },
     "loading": "正在读取属性",
     "noRecord": {
       "title": "没有这个玩家的记录",
@@ -699,62 +696,92 @@
       "description": "刷新一下再试，还不行就过一会儿再来。"
     },
     "title": "属性加点",
-    "intro": "用属性点增强英雄，加点永久保留。勇士等级和会员等级每升 1 级，各给 1 点。",
+    "intro": "用属性点增强英雄，加点永久保留。<br></br>勇士等级和会员等级每升1级，各给1点。",
     "points": {
       "title": "属性点",
       "usableLabel": "可用属性点",
       "usedLabel": "已加属性点",
+      "of": "共{total}",
       "battleLevel": "勇士等级",
-      "memberLevel": "会员等级",
-      "staged": "已选 {count} 点，点「升级」才扣"
+      "memberLevel": "会员等级"
     },
     "group": {
       "instant": {
-        "title": "英雄 1 级起生效",
+        "title": "英雄1级起生效",
         "hint": "不看英雄等级，进游戏就是全部数值"
       },
       "scaling": {
         "title": "随英雄升级解锁",
-        "hint": "英雄每 2 级解锁 1 级，英雄 1 级时这些属性还没有数值"
+        "hint": "英雄每2级解锁1级，英雄1级时这些属性还没有数值"
       },
       "skill": {
         "title": "额外技能点",
-        "hint": "解锁比别的属性慢一倍：英雄每 4 级才到手 1 点"
+        "hint": "解锁比别的属性慢一倍：英雄每4级才到手1点"
       }
     },
     "card": {
-      "maxValue": "满级 <b>{value}</b>",
-      "perCell": "每级 {value}",
-      "skillCost": "每级 {cost} 属性点",
-      "skillValue": "{value} 点",
+      "perCell": "每级{value}",
+      "skillPerLevel": "每级2点",
+      "skillValue": "{value}点",
       "oneShot": "一次激活",
       "owned": "已激活",
       "notOwned": "未激活",
-      "staged": "将激活",
-      "scalingTip": "随英雄升级：英雄每 2 级解锁 1 级，英雄 1 级时还没有数值",
-      "skillTip": "英雄每 4 级才到手 1 点",
-      "cellTip": "第 {cell} 级，英雄 {heroLevel} 级起生效",
-      "oneShotTip": "激活后进游戏就全部生效",
-      "upgrade": "升级",
+      "upgrade": "升1级",
+      "max": "升满",
       "activate": "激活",
-      "oneShotCost": "消耗 {cost} 属性点",
       "maxed": "已满级",
-      "decrease": "少加一级",
-      "increase": "多加一级"
+      "ariaCost": "{name}，{label}，花{cost}点"
+    },
+    "confirm": {
+      "cancel": "取消",
+      "activate": {
+        "title": "激活{name}",
+        "body": "要花{cost}点属性点。",
+        "ok": "激活"
+      },
+      "skillPlus": {
+        "title": "升级额外技能点",
+        "body": "要花{cost}点属性点，多{gain}点技能点。",
+        "ok": "升级"
+      },
+      "skillMax": {
+        "title": "升满额外技能点",
+        "body": "要花{cost}点属性点，多{gain}点技能点。",
+        "ok": "升满"
+      },
+      "max": {
+        "title": "升满{name}",
+        "body": "要花{cost}点属性点，从{level}级升到8级。",
+        "ok": "升满"
+      }
     },
     "reset": {
+      "prompt": "想重新加点？",
       "button": "重置属性",
+      "nothing": "还没有加过点，没有可重置的",
+      "zero": "属性点用完了，升级勇士等级或会员等级可以再拿。",
       "title": "重置属性",
-      "description": "清空加点并退回全部属性点。使用洗点券不扣积分。",
-      "useBattle": "消耗 {cost} 可用勇士积分",
-      "battleShort": "可用勇士积分 {have}，还差 {need}。",
-      "useMember": "消耗 {cost} 可用会员积分",
-      "memberShort": "可用会员积分 {have}，还差 {need}。",
-      "cancel": "取消",
-      "useVoucher": "使用洗点券（现有 {count} 张）"
+      "description": "重置后退回全部属性点，可以重新加。",
+      "choose": "选择重置方式",
+      "close": "关闭",
+      "voucher": "用1张洗点券",
+      "voucherHave": "现有{count}张",
+      "battle": "{cost} 可用勇士积分",
+      "member": "{cost} 可用会员积分",
+      "have": "现有{count}",
+      "short": "还差{count}"
+    },
+    "login": {
+      "title": "登录后就能给自己加点",
+      "description": "现在看到的是这位玩家的加点。"
+    },
+    "sample": {
+      "tag": "示例",
+      "text": "下面是示例数据，登录后显示你自己的"
     },
     "error": {
-      "upgrade": "加点没成功，可用属性点可能已经被别处用掉了。页面已经刷新成最新状态，再试一次。",
+      "upgrade": "没加上，可用属性点可能在别处用掉了，已为你更新到最新。",
+      "unknown": "暂时没法确认有没有加上，刷新页面看一下。",
       "reset": "没能洗点，请确认后再试"
     },
     "names": {

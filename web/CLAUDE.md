@@ -120,8 +120,8 @@ Next.js 前端，部署在 Firebase App Hosting（windy10v10ai.com）。全仓�
 | 类 | 用在 |
 |---|---|
 | `.card-pad` | 整块区域卡：身份卡、等级卡、战绩卡、会员卡、`Section`、`Notice`、激活表单 |
-| `.card-pad-sm` | 网格里成排出现的条目卡：属性卡、首页与个人主页的入口卡，以及同尺寸的提示条 |
-| `.box-pad` | 卡片内部的嵌入块：属性点卡的数据框、战绩卡的概览框 |
+| `.card-pad-sm` | 网格里成排出现的条目卡：首页与个人主页的入口卡，以及同尺寸的提示条 |
+| `.box-pad` | 卡片内部的嵌入块：战绩卡的概览框 |
 
 - **调用点不写 `p-*` / `px-*` / `py-*`**，挂上面的类；要调尺度改类，全站跟着变
 - 某一边要单独让位时仍挂对应的类，只用方向 utility 覆盖那一边——utility 层排在 components 层之后，覆盖总会生效
@@ -151,6 +151,8 @@ Next.js 前端，部署在 Firebase App Hosting（windy10v10ai.com）。全仓�
 - **交互反馈用主色标记档 `link` 系列**：当前页标记、焦点框、转圈、`.card-hover` 都是它。**`text-link` 不上文字**，只给图标与转圈；链接文字见「可点击元素」
 - **功能色只上图标与图标底块**：`text-feature-*` 与 `bg-feature-*-soft`。首页卡片、头部菜单、个人主页入口卡三处用同一个颜色、同一个图标。新功能上线按 design-system.md「功能色」的扩展顺序取色，先加 token
 - **品牌色只上平台自己的标识**（平台名、图标、平台自己的页面标题，如激活页），不上按钮、描边、悬停；会员页购买区的平台标签、说明条与档位卡的顶条和悬停描边是唯一例外，见 design-system.md「品牌色」。新增品牌加 token，并在 design-system.md「品牌色」登记它和站内哪个颜色同色系
+- **暖色页面给外层加 `theme-warm`，不在调用点写暖色值**：它改写中性色 token，弹窗不跟着变；规格见 design-system.md「暖色主题」
+- **暖色页面的页头用 `PageHero`**，页面只传图片与取景参数，不自己写页头遮罩；全宽页面放开外壳 `main` 的宽度上限（`main:has(.pp-page)`），不用 `100vw`，也不在 `html` 上加 `container-type`。规格见 design-system.md「页头图」
 - **折扣标签用 `discount`，不用 `danger`**，形状与限免标签一致，见 design-system.md「状态色」
 
 ## 按钮
@@ -159,8 +161,9 @@ Next.js 前端，部署在 Firebase App Hosting（windy10v10ai.com）。全仓�
 
 | 操作 | 写法 |
 |---|---|
-| 花勇士积分，或与游戏里是同一个操作（加点、觉醒） | `.btn-season`，暂存一步用 `.btn-season-outline` |
-| 花会员积分 | `.btn-member` |
+| 真正花勇士积分的操作（重置属性弹窗、觉醒） | `.btn-season`，暂存一步用 `.btn-season-outline` |
+| 属性页行内的「升1级」「升满」「激活」 | `.btn-secondary`，确认框里的确认用 `.btn-primary` |
+| 真正花会员积分的操作（重置属性弹窗、觉醒） | `.btn-member` |
 | 一屏里最想让人点的操作（首页首屏领积分、`/launch` 的下载） | `.btn-cta` |
 | 限时活动的入口（如 6周年签到活动） | `.btn-event`（`Button` 的 `variant="event"`），黑底面板上加 `.btn-event-dark` |
 | 提交、重试、跳转、去外部平台订阅或付款 | `.btn-primary`，即 `Button` 的默认 `variant` |
@@ -172,7 +175,7 @@ Next.js 前端，部署在 Firebase App Hosting（windy10v10ai.com）。全仓�
 
 - **一屏的主按钮与强调按钮只放少数几个**：多了分不出轻重，拿不准时用 `.btn-primary`
 - **请求进行中用 `Button` 的 `loading`**：按钮内转圈并禁用，文案由调用方换成进行时。不盖整页遮罩
-- **游戏按钮（`.btn-season`、`.btn-member`）的取值照搬游戏仓库的 `buttons.less`，不改**，属性、觉醒页要与游戏内同名操作长得一样
+- **游戏按钮（`.btn-season`、`.btn-member`）的取值照搬游戏仓库的 `buttons.less`，不改**，觉醒页、重置属性弹窗要与游戏内同名操作长得一样
 - **标题字体只收了顶栏与页面大标题的字**（`font-heading`，`.title-primary` 已带上）。改了 `navigation.*`、键名为 `title` 或以 `Title` 结尾的文案，或语言名，跑 `npm run font:heading` 并提交 `app/fonts/` 下的产物，CI 的 `font:heading:check` 会拦下漏跑的情况。文案带接口数据（玩家昵称、英雄名等）的位置不用 `font-heading`，收不全的字会退回系统字体，一行里混两种字形。理由见 [docs/web/README.md](../docs/web/README.md) 的字体一行
 
 ## 数据同步

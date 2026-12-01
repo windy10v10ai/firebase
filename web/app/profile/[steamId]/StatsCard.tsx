@@ -1,6 +1,6 @@
 'use client';
 
-import { Axe, Ghost, Handshake, Skull, Swords, TowerControl, Zap } from 'lucide-react';
+import { Ghost } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
 import InfoPopover from '@/app/components/InfoPopover';
@@ -31,17 +31,17 @@ const LIFETIME_ICON: Record<
   (typeof LIFETIME_KEYS)[number],
   { kind: 'dota'; src: string } | { kind: 'lucide'; Icon: LucideIcon }
 > = {
-  kills: { kind: 'lucide', Icon: Swords },
+  kills: { kind: 'dota', src: GAME_ICON.kills },
   deaths: { kind: 'lucide', Icon: Ghost },
-  assists: { kind: 'lucide', Icon: Handshake },
-  lastHits: { kind: 'lucide', Icon: Axe },
+  assists: { kind: 'dota', src: GAME_ICON.assists },
+  lastHits: { kind: 'dota', src: GAME_ICON.lastHits },
   totalGoldEarned: { kind: 'dota', src: GAME_ICON.gold },
   heroDamage: { kind: 'dota', src: GAME_ICON.heroDamage },
   damageTaken: { kind: 'dota', src: GAME_ICON.damageTaken },
   healing: { kind: 'dota', src: GAME_ICON.healing },
-  towerKills: { kind: 'lucide', Icon: TowerControl },
-  stuns: { kind: 'lucide', Icon: Zap },
-  roshanKills: { kind: 'lucide', Icon: Skull },
+  towerKills: { kind: 'dota', src: GAME_ICON.towers },
+  stuns: { kind: 'dota', src: GAME_ICON.stun },
+  roshanKills: { kind: 'dota', src: GAME_ICON.roshan },
 };
 
 /** 击杀绿、死亡红，与近期战绩 K/D/A 同一套固定色 */

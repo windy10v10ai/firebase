@@ -686,9 +686,6 @@
     }
   },
   "property": {
-    "preview": {
-      "hint": "Войдите, чтобы распределить очки"
-    },
     "loading": "Загрузка атрибутов",
     "noRecord": {
       "title": "Нет данных об этом игроке",
@@ -699,14 +696,14 @@
       "description": "Обновите страницу или загляните немного позже."
     },
     "title": "Атрибуты",
-    "intro": "Тратьте очки атрибутов на усиление героя, улучшения сохраняются навсегда. Каждый новый Battle Level и Member Level даёт 1 очко.",
+    "intro": "Тратьте очки атрибутов на усиление героя. Улучшения постоянны и действуют в каждой игре. Каждый новый Battle Level и Member Level даёт 1 очко.",
     "points": {
       "title": "Очки атрибутов",
       "usableLabel": "Доступные очки атрибутов",
-      "usedLabel": "Вложенные очки атрибутов",
+      "usedLabel": "Вложено очков атрибутов",
+      "of": "из {total}",
       "battleLevel": "Battle Level",
-      "memberLevel": "Member Level",
-      "staged": "Выбрано: {count, plural, one {# очко} few {# очка} many {# очков} other {# очка}}, нажмите «Улучшить», чтобы потратить"
+      "memberLevel": "Member Level"
     },
     "group": {
       "instant": {
@@ -723,45 +720,75 @@
       }
     },
     "card": {
-      "maxValue": "Макс. <b>{value}</b>",
       "perCell": "{value} за уровень",
-      "skillCost": "{cost, plural, one {# очко} few {# очка} many {# очков} other {# очка}} атрибутов за уровень",
+      "skillPerLevel": "2 очка за уровень",
       "skillValue": "{value}",
-      "oneShot": "Одноразовая активация",
+      "oneShot": "Одноразово",
       "owned": "Активно",
       "notOwned": "Не активно",
-      "staged": "Будет активно",
-      "scalingTip": "Растёт с уровнем героя: каждые 2 уровня героя открывают 1 уровень, на 1-м уровне героя значения ещё нет",
-      "skillTip": "Только 1 очко за каждые 4 уровня героя",
-      "cellTip": "Уровень {cell}, действует с {heroLevel}-го уровня героя",
-      "oneShotTip": "После активации всё действует в игре сразу",
-      "upgrade": "Улучшить",
+      "upgrade": "+1 ур.",
+      "max": "Макс.",
       "activate": "Включить",
-      "oneShotCost": "Стоит {cost, plural, one {# очко} few {# очка} many {# очков} other {# очка}}",
       "maxed": "Макс. уровень",
-      "decrease": "На уровень меньше",
-      "increase": "На уровень больше"
+      "ariaCost": "{name}, {label}, стоимость {cost}"
+    },
+    "confirm": {
+      "cancel": "Отмена",
+      "activate": {
+        "title": "Включить: {name}",
+        "body": "Стоит {cost, plural, one {# очко} few {# очка} many {# очков} other {# очка}} атрибутов.",
+        "ok": "Включить"
+      },
+      "skillPlus": {
+        "title": "Улучшить бонусные очки прокачки",
+        "body": "Стоит {cost, plural, one {# очко} few {# очка} many {# очков} other {# очка}} атрибутов. Даст +{gain, plural, one {# очко прокачки} few {# очка прокачки} many {# очков прокачки} other {# очка прокачки}}.",
+        "ok": "Улучшить"
+      },
+      "skillMax": {
+        "title": "Максимум: бонусные очки прокачки",
+        "body": "Стоит {cost, plural, one {# очко} few {# очка} many {# очков} other {# очка}} атрибутов. Даст +{gain, plural, one {# очко прокачки} few {# очка прокачки} many {# очков прокачки} other {# очка прокачки}}.",
+        "ok": "Макс."
+      },
+      "max": {
+        "title": "Максимум: {name}",
+        "body": "Стоит {cost, plural, one {# очко} few {# очка} many {# очков} other {# очка}} атрибутов, с {level} до 8 уровня.",
+        "ok": "Макс."
+      }
     },
     "reset": {
+      "prompt": "Хотите перераспределить?",
       "button": "Сбросить",
-      "title": "Сброс атрибутов",
-      "description": "Сброс вернёт все очки атрибутов. При использовании купона Battle Points и Member Points не списываются.",
-      "useBattle": "Потратить {cost} доступных Battle Points",
-      "battleShort": "У вас {have} доступных Battle Points, не хватает {need}.",
-      "useMember": "Потратить {cost} доступных Member Points",
-      "memberShort": "У вас {have} доступных Member Points, не хватает {need}.",
-      "cancel": "Отмена",
-      "useVoucher": "Использовать купон на сброс атрибутов (осталось: {count})"
+      "nothing": "Пока ничего не вложено, сбрасывать нечего",
+      "zero": "Очки закончились. Повышайте Battle Level или Member Level, чтобы получить ещё.",
+      "title": "Сбросить атрибуты",
+      "description": "Все очки атрибутов вернутся, и вы сможете распределить их заново.",
+      "choose": "Выберите способ сброса",
+      "close": "Закрыть",
+      "voucher": "Использовать 1 купон",
+      "voucherHave": "Есть {count}",
+      "battle": "{cost} доступных Battle Points",
+      "member": "{cost} доступных Member Points",
+      "have": "Есть {count}",
+      "short": "Не хватает {count}"
+    },
+    "login": {
+      "title": "Войдите, чтобы распределить свои очки",
+      "description": "Сейчас показаны атрибуты этого игрока."
+    },
+    "sample": {
+      "tag": "Пример",
+      "text": "Ниже пример данных. После входа увидите свои."
     },
     "error": {
-      "upgrade": "Улучшение не прошло — возможно, очки уже потрачены в другом месте. Страница показывает актуальное состояние, попробуйте снова.",
+      "upgrade": "Не получилось: очки могли быть потрачены в другом месте. Данные уже обновлены.",
+      "unknown": "Пока не удаётся подтвердить, применилось ли изменение. Обновите страницу.",
       "reset": "Не удалось сбросить. Проверьте и попробуйте снова."
     },
     "names": {
       "property_cooldown_percentage": "Перезарядка",
       "property_movespeed_bonus_constant": "Скорость передвижения",
       "property_bonus_vision": "Бонусный обзор",
-      "property_aoe_bonus_constant_stacking": "Радиус способностей",
+      "property_aoe_bonus_constant_stacking": "Радиус действия",
       "property_health_regen_percentage": "Макс. регенерация здоровья",
       "property_mana_regen_total_percentage": "Макс. регенерация маны",
       "property_ignore_movespeed_limit": "Без ограничения скорости",
@@ -769,12 +796,12 @@
       "property_flying": "Статус полёта",
       "property_slow_immune": "Невосприимчивость к замедлению",
       "property_cast_range_bonus_stacking": "Дальность применения",
-      "property_spell_amplify_percentage": "Урон от заклинаний",
+      "property_spell_amplify_percentage": "Усиление заклинаний",
       "property_status_resistance_stacking": "Сопротивление эффектам",
       "property_evasion_constant": "Уклонение",
       "property_magical_resistance_bonus": "Сопротивление магии",
-      "property_incoming_damage_percentage": "Сопротивление урону",
-      "property_attack_range_bonus": "Дальность атаки (только дальники)",
+      "property_incoming_damage_percentage": "Снижение урона",
+      "property_attack_range_bonus": "Дальность атаки (только дальний бой)",
       "property_physical_armor_bonus": "Физическая броня",
       "property_preattack_bonus_damage": "Урон от атаки",
       "property_attackspeed_bonus_constant": "Скорость атаки",
