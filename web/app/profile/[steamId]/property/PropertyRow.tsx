@@ -146,8 +146,8 @@ export default function PropertyRow({
       actions = full ? null : button('act', t('card.activate'), '');
     } else if (full) {
       actions = (
-        <span className="pp-maxed">
-          <Check className="size-3.5" strokeWidth={2.2} aria-hidden="true" />
+        <span className="inline-flex w-full items-center justify-center gap-1.5 whitespace-nowrap text-[0.8125rem] font-semibold text-content max-md:h-[2.125rem] max-md:justify-end">
+          <Check className="size-3.5 text-success" strokeWidth={2.2} aria-hidden="true" />
           {t('card.maxed')}
         </span>
       );
@@ -155,7 +155,7 @@ export default function PropertyRow({
       actions = (
         <>
           {button('plus', t('card.upgrade'), '')}
-          {button('max', t('card.max'), 'pp-btn-weak')}
+          {button('max', t('card.max'), 'bg-transparent enabled:hover:bg-panel-soft')}
         </>
       );
     }
@@ -176,9 +176,9 @@ export default function PropertyRow({
           className="pp-ic"
         />
         <div className="pp-nm">
-          <div>
+          <div className="min-w-0">
             <div className="pp-name">{name}</div>
-            <div className="pp-sub">{subText}</div>
+            <div className="text-xs leading-[1.3] text-muted max-md:hidden">{subText}</div>
           </div>
         </div>
         <div className="pp-bar">{bar}</div>
@@ -194,7 +194,10 @@ export default function PropertyRow({
         </div>
         <div className="pp-act">{actions}</div>
         {error ? (
-          <p role="alert" className="pp-err">
+          <p
+            role="alert"
+            className="col-span-full mt-2 flex items-start gap-1.5 text-xs leading-[1.4] text-danger max-md:row-start-3 max-md:mt-0.5"
+          >
             <CircleAlert className="mt-px size-3.5 shrink-0" aria-hidden="true" />
             <span>{t(`error.${error === 'unknown' ? 'unknown' : 'upgrade'}`)}</span>
           </p>

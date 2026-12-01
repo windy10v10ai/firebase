@@ -160,8 +160,9 @@ Next.js 前端，部署在 Firebase App Hosting（windy10v10ai.com）。全仓�
 
 | 操作 | 写法 |
 |---|---|
-| 花勇士积分，或与游戏里是同一个操作（加点、觉醒） | `.btn-season`，暂存一步用 `.btn-season-outline` |
-| 花会员积分 | `.btn-member` |
+| 真正花勇士积分的操作（重置属性弹窗、觉醒） | `.btn-season`，暂存一步用 `.btn-season-outline` |
+| 属性页行内的「升1级」「升满」「激活」 | `.btn-secondary`，确认框里的确认用 `.btn-primary` |
+| 真正花会员积分的操作（重置属性弹窗、觉醒） | `.btn-member` |
 | 一屏里最想让人点的操作（首页首屏领积分、`/launch` 的下载） | `.btn-cta` |
 | 限时活动的入口（如 6周年签到活动） | `.btn-event`（`Button` 的 `variant="event"`），黑底面板上加 `.btn-event-dark` |
 | 提交、重试、跳转、去外部平台订阅或付款 | `.btn-primary`，即 `Button` 的默认 `variant` |
@@ -173,7 +174,7 @@ Next.js 前端，部署在 Firebase App Hosting（windy10v10ai.com）。全仓�
 
 - **一屏的主按钮与强调按钮只放少数几个**：多了分不出轻重，拿不准时用 `.btn-primary`
 - **请求进行中用 `Button` 的 `loading`**：按钮内转圈并禁用，文案由调用方换成进行时。不盖整页遮罩
-- **游戏按钮（`.btn-season`、`.btn-member`）的取值照搬游戏仓库的 `buttons.less`，不改**，属性、觉醒页要与游戏内同名操作长得一样
+- **游戏按钮（`.btn-season`、`.btn-member`）的取值照搬游戏仓库的 `buttons.less`，不改**，觉醒页、重置属性弹窗要与游戏内同名操作长得一样
 - **标题字体只收了顶栏与页面大标题的字**（`font-heading`，`.title-primary` 已带上）。改了 `navigation.*`、键名为 `title` 或以 `Title` 结尾的文案，或语言名，跑 `npm run font:heading` 并提交 `app/fonts/` 下的产物，CI 的 `font:heading:check` 会拦下漏跑的情况。文案带接口数据（玩家昵称、英雄名等）的位置不用 `font-heading`，收不全的字会退回系统字体，一行里混两种字形。理由见 [docs/web/README.md](../docs/web/README.md) 的字体一行
 
 ## 数据同步

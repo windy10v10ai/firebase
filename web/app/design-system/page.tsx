@@ -29,6 +29,7 @@ const WARM: Swatch[] = [
   { token: 'muted' },
   { token: 'faint' },
   { token: 'warm-accent' },
+  { token: 'warm-accent-dim' },
 ];
 
 const NEUTRAL: Swatch[] = [

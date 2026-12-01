@@ -51,11 +51,11 @@ export function PropertyHero({ profileHref, seasonLevel, memberLevel, above }: H
   return (
     <section className="pp-hero">
       <div className="pp-inner">
-        <div className="pp-hero-main">
+        <div>
           {above ? <div className="mb-2">{above}</div> : null}
           <h1 className="title-primary">{t('title')}</h1>
           <p className="pp-hero-intro">{t('intro')}</p>
-          <div className="pp-lv-chips">
+          <div className="flex flex-wrap gap-2">
             {chip(t('points.battleLevel'), seasonLevel, 'is-season')}
             {chip(t('points.memberLevel'), memberLevel, 'is-member')}
           </div>
@@ -100,13 +100,13 @@ export function PointsBar({ number, total, used, label, note }: PointsBarProps) 
   return (
     <section className="pp-pbar" aria-label={t('title')}>
       <div className="pp-inner pp-pbar-in">
-        <div className="pp-pt-box">
+        <div className="flex flex-none items-center gap-3">
           <b className={`pp-pt-num ${number === 0 ? 'is-zero' : ''} ${bump ? 'is-bump' : ''}`}>
             {number ?? <Skeleton>00</Skeleton>}
           </b>
           <div className="pp-pt-txt">
             <span className="pp-pt-label">{label}</span>
-            <span className="pp-pt-of">
+            <span className="whitespace-nowrap text-xs text-muted max-md:leading-[0.8125rem]">
               {total === null ? <Skeleton>000</Skeleton> : t('of', { total })}
             </span>
           </div>
@@ -148,10 +148,14 @@ export function PropertyGroups({ renderRow }: GroupsProps) {
 export function LoginBanner() {
   const t = useTranslations('property.login');
   return (
-    <div className="pp-login" role="region" aria-label={t('title')}>
+    <div
+      className="pp-login flex flex-wrap items-center justify-between gap-x-6 gap-y-3.5 p-3.5 md:px-5 md:py-4"
+      role="region"
+      aria-label={t('title')}
+    >
       <div>
-        <b>{t('title')}</b>
-        <span>{t('description')}</span>
+        <b className="block text-base text-heading">{t('title')}</b>
+        <span className="text-[0.8125rem] text-muted">{t('description')}</span>
       </div>
       <SteamLoginButton size="wide" className="pp-login-btn" />
     </div>

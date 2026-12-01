@@ -26,12 +26,22 @@ function VoucherIcon() {
     <svg className="pp-rs-icon" viewBox="0 0 28 20" aria-hidden="true">
       <path
         d="M2 3h24v4.4a2.6 2.6 0 0 0 0 5.2V17H2v-4.4a2.6 2.6 0 0 0 0-5.2z"
-        fill="#d9c79b"
-        stroke="#8a7650"
+        fill="var(--color-warm-accent)"
+        stroke="var(--color-warm-accent-dim)"
         strokeWidth="1.2"
       />
-      <path d="M19 5v10" stroke="#6b5a3a" strokeWidth="1.4" strokeDasharray="2 2" />
-      <path d="M6 8h8M6 12h5" stroke="#6b5a3a" strokeWidth="1.6" strokeLinecap="round" />
+      <path
+        d="M19 5v10"
+        stroke="var(--color-warm-accent-dim)"
+        strokeWidth="1.4"
+        strokeDasharray="2 2"
+      />
+      <path
+        d="M6 8h8M6 12h5"
+        stroke="var(--color-warm-accent-dim)"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+      />
     </svg>
   );
 }
@@ -69,14 +79,19 @@ export default function ResetDialog({
       }}
       className="pp-dlg pp-dlg-reset"
     >
-      <button type="button" aria-label={t('close')} onClick={onClose} className="pp-dlg-x">
+      <button
+        type="button"
+        aria-label={t('close')}
+        onClick={onClose}
+        className="pp-dlg-x absolute right-2.5 top-2.5 grid size-8 place-items-center rounded-md text-muted hover:bg-panel-soft hover:text-heading focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link"
+      >
         <X className="size-4" aria-hidden="true" />
       </button>
       <h2 id="property-reset-title">{t('title')}</h2>
       <p>{t('description')}</p>
-      <hr className="pp-dlg-hr" />
+      <hr className="mb-3.5 h-px border-0 bg-line" />
       <p className="pp-dlg-q">{t('choose')}</p>
-      <div className="pp-dlg-col">
+      <div className="flex flex-col gap-2.5">
         {resetVoucher > 0 ? (
           <button
             type="button"

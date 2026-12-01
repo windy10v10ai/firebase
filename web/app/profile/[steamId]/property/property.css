@@ -59,20 +59,16 @@
   background:
     linear-gradient(
       90deg,
-      rgb(12 10 9 / 0.94) 0,
-      rgb(12 10 9 / 0.76) 42%,
-      rgb(12 10 9 / 0.16) 100%
+      color-mix(in srgb, var(--color-surface) 94%, transparent) 0,
+      color-mix(in srgb, var(--color-surface) 76%, transparent) 42%,
+      color-mix(in srgb, var(--color-surface) 16%, transparent) 100%
     ),
-    linear-gradient(180deg, rgb(12 10 9 / 0) 55%, rgb(12 10 9) 100%);
+    linear-gradient(180deg, transparent 55%, var(--color-surface) 100%);
 }
 
 .pp-hero .pp-inner {
   width: 100%;
   padding-block: 2.125rem 1.875rem;
-}
-
-.pp-hero-main {
-  min-width: 0;
 }
 
 .pp-hero-intro {
@@ -83,12 +79,6 @@
   color: var(--color-content);
 }
 
-.pp-lv-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
 .pp-lv-chip {
   display: inline-flex;
   align-items: center;
@@ -97,7 +87,11 @@
   padding-inline: 0.75rem;
   border: 1px solid var(--color-line);
   border-radius: 7px;
-  background: linear-gradient(180deg, rgb(224 202 165 / 0.1), rgb(0 0 0 / 0.4));
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--color-warm-accent) 10%, transparent),
+    rgb(0 0 0 / 0.4)
+  );
   font-size: 0.8125rem;
   color: var(--color-content);
   white-space: nowrap;
@@ -145,11 +139,16 @@
     background:
       linear-gradient(
         90deg,
-        rgb(12 10 9 / 0.94) 0,
-        rgb(12 10 9 / 0.72) 62%,
-        rgb(12 10 9 / 0.18) 100%
+        color-mix(in srgb, var(--color-surface) 94%, transparent) 0,
+        color-mix(in srgb, var(--color-surface) 72%, transparent) 62%,
+        color-mix(in srgb, var(--color-surface) 18%, transparent) 100%
       ),
-      linear-gradient(180deg, rgb(12 10 9 / 0.15) 0, rgb(12 10 9 / 0) 40%, rgb(12 10 9) 100%);
+      linear-gradient(
+        180deg,
+        color-mix(in srgb, var(--color-surface) 15%, transparent) 0,
+        transparent 40%,
+        var(--color-surface) 100%
+      );
   }
 
   .pp-hero .pp-inner {
@@ -175,7 +174,7 @@
   position: sticky;
   top: var(--header-height);
   z-index: 5;
-  background: rgb(12 10 9 / 0.94);
+  background: color-mix(in srgb, var(--color-surface) 94%, transparent);
   border-bottom: 1px solid var(--color-line);
   backdrop-filter: blur(6px);
 }
@@ -185,13 +184,6 @@
   align-items: center;
   gap: 1.125rem;
   padding-block: 0.625rem;
-}
-
-.pp-pt-box {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  flex: none;
 }
 
 .pp-pt-txt {
@@ -210,12 +202,6 @@
   white-space: nowrap;
 }
 
-.pp-pt-of {
-  font-size: 0.75rem;
-  color: var(--color-muted);
-  white-space: nowrap;
-}
-
 .pp-pt-num {
   display: inline-flex;
   align-items: center;
@@ -225,7 +211,11 @@
   padding-inline: 0.75rem;
   border: 1px solid var(--color-line-strong);
   border-radius: 10px;
-  background: linear-gradient(180deg, rgb(224 202 165 / 0.12), rgb(224 202 165 / 0.03));
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--color-warm-accent) 12%, transparent),
+    color-mix(in srgb, var(--color-warm-accent) 3%, transparent)
+  );
   font-size: 1.75rem;
   font-weight: 800;
   line-height: 1;
@@ -247,7 +237,7 @@
   min-width: 3.75rem;
   height: 6px;
   border-radius: 3px;
-  background: rgb(255 255 255 / 0.08);
+  background: var(--color-track);
   overflow: hidden;
 }
 
@@ -255,7 +245,7 @@
   display: block;
   height: 100%;
   border-radius: 3px;
-  background: linear-gradient(90deg, #a58a5c, #e0caa5);
+  background: linear-gradient(90deg, var(--color-warm-accent-dim), var(--color-warm-accent));
   transition: width 0.5s;
 }
 
@@ -298,11 +288,6 @@
   .pp-pbar-in {
     gap: 0.625rem;
     padding-block: 0.5rem;
-    flex-wrap: nowrap;
-  }
-
-  .pp-pt-box {
-    gap: 0.75rem;
   }
 
   .pp-pt-num {
@@ -327,10 +312,6 @@
     font-size: 0.75rem;
     line-height: 0.875rem;
     white-space: normal;
-  }
-
-  .pp-pt-of {
-    line-height: 0.8125rem;
   }
 
   .pp-track {
@@ -380,26 +361,29 @@
     padding-block: 0.625rem 1.5rem;
     padding-inline: 0.625rem;
   }
-
-  .pp-body.pp-inner {
-    padding-inline: 0.625rem;
-  }
 }
 
-/* 分组面板：石板纹 */
+/* 分组面板与登录提示条：石板纹 */
+.pp-gp,
+.pp-login {
+  border: 1px solid var(--color-line-strong);
+  border-radius: 10px;
+  background:
+    linear-gradient(
+      color-mix(in srgb, var(--color-surface) 86%, transparent),
+      color-mix(in srgb, var(--color-surface) 90%, transparent)
+    ),
+    url('/images/slate.webp') center / cover;
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--color-warm-accent) 22%, transparent),
+    inset 0 0 0 1px rgb(0 0 0 / 0.4),
+    0 10px 30px -18px #000;
+}
+
 .pp-gp {
   container-type: inline-size;
   position: relative;
-  border: 1px solid var(--color-line-strong);
-  border-radius: 10px;
   padding: 0.375rem 1.25rem 0.5rem;
-  background:
-    linear-gradient(rgb(14 11 9 / 0.86), rgb(14 11 9 / 0.9)),
-    url('/images/slate.webp') center / cover;
-  box-shadow:
-    inset 0 1px 0 rgb(224 202 165 / 0.22),
-    inset 0 0 0 1px rgb(0 0 0 / 0.4),
-    0 10px 30px -18px #000;
 }
 
 @media (width < 48rem) {
@@ -458,10 +442,6 @@
   }
 }
 
-.pp-rows {
-  display: block;
-}
-
 @container (min-width: 64rem) {
   .pp-rows {
     display: grid;
@@ -488,7 +468,6 @@
 
 /* 一行：电脑 68px 一排，手机 62px 两排 */
 .pp-row {
-  --c: #d4d4d8;
   position: relative;
   display: grid;
   align-items: center;
@@ -529,10 +508,6 @@
   min-width: 0;
 }
 
-.pp-nm > div {
-  min-width: 0;
-}
-
 .pp-name {
   font-size: 0.9375rem;
   font-weight: 600;
@@ -549,12 +524,6 @@ html:lang(ru) .pp-name {
   font-size: 0.875rem;
 }
 
-.pp-sub {
-  font-size: 0.75rem;
-  line-height: 1.3;
-  color: var(--color-muted);
-}
-
 .pp-cells {
   display: grid;
   grid-template-columns: repeat(var(--n), 1fr);
@@ -565,7 +534,7 @@ html:lang(ru) .pp-name {
 .pp-cells i {
   display: block;
   border-radius: 2px;
-  background: rgb(255 255 255 / 0.09);
+  background: var(--color-track);
 }
 
 .pp-cells i.on {
@@ -579,7 +548,7 @@ html:lang(ru) .pp-name {
 .pp-cells.is-one {
   display: block;
   border-radius: 4px;
-  background: rgb(255 255 255 / 0.09);
+  background: var(--color-track);
   overflow: hidden;
 }
 
@@ -622,36 +591,6 @@ html:lang(ru) .pp-name {
   justify-content: flex-end;
 }
 
-.pp-act .pp-maxed {
-  width: 100%;
-}
-
-.pp-maxed {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.375rem;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  white-space: nowrap;
-  color: var(--color-content);
-}
-
-.pp-maxed svg {
-  color: var(--color-success);
-}
-
-.pp-err {
-  grid-column: 1 / -1;
-  margin-top: 0.5rem;
-  display: flex;
-  gap: 0.375rem;
-  align-items: flex-start;
-  font-size: 0.75rem;
-  line-height: 1.4;
-  color: var(--color-danger);
-}
-
 /* 行内按钮：用网站的次按钮，比别处矮一档 */
 .pp-btn {
   position: relative;
@@ -663,18 +602,6 @@ html:lang(ru) .pp-name {
   font-size: 0.8125rem;
   white-space: nowrap;
   line-height: 1.1;
-}
-
-.pp-btn-weak:not(:disabled) {
-  background: transparent;
-}
-
-.pp-btn-weak:not(:disabled):hover {
-  background: var(--color-panel-soft);
-}
-
-.pp-btn-weak:disabled {
-  background: transparent;
 }
 
 @media (width < 48rem) {
@@ -725,10 +652,6 @@ html:lang(ru) .pp-name {
     overflow-wrap: anywhere;
   }
 
-  .pp-sub {
-    display: none;
-  }
-
   .pp-bar {
     grid-column: 2 / 4;
     grid-row: 2;
@@ -771,116 +694,24 @@ html:lang(ru) .pp-name {
     padding-inline: 0.25rem;
   }
 
-  /* 看起来 34px 高，点击区撑到 44px */
-  .pp-btn::after {
-    content: '';
-    position: absolute;
-    inset-inline: 0;
-    top: -0.375rem;
-    bottom: -0.375rem;
-  }
-
   html:lang(ru) .pp-btn,
   html:lang(en) .pp-btn {
     font-size: 0.75rem;
   }
-
-  .pp-act .pp-maxed {
-    justify-content: flex-end;
-    height: 2.125rem;
-  }
-
-  .pp-err {
-    grid-row: 3;
-    margin-top: 0.125rem;
-  }
-}
-
-@media (width >= 48rem) {
-  .pp-bar {
-    display: block;
-  }
 }
 
 /* 未登录提示条 */
-.pp-login {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.875rem 1.5rem;
-  padding: 1rem 1.25rem;
-  border: 1px solid var(--color-line-strong);
-  border-radius: 10px;
-  background:
-    linear-gradient(rgb(14 11 9 / 0.86), rgb(14 11 9 / 0.9)),
-    url('/images/slate.webp') center / cover;
-  box-shadow:
-    inset 0 1px 0 rgb(224 202 165 / 0.22),
-    inset 0 0 0 1px rgb(0 0 0 / 0.4),
-    0 10px 30px -18px #000;
-}
-
-.pp-login b {
-  display: block;
-  font-size: 1rem;
-  color: var(--color-heading);
-}
-
-.pp-login span {
-  font-size: 0.8125rem;
-  color: var(--color-muted);
-}
-
 .pp-login-btn {
   flex: 1 1 14rem;
 }
 
 @media (width < 48rem) {
-  .pp-login {
-    padding: 0.875rem;
-  }
-
   .pp-login-btn {
     flex-basis: 100%;
   }
 }
 
 /* /my/property 的示例：整块用虚线框标出 */
-.pp-sample {
-  border: 1px dashed var(--color-line-strong);
-  border-radius: 10px;
-}
-
-.pp-sample-top {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.625rem 1rem;
-  padding: 0.875rem 1.125rem;
-  border-bottom: 1px dashed var(--color-line);
-}
-
-.pp-sample-tag {
-  display: inline-flex;
-  align-items: center;
-  height: 1.5rem;
-  padding-inline: 0.625rem;
-  border: 1px solid var(--color-line-strong);
-  border-radius: 12px;
-  font-size: 0.75rem;
-  color: var(--color-content);
-  background: var(--color-panel-soft);
-}
-
-.pp-sample-top p {
-  flex: 1;
-  min-width: 12.5rem;
-  margin: 0;
-  font-size: 0.8125rem;
-  color: var(--color-content);
-}
-
 .pp-sample .pp-pbar {
   position: static;
   border: 0;
@@ -957,6 +788,8 @@ html:lang(ru) .pp-name {
   font-size: 0.875rem;
 }
 
+/* 看起来比 44px 矮的按钮，点击区撑到 44px */
+.pp-btn::after,
 .pp-dlg-actions > *::after {
   content: '';
   position: absolute;
@@ -970,50 +803,11 @@ html:lang(ru) .pp-name {
 }
 
 .pp-dlg-reset p {
-  min-height: 3rem;
   margin-bottom: 0.875rem;
 }
 
-.pp-dlg-reset p.pp-dlg-q {
-  min-height: 0;
+.pp-dlg-reset .pp-dlg-q {
   margin-bottom: 0.625rem;
-}
-
-.pp-dlg-x {
-  position: absolute;
-  top: 0.625rem;
-  right: 0.625rem;
-  display: grid;
-  place-items: center;
-  width: 2rem;
-  height: 2rem;
-  border: 0;
-  border-radius: 6px;
-  background: transparent;
-  color: var(--color-muted);
-}
-
-.pp-dlg-x:hover {
-  color: var(--color-heading);
-  background: var(--color-panel-soft);
-}
-
-.pp-dlg-x:focus-visible {
-  outline: 2px solid var(--color-link);
-  outline-offset: 2px;
-}
-
-.pp-dlg-hr {
-  height: 1px;
-  margin: 0 0 0.875rem;
-  border: 0;
-  background: var(--color-line);
-}
-
-.pp-dlg-col {
-  display: flex;
-  flex-direction: column;
-  gap: 0.625rem;
 }
 
 /* 重置方式的通栏按钮：沿用 .btn-season / .btn-member / .btn-secondary 的配色，只改成图标、说明、余额三列 */
@@ -1055,7 +849,7 @@ svg.pp-rs-icon {
 .pp-rs-bal {
   font-size: 0.75rem;
   font-weight: 600;
-  color: rgb(255 255 255 / 0.72);
+  color: color-mix(in srgb, var(--color-heading) 72%, transparent);
   text-align: right;
   text-shadow: none;
 }
@@ -1085,10 +879,6 @@ html:lang(ru) .pp-rs-bal {
   .pp-dlg-reset {
     width: min(21.9375rem, calc(100vw - 1.5rem));
     padding: 1.125rem 0.875rem 1rem;
-  }
-
-  .pp-dlg-reset p {
-    min-height: 4.375rem;
   }
 
   .pp-rs {

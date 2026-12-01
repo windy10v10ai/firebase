@@ -21,6 +21,8 @@
   --color-control-active: #19191c;
   /* 菜单项图标底块里的中性项：不属于任何功能色 */
   --color-icon-tile: rgba(255, 255, 255, 0.06);
+  /* 进度条与格子的空槽底 */
+  --color-track: rgba(255, 255, 255, 0.09);
 
   --color-heading: #fafafa;
   --color-content: #d4d4d8;
@@ -29,6 +31,7 @@
 
   /* 暖色主题里的分组标题色，与会员金同值但不表示会员，取值与用法见 docs/web/design-system.md「暖色主题」 */
   --color-warm-accent: #e0caa5;
+  --color-warm-accent-dim: #a58a5c;
 
   /* 勇士一律紫、会员一律金，两者都不拿来当交互色 */
   --color-season: #a874ea;

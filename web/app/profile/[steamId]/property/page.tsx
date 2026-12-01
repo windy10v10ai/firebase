@@ -5,6 +5,7 @@ import { useParams } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
+import InfoPopover from '@/app/components/InfoPopover';
 import LoginPanel from '@/app/components/LoginPanel';
 import Notice from '@/app/components/Notice';
 import OwnerBackLink from '@/app/components/OwnerBackLink';
@@ -36,15 +37,22 @@ function ResetNote({ zero, used, onOpen }: { zero: boolean; used: number; onOpen
   return (
     <>
       <span>{zero ? t('zero') : t('prompt')}</span>
-      <button
-        type="button"
-        disabled={none}
-        title={none ? t('nothing') : undefined}
-        onClick={onOpen}
-        className="btn-danger pp-rst"
-      >
-        {t('button')}
-      </button>
+      {none ? (
+        <div className="flex-none">
+          <InfoPopover
+            label={t('nothing')}
+            trigger={t('button')}
+            className="btn-danger pp-rst border-line bg-panel-soft text-faint hover:bg-panel-soft active:bg-panel-soft"
+            compact
+          >
+            {t('nothing')}
+          </InfoPopover>
+        </div>
+      ) : (
+        <button type="button" onClick={onOpen} className="btn-danger pp-rst">
+          {t('button')}
+        </button>
+      )}
     </>
   );
 }
@@ -267,13 +275,13 @@ export default function PropertyPage() {
         label={t(isSelf ? 'points.usableLabel' : 'points.usedLabel')}
         note={
           isSelf ? (
-            <span className={`pp-pbar-note ${usable === 0 ? 'is-zero' : ''}`}>{note}</span>
+            <div className={`pp-pbar-note ${usable === 0 ? 'is-zero' : ''}`}>{note}</div>
           ) : null
         }
       />
       <div className="pp-inner pp-body">
         {auth.status === 'unauthenticated' ? <LoginBanner /> : null}
-        {isSelf ? <p className="pp-mnote">{note}</p> : null}
+        {isSelf ? <div className="pp-mnote">{note}</div> : null}
         {resetFailed ? (
           <p
             role="alert"

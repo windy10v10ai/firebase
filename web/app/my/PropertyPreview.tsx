@@ -38,10 +38,14 @@ export default function PropertyPreview() {
         memberLevel={SAMPLE_MEMBER_LEVEL}
       />
       <div className="pp-inner pp-body">
-        <div className="pp-sample">
-          <div className="pp-sample-top">
-            <span className="pp-sample-tag">{t('sample.tag')}</span>
-            <p>{t('sample.text')}</p>
+        <div className="pp-sample rounded-[10px] border border-dashed border-line-strong">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2.5 border-b border-dashed border-line px-[1.125rem] py-3.5">
+            <span className="inline-flex h-6 items-center rounded-xl border border-line-strong bg-panel-soft px-2.5 text-xs text-content">
+              {t('sample.tag')}
+            </span>
+            <p className="m-0 min-w-[12.5rem] flex-1 text-[0.8125rem] text-content">
+              {t('sample.text')}
+            </p>
             <SteamLoginButton size="wide" className="pp-login-btn" />
           </div>
           <PointsBar number={used} total={SAMPLE_TOTAL} used={used} label={t('points.usedLabel')} />
