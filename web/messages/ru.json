@@ -837,6 +837,7 @@
     },
     "stats": {
       "awakened": "Пробуждено",
+      "awakenedTotal": "из {total}",
       "battlePoint": "Доступно боевых очков",
       "memberPoint": "Доступно очков подписки"
     },
@@ -850,7 +851,7 @@
       "memberShort": "У вас {have} очков подписки, не хватает {need}"
     },
     "random": {
-      "title": "Случайное пробуждение",
+      "title": "Случайно",
       "discount": "-50%",
       "threePick": "1 из 3 случайно",
       "draw": "Розыгрыш",

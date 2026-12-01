@@ -37,7 +37,7 @@ export default function PropertyPreview() {
         seasonLevel={SAMPLE_SEASON_LEVEL}
         memberLevel={SAMPLE_MEMBER_LEVEL}
       />
-      <div className="pp-inner pp-body">
+      <div className="warm-inner pp-body">
         <div className="pp-sample rounded-[10px] border border-dashed border-line-strong">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2.5 border-b border-dashed border-line px-[1.125rem] py-3.5">
             <span className="inline-flex h-6 items-center rounded-xl border border-line-strong bg-panel-soft px-2.5 text-xs text-content">

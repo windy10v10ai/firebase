@@ -152,7 +152,7 @@ Next.js 前端，部署在 Firebase App Hosting（windy10v10ai.com）。全仓�
 - **功能色只上图标与图标底块**：`text-feature-*` 与 `bg-feature-*-soft`。首页卡片、头部菜单、个人主页入口卡三处用同一个颜色、同一个图标。新功能上线按 design-system.md「功能色」的扩展顺序取色，先加 token
 - **品牌色只上平台自己的标识**（平台名、图标、平台自己的页面标题，如激活页），不上按钮、描边、悬停；会员页购买区的平台标签、说明条与档位卡的顶条和悬停描边是唯一例外，见 design-system.md「品牌色」。新增品牌加 token，并在 design-system.md「品牌色」登记它和站内哪个颜色同色系
 - **暖色页面给外层加 `theme-warm`，不在调用点写暖色值**：它改写中性色 token，弹窗不跟着变；规格见 design-system.md「暖色主题」
-- **暖色页面的页头用 `PageHero`**，页面只传图片与取景参数，不自己写页头遮罩；全宽页面放开外壳 `main` 的宽度上限（`main:has(.pp-page)`），不用 `100vw`，也不在 `html` 上加 `container-type`。规格见 design-system.md「页头图」
+- **暖色页面的页头用 `PageHero`**，页面只传图片与取景参数，不自己写页头遮罩；全宽页面放开外壳 `main` 的宽度上限（外层挂 `warm-page`，内容区挂 `warm-inner`），不用 `100vw`，也不在 `html` 上加 `container-type`；分组面板与提示条用 `.slate-panel`。规格见 design-system.md「页头图」
 - **折扣标签用 `discount`，不用 `danger`**，形状与限免标签一致，见 design-system.md「状态色」
 
 ## 按钮

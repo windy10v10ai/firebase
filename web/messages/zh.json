@@ -830,13 +830,14 @@
       "title": "永久觉醒",
       "colon": "：",
       "directLabel": "指定英雄",
-      "direct": "<b>8000</b> <season>可用勇士积分</season>或 <b>4000</b> <member>可用会员积分</member>，觉醒指定英雄。",
+      "direct": "<b>8000</b><season>可用勇士积分</season>或<b>4000</b><member>可用会员积分</member>，觉醒指定英雄。",
       "randomLabel": "随机抽选",
-      "random": "半价，<b>4000</b> <season>可用勇士积分</season>或 <b>2000</b> <member>可用会员积分</member>，从 3 个随机英雄中选 1 个。",
+      "random": "半价，<b>4000</b><season>可用勇士积分</season>或<b>2000</b><member>可用会员积分</member>，从3个随机英雄中选1个。",
       "note": "只扣可用积分，累计积分与等级不变。觉醒永久生效、不可撤销，技能随版本改动也不受影响。"
     },
     "stats": {
       "awakened": "已觉醒",
+      "awakenedTotal": "共{total}名",
       "battlePoint": "可用勇士积分",
       "memberPoint": "可用会员积分"
     },
@@ -852,10 +853,10 @@
     "random": {
       "title": "随机觉醒",
       "discount": "-50%",
-      "threePick": "随机 3 选 1",
+      "threePick": "随机3选1",
       "draw": "抽选",
       "select": "选择",
-      "poolShort": "可觉醒英雄不足 3 个",
+      "poolShort": "可觉醒英雄不足3个",
       "candidatesTitle": "选择一个英雄永久觉醒（积分减半）",
       "candidatesDesc": "消耗 4000 可用勇士积分，或 2000 可用会员积分。从随机 3 个候选英雄中选 1 个永久觉醒。",
       "close": "关闭"
