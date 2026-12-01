@@ -108,7 +108,7 @@ export function WikiIcon({
       loading="lazy"
       decoding="async"
       draggable={false}
-      className={`${sizeClass} shrink-0 object-cover ${frame}`}
+      className={`${sizeClass} shrink-0 bg-panel-soft object-cover ${frame}`}
     />
   ) : (
     <span

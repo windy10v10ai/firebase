@@ -115,9 +115,9 @@ export default function LauncherDownload() {
           <a
             href={isMac ? LAUNCHER_MAC_URL : LAUNCHER_URL}
             download={isMac ? LAUNCHER_MAC_FILE_NAME : LAUNCHER_FILE_NAME}
-            className="btn-cta"
+            className="btn-cta min-h-13 px-8 text-base lg:min-h-13"
           >
-            <Download className="size-[18px]" aria-hidden="true" />
+            <Download className="size-5" aria-hidden="true" />
             {t('download')}
           </a>
           <span className="flex items-center justify-center gap-2 text-xs whitespace-nowrap text-muted">

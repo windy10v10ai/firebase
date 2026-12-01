@@ -120,7 +120,7 @@
       "noteOffline": "When the game can't reach the server it runs in offline mode: membership, attributes and awakenings use the data from the last map update, and points and stats are not recorded.",
       "yes": "Yes",
       "no": "No",
-      "partial": "Not always"
+      "partial": "So-so"
     },
     "launcher": {
       "name": "Windy10v10AI Launcher",
