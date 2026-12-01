@@ -35,11 +35,8 @@ export default async function Footer() {
           </div>
           {/* 法律页自成一组：窄屏竖排，避免折行后行尾落单一个链接 */}
           <div className="flex flex-col items-center gap-y-2 md:flex-row md:justify-center md:gap-x-4">
-            <Link href="/legal/privacy" prefetch={false} className="text-content link-hover">
-              {t('privacy')}
-            </Link>
             <Link href="/legal/terms" prefetch={false} className="text-content link-hover">
-              {t('terms')}
+              {t('legal')}
             </Link>
             <Link href="/legal/disclosure" prefetch={false} className="text-content link-hover">
               {t('disclosure')}

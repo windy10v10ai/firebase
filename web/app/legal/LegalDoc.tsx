@@ -7,10 +7,11 @@ interface LegalSection {
   items?: string[];
 }
 
-interface LegalDocProps {
-  namespace: 'privacyPolicy' | 'terms';
-  /** 页末的相关页面链接，对应消息里的 related，没有就不写 */
-  hasRelated?: boolean;
+interface LegalPart {
+  title: string;
+  /** 锚点，供反馈页、启动器说明页和已发布的启动器链接 */
+  id?: string;
+  sections: LegalSection[];
 }
 
 const link = (href: string) => {
@@ -22,43 +23,54 @@ const link = (href: string) => {
   return InlineLink;
 };
 
+const external = (href: string) => {
+  const ExternalLink = (chunks: React.ReactNode) => (
+    <a href={href} target="_blank" rel="noopener noreferrer" className="link-inline break-all">
+      {chunks}
+    </a>
+  );
+  return ExternalLink;
+};
+
 const TAGS = {
   feedback: link('/feedback'),
   disclosure: link('/legal/disclosure'),
-  terms: link('/legal/terms'),
-  privacy: link('/legal/privacy'),
-  membership: link('/membership'),
-  launch: link('/launch/code-signing'),
+  qq: external('https://qm.qq.com/q/BPUhaLiec2'),
+  discord: external('https://discord.com/invite/MfawtDpxks'),
 };
 
-export default function LegalDoc({ namespace, hasRelated = false }: LegalDocProps) {
-  const t = useTranslations(namespace);
-  const sections = t.raw('sections') as LegalSection[];
+export default function LegalDoc() {
+  const t = useTranslations('legal');
+  const parts = t.raw('parts') as LegalPart[];
 
   return (
     <div className="mx-auto max-w-3xl space-y-8">
       <h1 className="title-primary">{t('title')}</h1>
       <p className="text-content text-pretty">{t('intro')}</p>
 
-      {sections.map((section, i) => (
-        <section key={section.title} className="space-y-3">
-          <h2 className="text-lg font-bold text-heading text-balance">{section.title}</h2>
-          {section.paragraphs?.map((_, j) => (
-            <p key={j} className="text-content text-pretty">
-              {t.rich(`sections.${i}.paragraphs.${j}`, TAGS)}
-            </p>
-          ))}
-          {section.items ? (
-            <ul className="list-disc space-y-2 pl-5 text-content text-pretty">
-              {section.items.map((_, j) => (
-                <li key={j}>{t.rich(`sections.${i}.items.${j}`, TAGS)}</li>
+      {parts.map((part, p) => (
+        <div key={part.title} id={part.id} className="scroll-mt-24 space-y-6">
+          <h2 className="text-xl font-bold text-heading text-balance">{part.title}</h2>
+          {part.sections.map((section, i) => (
+            <section key={section.title} className="space-y-3">
+              <h3 className="text-lg font-bold text-heading text-balance">{section.title}</h3>
+              {section.paragraphs?.map((_, j) => (
+                <p key={j} className="text-content text-pretty">
+                  {t.rich(`parts.${p}.sections.${i}.paragraphs.${j}`, TAGS)}
+                </p>
               ))}
-            </ul>
-          ) : null}
-        </section>
+              {section.items ? (
+                <ul className="list-disc space-y-2 pl-5 text-content text-pretty">
+                  {section.items.map((_, j) => (
+                    <li key={j}>{t.rich(`parts.${p}.sections.${i}.items.${j}`, TAGS)}</li>
+                  ))}
+                </ul>
+              ) : null}
+            </section>
+          ))}
+        </div>
       ))}
 
-      {hasRelated ? <p className="text-content text-pretty">{t.rich('related', TAGS)}</p> : null}
       <p className="text-muted text-sm">{t('lastUpdate')}</p>
     </div>
   );
