@@ -1,8 +1,8 @@
-import { ItemLotteryDto } from '../game/dto/item-lottery.dto';
+import { LotteryRoundsDto } from '../game/dto/lottery-rounds.dto';
 
 /** 一个请求一名玩家，每轮抽奖一行。 */
-export function buildItemLotteryRows(
-  lottery: ItemLotteryDto,
+export function buildLotteryRoundRows(
+  lottery: LotteryRoundsDto,
   recordedAt: Date,
 ): Record<string, unknown>[] {
   return lottery.rounds.map((round) => ({
@@ -16,12 +16,13 @@ export function buildItemLotteryRows(
     hero_name: lottery.heroName,
     team_id: lottery.teamId,
     is_win: lottery.isWin,
+    lottery_type: round.lotteryType,
     round_time_sec: round.dotaTimeSec,
     pool: round.pool,
     candidates: round.candidates.map((candidate) => ({
-      item_name: candidate.name,
+      name: candidate.name,
       level: candidate.level,
     })),
-    picked_item: round.picked ? round.picked : null,
+    picked_name: round.picked ? round.picked : null,
   }));
 }

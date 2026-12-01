@@ -20,7 +20,7 @@ import { SECRET, SERVER_TYPE, SecretService } from '../util/secret/secret.servic
 import { GA4ConfigDto } from './dto/ga4-config.dto';
 import { GameStart } from './dto/game-start.response';
 import { HeroItemUsageDto } from './dto/hero-item-usage.dto';
-import { ItemLotteryDto } from './dto/item-lottery.dto';
+import { LotteryRoundsDto } from './dto/lottery-rounds.dto';
 import { PointInfoDto } from './dto/point-info.dto';
 @Injectable()
 export class GameService {
@@ -135,9 +135,9 @@ export class GameService {
     await this.bigQueryService.recordHeroItemUsage(usage);
   }
 
-  /** 记录一名玩家的宝箱抽装备统计。 */
-  async recordItemLottery(lottery: ItemLotteryDto): Promise<void> {
-    await this.bigQueryService.recordItemLottery(lottery);
+  /** 记录一名玩家的抽奖轮次统计。 */
+  async recordLotteryRounds(lottery: LotteryRoundsDto): Promise<void> {
+    await this.bigQueryService.recordLotteryRounds(lottery);
   }
 
   getOK(): string {

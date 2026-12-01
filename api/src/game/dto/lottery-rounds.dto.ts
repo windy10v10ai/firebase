@@ -4,6 +4,7 @@ import {
   ArrayMinSize,
   IsArray,
   IsBoolean,
+  IsIn,
   IsInt,
   IsNotEmpty,
   IsOptional,
@@ -12,7 +13,11 @@ import {
   ValidateNested,
 } from 'class-validator';
 
-export class ItemLotteryCandidateDto {
+// 以后接入技能抽奖时在这里加一项
+export const LOTTERY_TYPES = ['item'] as const;
+export type LotteryType = (typeof LOTTERY_TYPES)[number];
+
+export class LotteryCandidateDto {
   @ApiProperty()
   @IsString()
   @IsNotEmpty()
@@ -23,7 +28,11 @@ export class ItemLotteryCandidateDto {
   level: number;
 }
 
-export class ItemLotteryRoundDto {
+export class LotteryRoundDto {
+  @ApiProperty({ enum: LOTTERY_TYPES })
+  @IsIn(LOTTERY_TYPES)
+  lotteryType: LotteryType;
+
   @ApiProperty()
   @IsInt()
   @Min(0)
@@ -34,12 +43,12 @@ export class ItemLotteryRoundDto {
   @IsNotEmpty()
   pool: string;
 
-  @ApiProperty({ type: [ItemLotteryCandidateDto] })
+  @ApiProperty({ type: [LotteryCandidateDto] })
   @IsArray()
   @ArrayMinSize(1)
   @ValidateNested({ each: true })
-  @Type(() => ItemLotteryCandidateDto)
-  candidates: ItemLotteryCandidateDto[];
+  @Type(() => LotteryCandidateDto)
+  candidates: LotteryCandidateDto[];
 
   // 缺省或空串都表示没选（刷新掉或到最后没选）
   @ApiPropertyOptional()
@@ -48,7 +57,7 @@ export class ItemLotteryRoundDto {
   picked?: string;
 }
 
-export class ItemLotteryDto {
+export class LotteryRoundsDto {
   @ApiProperty()
   @IsString()
   @IsNotEmpty()
@@ -91,10 +100,10 @@ export class ItemLotteryDto {
   @IsBoolean()
   isWin: boolean;
 
-  @ApiProperty({ type: [ItemLotteryRoundDto] })
+  @ApiProperty({ type: [LotteryRoundDto] })
   @IsArray()
   @ArrayMinSize(1)
   @ValidateNested({ each: true })
-  @Type(() => ItemLotteryRoundDto)
-  rounds: ItemLotteryRoundDto[];
+  @Type(() => LotteryRoundDto)
+  rounds: LotteryRoundDto[];
 }

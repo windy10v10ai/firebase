@@ -141,9 +141,9 @@ describe('ProxyController (e2e)', () => {
     expect(invalidProxy.text).toContain('ERR:bad_request');
   });
 
-  it('accepts item lottery through POST and proxy, and validates rounds', async () => {
+  it('accepts lottery rounds through POST and proxy, and validates rounds', async () => {
     const lottery = {
-      customMatchId: 'e2e-item-lottery',
+      customMatchId: 'e2e-lottery-rounds',
       version: 'test',
       difficulty: 5,
       playerCount: 1,
@@ -154,6 +154,7 @@ describe('ProxyController (e2e)', () => {
       isWin: true,
       rounds: [
         {
+          lotteryType: 'item',
           dotaTimeSec: 300,
           pool: 'treasured',
           candidates: [{ name: 'item_blink', level: 3 }],
@@ -163,13 +164,13 @@ describe('ProxyController (e2e)', () => {
       ],
     };
     const direct = await request(app.getHttpServer())
-      .post('/api/game/item-lottery')
+      .post('/api/game/lottery-rounds')
       .set('x-api-key', localKey)
       .send(lottery);
     expect(direct.status).toBe(201);
     expect(direct.text).toBe('OK');
     const proxy = await request(app.getHttpServer())
-      .get('/api/proxy/game-item-lottery-post')
+      .get('/api/proxy/game-lottery-rounds-post')
       .query({
         requestId: 'lottery_1',
         apiKey: localKey,
@@ -179,12 +180,17 @@ describe('ProxyController (e2e)', () => {
     expect(JSON.parse(decodeProxyTitle(proxy.text).data)).toEqual({});
     const invalid = { ...lottery, rounds: [] };
     await request(app.getHttpServer())
-      .post('/api/game/item-lottery')
+      .post('/api/game/lottery-rounds')
+      .set('x-api-key', localKey)
+      .send({ ...lottery, rounds: [{ ...lottery.rounds[0], lotteryType: 'unknown' }] })
+      .expect(400);
+    await request(app.getHttpServer())
+      .post('/api/game/lottery-rounds')
       .set('x-api-key', localKey)
       .send(invalid)
       .expect(400);
     const invalidProxy = await request(app.getHttpServer())
-      .get('/api/proxy/game-item-lottery-post')
+      .get('/api/proxy/game-lottery-rounds-post')
       .query({
         requestId: 'lottery_2',
         apiKey: localKey,

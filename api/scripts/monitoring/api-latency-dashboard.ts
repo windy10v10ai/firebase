@@ -5,7 +5,7 @@
 const PROXY_TO_ORIGINAL: [string, string][] = [
   ['GET proxy/game-end-local-post', 'POST game/end/local（代发）'],
   ['GET proxy/game-hero-item-usage-post', 'POST game/hero-item-usage'],
-  ['GET proxy/game-item-lottery-post', 'POST game/item-lottery'],
+  ['GET proxy/game-lottery-rounds-post', 'POST game/lottery-rounds'],
   ['GET proxy/game-start', 'GET game/start'],
   ['GET proxy/game-probe', 'GET game/probe'],
   ['GET proxy/player-info', 'GET player info'],
