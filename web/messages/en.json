@@ -777,7 +777,7 @@
     },
     "sample": {
       "tag": "Sample",
-      "text": "Sample values. Sign in to see your own."
+      "text": "Sample values below. Sign in to see your own."
     },
     "error": {
       "upgrade": "Didn’t go through. Your points may have been spent elsewhere. Updated to the latest.",
