@@ -16,6 +16,21 @@ interface Swatch {
   background?: string;
 }
 
+/** 暖色主题改写的中性色，加上它自己的分组标题色 */
+const WARM: Swatch[] = [
+  { token: 'surface' },
+  { token: 'panel' },
+  { token: 'panel-soft' },
+  { token: 'panel-raised' },
+  { token: 'line' },
+  { token: 'line-strong' },
+  { token: 'heading' },
+  { token: 'content' },
+  { token: 'muted' },
+  { token: 'faint' },
+  { token: 'warm-accent' },
+];
+
 const NEUTRAL: Swatch[] = [
   { token: 'surface' },
   { token: 'panel' },
@@ -74,7 +89,7 @@ const BUTTON_VARIANTS = [
   'event',
 ] as const;
 
-function SwatchGrid({ items }: { items: Swatch[] }) {
+function SwatchGrid({ items, scope }: { items: Swatch[]; scope?: string }) {
   return (
     <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4">
       {items.map(({ token, background }) => (
@@ -84,7 +99,7 @@ function SwatchGrid({ items }: { items: Swatch[] }) {
             style={{ background: background ?? `var(--color-${token})` }}
           />
           <p className="text-sm break-all text-heading">--color-{token}</p>
-          <TokenValue name={`--color-${token}`} />
+          <TokenValue name={`--color-${token}`} scope={scope} />
         </div>
       ))}
     </div>
@@ -144,6 +159,15 @@ export default function DesignSystemPage() {
 
       <Block title="中性">
         <SwatchGrid items={NEUTRAL} />
+      </Block>
+
+      <Block title="暖色主题">
+        <p className="text-sm text-muted">
+          头部、页脚与属性页内容区套上它，改写上面中性色里同名的几项；弹窗不套。
+        </p>
+        <div className="theme-warm rounded-lg border border-line bg-surface p-4">
+          <SwatchGrid items={WARM} scope=".theme-warm" />
+        </div>
       </Block>
 
       <Block title="货币">

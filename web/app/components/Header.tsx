@@ -134,8 +134,10 @@ export default function Header() {
     <header
       ref={headerRef}
       data-transparent={transparent || undefined}
-      className={`sticky top-0 z-20 border-b font-heading transition-colors duration-150 ease-out ${
-        transparent ? 'border-transparent bg-transparent' : 'border-line bg-panel'
+      className={`theme-warm sticky top-0 z-20 border-b font-heading transition-colors duration-150 ease-out ${
+        transparent
+          ? 'border-transparent bg-transparent'
+          : 'border-line bg-surface/95 backdrop-blur-sm'
       }`}
     >
       {/* 菜单浮层以它定位：平板起贴着外框右缘弹出，屏幕再宽也对着汉堡按钮 */}

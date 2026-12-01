@@ -27,6 +27,9 @@
   --color-muted: #8b8b93;
   --color-faint: #5d5d66;
 
+  /* 暖色主题里的分组标题色，与会员金同值但不表示会员，取值与用法见 docs/web/design-system.md「暖色主题」 */
+  --color-warm-accent: #e0caa5;
+
   /* 勇士一律紫、会员一律金，两者都不拿来当交互色 */
   --color-season: #a874ea;
   --color-season-strong: #9b5de0;
@@ -181,6 +184,36 @@
   :root {
     --header-height: 69px;
   }
+}
+
+/*
+ * 暖色主题：站点头部、页脚与属性页内容区套上它，改写的是中性色那一组 token，里面的组件不用改。
+ * 弹窗不跟着变暖，下面把 dialog 的这几个 token 还原成默认值，取值要与 @theme 里的保持一致。
+ */
+.theme-warm {
+  --color-surface: #0c0a09;
+  --color-panel: #151210;
+  --color-panel-soft: #1a1613;
+  --color-panel-raised: #221d19;
+  --color-line: rgb(224 202 165 / 0.16);
+  --color-line-strong: rgb(224 202 165 / 0.32);
+  --color-heading: #f3ece0;
+  --color-content: #cdc3b2;
+  --color-muted: #aaa090;
+  --color-faint: #5f574c;
+}
+
+.theme-warm dialog {
+  --color-surface: #101012;
+  --color-panel: #18181b;
+  --color-panel-soft: #1f1f23;
+  --color-panel-raised: #27272b;
+  --color-line: #2e2e33;
+  --color-line-strong: #46464e;
+  --color-heading: #fafafa;
+  --color-content: #d4d4d8;
+  --color-muted: #8b8b93;
+  --color-faint: #5d5d66;
 }
 
 @layer base {
@@ -497,6 +530,15 @@
  * 首页顶部头部透明、压在首屏图上，控件换成半透明底才看得清。
  * 写在 layer 之外：控件自己的 bg-control 等工具类在 utilities 层，按层顺序会盖过 components 层里的规则。
  */
+header.theme-warm .header-control {
+  background-color: rgb(255 255 255 / 0.04);
+  border-color: var(--color-line-strong);
+}
+
+header.theme-warm .header-control:hover {
+  background-color: rgb(255 255 255 / 0.1);
+}
+
 header[data-transparent] .header-control {
   background-color: var(--color-glass);
   border-color: var(--color-glass-border);
