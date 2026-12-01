@@ -131,7 +131,7 @@
       "suspiciousMac": "macOS may block the launcher the first time you open it. Install and allow it with the steps below:",
       "appleSilicon": "For Apple silicon (M1 and later)",
       "openSource": "Its code is <github>open source on GitHub</github>",
-      "codeSigning": "Privacy and safety",
+      "codeSigning": "Launcher notes",
       "signed": "Digitally signed with a Certum certificate",
       "browserPrompt": "Browser blocks it: open the warning, choose <mark>Download suspicious file</mark>",
       "windowsPrompt": "Windows blocks it: click <mark>More info</mark>, then <mark>Run anyway</mark>",
@@ -381,7 +381,7 @@
   },
   "codeSigning": {
     "title": "Launcher notes",
-    "intro": "This page explains where the Windy10v10AI launcher (Windy10v10AI.exe) comes from, who publishes it, and whether it sends any of your data.",
+    "intro": "This page explains where the Windy10v10AI launcher (Windy10v10AI.exe) comes from, who publishes it, and what it changes on your computer. For data and privacy, see the <privacy>privacy policy</privacy>.",
     "build": {
       "title": "Build and release",
       "source": "The source code is public on <source>GitHub</source> under GPL-3.0.",
