@@ -59,7 +59,7 @@ export default function MemberStatusCard(props: MemberStatusCardProps) {
           : t('expiredOn', { date: member.expireDateString ?? '' });
 
   return (
-    <section className="card-container card-pad grid gap-6 lg:grid-cols-2 lg:gap-12">
+    <section className="slate-panel card-pad grid gap-6 lg:grid-cols-2 lg:gap-12">
       <div className="flex min-w-0 flex-col justify-center gap-4">
         <div className="flex items-center gap-4">
           <img
