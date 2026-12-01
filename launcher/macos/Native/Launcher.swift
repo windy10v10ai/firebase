@@ -1169,7 +1169,7 @@ final class Launcher: NSObject, NSApplicationDelegate, NSTableViewDataSource, NS
         feedbackDescription?.needsDisplay = true
     }
     @objc func topicChanged(_ sender: NSButton) { if feedbackTopics.filter({ $0.state == .on }).count > 2 { sender.state = .off } }
-    @objc func openPrivacy() { if !preview { NSWorkspace.shared.open(URL(string: "https://windy10v10ai.com/launch/code-signing#privacy")!) } }
+    @objc func openPrivacy() { if !preview { NSWorkspace.shared.open(URL(string: "https://windy10v10ai.com/legal/terms#privacy")!) } }
     @objc func submitFeedback() {
         let description = feedbackDescription?.string.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
         guard feedbackType?.selectedSegment != 1 || !description.isEmpty else { showMessage(text("FeedbackDescriptionRequired")); return }
