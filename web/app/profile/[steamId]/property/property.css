@@ -578,7 +578,7 @@ html:lang(ru) .pp-name {
   }
 
   .pp-val.is-state {
-    font-size: 0.6875rem;
+    font-size: 0.75rem;
   }
 
   .pp-row.is-view .pp-act {
@@ -776,7 +776,7 @@ html:lang(ru) .pp-rs {
 }
 
 html:lang(ru) .pp-rs-bal {
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
 }
 
 @media (width < 48rem) {
@@ -806,15 +806,15 @@ html:lang(ru) .pp-rs-bal {
   }
 
   html:lang(en) .pp-rs-bal {
-    font-size: 0.6875rem;
+    font-size: 0.75rem;
   }
 
   html:lang(ru) .pp-rs {
-    font-size: 0.6875rem;
+    font-size: 0.75rem;
   }
 
   html:lang(ru) .pp-rs-bal {
-    font-size: 0.625rem;
+    font-size: 0.75rem;
   }
 }
 

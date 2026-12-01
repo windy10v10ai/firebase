@@ -245,7 +245,6 @@ export default function DesignSystemPage() {
           tileClassName="bg-feature-property-soft"
           title="属性加点"
           description="用勇士积分提升英雄属性"
-          capsule="去加点"
         />
       </Block>
 

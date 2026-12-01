@@ -108,11 +108,11 @@ export function WikiIcon({
       loading="lazy"
       decoding="async"
       draggable={false}
-      className={`${sizeClass} shrink-0 object-cover ${frame}`}
+      className={`${sizeClass} shrink-0 bg-panel-soft object-cover ${frame}`}
     />
   ) : (
     <span
-      className={`${sizeClass} flex shrink-0 items-center justify-center border-2 border-dashed bg-panel-soft text-[10px] text-muted ${
+      className={`${sizeClass} flex shrink-0 items-center justify-center border-2 border-dashed bg-panel-soft text-xs text-muted ${
         plain ? 'rounded-sm border-line' : `rounded-md ${TIER_CLASS[entry.tier].border}`
       }`}
     >

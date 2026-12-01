@@ -1,4 +1,4 @@
-import { Check, ChevronRight, Triangle, X } from 'lucide-react';
+import { Check, ChevronRight, X } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
 import CopyIdButton from '../components/CopyIdButton';
@@ -24,7 +24,7 @@ const COMPARE_ROWS: { labelKey: string; arcade: Cell; launcher: Cell }[] = [
 ];
 
 const HINT_CLASS =
-  'mt-1 inline-block rounded-full border border-success/40 bg-success/10 px-1.5 text-[10px] leading-4 font-medium text-success md:px-2 md:text-xs md:leading-5';
+  'mt-1 inline-block rounded-full border border-success/40 bg-success/10 px-1.5 text-xs leading-4 font-medium text-success md:px-2 md:text-xs md:leading-5';
 
 const CUSTOM_GAME_ID = '2307479570';
 
@@ -45,7 +45,7 @@ export default function LaunchPage() {
       {chunks}
     </code>
   );
-  // 能不能用一眼看完，所以正文只留符号；窄屏再加字会把列挤到折行
+  // 支持与否一眼看完用符号；中间档用一个短词，符号表达不了程度
   const renderCell = (cell: Cell) => (
     <span className="inline-flex items-center gap-2 text-left">
       {cell.mark === 'yes' ? (
@@ -61,12 +61,9 @@ export default function LaunchPage() {
           aria-label={t('compare.no')}
         />
       ) : (
-        // 有时不行不算大问题，用正文色而不是警示色，免得玩家以为这条路不能走
-        <Triangle
-          className="size-4 shrink-0 text-content md:size-[18px]"
-          strokeWidth={2.5}
-          aria-label={t('compare.partial')}
-        />
+        <span className="text-sm font-medium text-content md:text-base">
+          {t('compare.partial')}
+        </span>
       )}
     </span>
   );
@@ -74,6 +71,10 @@ export default function LaunchPage() {
   return (
     <div className="mx-auto max-w-4xl space-y-8">
       <h1 className="title-primary">{t('title')}</h1>
+
+      <Section>
+        <LauncherDownload />
+      </Section>
 
       <Section title={t('compare.title')}>
         <div className="w-full overflow-hidden rounded-[10px] border border-line bg-panel">
@@ -120,10 +121,6 @@ export default function LaunchPage() {
         </p>
       </Section>
 
-      <Section>
-        <LauncherDownload />
-      </Section>
-
       <details className="group card-container">
         <summary className="card-pad-sm flex list-none items-center gap-3 rounded-[10px] transition-colors hover:bg-panel-soft [&::-webkit-details-marker]:hidden">
           <ChevronRight
@@ -133,7 +130,7 @@ export default function LaunchPage() {
           <span className="min-w-0 flex-1 text-[15px] font-bold text-heading md:text-base">
             {t('console.summary')}
           </span>
-          <span className="shrink-0 rounded-full border border-line-strong px-2 text-[11px] leading-[18px] text-content">
+          <span className="shrink-0 rounded-full border border-line-strong px-2 text-xs leading-[18px] text-content">
             {t('console.badge')}
           </span>
         </summary>
