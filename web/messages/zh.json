@@ -873,22 +873,22 @@
   },
   "dailyTask": {
     "title": "每日任务",
-    "intro": "每天 3 轮，每轮从 3 个任务里选 1 个。",
+    "intro": "每天3轮，每轮从3个任务里选1个。",
     "loading": "正在读取每日任务",
     "today": "今天",
     "todayPoint": "今日勇士积分",
-    "roundProgress": "已完成 {done} / {total} 轮",
-    "round": "第 {round} 轮任务",
-    "roundLabel": "第 {round} 轮",
+    "roundProgress": "已完成{done}轮，共{total}轮",
+    "round": "第{round}轮任务",
+    "roundLabel": "第{round}轮",
     "inProgress": "进行中",
     "notStarted": "未开始",
-    "unlockAfter": "完成第 {round} 轮后出现",
+    "unlockAfter": "完成第{round}轮后出现",
     "refresh": "刷新任务",
     "refreshing": "刷新中",
     "refreshed": "已刷新",
     "refreshFailed": "刷新失败，稍后再试。",
     "noCandidate": "暂时没有可做的任务，下一局再来看看。",
-    "allDone": "今日 {total} 轮任务已全部完成",
+    "allDone": "今日{total}轮任务已全部完成",
     "history": "历史",
     "reward": "+{n}",
     "star": "{n} 星",
@@ -898,10 +898,10 @@
       "points": "勇士积分"
     },
     "summary": {
-      "title": "最近 {days} 天",
+      "title": "最近{days}天",
       "days": "完成过任务",
       "points": "获得勇士积分",
-      "dayCount": "{n} 天"
+      "dayCount": "{n}天"
     },
     "metric": {
       "kills": "击杀",
@@ -917,28 +917,28 @@
     },
     "task": {
       "general": {
-        "kills": "本局击杀英雄达到 <b>{target}</b> 次",
-        "assists": "本局助攻达到 <b>{target}</b> 次",
-        "last_hits": "本局补刀数达到 <b>{target}</b>",
-        "tower_kills": "本局推掉 <b>{target}</b> 座防御塔",
-        "hero_damage": "本局对敌方英雄造成 <b>{target}</b> 点伤害",
-        "healing": "本局治疗友方英雄达到 <b>{target}</b> 点",
-        "total_gold_earned": "本局总经济达到 <b>{target}</b>",
-        "damage_taken": "本局承受敌方英雄伤害达到 <b>{target}</b> 点",
-        "stun_duration": "本局眩晕/缠绕敌方英雄时长达到 <b>{target}</b> 秒",
-        "roshan_kills": "本局击杀 <b>{target}</b> 次肉山"
+        "kills": "本局击杀英雄达到<b>{target}</b>次",
+        "assists": "本局助攻达到<b>{target}</b>次",
+        "last_hits": "本局补刀数达到<b>{target}</b>",
+        "tower_kills": "本局推掉<b>{target}</b>座防御塔",
+        "hero_damage": "本局对敌方英雄造成<b>{target}</b>点伤害",
+        "healing": "本局治疗友方英雄达到<b>{target}</b>点",
+        "total_gold_earned": "本局总经济达到<b>{target}</b>",
+        "damage_taken": "本局承受敌方英雄伤害达到<b>{target}</b>点",
+        "stun_duration": "本局眩晕/缠绕敌方英雄时长达到<b>{target}</b>秒",
+        "roshan_kills": "本局击杀<b>{target}</b>次肉山"
       },
       "hero": {
-        "kills": "使用 {hero} 单局击杀英雄达到 <b>{target}</b> 次",
-        "assists": "使用 {hero} 单局助攻达到 <b>{target}</b> 次",
-        "last_hits": "使用 {hero} 单局补刀数达到 <b>{target}</b>",
-        "tower_kills": "使用 {hero} 单局推掉 <b>{target}</b> 座防御塔",
-        "hero_damage": "使用 {hero} 单局对敌方英雄造成 <b>{target}</b> 点伤害",
-        "healing": "使用 {hero} 单局治疗友方英雄达到 <b>{target}</b> 点",
-        "total_gold_earned": "使用 {hero} 单局总经济达到 <b>{target}</b>",
-        "damage_taken": "使用 {hero} 单局承受敌方英雄伤害达到 <b>{target}</b> 点",
-        "stun_duration": "使用 {hero} 单局眩晕/缠绕敌方英雄时长达到 <b>{target}</b> 秒",
-        "roshan_kills": "使用 {hero} 单局击杀 <b>{target}</b> 次肉山"
+        "kills": "使用{hero}单局击杀英雄达到<b>{target}</b>次",
+        "assists": "使用{hero}单局助攻达到<b>{target}</b>次",
+        "last_hits": "使用{hero}单局补刀数达到<b>{target}</b>",
+        "tower_kills": "使用{hero}单局推掉<b>{target}</b>座防御塔",
+        "hero_damage": "使用{hero}单局对敌方英雄造成<b>{target}</b>点伤害",
+        "healing": "使用{hero}单局治疗友方英雄达到<b>{target}</b>点",
+        "total_gold_earned": "使用{hero}单局总经济达到<b>{target}</b>",
+        "damage_taken": "使用{hero}单局承受敌方英雄伤害达到<b>{target}</b>点",
+        "stun_duration": "使用{hero}单局眩晕/缠绕敌方英雄时长达到<b>{target}</b>秒",
+        "roshan_kills": "使用{hero}单局击杀<b>{target}</b>次肉山"
       }
     },
     "private": {
