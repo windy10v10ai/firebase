@@ -72,6 +72,7 @@ export default function PageCards() {
             tileClassName={tileClass}
             title={t(`${key}.title`)}
             description={t(`${key}.description`)}
+            hoverClassName={key === 'leaderboard' ? 'hover:border-season-border' : undefined}
           />
         ))}
       </div>

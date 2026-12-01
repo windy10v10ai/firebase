@@ -2,17 +2,29 @@
 
 /* 页内所有卡片都是石板纹面板，与属性页的分组面板同一套 */
 .pf-root .card-container {
-  border-color: var(--color-line-strong);
-  background:
+  --pf-slate:
     linear-gradient(
       color-mix(in srgb, var(--color-surface) 86%, transparent),
       color-mix(in srgb, var(--color-surface) 90%, transparent)
     ),
     url('/images/slate.webp') center / cover;
+  background: var(--pf-slate);
   box-shadow:
     inset 0 1px 0 color-mix(in srgb, var(--color-warm-accent) 22%, transparent),
     inset 0 0 0 1px rgb(0 0 0 / 0.4),
     0 10px 30px -18px #000;
+}
+
+/* 描边放进 components 层并避开悬停中的链接卡：写在层外会永远压过入口卡的悬停描边 */
+@layer components {
+  .pf-root .card-container:not(a:hover) {
+    border-color: var(--color-line-strong);
+  }
+}
+
+/* 能点的卡片悬停时底色提亮一档，石板纹是背景图，只能在上面叠一层白 */
+.pf-root a.card-container:hover {
+  background: linear-gradient(rgb(255 255 255 / 0.04), rgb(255 255 255 / 0.04)), var(--pf-slate);
 }
 
 /* 卡片标题：米金色，18px */

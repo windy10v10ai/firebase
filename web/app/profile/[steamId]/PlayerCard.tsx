@@ -74,7 +74,7 @@ export default function PlayerCard({
         {isSelf ? (
           <Link
             href="/membership"
-            className="inline-flex items-center gap-1 text-sm whitespace-nowrap text-content link-hover"
+            className="inline-flex items-center gap-1 text-sm whitespace-nowrap link-hover hit-pad"
           >
             {tMember('link')}
             <ChevronRight className="size-4" aria-hidden="true" />
@@ -84,7 +84,7 @@ export default function PlayerCard({
             {rankBadge === undefined ? null : (
               <Link
                 href="/leaderboard"
-                className="group mr-auto inline-flex min-w-0 items-center gap-1.5 text-sm text-content transition-colors hover:text-heading"
+                className="group mr-auto inline-flex min-w-0 items-center gap-1.5 text-sm link-hover hit-pad"
               >
                 <Trophy className="size-4 shrink-0 text-season" aria-hidden="true" />
                 <span className="truncate">{rankBadge}</span>

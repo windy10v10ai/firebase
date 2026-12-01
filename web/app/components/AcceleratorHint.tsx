@@ -24,7 +24,7 @@ export default function AcceleratorHint({ variant = 'inline' }: AcceleratorHintP
     return (
       <InfoPopover
         label={t('acceleratorTrigger')}
-        className="inline-flex items-center gap-1 text-xs text-muted transition-colors hover:text-heading"
+        className="hit-pad inline-flex items-center gap-1 text-xs text-muted transition-colors hover:text-heading"
         trigger={
           <>
             <TriangleAlert className="size-3.5 shrink-0 text-warning" aria-hidden="true" />

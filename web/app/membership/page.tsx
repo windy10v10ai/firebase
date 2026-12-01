@@ -31,12 +31,10 @@ const MANUAL_ACTIVE_LINKS = [
   {
     href: '/regist/afdian',
     labelKey: 'membership.manualActive.afdian',
-    colorClass: 'text-afdian hover:brightness-110',
   },
   {
     href: '/regist/kofi',
     labelKey: 'membership.manualActive.kofi',
-    colorClass: 'text-kofi hover:brightness-110',
   },
 ];
 
@@ -150,10 +148,7 @@ export default function MembershipPage() {
           {MANUAL_ACTIVE_LINKS.map((link, index) => (
             <React.Fragment key={link.href}>
               {index > 0 ? <span className="mx-1">/</span> : ' '}
-              <Link
-                href={link.href}
-                className={`inline-block py-1 transition-[filter] ${link.colorClass}`}
-              >
+              <Link href={link.href} className="link-inline hit-pad">
                 {t(link.labelKey)}
               </Link>
             </React.Fragment>

@@ -9,7 +9,7 @@ export default async function Footer() {
   const t = await getTranslations('navigation');
 
   return (
-    <footer className="theme-warm border-t border-line bg-surface">
+    <footer className="border-t border-line bg-surface">
       <div className="mx-auto max-w-7xl px-4 py-8">
         <div className="flex flex-col items-center space-y-4">
           {/* 窄屏排成两列，四个链接不会折出落单的一行 */}
@@ -20,28 +20,28 @@ export default async function Footer() {
                 href={link.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-content link-hover"
+                className="link-hover hit-pad"
               >
                 {t(link.labelKey)}
               </a>
             ))}
             {/* 常驻链接不预取：页面全是动态渲染，每次预取都是一次函数调用 */}
-            <Link href="/launch" prefetch={false} className="text-content link-hover">
+            <Link href="/launch" prefetch={false} className="link-hover hit-pad">
               {t('launch')}
             </Link>
-            <Link href="/feedback" prefetch={false} className="text-content link-hover">
+            <Link href="/feedback" prefetch={false} className="link-hover hit-pad">
               {t('feedback')}
             </Link>
           </div>
           {/* 法律页自成一组：窄屏竖排，避免折行后行尾落单一个链接 */}
           <div className="flex flex-col items-center gap-y-2 md:flex-row md:justify-center md:gap-x-4">
-            <Link href="/legal/privacy" prefetch={false} className="text-content link-hover">
+            <Link href="/legal/privacy" prefetch={false} className="link-hover hit-pad">
               {t('privacy')}
             </Link>
-            <Link href="/legal/terms" prefetch={false} className="text-content link-hover">
+            <Link href="/legal/terms" prefetch={false} className="link-hover hit-pad">
               {t('terms')}
             </Link>
-            <Link href="/legal/disclosure" prefetch={false} className="text-content link-hover">
+            <Link href="/legal/disclosure" prefetch={false} className="link-hover hit-pad">
               {t('disclosure')}
             </Link>
           </div>

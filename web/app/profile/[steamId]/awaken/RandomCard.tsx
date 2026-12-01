@@ -38,8 +38,8 @@ export default function RandomCard({ preview, enabled, poolShort, onClick }: Ran
       onClick={onClick}
       disabled={!enabled}
       title={poolShort ? t('poolShort') : undefined}
-      className={`relative aspect-[145/190] w-full overflow-hidden rounded-[10px] border border-member-border bg-panel text-left transition-colors ${
-        enabled ? 'hover:border-member-strong' : 'opacity-60'
+      className={`relative aspect-[145/190] w-full overflow-hidden rounded-[10px] border border-member-border bg-panel text-left transition-[border-color,filter] ${
+        enabled ? 'hover:border-member-border-hover hover:brightness-110' : 'opacity-60'
       }`}
     >
       <span aria-hidden="true" className="absolute inset-0 grid grid-cols-3 gap-0.5">
