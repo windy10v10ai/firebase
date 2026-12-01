@@ -493,7 +493,7 @@ export default function PurchaseSection({ steamId, onAlipay }: PurchaseSectionPr
   );
 
   return (
-    <section ref={sectionRef} className="card-container card-pad flex flex-col gap-4 scroll-mt-4">
+    <section ref={sectionRef} className="mb-gp card-pad flex flex-col gap-4 scroll-mt-4">
       <div
         role="tablist"
         aria-label={t('platformLabel')}

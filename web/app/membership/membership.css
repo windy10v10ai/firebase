@@ -1,0 +1,53 @@
+/*
+ * 会员页的暖色外壳与面板。取色来自 .theme-warm 改写的 token，弹窗不在暖色里。
+ * 规格与理由见 docs/web/design-system.md「暖色主题」。
+ */
+
+/* 暖色页面铺满屏宽，页头图才能到边：放开外壳的宽度上限与左右留白，不用 vw 撑出去 */
+main:has(.mb-page) {
+  max-width: none;
+  padding-inline: 0;
+}
+
+.mb-page {
+  position: relative;
+  margin-block: -1.5rem;
+  padding-bottom: 2rem;
+  background: var(--color-surface);
+  color: var(--color-content);
+}
+
+@media (width >= 48rem) {
+  .mb-page {
+    margin-block: -2rem;
+    padding-bottom: 2.5rem;
+  }
+}
+
+.mb-inner {
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: 0.75rem;
+}
+
+@media (width >= 48rem) {
+  .mb-inner {
+    padding-inline: 1rem;
+  }
+}
+
+/* 分组面板：石板纹 */
+.mb-gp {
+  border: 1px solid var(--color-line-strong);
+  border-radius: 10px;
+  background:
+    linear-gradient(
+      color-mix(in srgb, var(--color-surface) 86%, transparent),
+      color-mix(in srgb, var(--color-surface) 90%, transparent)
+    ),
+    url('/images/slate.webp') center / cover;
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--color-warm-accent) 22%, transparent),
+    inset 0 0 0 1px rgb(0 0 0 / 0.4),
+    0 10px 30px -18px #000;
+}

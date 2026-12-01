@@ -9,12 +9,14 @@ import React, { useCallback, useState } from 'react';
 import { useAuth } from '@/app/lib/auth';
 import { invalidatePlayerState, playerMemberQuery } from '@/app/lib/queries';
 
-import Section from '../components/Section';
+import PageHero from '../components/PageHero';
 
 import AlipayPayDialog, { type AlipayRequest } from './AlipayPayDialog';
 import MemberStatusCard from './MemberStatusCard';
 import PurchaseSection from './PurchaseSection';
 import StripeResultDialog from './StripeResultDialog';
+
+import './membership.css';
 
 const STRIPE_ORDER_PARAM = 'stripeOrderId';
 
@@ -101,51 +103,64 @@ export default function MembershipPage() {
   }, [router, pathname]);
 
   return (
-    <div className="space-y-6 lg:space-y-8">
-      {uid ? (
-        <MemberStatusCard authenticated steamId={uid} info={info} />
-      ) : (
-        <MemberStatusCard authenticated={false} />
-      )}
+    <div className="theme-warm mb-page">
+      <PageHero
+        image="/images/member-hero.webp"
+        desktop={{ zoom: '300px', ratio: 3, x: '0px', y: '-78px' }}
+        mobile={{ zoom: '190px', x: '95%', y: '-50px', radius: '85%', strength: 0.9 }}
+      >
+        <h1 className="title-primary">{t('navigation.membership')}</h1>
+      </PageHero>
 
-      <Section title={t('membership.title')} titleClassName="text-member-strong">
-        <div className="space-y-6">
-          <p className="text-content text-lg text-center">
-            <EmojiLead text={t('membership.description')} />
-          </p>
+      <div className="mb-inner space-y-4 pt-4 lg:space-y-6 lg:pt-6">
+        {uid ? (
+          <MemberStatusCard authenticated steamId={uid} info={info} />
+        ) : (
+          <MemberStatusCard authenticated={false} />
+        )}
 
-          <ul className="space-y-3">
-            {t.raw('membership.benefits').map((benefit: string, index: number) => {
-              const [emoji, rest] = splitLeadingEmoji(benefit);
-              return (
-                <li key={index} className="flex items-start gap-2 text-content">
-                  <span aria-hidden="true" className="w-6 shrink-0 text-center">
-                    {emoji}
-                  </span>
-                  <span className="flex-1">{rest}</span>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-      </Section>
+        <section className="mb-gp card-pad">
+          <h2 className="title-secondary mb-4 border-b border-line pb-3 text-xl text-member-strong lg:mb-5">
+            {t('membership.title')}
+          </h2>
+          <div className="space-y-5">
+            <p className="text-content text-center text-base max-md:text-left lg:text-lg">
+              <EmojiLead text={t('membership.description')} />
+            </p>
 
-      <PurchaseSection steamId={uid} onAlipay={openPay} />
+            <ul className="space-y-3">
+              {t.raw('membership.benefits').map((benefit: string, index: number) => {
+                const [emoji, rest] = splitLeadingEmoji(benefit);
+                return (
+                  <li key={index} className="flex items-start gap-2 text-content">
+                    <span aria-hidden="true" className="w-6 shrink-0 text-center">
+                      {emoji}
+                    </span>
+                    <span className="flex-1">{rest}</span>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        </section>
 
-      <p className="text-muted text-sm text-center">
-        {t('membership.manualActive.prompt')}
-        {MANUAL_ACTIVE_LINKS.map((link, index) => (
-          <React.Fragment key={link.href}>
-            {index > 0 ? <span className="mx-1">/</span> : ' '}
-            <Link
-              href={link.href}
-              className={`inline-block py-1 transition-[filter] ${link.colorClass}`}
-            >
-              {t(link.labelKey)}
-            </Link>
-          </React.Fragment>
-        ))}
-      </p>
+        <PurchaseSection steamId={uid} onAlipay={openPay} />
+
+        <p className="text-muted text-sm text-center">
+          {t('membership.manualActive.prompt')}
+          {MANUAL_ACTIVE_LINKS.map((link, index) => (
+            <React.Fragment key={link.href}>
+              {index > 0 ? <span className="mx-1">/</span> : ' '}
+              <Link
+                href={link.href}
+                className={`inline-block py-1 transition-[filter] ${link.colorClass}`}
+              >
+                {t(link.labelKey)}
+              </Link>
+            </React.Fragment>
+          ))}
+        </p>
+      </div>
 
       <AlipayPayDialog
         key={payKey}

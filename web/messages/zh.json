@@ -256,16 +256,16 @@
     }
   },
   "membership": {
-    "title": "10v10AI 会员订阅",
-    "description": "⭐订阅会员可以获得以下福利（赞助时，请留言 Dota2好友ID 以自动激活）",
+    "title": "10v10AI会员订阅",
+    "description": "⭐订阅会员可以获得以下福利（赞助时，请留言Dota2好友ID以自动激活）",
     "benefits": [
-      "💎 会员积分：立即获得 1000 会员积分/订阅月数，每天签到再领 100 会员积分，可补签 7 天",
-      "🎯 开局抽选技能升级为 8选1，新增的 2 个技能中有更高概率出现高级技能",
+      "💎 会员积分：立即获得1000会员积分/订阅月数，每天签到再领100会员积分，可补签7天",
+      "🎯 开局抽选技能升级为8选1，新增的2个技能中有更高概率出现高级技能",
       "🪙 解锁游戏内99999的金钱上限",
       "🎁 藏宝箱抽选的物品可刷新一次",
       "⚔️ 会员专属BUFF：+10攻击力 5%技能增强 +300HP +200MP",
       "🛡️ 复活时间减少5秒，买活CD缩短至2分钟",
-      "🎮 开局抽选的 主动/被动技能 各可刷新一次"
+      "🎮 开局抽选的主动/被动技能各可刷新一次"
     ],
     "manualActive": {
       "prompt": "购买会员时忘记留言Dota2好友ID，没有自动激活？手动激活：",
@@ -289,24 +289,24 @@
     "platforms": {
       "alipay": {
         "name": "支付宝",
-        "desc": "最优惠 · 扫码即付",
+        "desc": "最优惠，扫码即付",
         "note": "点档位出二维码，用支付宝扫码付款，付完自动到账",
         "noteGuest": "登录后点档位出二维码，用支付宝扫码付款，付完自动到账"
       },
       "afdian": {
         "name": "爱发电",
-        "desc": "更多支付方式 · 人民币支付",
+        "desc": "更多支付方式，人民币支付",
         "note": "点档位跳转到爱发电付款，付完自动到账"
       },
       "stripe": {
         "name": "Stripe",
-        "desc": "银行卡 · Apple Pay · Google Pay",
+        "desc": "银行卡，Apple Pay，Google Pay",
         "note": "付款由 Stripe 安全处理，本站不保存卡号。付款后自动到账，无需填写 ID",
         "noteGuest": "登录后即可付款。付款由 Stripe 安全处理，本站不保存卡号"
       },
       "kofi": {
         "name": "Ko-fi",
-        "desc": "海外用户 · 美元支付"
+        "desc": "海外用户，美元支付"
       }
     },
     "idNote": "付款时请在留言里填写你的 Dota2 好友 ID：",
@@ -317,15 +317,15 @@
       "title": "开通高级会员",
       "subtitle": "一次买得越多，每月越便宜",
       "monthly": "按月订阅",
-      "months": "{count} 个月",
-      "total": "共 {amount}",
+      "months": "{count}个月",
+      "total": "共{amount}",
       "perMonth": "/月",
       "subscribeAfdian": "前往爱发电订阅",
       "subscribeKofi": "前往 Ko-fi 订阅",
-      "oneTime": "一次性购买 · 不自动续费 · 到账即生效",
+      "oneTime": "一次性购买，不自动续费，到账即生效",
       "redirecting": "正在跳转",
       "orderFailed": "下单失败，请稍后再试",
-      "perMonthApprox": "约 {amount}/月"
+      "perMonthApprox": "约{amount}/月"
     },
     "points": {
       "title": "购买会员积分",

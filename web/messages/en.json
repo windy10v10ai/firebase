@@ -295,18 +295,18 @@
       },
       "afdian": {
         "name": "Afdian",
-        "desc": "More payment options · CNY",
+        "desc": "More payment options, CNY",
         "note": "Pick a plan to pay on Afdian, and it activates automatically"
       },
       "stripe": {
         "name": "Stripe",
-        "desc": "Card · Apple Pay · Google Pay",
+        "desc": "Card, Apple Pay, Google Pay",
         "note": "Payments are handled securely by Stripe. We never see your card number. Purchases are credited automatically, no ID needed",
         "noteGuest": "Log in to pay. Payments are handled securely by Stripe, and we never see your card number"
       },
       "kofi": {
         "name": "Ko-fi",
-        "desc": "Global users · Pay in USD"
+        "desc": "Global users, Pay in USD"
       }
     },
     "idNote": "When paying, put your Dota2 Friend ID in the message:",
@@ -322,7 +322,7 @@
       "perMonth": "/mo",
       "subscribeAfdian": "Subscribe on Afdian",
       "subscribeKofi": "Subscribe on Ko-fi",
-      "oneTime": "One-time payment · No auto-renewal · Active once paid",
+      "oneTime": "One-time payment, No auto-renewal, Active once paid",
       "redirecting": "Redirecting",
       "orderFailed": "Couldn't create the order. Please try again later",
       "perMonthApprox": "≈ {amount}/mo"
