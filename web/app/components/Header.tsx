@@ -134,7 +134,7 @@ export default function Header() {
     <header
       ref={headerRef}
       data-transparent={transparent || undefined}
-      className={`theme-warm sticky top-0 z-20 border-b font-heading transition-colors duration-150 ease-out ${
+      className={`sticky top-0 z-20 border-b font-heading transition-colors duration-150 ease-out ${
         transparent
           ? 'border-transparent bg-transparent'
           : 'border-line bg-surface/95 backdrop-blur-sm'
@@ -148,7 +148,7 @@ export default function Header() {
           <Link
             href="/"
             prefetch={false}
-            className="flex items-center gap-2 text-xl font-bold text-heading link-hover whitespace-nowrap"
+            className="flex items-center gap-2 text-xl font-bold link-hover whitespace-nowrap"
           >
             {/* eslint-disable-next-line @next/next/no-img-element -- 固定尺寸的本地小图，不需要 next/image 的裁剪与响应式 */}
             <img
@@ -162,8 +162,8 @@ export default function Header() {
             <span className="lg:hidden">{t('homeShort')}</span>
             <span className="hidden lg:inline">{t('home')}</span>
           </Link>
-          <div className="flex items-center gap-2 lg:gap-3">
-            <div className="hidden md:flex items-center gap-4">
+          <div className="flex min-w-0 items-center gap-2 lg:gap-3">
+            <div className="hidden md:flex items-center gap-3.5">
               {topRowNavItems.map((item) => (
                 <Link
                   key={item.key}
@@ -185,7 +185,7 @@ export default function Header() {
                   rel="noopener noreferrer"
                   title={t(githubLink.labelKey)}
                   aria-label={t(githubLink.labelKey)}
-                  className="text-content link-hover"
+                  className="link-hover"
                 >
                   <GithubIcon className="size-5" />
                 </a>

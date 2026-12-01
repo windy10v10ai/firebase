@@ -23,7 +23,7 @@ export default function WikiTabs({ tabs }: WikiTabsProps) {
             className={`flex min-h-11 flex-1 items-center justify-center rounded-[7px] px-4.5 whitespace-nowrap transition-colors md:flex-none lg:min-h-10 ${
               current
                 ? 'bg-panel-raised font-semibold text-heading'
-                : 'text-content hover:text-heading'
+                : 'text-content hover:bg-control-hover hover:text-heading'
             }`}
           >
             {tab.label}

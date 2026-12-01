@@ -139,7 +139,8 @@ Next.js 前端，部署在 Firebase App Hosting（windy10v10ai.com）。全仓�
 - **能点的卡片用 `ActionCard`**（`app/components/ActionCard.tsx`）：图标底块、标题与说明、可选的操作胶囊、右侧 36px 圆形箭头，规格见 design-system.md「可点击卡片」。操作文字放进胶囊，不写成橙色字或粗体字；说明较长的宽卡传 `capsuleBelow`，首页暖色底上传 `translucent`
 - **列表里整行是链接时右侧放 `ChevronRight`（`text-muted`），悬停要有看得见的变化**；不能点的不放箭头
 - **文字链接不用橙色**：正文里的链接用 `.link-inline`（标题色加下划线），导航类链接用 `.link-hover`（静止中性、悬停提亮）
-- **悬停描边随归属**：属于勇士的入口用 `hover:border-season-border`，属于会员的用 `hover:border-member-border`，其余用 `.card-hover`
+- **悬停描边随归属，只用 `*-border` 档不用满色**：属于勇士的入口用 `hover:border-season-border`，属于会员的用 `hover:border-member-border`，其余用 `.card-hover`
+- **`.link-hover` 的元素上不再写 `text-*`**：文字色由它自带，元素上同时写文字色会让悬停失效。理由见 [docs/web/design-system.md](../docs/web/design-system.md)「文字链接」
 - **整行链接里子元素各自写了文字颜色时，外层的 `link-hover` 看不出变化**。这种链接改用 `group`，在子元素上写 `group-hover:`
 - **需要解释的地方用 `InfoPopover`，不散写原生 `title`**：它在有鼠标时悬停展开、触屏点击展开。触发元素可以换成被解释的东西自己（表头图标、缩写列名），命中区撑满整格；短提示传 `compact`。`title` 只留给被 `truncate` 截断的文字与装饰图片的替代文本，理由见 [docs/web/design-system.md](../docs/web/design-system.md)「提示与说明」
 

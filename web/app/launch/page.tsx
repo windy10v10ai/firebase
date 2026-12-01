@@ -125,7 +125,7 @@ export default function LaunchPage() {
       </Section>
 
       <details className="group card-container">
-        <summary className="card-pad-sm flex list-none items-center gap-3 [&::-webkit-details-marker]:hidden">
+        <summary className="card-pad-sm flex list-none items-center gap-3 rounded-[10px] transition-colors hover:bg-panel-soft [&::-webkit-details-marker]:hidden">
           <ChevronRight
             className="size-4 shrink-0 text-muted transition-transform group-open:rotate-90"
             aria-hidden="true"

@@ -2,6 +2,10 @@
 
 /* 配色分工与取值见 docs/web/design-system.md */
 @theme {
+  /* 全站悬停与过渡的统一时长与缓动，调用点写 transition-colors 等即可，不再单独写时长 */
+  --default-transition-duration: 150ms;
+  --default-transition-timing-function: ease-out;
+
   /* 正文用系统字体：中文网页字体要拆成上百个分片按需下载，首次访问与缓存后看到的字体不一致 */
   /* 西文字体在前，汉字逐字回落到各平台的简体中文字体；emoji 落到兜底字体时比排版宽度宽，会压住后面的汉字，所以点名 emoji 字体 */
   --font-sans:
@@ -38,6 +42,8 @@
   --color-season-strong: #9b5de0;
   --color-season-soft: rgba(155, 93, 224, 0.12);
   --color-season-border: rgba(155, 93, 224, 0.4);
+  /* 常驻描边已是 -border 档的卡片（觉醒卡），悬停再深一档，仍不用满色 */
+  --color-season-border-hover: rgba(155, 93, 224, 0.7);
   /* 深色底上的浅紫文字，用于满级与暂存提示 */
   --color-season-light: #c4a3f3;
 
@@ -45,6 +51,7 @@
   --color-member-strong: #daa520;
   --color-member-soft: rgba(218, 165, 32, 0.11);
   --color-member-border: rgba(218, 165, 32, 0.4);
+  --color-member-border-hover: rgba(218, 165, 32, 0.7);
 
   /* 网站主色（余烬橙）：主按钮是杏色竖向渐变配黑字，比实底亮橙安静，按钮多的页面也不刺眼 */
   --color-primary-from: #cf8048;
@@ -190,11 +197,12 @@
 }
 
 /*
- * 暖色主题：站点头部、页脚与属性页内容区套上它，改写的是中性色那一组 token，里面的组件不用改。
+ * 暖色主题：暖色页的内容区套上它，站点头部与页脚跟着页面走（页面是暖色它们才暖），改写的是中性色那一组 token，里面的组件不用改。
  * 弹窗不跟着变暖，下面把 dialog 的这几个 token 还原成默认值，取值要与 @theme 里的保持一致。
  */
 .theme-warm,
-main:has(.warm-page) {
+main:has(.warm-page),
+body:has(.warm-page) :is(header, footer) {
   --color-surface: #0c0a09;
   --color-panel: #151210;
   --color-panel-soft: #1a1613;
@@ -376,6 +384,11 @@ main:has(.warm-page) {
     cursor: not-allowed;
   }
 
+  /* 线条图标统一线宽：lucide 默认 2 偏粗，与首页卡片的图标对不上；调用点单独指定过线宽的不受影响 */
+  svg.lucide[stroke-width='2'] {
+    stroke-width: 1.7;
+  }
+
   /* 模态弹窗打开时锁住页面，手指在弹窗或遮罩上滑动不带着背后的页面滚；留住滚动条槽位，电脑上页面不左右跳 */
   html:has(dialog:modal) {
     overflow: hidden;
@@ -419,9 +432,25 @@ main:has(.warm-page) {
     @apply transition-colors hover:border-link-border;
   }
 
-  /* 导航类链接：静止中性，悬停提亮 */
+  /* 导航类链接：静止中性，悬停提亮；静止文字色由它自带，元素上不再写 text-*，否则 utilities 层盖过它、悬停失效 */
   .link-hover {
-    @apply transition-colors hover:text-heading;
+    @apply text-content transition-colors hover:text-heading;
+  }
+
+  /* 窄屏上小链接的点击区垫到 44px，视觉不变；宽屏有鼠标，不垫 */
+  @media (width < 48rem) {
+    .hit-pad {
+      position: relative;
+    }
+
+    .hit-pad::after {
+      content: '';
+      position: absolute;
+      inset-inline: 0;
+      top: 50%;
+      height: max(100%, 44px);
+      transform: translateY(-50%);
+    }
   }
 
   /* 正文里的内联链接靠下划线认出来，不靠颜色：橙色只做标记，不写字 */
@@ -670,12 +699,12 @@ main:has(.warm-page) {
  * 首页顶部头部透明、压在首屏图上，控件换成半透明底才看得清。
  * 写在 layer 之外：控件自己的 bg-control 等工具类在 utilities 层，按层顺序会盖过 components 层里的规则。
  */
-header.theme-warm .header-control {
+body:has(.warm-page) header .header-control {
   background-color: rgb(255 255 255 / 0.04);
   border-color: var(--color-line-strong);
 }
 
-header.theme-warm .header-control:hover {
+body:has(.warm-page) header .header-control:hover {
   background-color: rgb(255 255 255 / 0.1);
 }
 

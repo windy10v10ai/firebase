@@ -85,10 +85,10 @@ export default function AwakenCard({
           ? { type: 'button' as const, onClick: () => onOpen(hero), disabled: !known }
           : {})}
         aria-label={hero.name[locale]}
-        className={`relative block aspect-[145/190] w-full overflow-hidden rounded-[10px] border text-left transition-colors ${
+        className={`relative block aspect-[145/190] w-full overflow-hidden rounded-[10px] border text-left transition-[border-color,filter] enabled:hover:brightness-110 ${
           unlocked
             ? 'border-member-strong shadow-[0_0_0_1px_rgba(218,165,32,0.35),0_0_14px_rgba(218,165,32,0.3)]'
-            : 'border-season-border hover:border-season'
+            : 'border-season-border enabled:hover:border-season-border-hover'
         }`}
       >
         <img
