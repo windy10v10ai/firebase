@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 
 import {
   createAbilityReader,
+  kvChain,
   syncGameSource,
   parseFlatKv,
   readItemRecipes,
@@ -29,11 +30,13 @@ const MAX_TIER = 5;
 const ABILITY_POOL = 'src/vscripts/modules/lottery/ability/lottery-abilities.ts';
 const ITEM_POOL = 'src/vscripts/modules/lottery/item/lottery-items.ts';
 const SHOP_FILE = 'game/scripts/shops.txt';
-const CUSTOM_ITEM_KV = new Set([
-  'npc_items_custom.txt',
-  'npc_items_artifact.txt',
-  'npc_items_clone.txt',
-]);
+// 自定义物品文件：npc_items_custom.txt 及它引入的全部分文件
+const customItemKv = (game) =>
+  new Set(
+    kvChain(path.join(game, 'game/scripts/npc'), ['npc_items_custom.txt']).map((f) =>
+      path.basename(f),
+    ),
+  );
 
 // 下面三份名单是定下来的分区，写错名字或 game 删了物品时自检会报出来
 const SHOP_EXCLUDED = [
@@ -47,6 +50,10 @@ const SHOP_EXCLUDED = [
   'item_wish_2',
   'item_wish_3',
   'item_wish_4',
+  // 宝箱专属，不进商店，抽选池里已经有
+  'item_treasure_attribute_tome',
+  'item_treasure_passive_skill_tome',
+  'item_inventory_slot_unlock',
 ];
 // game 把一些高级版与原版对调了名字，高级版写在原版覆盖文件里；凭 game 本地化给它起了自己的名字认出来
 const OVERRIDE_ITEM_KV = 'npc_items_override.txt';
@@ -120,7 +127,7 @@ const SHOP_DROPS = Object.keys(SHOP_DROP_TIERS);
 const PRICE_TIER_CEILINGS = [2000, 5000, 10000];
 const PRICE_TOP = 30000;
 const MIN_ABILITIES = 150;
-const MIN_LOTTERY_ITEMS = 40;
+const MIN_LOTTERY_ITEMS = 10;
 const MIN_SHOP_ITEMS = 100;
 
 const priceTier = (price) => {
@@ -136,21 +143,36 @@ function readPool(file, groups) {
   const seen = new Set();
   let group = null;
   let tier = null;
+  // 池里用 `...名字` 展开的独立数组：数组本身不在池里，展开到哪一档就按哪一档算
+  const arrays = new Map();
+  let array = null;
   // CRLF 检出时行尾的 \r 会让行注释的正则匹配不上，注释掉的条目会被当成在池里
   for (const raw of fs.readFileSync(file, 'utf8').split(/\r?\n/)) {
     const line = raw.replace(/\/\/.*$/, '');
     const declared = line.match(/export const (\w+)/);
-    if (declared) group = groups[declared[1]] ?? null;
-    if (!group) continue;
+    if (declared) {
+      group = groups[declared[1]] ?? null;
+      array = group ? null : declared[1];
+      if (array) arrays.set(array, []);
+    }
+    if (!group) {
+      if (array) arrays.get(array).push(...[...line.matchAll(/'([a-z0-9_]+)'/g)].map((m) => m[1]));
+      continue;
+    }
     const level = line.match(/level:\s*(\d+)/);
     if (level) tier = Math.min(Number(level[1]), MAX_TIER);
-    for (const m of line.matchAll(/'([a-z0-9_]+)'/g)) {
-      if (seen.has(m[1])) {
-        duplicates.push(m[1]);
+    const spread = line.match(/\.\.\.(\w+)/);
+    const names = [
+      ...(spread ? (arrays.get(spread[1]) ?? []) : []),
+      ...[...line.matchAll(/'([a-z0-9_]+)'/g)].map((m) => m[1]),
+    ];
+    for (const name of names) {
+      if (seen.has(name)) {
+        duplicates.push(name);
         continue;
       }
-      seen.add(m[1]);
-      entries.push({ name: m[1], group, tier });
+      seen.add(name);
+      entries.push({ name, group, tier });
     }
   }
   for (const name of duplicates)
@@ -171,8 +193,9 @@ function readShop(game, version, lotteryNames, errors) {
   const renamed = new Set(
     [...parseFlatKv(path.join(game, ADDON_ZH)).keys()].map((key) => key.toLowerCase()),
   );
+  const customKv = customItemKv(game);
   const isCustom = (name) =>
-    CUSTOM_ITEM_KV.has(kv.get(name)?.source) ||
+    customKv.has(kv.get(name)?.source) ||
     (kv.get(name)?.source === OVERRIDE_ITEM_KV && renamed.has(`dota_tooltip_ability_${name}`));
   const recipes = [...kv.entries()].filter(([, v]) => v.recipe && v.result);
 

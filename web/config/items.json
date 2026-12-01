@@ -59,6 +59,12 @@
     "en": "Upgraded Aether Lens",
     "ru": "Aether Lens 2"
   },
+  "item_aghanim_bundle": {
+    "icon": "aghanim_bundle.6bef0876.webp",
+    "zh": "珍藏·阿哈利姆的馈赠",
+    "en": "Treasured Aghanim's Gift",
+    "ru": "Драгоценный Aghanim's Gift"
+  },
   "item_aghanims_shard": {
     "icon": "aghanims_shard.f010efaa.webp",
     "zh": "阿哈利姆魔晶",
@@ -115,33 +121,33 @@
   },
   "item_armlet_artifact": {
     "icon": "armlet_artifact.7a29be6f.webp",
-    "zh": "神器·光暗臂章",
-    "en": "Artifact Armlet of Mordiggian",
-    "ru": "Артефакт: Armlet света и тьмы"
+    "zh": "神器·光暗护足",
+    "en": "Artifact Sabatons of Light and Dark",
+    "ru": "Артефакт: сабатоны света и тьмы"
   },
   "item_armlet_dark": {
     "icon": "armlet_dark.0a2af53d.webp",
-    "zh": "暗影·臂章",
-    "en": "Dark Armlet of Mordiggian",
-    "ru": "Тёмный Armlet of Mordiggian"
+    "zh": "暗影·护足",
+    "en": "Dark Berserker's Sabatons",
+    "ru": "Тёмные сабатоны"
   },
   "item_armlet_light": {
     "icon": "armlet_light.ea04bb8b.webp",
-    "zh": "圣光·臂章",
-    "en": "Light Armlet of Mordiggian",
-    "ru": "Светлый Armlet of Mordiggian"
+    "zh": "圣光·护足",
+    "en": "Light Berserker's Sabatons",
+    "ru": "Светлые сабатоны"
   },
   "item_armlet_plus": {
     "icon": "armlet_plus.b6c8a664.webp",
-    "zh": "小鸡臂章Plus",
-    "en": "Armlet of Mordiggian Plus",
-    "ru": "Куриный Armlet Plus"
+    "zh": "小鸡护足 Plus",
+    "en": "Berserker's Sabatons Plus",
+    "ru": "Куриные сабатоны Plus"
   },
   "item_armlet_pro_max": {
     "icon": "armlet_pro_max.e62d9a35.webp",
-    "zh": "小鸡臂章Pro Max",
-    "en": "Armlet of Mordiggian Plus Pro Max",
-    "ru": "Куриный Armlet Pro Max"
+    "zh": "小鸡护足 Pro Max",
+    "en": "Berserker's Sabatons Pro Max",
+    "ru": "Куриные сабатоны Pro Max"
   },
   "item_ash_legion_shield": {
     "icon": "ash_legion_shield.94a0a33e.webp",
@@ -197,11 +203,23 @@
     "en": "Belt of Strength",
     "ru": "Belt of Strength"
   },
+  "item_berserkers_sabatons_copy": {
+    "icon": "berserkers_sabatons_copy.6b2dbfb2.webp",
+    "zh": "珍藏·护足",
+    "en": "Treasured Sabatons",
+    "ru": "Драгоценные сабатоны"
+  },
   "item_bfury": {
     "icon": "bfury.21c49052.webp",
     "zh": "狂战斧",
     "en": "Battle Fury",
     "ru": "Battle Fury"
+  },
+  "item_bfury_copy": {
+    "icon": "bfury_copy.764a2500.webp",
+    "zh": "珍藏·狂战斧",
+    "en": "Treasured Battle Fury",
+    "ru": "Драгоценный Battle Fury"
   },
   "item_bfury_ultra": {
     "icon": "bfury_ultra.d6aa291f.webp",
@@ -232,6 +250,12 @@
     "zh": "刃甲2",
     "en": "Upgraded Blade Mail",
     "ru": "Blade Mail 2"
+  },
+  "item_blade_mail_copy": {
+    "icon": "blade_mail_copy.caee31fe.webp",
+    "zh": "珍藏·刃甲",
+    "en": "Treasured Blade Mail",
+    "ru": "Драгоценная Blade Mail"
   },
   "item_blade_of_alacrity": {
     "icon": "blade_of_alacrity.833c39c2.webp",
@@ -575,6 +599,12 @@
     "en": "Artifact: Thousand Strikes",
     "ru": "Артефакт: Тысяча ударов"
   },
+  "item_dagon_ultra_copy": {
+    "icon": "dagon_ultra_copy.54adfae1.webp",
+    "zh": "珍藏·一瞬千击",
+    "en": "Treasured Thousand Strikes",
+    "ru": "Драгоценный Тысяча ударов"
+  },
   "item_dandelion_amulet": {
     "icon": "dandelion_amulet.f6292da3.webp",
     "zh": "蒲公英护符",
@@ -760,6 +790,12 @@
     "zh": "音速战刃",
     "en": "Upgraded Echo Sabre",
     "ru": "Echo Sabre 2"
+  },
+  "item_echo_sabre_2_copy": {
+    "icon": "echo_sabre_2_copy.456fcdd5.webp",
+    "zh": "珍藏·音速战刃",
+    "en": "Treasured Echo Sabre",
+    "ru": "Драгоценный Echo Sabre"
   },
   "item_eldwurms_edda": {
     "icon": "eldwurms_edda.71cfe40a.webp",
@@ -1259,6 +1295,12 @@
     "en": "Hand of Midas",
     "ru": "Hand of Midas"
   },
+  "item_hand_of_midas_copy": {
+    "icon": "hand_of_midas_copy.c6cfcfa5.webp",
+    "zh": "珍藏·迈达斯之手",
+    "en": "Treasured Hand of Midas",
+    "ru": "Драгоценная Hand of Midas"
+  },
   "item_harmonizer": {
     "icon": "harmonizer.3046342d.webp",
     "zh": "协和",
@@ -1270,6 +1312,12 @@
     "zh": "鱼叉",
     "en": "Harpoon",
     "ru": "Harpoon"
+  },
+  "item_haste_moon_bundle": {
+    "icon": "haste_moon_bundle.7f38aa1c.webp",
+    "zh": "珍藏·快男的馈赠",
+    "en": "Treasured Speedster's Gift",
+    "ru": "Драгоценный Speedster's Gift"
   },
   "item_havoc_hammer": {
     "icon": "havoc_hammer.ba2b9bd3.webp",
@@ -1300,6 +1348,12 @@
     "zh": "恐鳌之心",
     "en": "Heart of Tarrasque",
     "ru": "Heart of Tarrasque"
+  },
+  "item_heart_copy": {
+    "icon": "heart_copy.6a93badc.webp",
+    "zh": "珍藏·不朽之心",
+    "en": "Treasured Undying Heart",
+    "ru": "Драгоценное сердце бессмертия"
   },
   "item_heavens_halberd": {
     "icon": "heavens_halberd.dbbe4989.webp",
@@ -1366,6 +1420,12 @@
     "zh": "神器·千年毒蛟之息",
     "en": "Artifact: Millennial Hydra's Breath",
     "ru": "Артефакт: Дыхание тысячелетней гидры"
+  },
+  "item_hydras_breath_copy": {
+    "icon": "hydras_breath_copy.4d8f1fd6.webp",
+    "zh": "珍藏·怪蛇之息",
+    "en": "Treasured Hydra's Breath",
+    "ru": "Драгоценный Hydra's Breath"
   },
   "item_hyperstone": {
     "icon": "hyperstone.dada05df.webp",
@@ -1895,6 +1955,12 @@
     "en": "Fiery Radiance",
     "ru": "Святое пламя"
   },
+  "item_radiance_copy": {
+    "icon": "radiance_copy.808aeb82.webp",
+    "zh": "珍藏·辉耀",
+    "en": "Treasured Radiance",
+    "ru": "Драгоценный Radiance"
+  },
   "item_rapier": {
     "icon": "rapier.5ac4b9db.webp",
     "zh": "圣剑",
@@ -2315,6 +2381,12 @@
     "en": "Starforge",
     "ru": "Starforge"
   },
+  "item_starforge_copy": {
+    "icon": "starforge_copy.5abb20b9.webp",
+    "zh": "珍藏·锻星炉",
+    "en": "Treasured Starforge",
+    "ru": "Драгоценная Звёздная кузница"
+  },
   "item_stonefeather_satchel": {
     "icon": "stonefeather_satchel.fd67f79e.webp",
     "zh": "石羽小包",
@@ -2434,6 +2506,78 @@
     "zh": "远行鞋",
     "en": "Boots of Travel",
     "ru": "Boots of Travel"
+  },
+  "item_treasure_attribute_fragment": {
+    "icon": "treasure_attribute_fragment.2052a614.webp",
+    "zh": "属性书碎片",
+    "en": "Attribute Tome Fragment",
+    "ru": "Фрагмент тома характеристик"
+  },
+  "item_treasure_attribute_tome": {
+    "icon": "treasure_attribute_tome.ac60cf27.webp",
+    "zh": "属性之书",
+    "en": "Attribute Tome",
+    "ru": "Том характеристик"
+  },
+  "item_treasure_bottle": {
+    "icon": "treasure_bottle.d433572f.webp",
+    "zh": "神·魔瓶",
+    "en": "Divine Bottle",
+    "ru": "Божественная бутылка"
+  },
+  "item_treasure_cheese": {
+    "icon": "treasure_cheese.ce97ac5b.webp",
+    "zh": "神·奶酪",
+    "en": "Divine Cheese",
+    "ru": "Божественный сыр"
+  },
+  "item_treasure_clarity": {
+    "icon": "treasure_clarity.12910688.webp",
+    "zh": "神·净化药水",
+    "en": "Divine Clarity",
+    "ru": "Божественное зелье ясности"
+  },
+  "item_treasure_inventory_fragment": {
+    "icon": "treasure_inventory_fragment.ee74ac63.webp",
+    "zh": "扩容之书碎片",
+    "en": "Tome of Expansion Fragment",
+    "ru": "Фрагмент тома расширения"
+  },
+  "item_treasure_mango": {
+    "icon": "treasure_mango.1c18943b.webp",
+    "zh": "神·魔法芒果",
+    "en": "Divine Enchanted Mango",
+    "ru": "Божественное зачарованное манго"
+  },
+  "item_treasure_passive_fragment": {
+    "icon": "treasure_passive_fragment.567c193c.webp",
+    "zh": "被动技能书碎片",
+    "en": "Passive Skill Tome Fragment",
+    "ru": "Фрагмент тома пассивного навыка"
+  },
+  "item_treasure_passive_skill_tome": {
+    "icon": "treasure_passive_skill_tome.214e4c55.webp",
+    "zh": "被动技能书",
+    "en": "Passive Skill Tome",
+    "ru": "Том пассивного навыка"
+  },
+  "item_treasure_raindrop": {
+    "icon": "treasure_raindrop.cc43e600.webp",
+    "zh": "神·凝魂之露",
+    "en": "Divine Infused Raindrops",
+    "ru": "Божественные зачарованные капли"
+  },
+  "item_treasure_salve": {
+    "icon": "treasure_salve.6b50ecc7.webp",
+    "zh": "神·治疗药膏",
+    "en": "Divine Healing Salve",
+    "ru": "Божественная лечебная мазь"
+  },
+  "item_treasure_slot_machine": {
+    "icon": "treasure_slot_machine.a8f8f50b.webp",
+    "zh": "老虎机",
+    "en": "Slot Machine",
+    "ru": "Игровой автомат"
   },
   "item_trickster_cloak": {
     "icon": "trickster_cloak.24da053f.webp",

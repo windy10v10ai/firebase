@@ -4,7 +4,7 @@
 
 /** 生成时 game 仓库的位置，下次同步时用它算出变更说明。必定是 develop 上的提交 */
 export const AWAKEN_SOURCE = {
-  gameCommit: '54afb598a9aab74324d3b5775ed0e388918ddaea',
+  gameCommit: 'ab9e8ae8f7a7a1693b4c5f01d3dc700870ee6605',
   dotaVersion: '7.42',
 } as const;
 

@@ -241,6 +241,67 @@
       }
     }
   },
+  "item_aghanims_shard": {
+    "desc": {
+      "zh": "<h1>被动：技能升级</h1>使英雄升级一个已有技能，或新增一个技能。",
+      "en": "<h1>Passive: Ability Upgrade</h1>Upgrades an existing ability or adds a new ability to your hero.",
+      "ru": "<h1>Пассивное: Ability Upgrade</h1>Улучшает существующую способность героя или даёт ему новую."
+    },
+    "ability": {
+      "behavior": "passive",
+      "targeting": null,
+      "damageType": null,
+      "piercesImmunity": null,
+      "dispellable": null,
+      "values": [],
+      "cooldown": null,
+      "manaCost": null,
+      "lore": {
+        "zh": "这块不可思议的水晶只有一名巫师知晓它的起源，而水晶的碎片几乎与赫赫有名的神杖一样让人梦寐以求。",
+        "en": "With origins known only to a single wizard, fragments of this impossible crystal are nearly as coveted as the renowned scepter itself.",
+        "ru": "Лишь один чародей знает, откуда берутся осколки этих невозможных кристаллов, и потому они не менее желанны, чем его прославленный скипетр."
+      }
+    }
+  },
+  "item_ancient_janggo": {
+    "desc": {
+      "zh": "<h1>主动：坚韧</h1>为周围友军提供+<b>35</b>攻速加成和+<b>13%</b>移动速度加成，持续<b>6</b>秒。<br><br>作用范围：<b>1200</b><br><br><h1>被动：迅捷光环</h1>为周围友军提供<b>15</b>移动速度和<b>2.5</b>点/秒生命恢复。<br><br>作用范围：<b>1200</b>",
+      "en": "<h1>Active: Endurance</h1> Gives +<b>35</b> attack speed and +<b>13%</b> movement speed to nearby allies for <b>6</b> seconds.<br><br>Radius: <b>1200</b>  <br><br><h1>Passive: Swiftness Aura</h1>Grants <b>15</b> movement speed and <b>2.5</b> health regeneration to allies.  <br><br>Radius: <b>1200</b>",
+      "ru": "<h1>Активное: Endurance</h1> Увеличивает союзникам вокруг скорость атаки на <b>35</b> и скорость передвижения на <b>13%</b>. Действует <b>6</b> сек.<br><br>Радиус: <b>1200</b><br><br><h1>Пассивное: Swiftness Aura</h1>Увеличивает скорость передвижения союзников вокруг на <b>15</b>, а их восстановление здоровья — на <b>2.5</b>.<br><br>Радиус: <b>1200</b>"
+    },
+    "ability": {
+      "behavior": "noTarget",
+      "targeting": null,
+      "damageType": null,
+      "piercesImmunity": null,
+      "dispellable": null,
+      "values": [
+        {
+          "label": {
+            "zh": "力量",
+            "en": "Strength",
+            "ru": "к силе"
+          },
+          "sign": "+",
+          "levels": [
+            "8"
+          ],
+          "percent": false,
+          "aoe": false,
+          "spellAmp": false
+        }
+      ],
+      "cooldown": [
+        "45.0"
+      ],
+      "manaCost": null,
+      "lore": {
+        "zh": "在危难时刻能鼓舞周围人士气的遗物。",
+        "en": "A relic that enchants the bodies of those around it for swifter movement in times of crisis.",
+        "ru": "Реликвия, в неспокойные времена зачаровывающая тела воинов вокруг, дабы те двигались скорее."
+      }
+    }
+  },
   "item_angels_demise": {
     "desc": {
       "zh": "<h1>被动：法术强化</h1>下个对敌人施放的单体技能会单独对目标造成<b>600</b>点额外伤害，<font color='#dd621e'>禁用</font>其被动技能，并且减缓<b>50%</b>移动速度，持续<b>2</b>秒。",
@@ -333,6 +394,73 @@
         "zh": "锋利至极的刀刃，足以斩开魔法本身。",
         "en": "A blade sharp enough to slice through magic itself.",
         "ru": "Лезвие, острота которого позволяет ему рассекать даже магию."
+      }
+    }
+  },
+  "item_arcane_boots": {
+    "desc": {
+      "zh": "<h1>主动：补充</h1>回复英雄周围友方单位<b>150</b>点魔法。<br><br>作用范围：<b>1200</b><br><br><h1>被动：王者光环</h1>提升友方单位<b>1</b>点/秒魔法恢复。<br><br>作用范围：<b>1200</b><br>多个鞋类物品提供的移动速度加成不叠加。",
+      "en": "<h1>Active: Replenish</h1>Restores <b>150</b> mana to all nearby allies.<br><br>Radius: <b>1200</b><br><br><h1>Passive: Basilius Aura</h1>Grants <b>1</b> mana regeneration to allies.  <br><br>Radius: <b>1200</b><br>Movement speed bonuses from multiple pairs of boots do not stack.",
+      "ru": "<h1>Активное: Replenish</h1>Восстанавливает <b>150</b> маны всем союзникам вокруг.<br><br>Радиус: <b>1200</b><br><br><h1>Пассивное: Basilius Aura</h1> Увеличивает восстановление маны союзников на <b>1</b>.<br><br>Радиус: <b>1200</b><br>Бонусы к скорости передвижения от нескольких пар ботинок не складываются."
+    },
+    "ability": {
+      "behavior": "noTarget",
+      "targeting": null,
+      "damageType": null,
+      "piercesImmunity": null,
+      "dispellable": null,
+      "values": [
+        {
+          "label": {
+            "zh": "移动速度",
+            "en": "Movement Speed",
+            "ru": "к скорости передвижения"
+          },
+          "sign": "+",
+          "levels": [
+            "50"
+          ],
+          "percent": false,
+          "aoe": false,
+          "spellAmp": false
+        },
+        {
+          "label": {
+            "zh": "魔法恢复",
+            "en": "Mana Regeneration",
+            "ru": "к восстановлению маны"
+          },
+          "sign": "+",
+          "levels": [
+            "0.25"
+          ],
+          "percent": false,
+          "aoe": false,
+          "spellAmp": false
+        },
+        {
+          "label": {
+            "zh": "魔法值",
+            "en": "Mana",
+            "ru": "к мане"
+          },
+          "sign": "+",
+          "levels": [
+            "150"
+          ],
+          "percent": false,
+          "aoe": false,
+          "spellAmp": false
+        }
+      ],
+      "cooldown": [
+        "50.0"
+      ],
+      "manaCost": null,
+      "lore": {
+        "zh": "装备这种鞋子的法师在战斗中值得重视。",
+        "en": "Magi equipped with these boots are valued in battle.",
+        "ru": "Магу, что носит эти ботинки, всегда рады в бою."
       }
     }
   },
@@ -884,6 +1012,99 @@
         "zh": "这双华丽的靴子是为一个古代的先驱打造，是他率先敢于将石堂城的荣光散播到国土的初始边界之外。",
         "en": "Resplendent footwear fashioned for the ancient herald that first dared spread the glory of Stonehall beyond the original borders of its nascent claim.",
         "ru": "Ослепительная обувь, сделанная для древнего герольда, первым осмелившегося распространить славу Стоунхолла за пределы изначальных владений."
+      }
+    }
+  },
+  "item_bracer": {
+    "desc": {
+      "zh": "",
+      "en": "",
+      "ru": ""
+    },
+    "ability": {
+      "behavior": "passive",
+      "targeting": null,
+      "damageType": null,
+      "piercesImmunity": null,
+      "dispellable": null,
+      "values": [
+        {
+          "label": {
+            "zh": "力量",
+            "en": "Strength",
+            "ru": "к силе"
+          },
+          "sign": "+",
+          "levels": [
+            "10"
+          ],
+          "percent": false,
+          "aoe": false,
+          "spellAmp": false
+        },
+        {
+          "label": {
+            "zh": "敏捷",
+            "en": "Agility",
+            "ru": "к ловкости"
+          },
+          "sign": "+",
+          "levels": [
+            "4"
+          ],
+          "percent": false,
+          "aoe": false,
+          "spellAmp": false
+        },
+        {
+          "label": {
+            "zh": "智力",
+            "en": "Intelligence",
+            "ru": "к интеллекту"
+          },
+          "sign": "+",
+          "levels": [
+            "4"
+          ],
+          "percent": false,
+          "aoe": false,
+          "spellAmp": false
+        },
+        {
+          "label": {
+            "zh": "生命恢复",
+            "en": "Health Regeneration",
+            "ru": "к восстановлению здоровья"
+          },
+          "sign": "+",
+          "levels": [
+            "3"
+          ],
+          "percent": false,
+          "aoe": false,
+          "spellAmp": false
+        },
+        {
+          "label": {
+            "zh": "生命值",
+            "en": "Health",
+            "ru": "к здоровью"
+          },
+          "sign": "+",
+          "levels": [
+            "100"
+          ],
+          "percent": false,
+          "aoe": false,
+          "spellAmp": false
+        }
+      ],
+      "cooldown": null,
+      "manaCost": null,
+      "lore": {
+        "zh": "护腕是增强防御、延长寿命的常见选择。",
+        "en": "The bracer is a common choice to toughen up defenses and increase longevity.",
+        "ru": "Наручи подойдут в том случае, если нужно укрепить защиту и повысить живучесть."
       }
     }
   },
@@ -2446,9 +2667,9 @@
   },
   "item_eldwurms_edda": {
     "desc": {
-      "zh": "<h1>主动：禁忌学识</h1>消耗后寒冬飞龙的基础智力提升，数值为消耗时当前数值的<b>25%</b>，并且一个基础技能的当前和最高等级均提升一级。最高级的所有技能数值会提升3级和4级差值的50%，魔法消耗除外。",
-      "en": "<h1>Passive: Forbidden Knowledge</h1>When consumed, increases Winter Wyvern's base intelligence by <b>25%</b> of its current value at the time of consumption, and increases the current and maximum level of a basic ability by one. All values except for Mana Cost scale by 50% of the difference between their existing levels for the additional level",
-      "ru": "<h1>Пассивное: Forbidden Knowledge</h1>При расходовании увеличивает базовый интеллект владельца на <b>25%</b> от значения в момент применения, а также увеличивает текущий и максимальный уровень выбранной базовой способности на 1. Все значения этой способности, кроме расхода маны, улучшаются на 50% от разницы между уровнями."
+      "zh": "<h1>主动：禁忌学识</h1>消耗后寒冬飞龙的基础智力提升，数值为消耗时当前数值的<b>100%</b>，并且一个基础技能的当前和最高等级均提升一级。最高级的所有技能数值会提升3级和4级差值的50%，魔法消耗除外。",
+      "en": "<h1>Passive: Forbidden Knowledge</h1>When consumed, increases Winter Wyvern's base intelligence by <b>100%</b> of its current value at the time of consumption, and increases the current and maximum level of a basic ability by one. All values except for Mana Cost scale by 50% of the difference between their existing levels for the additional level",
+      "ru": "<h1>Пассивное: Forbidden Knowledge</h1>При расходовании увеличивает базовый интеллект владельца на <b>100%</b> от значения в момент применения, а также увеличивает текущий и максимальный уровень выбранной базовой способности на 1. Все значения этой способности, кроме расхода маны, улучшаются на 50% от разницы между уровнями."
     },
     "ability": {
       "behavior": "passive",
@@ -2458,7 +2679,7 @@
       "dispellable": null,
       "values": [],
       "cooldown": [
-        "600"
+        "60"
       ],
       "manaCost": null,
       "lore": null
@@ -4393,6 +4614,61 @@
       "lore": null
     }
   },
+  "item_force_staff": {
+    "desc": {
+      "zh": "<h1>主动：原力</h1>将任何目标单位向其面对方向推进<b>600</b>距离。",
+      "en": "<h1>Active: Force</h1>Pushes any target unit <b>600</b> units in the direction it is facing.",
+      "ru": "<h1>Активное: Force</h1>Толкает выбранное существо в направлении его взгляда на расстояние в <b>600</b>."
+    },
+    "ability": {
+      "behavior": "target",
+      "targeting": "units",
+      "damageType": null,
+      "piercesImmunity": null,
+      "dispellable": null,
+      "values": [
+        {
+          "label": {
+            "zh": "智力",
+            "en": "Intelligence",
+            "ru": "к интеллекту"
+          },
+          "sign": "+",
+          "levels": [
+            "10"
+          ],
+          "percent": false,
+          "aoe": false,
+          "spellAmp": false
+        },
+        {
+          "label": {
+            "zh": "生命值",
+            "en": "Health",
+            "ru": "к здоровью"
+          },
+          "sign": "+",
+          "levels": [
+            "175"
+          ],
+          "percent": false,
+          "aoe": false,
+          "spellAmp": false
+        }
+      ],
+      "cooldown": [
+        "19.0"
+      ],
+      "manaCost": [
+        "150"
+      ],
+      "lore": {
+        "zh": "让你可以操纵他人，不论出于善或恶。",
+        "en": "Allows you to manipulate others, for good or evil.",
+        "ru": "Позволяет вам манипулировать другими во благо или во зло."
+      }
+    }
+  },
   "item_gale_guard": {
     "desc": {
       "zh": "<h1>主动：飓风护盾</h1>把施法者包裹在<b>2500</b>点<font color='#b97812'>全伤害护盾</font>中，抵挡<b>75%</b>的所受伤害。最多持续<b>10</b>秒，生效时护盾还会提供<b>50%</b>减速抗性。",
@@ -4538,6 +4814,47 @@
         "zh": "出价购得的珍贵之物，卖家是厄泽王庭本来并不起眼的统治者，他放弃自己的王位后消失得无影无踪。",
         "en": "Prized procurement of an otherwise unremarkable ruler of Elze who abdicated his position and vanished.",
         "ru": "Ценное приобретение довольно непримечательного правителя Эльзе, который отрёкся от своего престола и исчез."
+      }
+    }
+  },
+  "item_glimmer_cape": {
+    "desc": {
+      "zh": "<h1>主动： 微光</h1>经过<b>0.5</b>秒延迟后，自身或者友方目标单位进入<font color='#d7ccc7'>隐身</font>状态， 获得<b>40</b>移动速度加成和可以吸收最多<b>600</b>点伤害的<font color='#1278b9'>魔法护盾</font>。持续<b>5</b>秒。<br><br>可以在持续施法时施放。",
+      "en": "<h1>Active: Glimmer</h1> After a <b>0.5</b> second delay, grants invisibility, <b>40</b> movement speed and a magic damage barrier that absorbs up to <b>600</b> damage to you or a target allied unit for <b>5</b> seconds.<br><br>Can be cast while channeling.",
+      "ru": "<h1>Активное: Glimmer</h1> После задержки в <b>0.5</b> сек. даёт владельцу или выбранному союзнику невидимость, +<b>40</b> к скорости передвижения и барьер, поглощающий до <b>600</b> магического урона. Действует <b>5</b> сек.<br><br>Не останавливает прерываемые способности."
+    },
+    "ability": {
+      "behavior": "target",
+      "targeting": "alliedUnits",
+      "damageType": null,
+      "piercesImmunity": null,
+      "dispellable": "soft",
+      "values": [
+        {
+          "label": {
+            "zh": "魔法抗性",
+            "en": "Magic Resistance",
+            "ru": "к сопротивлению магии"
+          },
+          "sign": "+",
+          "levels": [
+            "30"
+          ],
+          "percent": true,
+          "aoe": false,
+          "spellAmp": false
+        }
+      ],
+      "cooldown": [
+        "15.0"
+      ],
+      "manaCost": [
+        "50"
+      ],
+      "lore": {
+        "zh": "一位幻术大师失窃的披风。",
+        "en": "The stolen cape of a master illusionist.",
+        "ru": "Украденная накидка великого иллюзиониста."
       }
     }
   },
@@ -4763,6 +5080,43 @@
         "zh": "“无害”的恶作剧，但实在是玩过火了。",
         "en": "A 'harmless' prank that went entirely too far.",
         "ru": "«Безобидный» розыгрыш, который зашёл слишком далеко."
+      }
+    }
+  },
+  "item_hand_of_midas": {
+    "desc": {
+      "zh": "<h1>主动：炼金</h1>立刻炼化一个普通单位，获得<b>160</b>金钱。对中立生物使用时，在允许的情况下会掉落一包狂石。<br><br>无法用于远古单位。",
+      "en": "<h1>Active: Transmute</h1> Kills a non-hero target for <b>160</b> gold. Killing a neutral creep additionally grants a madstone bundle. <br><br> Cannot be used on Ancient creeps.",
+      "ru": "<h1>Активное: Transmute</h1> Убивает выбранную цель (но не героя) и даёт за неё <b>160</b> золота. При применении на нейтрального крипа гарантирует получение безумрудов, если не все из них получены.<br><br>Не действует на древних крипов."
+    },
+    "ability": {
+      "behavior": "target",
+      "targeting": "enemyUnits",
+      "damageType": null,
+      "piercesImmunity": null,
+      "dispellable": null,
+      "values": [
+        {
+          "label": {
+            "zh": "攻击速度",
+            "en": "Attack Speed",
+            "ru": "к скорости атаки"
+          },
+          "sign": "+",
+          "levels": [
+            "40"
+          ],
+          "percent": false,
+          "aoe": false,
+          "spellAmp": false
+        }
+      ],
+      "cooldown": null,
+      "manaCost": null,
+      "lore": {
+        "zh": "以未知的魔法手段维持着的迈达斯之手，是件贪婪的武器，通过炼化生灵来装满持有者的腰包。",
+        "en": "Preserved through unknown magical means, the Hand of Midas is a weapon of greed, sacrificing animals to line the owner's pockets.",
+        "ru": "Эта перчатка, сохранившаяся благодаря неведомой магии, служит жадности владельца, наполняя его карманы золотом в обмен на жизни животных."
       }
     }
   },
@@ -5065,6 +5419,56 @@
       "lore": null
     }
   },
+  "item_holy_locket": {
+    "desc": {
+      "zh": "<h1>主动：充能</h1>使友方单位目标受到的治疗增强提升<b>15%</b>，持续<b>4.0</b>秒，并且立刻根据能量点数回复相应的生命和魔法，每点能量恢复<b>17</b>点生命和<b>15</b>点魔法。<br><br>每<b>10</b>秒自动获得一点能量，每当附近<b>1200</b>范围内有可见敌人施放技能也会获得一点。<br><br><h1>被动：神圣福佑</h1>自身提供的治疗效果提升<b>10%</b>。",
+      "en": "<h1>Active: Energy Charge</h1>Target an allied unit to increase their incoming Heal Amplification by <b>15%</b> for <b>4.0</b>s and instantly restore <b>17</b> health and <b>15</b> mana per charge stored. <br><br>Automatically gains a charge every <b>10</b> seconds and whenever a visible enemy within <b>1200</b> range uses an ability.<br><br><h1>Passive: Holy Blessing</h1>Amplifies heals you provide by <b>10%</b>.",
+      "ru": "<h1>Активное: Energy Charge</h1>Применяет на союзника эффект, который на <b>4.0</b> сек. увеличивает получаемое им лечение на <b>15%</b> и мгновенно восстанавливает ему <b>17</b> здоровья и <b>15</b> маны за каждый заряд.<br><br>Получает один заряд каждые <b>10</b> сек. и каждый раз, когда видимый враг в радиусе <b>1200</b> использует способность.<br><br><h1>Пассивное: Holy Blessing</h1>Все лечащие заклинания владельца восстанавливают на <b>10%</b> больше здоровья."
+    },
+    "ability": {
+      "behavior": "target",
+      "targeting": "alliedHeroes",
+      "damageType": null,
+      "piercesImmunity": null,
+      "dispellable": null,
+      "values": [
+        {
+          "label": {
+            "zh": "全属性",
+            "en": "All Attributes",
+            "ru": "ко всем атрибутам"
+          },
+          "sign": "+",
+          "levels": [
+            "12"
+          ],
+          "percent": false,
+          "aoe": false,
+          "spellAmp": false
+        },
+        {
+          "label": {
+            "zh": "冷却时间：",
+            "en": "COOLDOWN:",
+            "ru": "ПЕРЕЗАРЯДКА:"
+          },
+          "levels": [
+            "10"
+          ],
+          "percent": false,
+          "aoe": false,
+          "spellAmp": false
+        }
+      ],
+      "cooldown": null,
+      "manaCost": null,
+      "lore": {
+        "zh": "一件珍贵的圣物，多年以来人们认为在远征失败后已经永远地遗失了。",
+        "en": "A prized relic long thought lost forever in a failed crusade.",
+        "ru": "Заветная реликвия, которая долгое время считалась утерянной в неудавшемся походе."
+      }
+    }
+  },
   "item_hurricane_pike": {
     "desc": {
       "zh": "<h1>主动：飓风之力</h1> 将自己和敌方目标朝相反方向各推开<b>425</b>距离，并且接下来对目标的<b>5</b>次攻击将不受英雄攻击距离的限制，同时获得+<b>100</b>攻击速度，持续<b>5</b>秒。<br><br>对自身或友军使用，向面对方向推进<b>600</b>距离。<br>对敌军施法距离：<b>425</b>",
@@ -5347,6 +5751,127 @@
         "zh": "一位闻名遐迩的女巫师手上的法杖，已经失落了上万年。",
         "en": "The staff of a renowned sorceress, lost for countless millennia.",
         "ru": "Посох прославленной волшебницы, пропавший много тысячелетий назад."
+      }
+    }
+  },
+  "item_kaya_and_sange": {
+    "desc": {
+      "zh": "",
+      "en": "",
+      "ru": ""
+    },
+    "ability": {
+      "behavior": "passive",
+      "targeting": null,
+      "damageType": null,
+      "piercesImmunity": null,
+      "dispellable": null,
+      "values": [
+        {
+          "label": {
+            "zh": "力量",
+            "en": "Strength",
+            "ru": "к силе"
+          },
+          "sign": "+",
+          "levels": [
+            "16"
+          ],
+          "percent": false,
+          "aoe": false,
+          "spellAmp": false
+        },
+        {
+          "label": {
+            "zh": "智力",
+            "en": "Intelligence",
+            "ru": "к интеллекту"
+          },
+          "sign": "+",
+          "levels": [
+            "16"
+          ],
+          "percent": false,
+          "aoe": false,
+          "spellAmp": false
+        },
+        {
+          "label": {
+            "zh": "<font color='#9ec8e3'>减速抗性</font>",
+            "en": "Slow Resistance",
+            "ru": "к сопротивлению замедлениям"
+          },
+          "sign": "+",
+          "levels": [
+            "25"
+          ],
+          "percent": true,
+          "aoe": false,
+          "spellAmp": false
+        },
+        {
+          "label": {
+            "zh": "魔法恢复增强",
+            "en": "Mana Regen Amplification",
+            "ru": "к усилению восстановления маны"
+          },
+          "sign": "+",
+          "levels": [
+            "25"
+          ],
+          "percent": true,
+          "aoe": false,
+          "spellAmp": false
+        },
+        {
+          "label": {
+            "zh": "技能增强",
+            "en": "Spell Amplification",
+            "ru": "к урону от заклинаний"
+          },
+          "sign": "+",
+          "levels": [
+            "10"
+          ],
+          "percent": true,
+          "aoe": false,
+          "spellAmp": false
+        },
+        {
+          "label": {
+            "zh": "生命回复",
+            "en": "Health Restoration",
+            "ru": "к пополнению здоровья"
+          },
+          "sign": "+",
+          "levels": [
+            "20"
+          ],
+          "percent": true,
+          "aoe": false,
+          "spellAmp": false
+        },
+        {
+          "label": {
+            "zh": "魔法消耗/魔法损失降低",
+            "en": "Mana Cost/Mana Loss Reduction",
+            "ru": "к уменьшению расхода и потери маны"
+          },
+          "sign": "+",
+          "levels": [
+            "25"
+          ],
+          "percent": true,
+          "aoe": false,
+          "spellAmp": false
+        }
+      ],
+      "cooldown": null,
+      "manaCost": null,
+      "lore": {
+        "zh": "这是三大利器的其中两件，因为他们都蕴含着不可思议的力量，很多人相信他们全是在同一个附魔师的熔炉中打造的。",
+        "en": "Two of three known items of unimaginable power that many believe were crafted at the same enchanter's forge.",
+        "ru": "Это лишь два оружия невиданной мощи из трёх. Многие поговаривают, что все они были созданы в печи одного и того же заклинателя."
       }
     }
   },
@@ -5639,6 +6164,45 @@
       "piercesImmunity": null,
       "dispellable": null,
       "values": [],
+      "cooldown": [
+        "10.0"
+      ],
+      "manaCost": null,
+      "lore": {
+        "zh": "一根朴实的魔杖，能够引导魔法能量——巫师学徒和高级术士都对其青睐有加。",
+        "en": "A simple wand used to channel magic energies, it is favored by apprentice wizards and great warlocks alike.",
+        "ru": "Простая волшебная палочка, в которой концентрируют магическую энергию начинающие волшебники и великие колдуны."
+      }
+    }
+  },
+  "item_magic_wand": {
+    "desc": {
+      "zh": "<h1>主动：充能</h1>立刻根据能量点数回复相应的生命和魔法，每点能量恢复<b>20</b>点生命和魔法。<br><br>每当附近<b>1200</b>范围内有可见敌人施放技能都会自动充能（最多<b>20</b>点能量）。",
+      "en": "<h1>Active: Energy Charge</h1>Instantly restores <b>20</b> health and mana per charge stored. <br><br>Max <b>20</b> charges. Gains a charge whenever a visible enemy within <b>1200</b> range uses an ability.",
+      "ru": "<h1>Активное: Energy Charge</h1> Мгновенно восстанавливает <b>20</b> здоровья и маны за каждый имеющийся заряд.<br><br> Может иметь до <b>20</b> зарядов. Получает один заряд каждый раз, когда видимый враг в радиусе <b>1200</b> использует способность."
+    },
+    "ability": {
+      "behavior": "noTarget",
+      "targeting": null,
+      "damageType": null,
+      "piercesImmunity": null,
+      "dispellable": null,
+      "values": [
+        {
+          "label": {
+            "zh": "全属性",
+            "en": "All Attributes",
+            "ru": "ко всем атрибутам"
+          },
+          "sign": "+",
+          "levels": [
+            "5"
+          ],
+          "percent": false,
+          "aoe": false,
+          "spellAmp": false
+        }
+      ],
       "cooldown": [
         "10.0"
       ],
@@ -6379,6 +6943,99 @@
       "lore": null
     }
   },
+  "item_null_talisman": {
+    "desc": {
+      "zh": "",
+      "en": "",
+      "ru": ""
+    },
+    "ability": {
+      "behavior": "passive",
+      "targeting": null,
+      "damageType": null,
+      "piercesImmunity": null,
+      "dispellable": null,
+      "values": [
+        {
+          "label": {
+            "zh": "智力",
+            "en": "Intelligence",
+            "ru": "к интеллекту"
+          },
+          "sign": "+",
+          "levels": [
+            "10"
+          ],
+          "percent": false,
+          "aoe": false,
+          "spellAmp": false
+        },
+        {
+          "label": {
+            "zh": "力量",
+            "en": "Strength",
+            "ru": "к силе"
+          },
+          "sign": "+",
+          "levels": [
+            "4"
+          ],
+          "percent": false,
+          "aoe": false,
+          "spellAmp": false
+        },
+        {
+          "label": {
+            "zh": "敏捷",
+            "en": "Agility",
+            "ru": "к ловкости"
+          },
+          "sign": "+",
+          "levels": [
+            "4"
+          ],
+          "percent": false,
+          "aoe": false,
+          "spellAmp": false
+        },
+        {
+          "label": {
+            "zh": "魔法值",
+            "en": "Mana",
+            "ru": "к мане"
+          },
+          "sign": "+",
+          "levels": [
+            "60"
+          ],
+          "percent": false,
+          "aoe": false,
+          "spellAmp": false
+        },
+        {
+          "label": {
+            "zh": "魔法恢复",
+            "en": "Mana Regeneration",
+            "ru": "к восстановлению маны"
+          },
+          "sign": "+",
+          "levels": [
+            "2"
+          ],
+          "percent": false,
+          "aoe": false,
+          "spellAmp": false
+        }
+      ],
+      "cooldown": null,
+      "manaCost": null,
+      "lore": {
+        "zh": "由锁链装饰起来的小巧的宝石。",
+        "en": "A small gemstone attached to several chains.",
+        "ru": "Небольшой драгоценный камень на нескольких цепочках."
+      }
+    }
+  },
   "item_nullifier": {
     "desc": {
       "zh": "<h1>主动：否决</h1>驱散目标身上的效果，并且施加负面效果，持续<b>4.0</b>秒。期间持续驱散和减速目标，而且目标受到其友军施加的强制位移效果减少。<br><br>驱散类型：弱驱散",
@@ -6965,6 +7622,87 @@
       }
     }
   },
+  "item_phase_boots": {
+    "desc": {
+      "zh": "<h1>主动：相位移动</h1>提升移动速度并使你可以穿越单位，转身也更快，持续<b>3.0</b>秒。近战英雄提升<b>20%</b>移动速度，远程英雄提升<b>10%</b>移动速度。<br>多个鞋类物品提供的移动速度加成不叠加。",
+      "en": "<h1>Active: Phase</h1> Gives <b>20%</b> increased movement speed on melee heroes, and <b>10%</b> on ranged heroes, and lets you move through units and turn more quickly for <b>3.0</b> seconds.<br>Movement speed bonuses from multiple pairs of boots do not stack.",
+      "ru": "<h1>Активное: Phase</h1> Увеличивает скорость передвижения на <b>20%</b> для героев ближнего боя и на <b>10%</b> для героев дальнего боя, а также позволяет проходить сквозь существ и поворачиваться быстрее. Действует <b>3.0</b> сек.<br>Бонусы к скорости передвижения от нескольких пар ботинок не складываются."
+    },
+    "ability": {
+      "behavior": "noTarget",
+      "targeting": null,
+      "damageType": null,
+      "piercesImmunity": null,
+      "dispellable": null,
+      "values": [
+        {
+          "label": {
+            "zh": "移动速度（远程英雄）",
+            "en": "Move Speed (Ranged Heroes)",
+            "ru": "к скорости передвижения (ДАЛЬНИЙ БОЙ)"
+          },
+          "sign": "+",
+          "levels": [
+            "45"
+          ],
+          "percent": false,
+          "aoe": false,
+          "spellAmp": false
+        },
+        {
+          "label": {
+            "zh": "移动速度（近战英雄）",
+            "en": "Move Speed (Melee Heroes)",
+            "ru": "к скорости передвижения (БЛИЖНИЙ БОЙ)"
+          },
+          "sign": "+",
+          "levels": [
+            "55"
+          ],
+          "percent": false,
+          "aoe": false,
+          "spellAmp": false
+        },
+        {
+          "label": {
+            "zh": "攻击力",
+            "en": "Damage",
+            "ru": "к урону"
+          },
+          "sign": "+",
+          "levels": [
+            "15"
+          ],
+          "percent": false,
+          "aoe": false,
+          "spellAmp": false
+        },
+        {
+          "label": {
+            "zh": "护甲",
+            "en": "Armor",
+            "ru": "к броне"
+          },
+          "sign": "+",
+          "levels": [
+            "4"
+          ],
+          "percent": false,
+          "aoe": false,
+          "spellAmp": false
+        }
+      ],
+      "cooldown": [
+        "8.0"
+      ],
+      "manaCost": null,
+      "lore": {
+        "zh": "穿着它的人可以穿越虚空。",
+        "en": "Boots that allow the wearer to travel between the ether.",
+        "ru": "Ботинки, которые позволяют владельцу путешествовать между слоями реальности."
+      }
+    }
+  },
   "item_phylactery": {
     "desc": {
       "zh": "<h1>被动：法术强化</h1>下个对敌人施放的单体技能会单独对目标造成<b>300</b>点额外伤害，并且减缓<b>40%</b>移动速度，持续<b>2</b>秒。",
@@ -7152,6 +7890,85 @@
         "zh": "即使是出于特定的目的和谨慎的态度而遭到丢弃，但这副骇人的面具总有办法让新主人戴上。",
         "en": "Even when discarded with specific purpose and great care, this frightening mask always finds its way onto the face of a new owner.",
         "ru": "Даже когда от этой жуткой маски тщательно и аккуратно избавляются, она рано или поздно оказывается на чьём-нибудь лице."
+      }
+    }
+  },
+  "item_power_treads": {
+    "desc": {
+      "zh": "<h1>主动：属性切换</h1>将附加属性在力量，敏捷以及智力三者间切换，选择+<b>10</b>点力量，+<b>10</b>点敏捷或+<b>10</b>点智力。<br>多个鞋类物品提供的移动速度加成不叠加。",
+      "en": "<h1>Active: Switch Attribute</h1>Switches between +<b>10</b> Strength, +<b>10</b> Agility, or +<b>10</b> Intelligence.<br>Movement speed bonuses from multiple pairs of boots do not stack.",
+      "ru": "<h1>Активное: Switch Attribute</h1>Меняет атрибут, который получает бонус: +<b>10</b> к силе, ловкости или интеллекту.<br>Бонусы к скорости передвижения от нескольких пар ботинок не складываются."
+    },
+    "ability": {
+      "behavior": "noTarget",
+      "targeting": null,
+      "damageType": null,
+      "piercesImmunity": null,
+      "dispellable": null,
+      "values": [
+        {
+          "label": {
+            "zh": "移动速度（远程英雄）",
+            "en": "Move Speed (Ranged Heroes)",
+            "ru": "к скорости передвижения (ДАЛЬНИЙ БОЙ)"
+          },
+          "sign": "+",
+          "levels": [
+            "45"
+          ],
+          "percent": false,
+          "aoe": false,
+          "spellAmp": false
+        },
+        {
+          "label": {
+            "zh": "移动速度（近战英雄）",
+            "en": "Move Speed (Melee Heroes)",
+            "ru": "к скорости передвижения (БЛИЖНИЙ БОЙ)"
+          },
+          "sign": "+",
+          "levels": [
+            "55"
+          ],
+          "percent": false,
+          "aoe": false,
+          "spellAmp": false
+        },
+        {
+          "label": {
+            "zh": "所选属性",
+            "en": "Selected Attribute",
+            "ru": "к выбранному атрибуту"
+          },
+          "sign": "+",
+          "levels": [
+            "10"
+          ],
+          "percent": false,
+          "aoe": false,
+          "spellAmp": false
+        },
+        {
+          "label": {
+            "zh": "攻击速度",
+            "en": "Attack Speed",
+            "ru": "к скорости атаки"
+          },
+          "sign": "+",
+          "levels": [
+            "25"
+          ],
+          "percent": false,
+          "aoe": false,
+          "spellAmp": false
+        }
+      ],
+      "cooldown": null,
+      "manaCost": null,
+      "lore": {
+        "zh": "一双厚实的皮靴，能根据穿着者的需求切换属性。",
+        "en": "A pair of tough-skinned boots that change to meet the demands of the wearer.",
+        "ru": "Пара сапог, выделанных из жёсткой кожи, способна изменять свои свойства по желанию владельца."
       }
     }
   },
@@ -7709,6 +8526,127 @@
       }
     }
   },
+  "item_sange_and_yasha": {
+    "desc": {
+      "zh": "",
+      "en": "",
+      "ru": ""
+    },
+    "ability": {
+      "behavior": "passive",
+      "targeting": null,
+      "damageType": null,
+      "piercesImmunity": null,
+      "dispellable": null,
+      "values": [
+        {
+          "label": {
+            "zh": "力量",
+            "en": "Strength",
+            "ru": "к силе"
+          },
+          "sign": "+",
+          "levels": [
+            "16"
+          ],
+          "percent": false,
+          "aoe": false,
+          "spellAmp": false
+        },
+        {
+          "label": {
+            "zh": "敏捷",
+            "en": "Agility",
+            "ru": "к ловкости"
+          },
+          "sign": "+",
+          "levels": [
+            "16"
+          ],
+          "percent": false,
+          "aoe": false,
+          "spellAmp": false
+        },
+        {
+          "label": {
+            "zh": "<font color='#b99012'>状态抗性</font>",
+            "en": "Status Resistance",
+            "ru": "к сопротивлению эффектам"
+          },
+          "sign": "+",
+          "levels": [
+            "16"
+          ],
+          "percent": true,
+          "aoe": false,
+          "spellAmp": false
+        },
+        {
+          "label": {
+            "zh": "攻击速度",
+            "en": "Attack Speed",
+            "ru": "к скорости атаки"
+          },
+          "sign": "+",
+          "levels": [
+            "20"
+          ],
+          "percent": false,
+          "aoe": false,
+          "spellAmp": false
+        },
+        {
+          "label": {
+            "zh": "移动速度",
+            "en": "Movement Speed",
+            "ru": "к скорости передвижения"
+          },
+          "sign": "+",
+          "levels": [
+            "10"
+          ],
+          "percent": true,
+          "aoe": false,
+          "spellAmp": false
+        },
+        {
+          "label": {
+            "zh": "生命回复",
+            "en": "Health Restoration",
+            "ru": "к пополнению здоровья"
+          },
+          "sign": "+",
+          "levels": [
+            "20"
+          ],
+          "percent": true,
+          "aoe": false,
+          "spellAmp": false
+        },
+        {
+          "label": {
+            "zh": "<font color='#9ec8e3'>减速抗性</font>",
+            "en": "Slow Resistance",
+            "ru": "к сопротивлению замедлениям"
+          },
+          "sign": "+",
+          "levels": [
+            "30"
+          ],
+          "percent": true,
+          "aoe": false,
+          "spellAmp": false
+        }
+      ],
+      "cooldown": null,
+      "manaCost": null,
+      "lore": {
+        "zh": "散华和夜叉经过月光的照耀而产生共鸣，双剑合璧发挥出更大的威力。",
+        "en": "Sange and Yasha, when attuned by the moonlight and used together, become a very powerful combination.",
+        "ru": "Сандж и Яша, собранные вместе и ведомые лунным светом, становятся грозным оружием."
+      }
+    }
+  },
   "item_satanic": {
     "desc": {
       "zh": "<h1>主动：不洁狂热</h1>吸血效果提升至<b>175%</b>，持续<b>6.0</b>秒。<br><br>驱散类型：弱驱散<br><br><h1>被动：吸血</h1>攻击者每次攻击都将根据造成伤害的一定百分比回复生命值。",
@@ -8094,7 +9032,7 @@
           },
           "sign": "+",
           "levels": [
-            "35"
+            "32"
           ],
           "percent": false,
           "aoe": false,
@@ -8107,6 +9045,89 @@
         "zh": "极度罕见的古物，由苍空之龙看管。",
         "en": "Extremely rare artifact, guarded by the azure dragons.",
         "ru": "Невероятно редкий артефакт, охраняемый лазурными драконами."
+      }
+    }
+  },
+  "item_solar_crest": {
+    "desc": {
+      "zh": "<h1>主动：日耀</h1>对友军施放可以提供<b>5</b>点护甲，<b>60</b>攻击速度，<b>15%</b>移动速度和<b>1400</b>点生命的<font color='#b94512'>物理伤害护盾</font>。<br><br>对自身施放时护甲、移动速度和攻击速度加成为<b>50%</b>效果。<br><br>持续时间：<b>10</b>",
+      "en": "<h1>Active: Shine</h1>When cast on an ally, grants them <b>5</b> armor, <b>60</b> attack speed, <b>15%</b> movement speed and a <b>1400</b> physical damage barrier. <br><br>Bonus armor, movement and attack speed have <b>50%</b> effectiveness when cast on self. <br><br>Duration: <b>10</b>",
+      "ru": "<h1>Активное: Shine</h1> Даёт выбранному союзнику физический барьер на <b>1400</b> здоровья, +<b>5</b> к броне, +<b>60</b> к скорости атаки и +<b>15%</b> к скорости передвижения.<br><br>При применении на себя даёт полный барьер и <b>50%</b> от остальных бонусов.<br><br>Длительность: <b>10</b> сек."
+    },
+    "ability": {
+      "behavior": "target",
+      "targeting": "alliedUnits",
+      "damageType": null,
+      "piercesImmunity": "no",
+      "dispellable": "soft",
+      "values": [
+        {
+          "label": {
+            "zh": "护甲",
+            "en": "Armor",
+            "ru": "к броне"
+          },
+          "sign": "+",
+          "levels": [
+            "7"
+          ],
+          "percent": false,
+          "aoe": false,
+          "spellAmp": false
+        },
+        {
+          "label": {
+            "zh": "移动速度",
+            "en": "Movement Speed",
+            "ru": "к скорости передвижения"
+          },
+          "sign": "+",
+          "levels": [
+            "25"
+          ],
+          "percent": false,
+          "aoe": false,
+          "spellAmp": false
+        },
+        {
+          "label": {
+            "zh": "魔法值",
+            "en": "Mana",
+            "ru": "к мане"
+          },
+          "sign": "+",
+          "levels": [
+            "200"
+          ],
+          "percent": false,
+          "aoe": false,
+          "spellAmp": false
+        },
+        {
+          "label": {
+            "zh": "生命值",
+            "en": "Health",
+            "ru": "к здоровью"
+          },
+          "sign": "+",
+          "levels": [
+            "200"
+          ],
+          "percent": false,
+          "aoe": false,
+          "spellAmp": false
+        }
+      ],
+      "cooldown": [
+        "16.0"
+      ],
+      "manaCost": [
+        "100"
+      ],
+      "lore": {
+        "zh": "为了纪念炎日天空所打造的护符。",
+        "en": "A talisman forged to honor the daytime sky.",
+        "ru": "Талисман, выкованный во хвалу дневного неба."
       }
     }
   },
@@ -8841,6 +9862,75 @@
       }
     }
   },
+  "item_veil_of_discord": {
+    "desc": {
+      "zh": "<h1>主动：法术虚弱</h1>发出一波弱化冲击，使<b>900</b>范围内敌方英雄受到的技能伤害增加<b>8%</b>。<br><br>可以在持续施法期间施放。<br><br>持续时间：<b>16.0</b>秒。",
+      "en": "<h1>Active: Spell Weakness</h1> Cast a <b>900</b> radius blast that causes enemy heroes to take <b>8%</b> increased damage from spells.<br><br>Can be cast while channeling.<br><br>Duration: <b>16.0</b> seconds.",
+      "ru": "<h1>Активное: Spell Weakness</h1> Ослабляет вражеских героев в радиусе <b>900</b> вокруг владельца, отчего они получают на <b>8%</b> больше урона от заклинаний.<br><br>Можно использовать во время применения прерываемых заклинаний.<br><br>Длительность: <b>16.0</b> сек."
+    },
+    "ability": {
+      "behavior": "noTarget",
+      "targeting": null,
+      "damageType": null,
+      "piercesImmunity": null,
+      "dispellable": "soft",
+      "values": [
+        {
+          "label": {
+            "zh": "生命值",
+            "en": "Health",
+            "ru": "к здоровью"
+          },
+          "sign": "+",
+          "levels": [
+            "175"
+          ],
+          "percent": false,
+          "aoe": false,
+          "spellAmp": false
+        },
+        {
+          "label": {
+            "zh": "智力",
+            "en": "Intelligence",
+            "ru": "к интеллекту"
+          },
+          "sign": "+",
+          "levels": [
+            "10"
+          ],
+          "percent": false,
+          "aoe": false,
+          "spellAmp": false
+        },
+        {
+          "label": {
+            "zh": "技能吸血",
+            "en": "Spell Lifesteal",
+            "ru": "к вампиризму заклинаниями"
+          },
+          "sign": "+",
+          "levels": [
+            "18"
+          ],
+          "percent": true,
+          "aoe": false,
+          "spellAmp": false
+        }
+      ],
+      "cooldown": [
+        "16"
+      ],
+      "manaCost": [
+        "25"
+      ],
+      "lore": {
+        "zh": "一个堕落法师的头饰。",
+        "en": "The headwear of corrupt magi.",
+        "ru": "Головной убор испорченных магов."
+      }
+    }
+  },
   "item_vile_phial": {
     "desc": {
       "zh": "<h1>被动：毒性酊剂</h1><b>10</b>秒内攻击同个敌人<b>4</b>次会使其中毒，持续<b>5</b>秒，降低其<b>70%</b>生命回复并造成<b>120</b>点每秒伤害。",
@@ -9092,6 +10182,99 @@
       }
     }
   },
+  "item_wraith_band": {
+    "desc": {
+      "zh": "",
+      "en": "",
+      "ru": ""
+    },
+    "ability": {
+      "behavior": "passive",
+      "targeting": null,
+      "damageType": null,
+      "piercesImmunity": null,
+      "dispellable": null,
+      "values": [
+        {
+          "label": {
+            "zh": "敏捷",
+            "en": "Agility",
+            "ru": "к ловкости"
+          },
+          "sign": "+",
+          "levels": [
+            "10"
+          ],
+          "percent": false,
+          "aoe": false,
+          "spellAmp": false
+        },
+        {
+          "label": {
+            "zh": "力量",
+            "en": "Strength",
+            "ru": "к силе"
+          },
+          "sign": "+",
+          "levels": [
+            "4"
+          ],
+          "percent": false,
+          "aoe": false,
+          "spellAmp": false
+        },
+        {
+          "label": {
+            "zh": "智力",
+            "en": "Intelligence",
+            "ru": "к интеллекту"
+          },
+          "sign": "+",
+          "levels": [
+            "4"
+          ],
+          "percent": false,
+          "aoe": false,
+          "spellAmp": false
+        },
+        {
+          "label": {
+            "zh": "攻击速度",
+            "en": "Attack Speed",
+            "ru": "к скорости атаки"
+          },
+          "sign": "+",
+          "levels": [
+            "12"
+          ],
+          "percent": false,
+          "aoe": false,
+          "spellAmp": false
+        },
+        {
+          "label": {
+            "zh": "护甲",
+            "en": "Armor",
+            "ru": "к броне"
+          },
+          "sign": "+",
+          "levels": [
+            "3.5"
+          ],
+          "percent": false,
+          "aoe": false,
+          "spellAmp": false
+        }
+      ],
+      "cooldown": null,
+      "manaCost": null,
+      "lore": {
+        "zh": "总是回响着微弱耳语的圆环。",
+        "en": "A circlet with faint whispers echoing about it.",
+        "ru": "Тиара, от которой доносится лёгкий шёпот."
+      }
+    }
+  },
   "item_yasha": {
     "desc": {
       "zh": "",
@@ -9154,6 +10337,127 @@
         "zh": "夜叉可以称得上有史以来最轻巧的武器。",
         "en": "Yasha is regarded as the swiftest weapon ever created.",
         "ru": "Считается самым стремительным оружием на свете."
+      }
+    }
+  },
+  "item_yasha_and_kaya": {
+    "desc": {
+      "zh": "",
+      "en": "",
+      "ru": ""
+    },
+    "ability": {
+      "behavior": "passive",
+      "targeting": null,
+      "damageType": null,
+      "piercesImmunity": null,
+      "dispellable": null,
+      "values": [
+        {
+          "label": {
+            "zh": "敏捷",
+            "en": "Agility",
+            "ru": "к ловкости"
+          },
+          "sign": "+",
+          "levels": [
+            "16"
+          ],
+          "percent": false,
+          "aoe": false,
+          "spellAmp": false
+        },
+        {
+          "label": {
+            "zh": "智力",
+            "en": "Intelligence",
+            "ru": "к интеллекту"
+          },
+          "sign": "+",
+          "levels": [
+            "16"
+          ],
+          "percent": false,
+          "aoe": false,
+          "spellAmp": false
+        },
+        {
+          "label": {
+            "zh": "攻击速度",
+            "en": "Attack Speed",
+            "ru": "к скорости атаки"
+          },
+          "sign": "+",
+          "levels": [
+            "20"
+          ],
+          "percent": false,
+          "aoe": false,
+          "spellAmp": false
+        },
+        {
+          "label": {
+            "zh": "魔法恢复增强",
+            "en": "Mana Regen Amplification",
+            "ru": "к усилению восстановления маны"
+          },
+          "sign": "+",
+          "levels": [
+            "25"
+          ],
+          "percent": true,
+          "aoe": false,
+          "spellAmp": false
+        },
+        {
+          "label": {
+            "zh": "移动速度",
+            "en": "Movement Speed",
+            "ru": "к скорости передвижения"
+          },
+          "sign": "+",
+          "levels": [
+            "10"
+          ],
+          "percent": true,
+          "aoe": false,
+          "spellAmp": false
+        },
+        {
+          "label": {
+            "zh": "技能增强",
+            "en": "Spell Amplification",
+            "ru": "к урону от заклинаний"
+          },
+          "sign": "+",
+          "levels": [
+            "10"
+          ],
+          "percent": true,
+          "aoe": false,
+          "spellAmp": false
+        },
+        {
+          "label": {
+            "zh": "施法速度加成",
+            "en": "Cast Speed Bonus",
+            "ru": "к скорости применения заклинаний"
+          },
+          "sign": "+",
+          "levels": [
+            "25"
+          ],
+          "percent": true,
+          "aoe": false,
+          "spellAmp": false
+        }
+      ],
+      "cooldown": null,
+      "manaCost": null,
+      "lore": {
+        "zh": "夜叉和慧光配成一对时会产生共鸣。",
+        "en": "Yasha and Kaya when paired together share a natural resonance.",
+        "ru": "Когда Яша и Кайя оказываются рядом, между ними возникает естественная связь."
       }
     }
   }

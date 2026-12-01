@@ -1,6 +1,6 @@
 {
   "source": {
-    "gameCommit": "54afb598a9aab74324d3b5775ed0e388918ddaea",
+    "gameCommit": "ab9e8ae8f7a7a1693b4c5f01d3dc700870ee6605",
     "dotaVersion": "7.42"
   },
   "items": [
@@ -21,8 +21,20 @@
       "price": 2100
     },
     {
+      "name": "item_aghanims_shard",
+      "price": 1400
+    },
+    {
+      "name": "item_ancient_janggo",
+      "price": 1625
+    },
+    {
       "name": "item_angels_demise",
       "price": 5600
+    },
+    {
+      "name": "item_arcane_boots",
+      "price": 1500
     },
     {
       "name": "item_arcane_ring",
@@ -71,6 +83,10 @@
     {
       "name": "item_boots_of_bearing",
       "price": 4225
+    },
+    {
+      "name": "item_bracer",
+      "price": 505
     },
     {
       "name": "item_brick",
@@ -353,6 +369,10 @@
       "price": null
     },
     {
+      "name": "item_force_staff",
+      "price": 2200
+    },
+    {
       "name": "item_gale_guard",
       "price": null
     },
@@ -373,6 +393,10 @@
       "price": null
     },
     {
+      "name": "item_glimmer_cape",
+      "price": 2150
+    },
+    {
       "name": "item_greater_crit",
       "price": 5200
     },
@@ -387,6 +411,10 @@
     {
       "name": "item_gunpowder_gauntlets",
       "price": null
+    },
+    {
+      "name": "item_hand_of_midas",
+      "price": 2200
     },
     {
       "name": "item_harmonizer",
@@ -417,6 +445,10 @@
       "price": null
     },
     {
+      "name": "item_holy_locket",
+      "price": 2250
+    },
+    {
       "name": "item_hurricane_pike",
       "price": 4550
     },
@@ -441,6 +473,10 @@
       "price": 2000
     },
     {
+      "name": "item_kaya_and_sange",
+      "price": 4000
+    },
+    {
       "name": "item_kobold_cup",
       "price": null
     },
@@ -463,6 +499,10 @@
     {
       "name": "item_magic_stick",
       "price": 200
+    },
+    {
+      "name": "item_magic_wand",
+      "price": 460
     },
     {
       "name": "item_magnifying_monocle",
@@ -533,6 +573,10 @@
       "price": null
     },
     {
+      "name": "item_null_talisman",
+      "price": 505
+    },
+    {
       "name": "item_nullifier",
       "price": 4350
     },
@@ -577,6 +621,10 @@
       "price": null
     },
     {
+      "name": "item_phase_boots",
+      "price": 1450
+    },
+    {
       "name": "item_phylactery",
       "price": 6000
     },
@@ -595,6 +643,10 @@
     {
       "name": "item_possessed_mask",
       "price": null
+    },
+    {
+      "name": "item_power_treads",
+      "price": 1400
     },
     {
       "name": "item_princes_knife",
@@ -669,6 +721,10 @@
       "price": 2000
     },
     {
+      "name": "item_sange_and_yasha",
+      "price": 4000
+    },
+    {
       "name": "item_satanic",
       "price": 5050
     },
@@ -707,6 +763,10 @@
     {
       "name": "item_skadi",
       "price": 5900
+    },
+    {
+      "name": "item_solar_crest",
+      "price": 2575
     },
     {
       "name": "item_soul_ring",
@@ -777,6 +837,10 @@
       "price": 1700
     },
     {
+      "name": "item_veil_of_discord",
+      "price": 1700
+    },
+    {
       "name": "item_vile_phial",
       "price": null
     },
@@ -797,8 +861,16 @@
       "price": 2775
     },
     {
+      "name": "item_wraith_band",
+      "price": 505
+    },
+    {
       "name": "item_yasha",
       "price": 2000
+    },
+    {
+      "name": "item_yasha_and_kaya",
+      "price": 4000
     }
   ]
 }
