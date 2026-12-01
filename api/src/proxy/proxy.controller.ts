@@ -21,6 +21,7 @@ import { DailyTaskService } from '../daily-task/services/daily-task.service';
 import { CreateFeedbackDto } from '../feedback/dto/create-feedback.dto';
 import { FeedbackService } from '../feedback/feedback.service';
 import { HeroItemUsageDto } from '../game/dto/hero-item-usage.dto';
+import { ItemLotteryDto } from '../game/dto/item-lottery.dto';
 import { ProbeResponse } from '../game/dto/probe.response';
 import { GameService } from '../game/game.service';
 import { LocalHostService } from '../local-host/local-host.service';
@@ -210,6 +211,17 @@ export class ProxyController {
     validateRequestId(requestId);
     const usage = await decodeProxyBody(HeroItemUsageDto, body);
     await this.gameService.recordHeroItemUsage(usage);
+    return buildProxySuccessHtml(requestId, {});
+  }
+
+  @Get('game-item-lottery-post')
+  async gameItemLotteryPost(
+    @Query('requestId') requestId: string,
+    @Query('body') body: string,
+  ): Promise<string> {
+    validateRequestId(requestId);
+    const lottery = await decodeProxyBody(ItemLotteryDto, body);
+    await this.gameService.recordItemLottery(lottery);
     return buildProxySuccessHtml(requestId, {});
   }
 

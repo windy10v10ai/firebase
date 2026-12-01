@@ -4,6 +4,7 @@ import { logger } from 'firebase-functions/v2';
 
 import { GameEndDto } from '../analytics/dto/game-end-dto';
 import { HeroItemUsageDto } from '../game/dto/hero-item-usage.dto';
+import { ItemLotteryDto } from '../game/dto/item-lottery.dto';
 import { JoinPath } from '../launcher/dto/launcher-room.dto';
 import { LauncherRoomJoin } from '../launcher/entities/launcher-room-join.entity';
 import { LauncherRoom } from '../launcher/entities/launcher-room.entity';
@@ -17,6 +18,7 @@ import { ClientOrigin } from '../util/auth/client-origin.decorator';
 import { GameEndAuditDecision, buildGameEndAuditRow } from './game-end-audit-row';
 import { GameEndRecordContext, buildGameEndRows, buildGamePerfRow } from './game-end-rows';
 import { buildHeroItemUsageRow } from './hero-item-usage-row';
+import { buildItemLotteryRows } from './item-lottery-rows';
 import {
   ConnectionQualityRecord,
   RouteCheckRecord,
@@ -76,6 +78,11 @@ export class BigQueryService {
   /** 记录一个英雄的一条装备使用统计。 */
   async recordHeroItemUsage(usage: HeroItemUsageDto): Promise<void> {
     await this.insert('hero_item_usage', [buildHeroItemUsageRow(usage, new Date())]);
+  }
+
+  /** 记录一名玩家的宝箱抽装备统计，每轮抽奖一行。 */
+  async recordItemLottery(lottery: ItemLotteryDto): Promise<void> {
+    await this.insert('item_lottery_rounds', buildItemLotteryRows(lottery, new Date()));
   }
 
   /** 把一次积分变动写入积分记录表。 */
