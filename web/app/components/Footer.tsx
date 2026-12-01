@@ -12,7 +12,8 @@ export default async function Footer() {
     <footer className="theme-warm border-t border-line bg-surface">
       <div className="mx-auto max-w-7xl px-4 py-8">
         <div className="flex flex-col items-center space-y-4">
-          <div className="flex flex-wrap justify-center gap-x-4 gap-y-2">
+          {/* 窄屏排成两列，四个链接不会折出落单的一行 */}
+          <div className="grid grid-cols-2 justify-items-center gap-x-4 gap-y-2 md:flex md:flex-wrap md:justify-center">
             {EXTERNAL_LINKS.map((link) => (
               <a
                 key={link.href}
@@ -30,6 +31,15 @@ export default async function Footer() {
             </Link>
             <Link href="/feedback" prefetch={false} className="text-content link-hover">
               {t('feedback')}
+            </Link>
+          </div>
+          {/* 法律页自成一组：窄屏竖排，避免折行后行尾落单一个链接 */}
+          <div className="flex flex-col items-center gap-y-2 md:flex-row md:justify-center md:gap-x-4">
+            <Link href="/legal/privacy" prefetch={false} className="text-content link-hover">
+              {t('privacy')}
+            </Link>
+            <Link href="/legal/terms" prefetch={false} className="text-content link-hover">
+              {t('terms')}
             </Link>
             <Link href="/legal/disclosure" prefetch={false} className="text-content link-hover">
               {t('disclosure')}

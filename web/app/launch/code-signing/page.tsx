@@ -16,7 +16,7 @@ const external = (href: string) => {
   return ExternalLink;
 };
 
-// 启动器内的反馈窗口按此路径链接隐私一节，路径不能改
+// 已发布的启动器按 #privacy 锚点链接到这一节，锚点不能改
 export default function CodeSigningPage() {
   const t = useTranslations('codeSigning');
   const launch = (chunks: React.ReactNode) => (
@@ -52,11 +52,15 @@ export default function CodeSigningPage() {
       </Section>
 
       <Section id="privacy" title={t('privacy.title')}>
-        <ul className="list-disc space-y-2 pl-5 text-content text-pretty">
-          <li>{t('privacy.update')}</li>
-          <li>{t('privacy.online')}</li>
-          <li>{t('privacy.data')}</li>
-        </ul>
+        <p className="text-content text-pretty">
+          {t.rich('privacy.line', {
+            link: (chunks) => (
+              <Link href="/legal/privacy" className="link-inline">
+                {chunks}
+              </Link>
+            ),
+          })}
+        </p>
       </Section>
     </div>
   );
