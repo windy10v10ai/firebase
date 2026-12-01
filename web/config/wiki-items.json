@@ -1,6 +1,6 @@
 {
   "source": {
-    "gameCommit": "54afb598a9aab74324d3b5775ed0e388918ddaea",
+    "gameCommit": "ab9e8ae8f7a7a1693b4c5f01d3dc700870ee6605",
     "dotaVersion": "7.42"
   },
   "priceTiers": [
@@ -75,27 +75,15 @@
       "tier": 4
     },
     {
-      "name": "item_ultimate_scepter_2",
-      "tier": 4
-    },
-    {
-      "name": "item_hydras_breath",
-      "tier": 4
-    },
-    {
       "name": "item_roshans_banner",
       "tier": 4
     },
     {
-      "name": "item_light_part",
+      "name": "item_treasure_bottle",
       "tier": 4
     },
     {
-      "name": "item_dark_part",
-      "tier": 4
-    },
-    {
-      "name": "item_veil_of_discord_2",
+      "name": "item_treasure_cheese",
       "tier": 4
     },
     {
@@ -107,51 +95,19 @@
       "tier": 3
     },
     {
-      "name": "item_force_staff_2",
-      "tier": 3
-    },
-    {
-      "name": "item_sange_and_yasha",
-      "tier": 3
-    },
-    {
-      "name": "item_kaya_and_sange",
-      "tier": 3
-    },
-    {
-      "name": "item_yasha_and_kaya",
-      "tier": 3
-    },
-    {
-      "name": "item_bfury",
-      "tier": 3
-    },
-    {
-      "name": "item_solar_crest",
-      "tier": 3
-    },
-    {
-      "name": "item_aether_lens_2",
-      "tier": 3
-    },
-    {
-      "name": "item_wings_of_haste",
-      "tier": 3
-    },
-    {
-      "name": "item_crellas_crozier",
-      "tier": 3
-    },
-    {
-      "name": "item_specialists_array",
-      "tier": 3
-    },
-    {
-      "name": "item_hand_of_group",
-      "tier": 3
-    },
-    {
       "name": "item_horn_of_battle_greater",
+      "tier": 3
+    },
+    {
+      "name": "item_treasure_inventory_fragment",
+      "tier": 3
+    },
+    {
+      "name": "item_treasure_attribute_fragment",
+      "tier": 3
+    },
+    {
+      "name": "item_treasure_passive_fragment",
       "tier": 3
     },
     {
@@ -159,79 +115,75 @@
       "tier": 2
     },
     {
-      "name": "item_aghanims_shard",
-      "tier": 2
-    },
-    {
       "name": "item_great_famango",
       "tier": 2
     },
     {
-      "name": "item_hand_of_midas",
+      "name": "item_treasure_slot_machine",
       "tier": 2
     },
     {
-      "name": "item_force_staff",
-      "tier": 2
-    },
-    {
-      "name": "item_glimmer_cape",
-      "tier": 2
-    },
-    {
-      "name": "item_essence_distiller",
-      "tier": 2
-    },
-    {
-      "name": "item_ancient_janggo",
-      "tier": 2
-    },
-    {
-      "name": "item_holy_locket",
-      "tier": 2
-    },
-    {
-      "name": "item_consecrated_wraps",
-      "tier": 2
-    },
-    {
-      "name": "item_veil_of_discord",
-      "tier": 2
-    },
-    {
-      "name": "item_bracer",
+      "name": "item_bfury_copy",
       "tier": 1
     },
     {
-      "name": "item_wraith_band",
+      "name": "item_radiance_copy",
       "tier": 1
     },
     {
-      "name": "item_null_talisman",
+      "name": "item_blade_mail_copy",
       "tier": 1
     },
     {
-      "name": "item_infused_raindrop",
+      "name": "item_heart_copy",
       "tier": 1
     },
     {
-      "name": "item_magic_wand",
+      "name": "item_aghanim_bundle",
       "tier": 1
     },
     {
-      "name": "item_bottle",
+      "name": "item_haste_moon_bundle",
       "tier": 1
     },
     {
-      "name": "item_arcane_boots",
+      "name": "item_berserkers_sabatons_copy",
       "tier": 1
     },
     {
-      "name": "item_phase_boots",
+      "name": "item_echo_sabre_2_copy",
       "tier": 1
     },
     {
-      "name": "item_power_treads",
+      "name": "item_hydras_breath_copy",
+      "tier": 1
+    },
+    {
+      "name": "item_hand_of_midas_copy",
+      "tier": 1
+    },
+    {
+      "name": "item_starforge_copy",
+      "tier": 1
+    },
+    {
+      "name": "item_dagon_ultra_copy",
+      "tier": 1
+    },
+    {
+      "name": "item_treasure_salve",
+      "tier": 1
+    },
+    {
+      "name": "item_treasure_clarity",
+      "tier": 1
+    },
+    {
+      "name": "item_treasure_mango",
+      "tier": 1
+    },
+    {
+      "name": "item_treasure_raindrop",
       "tier": 1
     }
   ],
@@ -285,12 +237,6 @@
       "tier": 2
     },
     {
-      "name": "item_armlet_plus",
-      "section": "equipment",
-      "price": 4500,
-      "tier": 2
-    },
-    {
       "name": "item_hand_of_group",
       "section": "equipment",
       "price": 4800,
@@ -301,6 +247,18 @@
       "section": "equipment",
       "price": 4950,
       "tier": 2
+    },
+    {
+      "name": "item_armlet_plus",
+      "section": "equipment",
+      "price": 5125,
+      "tier": 3
+    },
+    {
+      "name": "item_armlet_pro_max",
+      "section": "equipment",
+      "price": 6200,
+      "tier": 3
     },
     {
       "name": "item_blade_mail_2",
@@ -330,12 +288,6 @@
       "name": "item_radiance_2",
       "section": "equipment",
       "price": 6000,
-      "tier": 3
-    },
-    {
-      "name": "item_armlet_pro_max",
-      "section": "equipment",
-      "price": 6500,
       "tier": 3
     },
     {
@@ -587,19 +539,19 @@
     {
       "name": "item_armlet_light",
       "section": "equipment",
-      "price": 12500,
+      "price": 12200,
       "tier": 4
     },
     {
       "name": "item_armlet_dark",
       "section": "equipment",
-      "price": 12500,
+      "price": 12200,
       "tier": 4
     },
     {
       "name": "item_armlet_artifact",
       "section": "equipment",
-      "price": 18500,
+      "price": 18200,
       "tier": 4
     },
     {
@@ -791,7 +743,7 @@
     {
       "name": "item_swift_glove",
       "section": "equipment",
-      "price": 47300,
+      "price": 47000,
       "tier": 5
     },
     {

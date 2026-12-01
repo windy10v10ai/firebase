@@ -75,12 +75,12 @@ game 仓库动过下面任意一处就跑一次，**包括看起来与文案无�
 |------|------|
 | 只解析出 N 条，少于下限 | game 侧改了抽选池的写法，脚本解析要跟着改 |
 | 不在 `config/<kind>.json` | 没先跑 `items` |
-| 在 KV 里找不到 | 池里写错了名字，或物品挪进了脚本没覆盖的 KV 文件（`items.mjs` 的 `ITEM_KV_FILES`） |
+| 在 KV 里找不到 | 池里写错了名字，或物品所在的 KV 文件没被入口文件 `#base` 引入（脚本从 `npc_items_custom.txt`、`npc_abilities_override.txt` 等入口顺着 `#base` 收文件，见 `dota-ability.mjs` 的 `kvChain`；game 新增分文件只要被入口引入就不用改网站） |
 | 缺 zh/en 描述、占位符取不到值 | game 本地化漏写或数值 key 改了名，回 game 修 |
 | 占位符取不到值，且是基于原版的改造物品或技能 | **Dota 升大版本后原版改了机制**：数值 key 被改名或删除，game 里的自定义描述还在引用旧 key。回 game 对照 `docs/reference/<新版本>/` 重新梳理该物品的机制与描述，不要在网站侧放宽 |
 | 系列名单里的 X 不在商店装备里 | 靠材料链合得出来才收，材料（多为原版物品）被商店下架或换掉会断链；先确认是不是 game 有意下架 |
 | 商店名单里的 X 在 KV 里找不到、消耗道具 X 不在商店里 | game 删了或改名了 `wiki-sync.mjs` 里排除、消耗道具、掉落三份名单中的物品，名单跟着改 |
-| X 算不出价格 | 新物品没写 `ItemCost`，配方材料也算不出价格，回 game 补 |
+| X 算不出价格 | 新物品没写 `ItemCost`，配方材料也算不出价格，回 game 补；宝箱专属、不进商店的物品加进 `wiki-sync.mjs` 的 `SHOP_EXCLUDED` |
 | 描述有网站不认的标记 | game 本地化用了 `<br>`、`<b>`、`<h1>`、`<font>` 以外的标记；显示上不需要它就在 `dota-ability.mjs` 里去掉，需要就让 `GameText` 支持 |
 
 ## 图标取不到

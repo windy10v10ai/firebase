@@ -4,7 +4,7 @@
 
 import { ArrowRight, Search } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import { useDeferredValue, useState } from 'react';
+import { useDeferredValue, useEffect, useState } from 'react';
 
 import Input from '@/app/components/ui/input';
 import {
@@ -56,6 +56,31 @@ export default function WikiGrid({ kind, categories, locale }: WikiGridProps) {
   const deferred = useDeferredValue(query.trim().toLowerCase());
   const [categoryKey, setCategoryKey] = useState(categories[0].key);
   const category = categories.find((c) => c.key === categoryKey) ?? categories[0];
+
+  // 地址里的 #lottery 这类锚点能直接落到对应分类；服务端读不到锚点，所以挂载后再切
+  useEffect(() => {
+    const syncFromHash = () => {
+      const hash = window.location.hash.slice(1);
+      const target = categories.find(
+        (c) => c.key === hash || c.groups.some((group) => group.key === hash),
+      );
+      if (target) setCategoryKey(target.key);
+    };
+    syncFromHash();
+    window.addEventListener('hashchange', syncFromHash);
+    return () => window.removeEventListener('hashchange', syncFromHash);
+  }, [categories]);
+
+  const switchCategory = (key: string) => {
+    setCategoryKey(key);
+    // 换成默认分类时去掉锚点；replaceState 不触发滚动，也不往历史里堆记录
+    const hash = key === categories[0].key ? '' : `#${key}`;
+    window.history.replaceState(
+      null,
+      '',
+      `${window.location.pathname}${window.location.search}${hash}`,
+    );
+  };
   const [openKey, setOpenKey] = useState<string | null>(null);
   const opened = category.entries.find((entry) => entry.key === openKey) ?? null;
   // 格子出来后马上在后台取说明，等到悬停时多半已经到了
@@ -120,7 +145,7 @@ export default function WikiGrid({ kind, categories, locale }: WikiGridProps) {
                     key={c.key}
                     type="button"
                     aria-pressed={current}
-                    onClick={() => setCategoryKey(c.key)}
+                    onClick={() => switchCategory(c.key)}
                     className={`flex min-h-11 items-center justify-center gap-1.5 rounded-[7px] px-4 text-sm whitespace-nowrap transition-colors max-md:flex-1 lg:min-h-8.5 ${
                       current
                         ? 'bg-panel-raised font-semibold text-heading'
@@ -177,7 +202,7 @@ export default function WikiGrid({ kind, categories, locale }: WikiGridProps) {
           {other ? (
             <button
               type="button"
-              onClick={() => setCategoryKey(other.key)}
+              onClick={() => switchCategory(other.key)}
               className="btn-secondary"
             >
               {t('switchTo', { other: other.label })}
