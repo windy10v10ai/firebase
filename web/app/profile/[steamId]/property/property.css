@@ -94,6 +94,11 @@ main:has(.pp-page) {
     line-height: 1.55;
   }
 
+  /* 中文两句各占一行，第二句更长，放宽到能放下 */
+  .pp-hero-intro:lang(zh) {
+    max-width: 16rem;
+  }
+
   .pp-lv-chip {
     height: 2rem;
     padding-inline: 0.625rem;

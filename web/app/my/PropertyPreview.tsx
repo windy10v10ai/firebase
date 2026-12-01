@@ -11,7 +11,7 @@ import {
   WarmPage,
 } from '@/app/profile/[steamId]/property/PropertyShell';
 
-/** 示例玩家：勇士等级 28、会员等级 14，共 42 点，加了 32 点 */
+/** 示例玩家：勇士等级 28、会员等级 14，共 42 点，加了 32 点，还剩 10 点可用 */
 const SAMPLE_LEVELS: Record<string, number> = {
   cd: 5,
   move: 3,
@@ -48,7 +48,12 @@ export default function PropertyPreview() {
             </p>
             <SteamLoginButton size="wide" className="pp-login-btn" />
           </div>
-          <PointsBar number={used} total={SAMPLE_TOTAL} used={used} label={t('points.usedLabel')} />
+          <PointsBar
+            number={SAMPLE_TOTAL - used}
+            total={SAMPLE_TOTAL}
+            used={used}
+            label={t('points.usableLabel')}
+          />
           <div className="pp-body">
             <PropertyGroups
               renderRow={(def) => (

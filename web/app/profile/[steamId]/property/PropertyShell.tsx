@@ -57,7 +57,7 @@ export function PropertyHero({ profileHref, seasonLevel, memberLevel, above }: H
     >
       {above ? <div className="mb-2">{above}</div> : null}
       <h1 className="title-primary">{t('title')}</h1>
-      <p className="pp-hero-intro">{t('intro')}</p>
+      <p className="pp-hero-intro">{t.rich('intro', { br: () => <br className="md:hidden" /> })}</p>
       <div className="flex flex-wrap gap-2">
         {chip(t('points.battleLevel'), seasonLevel, 'is-season')}
         {chip(t('points.memberLevel'), memberLevel, 'is-member')}
