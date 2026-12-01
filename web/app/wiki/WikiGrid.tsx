@@ -246,7 +246,7 @@ export default function WikiGrid({ kind, categories, locale }: WikiGridProps) {
                           <WikiIcon kind={kind} entry={entry} size="cell" />
                         </span>
                         {/* 俄文长单词比格子还宽，不断词会压到相邻格子 */}
-                        <span className="line-clamp-2 w-full text-xs leading-4 [overflow-wrap:anywhere] text-content transition-colors group-hover:text-heading">
+                        <span className="line-clamp-2 w-full text-xs leading-4 [overflow-wrap:anywhere] [:lang(zh)_&]:[text-wrap:balance] text-content transition-colors group-hover:text-heading">
                           {entry.label}
                         </span>
                       </button>

@@ -380,13 +380,23 @@ main:has(.warm-page) {
   }
 
   /* Tailwind 4 的 preflight 不给按钮手型光标，全局补上，调用点不单独写 */
-  button:not(:disabled),
+  button:not(:disabled):not([aria-disabled='true']),
   [role='button']:not([aria-disabled='true']) {
     cursor: pointer;
   }
 
-  button:disabled {
+  button:disabled,
+  [aria-disabled='true'] {
     cursor: not-allowed;
+  }
+
+  /* 中文没有空格可断，窄屏常把末行挤成一个字；pretty 让浏览器给末行多留几个字 */
+  p,
+  li,
+  dd,
+  figcaption,
+  blockquote {
+    text-wrap: pretty;
   }
 
   /* 线条图标统一线宽：lucide 默认 2 偏粗，与首页卡片的图标对不上；调用点单独指定过线宽的不受影响 */

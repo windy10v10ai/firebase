@@ -44,6 +44,7 @@ function ResetNote({ zero, used, onOpen }: { zero: boolean; used: number; onOpen
             trigger={t('button')}
             className="btn-danger pp-rst border-line bg-panel-soft text-faint hover:bg-panel-soft active:bg-panel-soft"
             compact
+            disabled
           >
             {t('nothing')}
           </InfoPopover>
