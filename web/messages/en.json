@@ -1221,7 +1221,7 @@
     "errors": {
       "failed": "Couldn’t send your feedback. Please try again later.",
       "tooMany": "You can’t send more feedback for now. Please try again later.",
-      "dailyLimit": "We can’t take more feedback today. Submissions reopen every day at 8:00 AM (Beijing time)."
+      "dailyLimit": "We received too many reports today. Please try again tomorrow."
     }
   },
   "legal": {
