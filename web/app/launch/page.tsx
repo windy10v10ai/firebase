@@ -1,4 +1,4 @@
-import { Check, ChevronRight, Triangle, X } from 'lucide-react';
+import { Check, ChevronRight, X } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
 import CopyIdButton from '../components/CopyIdButton';
@@ -45,7 +45,7 @@ export default function LaunchPage() {
       {chunks}
     </code>
   );
-  // 能不能用一眼看完，所以正文只留符号；窄屏再加字会把列挤到折行
+  // 支持与否一眼看完用符号；中间档用一个短词，符号表达不了程度
   const renderCell = (cell: Cell) => (
     <span className="inline-flex items-center gap-2 text-left">
       {cell.mark === 'yes' ? (
@@ -61,12 +61,9 @@ export default function LaunchPage() {
           aria-label={t('compare.no')}
         />
       ) : (
-        // 有时不行不算大问题，用正文色而不是警示色，免得玩家以为这条路不能走
-        <Triangle
-          className="size-4 shrink-0 text-content md:size-[18px]"
-          strokeWidth={2.5}
-          aria-label={t('compare.partial')}
-        />
+        <span className="text-sm font-medium text-content md:text-base">
+          {t('compare.partial')}
+        </span>
       )}
     </span>
   );
@@ -74,6 +71,10 @@ export default function LaunchPage() {
   return (
     <div className="mx-auto max-w-4xl space-y-8">
       <h1 className="title-primary">{t('title')}</h1>
+
+      <Section>
+        <LauncherDownload />
+      </Section>
 
       <Section title={t('compare.title')}>
         <div className="w-full overflow-hidden rounded-[10px] border border-line bg-panel">
@@ -118,10 +119,6 @@ export default function LaunchPage() {
         <p className="mt-3 text-[13px] leading-[19px] text-muted md:text-sm md:leading-5">
           {t('compare.noteOffline')}
         </p>
-      </Section>
-
-      <Section>
-        <LauncherDownload />
       </Section>
 
       <details className="group card-container">

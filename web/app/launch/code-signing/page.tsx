@@ -25,11 +25,17 @@ export default function CodeSigningPage() {
     </Link>
   );
 
+  const privacy = (chunks: React.ReactNode) => (
+    <Link href="/legal/terms#privacy" className="link-inline">
+      {chunks}
+    </Link>
+  );
+
   return (
-    <div className="mx-auto max-w-4xl space-y-8">
+    <div className="mx-auto max-w-3xl space-y-8">
       <PrivacyRedirect />
       <h1 className="title-primary">{t('title')}</h1>
-      <p className="text-content text-pretty">{t('intro')}</p>
+      <p className="text-content text-pretty">{t.rich('intro', { privacy })}</p>
 
       <Section title={t('build.title')}>
         <ul className="list-disc space-y-2 pl-5 text-content text-pretty">

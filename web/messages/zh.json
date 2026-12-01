@@ -119,7 +119,7 @@
       "noteOffline": "连不上服务器时是离线模式：会员、属性、觉醒沿用地图更新时的数据，积分与战绩不记录。",
       "yes": "支持",
       "no": "不支持",
-      "partial": "偶尔不行"
+      "partial": "一般"
     },
     "launcher": {
       "name": "Windy10v10AI 启动器",
@@ -130,7 +130,7 @@
       "suspiciousMac": "macOS 第一次打开可能拦截，按下面的步骤安装并允许运行。",
       "appleSilicon": "适用于 Apple 芯片（M1 及以上）",
       "openSource": "代码已在 <github>GitHub 开源</github>",
-      "codeSigning": "隐私与安全说明",
+      "codeSigning": "启动器说明",
       "signed": "已通过 Certum 证书数字签名",
       "browserPrompt": "浏览器拦截：点开提示，选「<mark>下载可疑文件</mark>」",
       "windowsPrompt": "Windows 拦截：点「<mark>更多信息</mark>」，再点「<mark>仍要运行</mark>」",
@@ -379,7 +379,7 @@
   },
   "codeSigning": {
     "title": "启动器说明",
-    "intro": "这里说明 Windy10v10AI 启动器（Windy10v10AI.exe）从哪里来、由谁发布、会不会传输你的数据。",
+    "intro": "这里说明 Windy10v10AI 启动器（Windy10v10AI.exe）从哪里来、由谁发布、对电脑做了哪些改动。关于数据与隐私，请看<privacy>隐私政策</privacy>。",
     "build": {
       "title": "构建与发布",
       "source": "源码以 GPL-3.0 公开在 <source>GitHub</source>。",
