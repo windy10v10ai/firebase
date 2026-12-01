@@ -282,9 +282,9 @@
       "premium": "高级会员",
       "normal": "普通会员",
       "expired": "会员已过期",
-      "expireDate": "有效期至 {date}",
-      "expiredOn": "已于 {date} 到期",
-      "friendId": "Dota2 好友 ID"
+      "expireDate": "有效期至{date}",
+      "expiredOn": "已于{date}到期",
+      "friendId": "Dota2好友ID"
     },
     "platforms": {
       "alipay": {
@@ -309,8 +309,8 @@
         "desc": "海外用户，美元支付"
       }
     },
-    "idNote": "付款时请在留言里填写你的 Dota2 好友 ID：",
-    "idNoteGuest": "付款时请在留言里填写你的 Dota2 好友 ID，登录即可查看",
+    "idNote": "付款时请在留言里填写你的Dota2好友ID：",
+    "idNoteGuest": "付款时请在留言里填写你的Dota2好友ID，登录即可查看",
     "forgotId": "付款时忘记填 ID？",
     "manualActivate": "手动激活",
     "member": {
@@ -331,7 +331,7 @@
       "title": "购买会员积分",
       "subtitle": "已有会员？用积分快速提升会员等级、升级属性",
       "unit": "积分",
-      "save": "省 {amount}"
+      "save": "省{amount}"
     },
     "stripePay": {
       "title": "Stripe 付款结果",
@@ -350,11 +350,11 @@
       "cancel": "取消",
       "done": "完成",
       "qrAlt": "支付宝付款二维码",
-      "memberSubject": "高级会员 · {months}",
-      "pointsSubject": "会员积分 · {points}",
+      "memberSubject": "高级会员，{months}",
+      "pointsSubject": "会员积分，{points}",
       "creating": "正在生成二维码",
       "waiting": "等待付款",
-      "waitingHint": "打开支付宝「扫一扫」，二维码 2 小时内有效",
+      "waitingHint": "打开支付宝「扫一扫」，二维码2小时内有效",
       "waitingHintMobile": "用另一台手机的支付宝扫码，或截图后在支付宝「扫一扫」里从相册识别",
       "memberPaid": "已开通 <em>{months}</em> 高级会员",
       "paidExpire": "有效期至",

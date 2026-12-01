@@ -10,13 +10,12 @@ import { useAuth } from '@/app/lib/auth';
 import { invalidatePlayerState, playerMemberQuery } from '@/app/lib/queries';
 
 import PageHero from '../components/PageHero';
+import { WarmPage } from '../profile/[steamId]/property/PropertyShell';
 
 import AlipayPayDialog, { type AlipayRequest } from './AlipayPayDialog';
 import MemberStatusCard from './MemberStatusCard';
 import PurchaseSection from './PurchaseSection';
 import StripeResultDialog from './StripeResultDialog';
-
-import './membership.css';
 
 const STRIPE_ORDER_PARAM = 'stripeOrderId';
 
@@ -103,7 +102,7 @@ export default function MembershipPage() {
   }, [router, pathname]);
 
   return (
-    <div className="theme-warm mb-page">
+    <WarmPage>
       <PageHero
         image="/images/member-hero.webp"
         desktop={{ zoom: '300px', ratio: 3, x: '0px', y: '-78px' }}
@@ -112,14 +111,14 @@ export default function MembershipPage() {
         <h1 className="title-primary">{t('navigation.membership')}</h1>
       </PageHero>
 
-      <div className="mb-inner space-y-4 pt-4 lg:space-y-6 lg:pt-6">
+      <div className="warm-inner space-y-4 pt-4 pb-8 lg:space-y-6 lg:pt-6 lg:pb-10">
         {uid ? (
           <MemberStatusCard authenticated steamId={uid} info={info} />
         ) : (
           <MemberStatusCard authenticated={false} />
         )}
 
-        <section className="mb-gp card-pad">
+        <section className="slate-panel card-pad">
           <h2 className="title-secondary mb-4 border-b border-line pb-3 text-xl text-member-strong lg:mb-5">
             {t('membership.title')}
           </h2>
@@ -177,6 +176,6 @@ export default function MembershipPage() {
         onPaid={onPaid}
         onClose={onCloseStripe}
       />
-    </div>
+    </WarmPage>
   );
 }
