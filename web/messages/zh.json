@@ -962,6 +962,7 @@
       "player": "玩家"
     },
     "myRank": "我的排名",
+    "you": "你",
     "loginPrompt": "登录后查看我的排名",
     "locateMe": "定位到我的位置",
     "failed": {
