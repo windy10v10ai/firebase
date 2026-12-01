@@ -241,7 +241,7 @@ export default function PropertyPage() {
     }
     return (
       <WarmPage>
-        <div className="pp-inner py-8">{content}</div>
+        <div className="warm-inner py-8">{content}</div>
       </WarmPage>
     );
   }
@@ -279,7 +279,7 @@ export default function PropertyPage() {
           ) : null
         }
       />
-      <div className="pp-inner pp-body">
+      <div className="warm-inner pp-body">
         {auth.status === 'unauthenticated' ? <LoginBanner /> : null}
         {isSelf ? <div className="pp-mnote">{note}</div> : null}
         {resetFailed ? (

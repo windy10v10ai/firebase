@@ -59,7 +59,7 @@ export default function HistoryCard({ snapshot }: { snapshot: DailyTaskSnapshot 
   const todayDone = snapshot ? Math.min(snapshot.completedTasks.length, ROUNDS_PER_DAY) : 0;
 
   return (
-    <section className="pp-gp dt-panel">
+    <section className="slate-panel pp-gp dt-panel">
       <div className="pp-gp-h">
         <h2>{t('history')}</h2>
       </div>

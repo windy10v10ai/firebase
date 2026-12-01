@@ -76,7 +76,7 @@ export default function ProfilePage() {
     const key = FAILURE_KEY[httpStatus] ?? 'failed';
     return (
       <WarmPage>
-        <div className="pp-inner pf-root py-6 md:py-10">
+        <div className="warm-inner pf-root py-6 md:py-10">
           {httpStatus === 401 ? (
             <LoginPanel />
           ) : httpStatus === 403 ? (
@@ -94,7 +94,7 @@ export default function ProfilePage() {
   return (
     <WarmPage busy={!info}>
       <ProfileHero steamId={steamId} info={info} profile={profile} isSelf={isSelf} />
-      <div className="pp-inner pf-root py-3 pb-6 md:pt-4 md:pb-9">
+      <div className="warm-inner pf-root py-3 pb-6 md:pt-4 md:pb-9">
         {/* 电脑宽度左栏放身份卡、右栏放等级卡与入口卡；下一行六边形图在左、战绩在右，近期战绩通栏；更窄时按 DOM 顺序单列，入口卡从平板起两张一行 */}
         <div className="grid gap-3 md:gap-6 lg:grid-cols-3">
           {info ? null : (

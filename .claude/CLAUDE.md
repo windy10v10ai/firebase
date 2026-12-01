@@ -48,12 +48,12 @@
 
 | 概念 | 中文文案 | 英文文案 | 俄文文案 | API 字段 |
 |---|---|---|---|---|
-| 勇士积分 | 勇士积分（可用 / 累计） | Battle Points (usable / total) | Battle Points（доступно / всего） | `seasonPointTotal`、`useableSeasonPoint` |
-| 勇士等级 | 勇士等级 | Battle Level | Battle Level | `seasonLevel` |
-| 会员积分 | 会员积分（可用 / 累计） | Member Points (usable / total) | Member Points（доступно / всего） | `memberPointTotal`、`useableMemberPoint` |
-| 会员等级 | 会员等级 | Member Level | Member Level | `memberLevel` |
+| 勇士积分 | 勇士积分（可用 / 累计） | Battle Points (usable / total) | Боевые очки（доступно / всего） | `seasonPointTotal`、`useableSeasonPoint` |
+| 勇士等级 | 勇士等级 | Battle Level | Боевой уровень | `seasonLevel` |
+| 会员积分 | 会员积分（可用 / 累计） | Member Points (usable / total) | Очки подписки（доступно / всего） | `memberPointTotal`、`useableMemberPoint` |
+| 会员等级 | 会员等级 | Member Level | Уровень подписки | `memberLevel` |
 
-网站标准支持中、英、俄三种语言。俄文里这四个词保持英文，与 game 仓库的 `addon_russian.txt` 一致；其余俄文译法也先查那份文件。
+网站标准支持中、英、俄三种语言。俄文里这四个词用 game 仓库 `addon_russian.txt` 的译法，随句子变格（боевых очков、очков подписки 等）；其余俄文译法也先查那份文件。
 
 「赛季」是旧说法，新写的界面文案、设计文档一律不再用。`web/` 新建的 i18n key 与变量名用 `battle`，只有直接照抄 API 响应的类型定义保留 `season`——转换就发生在这一层。
 
@@ -349,8 +349,7 @@ feature 分支的中间提交对 `develop` 的历史没有价值，压成一条�
 
 PR 合并后立刻清理该分支，不用等提醒。清理前注意两点：
 
-- worktree 里如果把 `node_modules` 做成指向主检出的目录链接（复用依赖、不重新安装），`git worktree remove --force` 前必须先解除链接（PowerShell `(Get-Item <path>pi
-ode_modules).Delete()`，或 `rmdir` 不带 `/s`），否则会顺着链接清空主检出的 `node_modules`。
+- worktree 里如果把 `node_modules` 做成指向主检出的目录链接（复用依赖、不重新安装），`git worktree remove --force` 前必须先解除链接（PowerShell `(Get-Item <worktree>\web\node_modules).Delete()`，或 `rmdir` 不带 `/s`），否则会顺着链接清空主检出的 `node_modules`。worktree 里跑过 `next build` 的，`web/.next/standalone/node_modules` 也是指向主检出的链接，删 worktree 前同样先解除。
 - 仓库没设 `core.autocrlf`，Windows 上新建的 worktree 检出的是 CRLF，eslint 会对每个文件报 `Delete ␍`。只把自己改的文件转成 LF 再跑 lint，不要整仓转换。
 
 分支在 worktree 里：

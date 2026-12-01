@@ -193,7 +193,8 @@
  * 暖色主题：站点头部、页脚与属性页内容区套上它，改写的是中性色那一组 token，里面的组件不用改。
  * 弹窗不跟着变暖，下面把 dialog 的这几个 token 还原成默认值，取值要与 @theme 里的保持一致。
  */
-.theme-warm {
+.theme-warm,
+main:has(.warm-page) {
   --color-surface: #0c0a09;
   --color-panel: #151210;
   --color-panel-soft: #1a1613;
@@ -220,7 +221,55 @@
 }
 
 /*
- * 页面头图：操作类暖色页共用的页头，取景由页面用 --hi、--hz、--har、--hx、--hy（电脑）与 --hzm、--hxm、--hym、--hrm、--hsm（手机）给出。
+ * 暖色页面铺满屏宽，页头图才能到边：放开外壳的宽度上限与留白，不用 vw 撑出去。
+ * 外壳改成纵向 flex 让暖色底撑到页脚，内容短（错误态、无权限）时下面不露出站点默认底色。
+ */
+main:has(.warm-page) {
+  display: flex;
+  flex-direction: column;
+  max-width: none;
+  padding: 0;
+  background: var(--color-surface);
+}
+
+.warm-page {
+  position: relative;
+  flex: 1 0 auto;
+  background: var(--color-surface);
+  color: var(--color-content);
+}
+
+/* 铺满屏宽的页面里，内容回到 7xl 的宽度 */
+.warm-inner {
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: 0.75rem;
+}
+
+@media (width >= 48rem) {
+  .warm-inner {
+    padding-inline: 1rem;
+  }
+}
+
+/* 分组面板与提示条：石板纹 */
+.slate-panel {
+  border: 1px solid var(--color-line-strong);
+  border-radius: 10px;
+  background:
+    linear-gradient(
+      color-mix(in srgb, var(--color-surface) 86%, transparent),
+      color-mix(in srgb, var(--color-surface) 90%, transparent)
+    ),
+    url('/images/slate.webp') center / cover;
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--color-warm-accent) 22%, transparent),
+    inset 0 0 0 1px rgb(0 0 0 / 0.4),
+    0 10px 30px -18px #000;
+}
+
+/*
+ * 页面头图：操作类暖色页共用的页头，取景由页面用 --hi、--hz、--har、--hx、--hy、--hmin（电脑）与 --hzm、--hxm、--hym、--hrm、--hsm、--hminm（手机）给出。
  * 规格与理由见 docs/web/design-system.md「页头图」。
  */
 .page-hero {
@@ -229,7 +278,6 @@
   overflow: hidden;
   display: flex;
   align-items: flex-end;
-  min-height: var(--hmin, 0);
 }
 
 .page-hero::before,
@@ -265,7 +313,17 @@
     linear-gradient(180deg, transparent 97%, var(--color-surface) 100%);
 }
 
+@media (width >= 48rem) {
+  .page-hero {
+    min-height: var(--hmin, 0);
+  }
+}
+
 @media (width < 48rem) {
+  .page-hero {
+    min-height: var(--hminm, 0);
+  }
+
   .page-hero::before {
     background-size: auto var(--hzm);
     background-position: var(--hxm, 80%) var(--hym, 0px);

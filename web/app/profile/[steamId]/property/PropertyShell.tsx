@@ -15,7 +15,7 @@ import './property.css';
 /** 暖色页面外壳：铺满屏宽，套上暖色主题 */
 export function WarmPage({ children, busy }: { children: ReactNode; busy?: boolean }) {
   return (
-    <div className="theme-warm pp-page" aria-busy={busy}>
+    <div className="theme-warm warm-page" aria-busy={busy}>
       {children}
     </div>
   );
@@ -100,7 +100,7 @@ export function PointsBar({ number, total, used, label, note }: PointsBarProps) 
 
   return (
     <section className="pp-pbar" aria-label={t('title')}>
-      <div className="pp-inner pp-pbar-in">
+      <div className="warm-inner pp-pbar-in">
         <div className="flex flex-none items-center gap-3">
           <b className={`pp-pt-num ${number === 0 ? 'is-zero' : ''} ${bump ? 'is-bump' : ''}`}>
             {number ?? <Skeleton>00</Skeleton>}
@@ -131,7 +131,7 @@ export function PropertyGroups({ renderRow }: GroupsProps) {
   return (
     <>
       {PROPERTY_GROUPS.map((group) => (
-        <section key={group} className="pp-gp">
+        <section key={group} className="slate-panel pp-gp">
           <div className="pp-gp-h">
             <h2>{t(`group.${group}.title`)}</h2>
             <span>{t(`group.${group}.hint`)}</span>
@@ -150,7 +150,7 @@ export function LoginBanner() {
   const t = useTranslations('property.login');
   return (
     <div
-      className="pp-login flex flex-wrap items-center justify-between gap-x-6 gap-y-3.5 p-3.5 md:px-5 md:py-4"
+      className="slate-panel flex flex-wrap items-center justify-between gap-x-6 gap-y-3.5 p-3.5 md:px-5 md:py-4"
       role="region"
       aria-label={t('title')}
     >
