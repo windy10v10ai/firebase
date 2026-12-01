@@ -44,12 +44,6 @@ const LIFETIME_ICON: Record<
   roshanKills: { kind: 'dota', src: GAME_ICON.roshan },
 };
 
-/** 击杀绿、死亡红，与近期战绩 K/D/A 同一套固定色 */
-const LIFETIME_VALUE_CLASS: Partial<Record<(typeof LIFETIME_KEYS)[number], string>> = {
-  kills: 'text-success',
-  deaths: 'text-danger',
-};
-
 function LifetimeIcon({ statKey }: { statKey: (typeof LIFETIME_KEYS)[number] }) {
   const entry = LIFETIME_ICON[statKey];
   if (entry.kind === 'dota') {
@@ -62,10 +56,6 @@ function LifetimeIcon({ statKey }: { statKey: (typeof LIFETIME_KEYS)[number] }) 
   return <Icon className="size-3.25 shrink-0" aria-hidden="true" />;
 }
 
-const CONDUCT_LOW_THRESHOLD = 60;
-const CONDUCT_WATCH_THRESHOLD = 80;
-const CONDUCT_EXCELLENT_THRESHOLD = 110;
-
 const CONDUCT_TIERS = [
   { key: 'tierExcellent', multiplier: '×1.1', colorClass: 'text-success', dotClass: 'bg-success' },
   { key: 'tierNormal', multiplier: '×1.0', colorClass: 'text-heading', dotClass: 'bg-heading' },
@@ -73,19 +63,10 @@ const CONDUCT_TIERS = [
   { key: 'tierLow', multiplier: '×0.5', colorClass: 'text-danger', dotClass: 'bg-danger' },
 ] as const;
 
-/** 分数越偏离基准越显眼；80-109 含默认起始值，用默认字色不额外强调 */
-function conductColorClass(score: number): string | undefined {
-  if (score < CONDUCT_LOW_THRESHOLD) {
-    return 'text-danger';
-  }
-  if (score < CONDUCT_WATCH_THRESHOLD) {
-    return 'text-warning';
-  }
-  if (score >= CONDUCT_EXCELLENT_THRESHOLD) {
-    return 'text-success';
-  }
-  return undefined;
-}
+// 窄的时候名称在上、数字在下，卡片够宽再并成一行
+const OVERVIEW_BLOCK =
+  'flex min-w-0 flex-col items-start gap-1.5 rounded-[9px] border border-line px-3 py-2.5 @md:flex-row @md:items-baseline @md:justify-between @md:gap-3 @md:px-3.5';
+const OVERVIEW_VALUE = 'text-[1.375rem] leading-none font-bold tabular-nums text-heading';
 
 /** 行为分只给本人看 */
 export default function StatsCard({
@@ -112,24 +93,18 @@ export default function StatsCard({
 
   return (
     <section className="card-container card-pad @container space-y-6">
-      <h2 className="title-secondary">{t('title')}</h2>
-      <dl
-        className={`grid grid-cols-1 gap-3 ${showConduct ? '@sm:grid-cols-3' : '@sm:grid-cols-2'}`}
-      >
+      <h2 className="title-secondary pf-card-h">{t('title')}</h2>
+      {/* 三个概览块只是生涯数据的开头，描边弱、不上底色，数字统一标题色，不抢后面的内容 */}
+      <dl className={`grid gap-2 @md:gap-3 ${showConduct ? 'grid-cols-3' : 'grid-cols-2'}`}>
         {overview.map(({ label, value }) => (
-          <div
-            key={label}
-            className="flex items-center justify-between gap-3 box-pad rounded-[10px] border border-line bg-panel-soft"
-          >
-            <dt className="text-sm text-muted">{label}</dt>
-            <dd className="text-2xl font-bold tabular-nums text-heading">
-              {value ?? <Skeleton />}
-            </dd>
+          <div key={label} className={OVERVIEW_BLOCK}>
+            <dt className="text-[0.8125rem] text-muted">{label}</dt>
+            <dd className={OVERVIEW_VALUE}>{value ?? <Skeleton />}</dd>
           </div>
         ))}
         {showConduct ? (
-          <div className="flex items-center justify-between gap-3 box-pad rounded-[10px] border border-line bg-panel-soft">
-            <dt className="flex items-center gap-1.5 text-sm text-muted">
+          <div className={OVERVIEW_BLOCK}>
+            <dt className="flex items-center gap-1.5 text-[0.8125rem] text-muted">
               {t('conduct')}
               <InfoPopover label={t('conductInfo.ariaLabel')}>
                 <p className="text-content">{t('conductInfo.intro')}</p>
@@ -164,16 +139,14 @@ export default function StatsCard({
                 </div>
               </InfoPopover>
             </dt>
-            <dd
-              className={`text-2xl font-bold tabular-nums ${info ? (conductColorClass(info.conductPoint ?? 0) ?? 'text-heading') : 'text-heading'}`}
-            >
+            <dd className={OVERVIEW_VALUE}>
               {info ? String(info.conductPoint ?? 0) : <Skeleton />}
             </dd>
           </div>
         ) : null}
       </dl>
       <div className="space-y-2">
-        <h3 className="text-sm font-medium text-muted">{t('lifetime')}</h3>
+        <h3 className="text-[0.9375rem] font-bold text-heading">{t('lifetime')}</h3>
         <StatList
           items={LIFETIME_KEYS.map((key) => ({
             key,
@@ -184,7 +157,6 @@ export default function StatsCard({
               </>
             ),
             value: info ? Math.round(info.statsLifetime?.[key] ?? 0).toLocaleString() : null,
-            valueClassName: LIFETIME_VALUE_CLASS[key],
           }))}
         />
       </div>

@@ -660,9 +660,7 @@
       "normal": "Подписчик",
       "expired": "Истекла",
       "expireDate": "Действует до {date}",
-      "link": "Подписка",
-      "premiumShort": "Premium",
-      "expireDateShort": "До {date}"
+      "link": "Подписка"
     },
     "entries": {
       "property": {
@@ -673,11 +671,11 @@
       },
       "awaken": {
         "title": "Пробуждение героев",
-        "badge": "Пробуждено {awakened} / {total}"
+        "badge": "Пробуждено {awakened} из {total}"
       },
       "dailyTask": {
         "title": "Ежедневные задания",
-        "badge": "Сегодня {done} / {total}"
+        "badge": "Выполнено раундов за сегодня: {done}"
       },
       "leaderboard": {
         "title": "Таблица лидеров",

@@ -552,8 +552,8 @@
       "battleLevel": "勇士等级",
       "memberLevel": "会员等级",
       "conductNet": "点赞举报净值",
-      "cumulative": "累计 {total}",
-      "remainingToLevel": "距 {level} 级还差 {amount}",
+      "cumulative": "累计{total}",
+      "remainingToLevel": "距{level}级还差{amount}",
       "usablePoints": "可用积分"
     },
     "visibility": {
@@ -564,7 +564,7 @@
       "label": "分享",
       "copied": "链接已复制"
     },
-    "ownerLink": "{name} 的个人主页",
+    "ownerLink": "{name}的个人主页",
     "stats": {
       "title": "战绩",
       "games": "游戏场次",
@@ -572,16 +572,16 @@
       "conduct": "行为分",
       "conductInfo": {
         "ariaLabel": "行为分说明",
-        "intro": "反映游戏内行为，默认 100 分，上限 120 分。",
+        "intro": "反映游戏内行为，默认100分，上限120分。",
         "changesTitle": "分数变化（仅限组队）",
-        "changesFinish": "完成一局 <pos>+1</pos>（未满 100 时）",
+        "changesFinish": "完成一局 <pos>+1</pos>（未满100时）",
         "changesEarlyLeave": "中途退出游戏 <neg>-5</neg>（单人 / 全员退出不计）",
         "changesCommend": "被点赞 <pos>+2</pos> / 被举报 <neg>-2</neg>（同一玩家每周最多生效一次）",
         "multiplierTitle": "组队局结算积分倍率",
-        "tierExcellent": "110 分及以上",
-        "tierNormal": "80 – 109 分",
-        "tierWatch": "60 – 79 分",
-        "tierLow": "低于 60 分"
+        "tierExcellent": "110分及以上",
+        "tierNormal": "80–109分",
+        "tierWatch": "60–79分",
+        "tierLow": "低于60分"
       },
       "lifetime": "生涯数据",
       "kills": "击杀",
@@ -598,8 +598,8 @@
     },
     "radar": {
       "title": "近期表现",
-      "matches": "最近 {count} 场",
-      "needMore": "再玩 {count} 局后显示",
+      "matches": "最近{count}场",
+      "needMore": "再玩{count}局后显示",
       "failed": "暂时取不到",
       "axes": {
         "damage": "输出",
@@ -612,7 +612,7 @@
     },
     "recent": {
       "title": "近期战绩",
-      "note": "先显示最近 {count} 场，往下滚动会继续加载更早的战绩。",
+      "note": "先显示最近{count}场，往下滚动会继续加载更早的战绩。",
       "loadingMore": "加载中…",
       "loadMoreFailed": "没能加载更早的战绩",
       "retry": "重试",
@@ -635,7 +635,7 @@
       "win": "胜",
       "loss": "负",
       "difficultyCustom": "自定义",
-      "levelShort": "{n} 级",
+      "levelShort": "{n}级",
       "disconnected": "掉线",
       "awaken": "已觉醒",
       "points": "+{n}",
@@ -660,28 +660,26 @@
       "normal": "普通会员",
       "expired": "已过期",
       "expireDate": "有效期至：{date}",
-      "link": "会员订阅",
-      "premiumShort": "高级会员",
-      "expireDateShort": "有效期至 {date}"
+      "link": "会员订阅"
     },
     "entries": {
       "property": {
         "title": "属性加点",
-        "badge": "可用属性点 {count}",
+        "badge": "可用属性点{count}",
         "badgeDone": "已全部加点",
-        "badgeOthers": "已加 {count} 点"
+        "badgeOthers": "已加{count}点"
       },
       "awaken": {
         "title": "英雄觉醒",
-        "badge": "已觉醒 {awakened} / {total}"
+        "badge": "已觉醒{awakened}名，共{total}名"
       },
       "dailyTask": {
         "title": "每日任务",
-        "badge": "今日完成 {done} / {total}"
+        "badge": "今日完成{done}轮"
       },
       "leaderboard": {
         "title": "排行榜",
-        "badge": "排名 {rank}"
+        "badge": "第{rank}名"
       }
     }
   },
@@ -1126,15 +1124,15 @@
   },
   "checkIn": {
     "title": "会员每日积分",
-    "available": "可领 {amount} 会员积分",
-    "availableWithCatchUp": "含补签 {days} 天，可领 {amount} 会员积分",
+    "available": "可领{amount}会员积分",
+    "availableWithCatchUp": "含补签{days}天，可领{amount}会员积分",
     "action": "领取",
     "pending": "领取中…",
     "done": "今日已领",
     "nextTime": "每天早上8点刷新（北京时间）",
     "detailDaily": "今日签到",
-    "detailCatchUp": "补签 {days} 天",
-    "detailNote": "补签最多 7 天，会员过期后作废",
+    "detailCatchUp": "补签{days}天",
+    "detailNote": "补签最多7天，会员过期后作废",
     "failed": "领取失败，请重试"
   },
   "checkInBoard": {
