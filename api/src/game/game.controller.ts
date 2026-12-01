@@ -14,6 +14,7 @@ import { SERVER_TYPE } from '../util/secret/secret.service';
 
 import { GameStart } from './dto/game-start.response';
 import { HeroItemUsageDto } from './dto/hero-item-usage.dto';
+import { LotteryRoundsDto } from './dto/lottery-rounds.dto';
 import { ProbeResponse } from './dto/probe.response';
 import { GameService } from './game.service';
 
@@ -57,6 +58,13 @@ export class GameController {
   @Post('hero-item-usage')
   async heroItemUsage(@Body() usage: HeroItemUsageDto): Promise<string> {
     await this.gameService.recordHeroItemUsage(usage);
+    return this.gameService.getOK();
+  }
+
+  @AllowLocal()
+  @Post('lottery-rounds')
+  async lotteryRounds(@Body() lottery: LotteryRoundsDto): Promise<string> {
+    await this.gameService.recordLotteryRounds(lottery);
     return this.gameService.getOK();
   }
 
