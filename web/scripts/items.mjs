@@ -7,6 +7,7 @@ import {
   resolveGameRepo,
   resolveDotaVersion,
   parseFlatKv,
+  kvChain,
   syncGameSource,
 } from './dota-ability.mjs';
 
@@ -27,21 +28,9 @@ const CDN = 'https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react
 const DATAFEED = 'https://www.dota2.com/datafeed';
 const LANGUAGES = { zh: 'schinese', en: 'english', ru: 'russian' };
 
-const ITEM_KV_FILES = [
-  'npc_items_custom.txt',
-  'npc_items_artifact.txt',
-  'npc_items_clone.txt',
-  'npc_items_override.txt',
-  'npc_items_override_neutral.txt',
-  'npc_items_override_neutral_passive.txt',
-];
-const ABILITY_KV_FILES = [
-  'npc_abilities_custom.txt',
-  'npc_abilities_custom_lottery.txt',
-  'npc_abilities_custom_awaken.txt',
-  'npc_abilities_override.txt',
-  'npc_abilities_creep.txt',
-];
+// 只列入口文件，它们 #base 引入的分文件由 kvChain 顺着收进来
+const ITEM_KV_ROOTS = ['npc_items_custom.txt', 'npc_abilities_override.txt'];
+const ABILITY_KV_ROOTS = ['npc_abilities_custom.txt', 'npc_abilities_override.txt'];
 
 async function loadSharp() {
   try {
@@ -87,10 +76,11 @@ function readKvBlocks(file) {
   return blocks;
 }
 
-function readKvDir(dir, files) {
+/** 同名块后读的覆盖先读的 */
+function readKvDir(dir, roots) {
   const merged = new Map();
-  for (const file of files) {
-    for (const [name, props] of readKvBlocks(path.join(dir, file))) {
+  for (const file of kvChain(dir, roots)) {
+    for (const [name, props] of readKvBlocks(file)) {
       merged.set(name, { ...merged.get(name), ...props });
     }
   }
@@ -313,6 +303,11 @@ function collectItems(npc, scripts, kv, dotaNames, csvFile) {
     ...readListed(path.join(scripts, 'shops.txt'), /"item"\s+"(item_[a-z0-9_]+)"/g),
     ...readListed(path.join(npc, 'neutral_items.txt'), /"(item_[a-z0-9_]+)"\s+"1"/g),
     ...[...readKvBlocks(path.join(npc, 'npc_items_artifact.txt')).keys()],
+    // 宝箱专属物品不进商店，只在抽选池里
+    ...readListed(
+      path.join(scripts, '../../src/vscripts/modules/lottery/item/lottery-items.ts'),
+      /'(item_[a-z0-9_]+)'/g,
+    ),
   ]);
   for (const [name, props] of kv) {
     if (isRecipe(name) && props.ItemResult) names.add(props.ItemResult);
@@ -350,7 +345,7 @@ async function main() {
 
   await buildSlotAssets(sharp);
 
-  const itemKv = readKvDir(npc, ITEM_KV_FILES);
+  const itemKv = readKvDir(npc, ITEM_KV_ROOTS);
   const itemNames = await readDotaNames('item');
   // 原版数据源漏收的退化物品仍有独立的本地化和图标。
   for (const [locale, language] of Object.entries(LANGUAGES)) {
@@ -386,7 +381,7 @@ async function main() {
   await buildManifest({
     kind: 'abilities',
     names: abilities,
-    kv: readKvDir(npc, ABILITY_KV_FILES),
+    kv: readKvDir(npc, ABILITY_KV_ROOTS),
     exportedIconDir: EXPORTED_ICON_DIR,
     gameIconDir: path.join(resource, 'flash3/images/spellicons'),
     cdnDir: 'abilities',

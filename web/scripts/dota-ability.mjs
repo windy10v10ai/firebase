@@ -80,29 +80,43 @@ export function parseFlatKv(file) {
 }
 
 /**
+ * 从入口文件起顺着 `#base "x.txt"` 收齐 KV 文件，先入口后它引入的文件，每个只收一次。
+ * game 新增分文件只要被入口引入就自动收进来，这里不用跟着改。
+ */
+export function kvChain(npcDir, roots) {
+  const files = [];
+  const visit = (name) => {
+    const file = path.join(npcDir, name);
+    if (files.includes(file)) return;
+    files.push(file);
+    for (const m of fs.readFileSync(file, 'utf8').matchAll(/^\s*#base\s+"([^"]+)"/gm)) {
+      visit(m[1]);
+    }
+  };
+  roots.forEach(visit);
+  return files;
+}
+
+/**
  * 技能 KV 的取值来源，顺序即优先级：自定义觉醒 → 自定义 → 抽奖 → override → 原版合并本 → 原版按英雄。
  * 最后一项不能省：炸弹人的 attack_range_tooltip 只在 heroes/npc_dota_hero_techies.txt 里。
  * 物品同理：game 的各份物品 KV 在前，原版 items.txt 兜底。
  */
 function kvSourceFiles(game, version, kind) {
-  const npc = (file) => path.join(game, 'game/scripts/npc', file);
+  const npcDir = path.join(game, 'game/scripts/npc');
   if (kind === 'items') {
     return [
-      npc('npc_items_custom.txt'),
-      npc('npc_items_artifact.txt'),
-      npc('npc_items_clone.txt'),
-      npc('npc_items_override.txt'),
-      npc('npc_items_override_neutral.txt'),
-      npc('npc_items_override_neutral_passive.txt'),
+      ...kvChain(npcDir, ['npc_items_custom.txt', 'npc_abilities_override.txt']),
       path.join(game, `docs/reference/${version}/items.txt`),
     ];
   }
   const heroDir = path.join(game, `docs/reference/${version}/heroes`);
   return [
-    npc('npc_abilities_custom_awaken.txt'),
-    npc('npc_abilities_custom.txt'),
-    npc('npc_abilities_custom_lottery.txt'),
-    npc('npc_abilities_override.txt'),
+    ...kvChain(npcDir, [
+      'npc_abilities_custom_awaken.txt',
+      'npc_abilities_custom.txt',
+      'npc_abilities_override.txt',
+    ]),
     path.join(game, `docs/reference/${version}/npc_abilities.txt`),
     ...fs
       .readdirSync(heroDir)
