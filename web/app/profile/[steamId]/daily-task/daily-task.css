@@ -1,0 +1,170 @@
+/*
+ * 每日任务页的版式。暖色外壳、石板面板与页头文字复用属性页的 .pp-*，这里只补本页的差别。
+ * 下面的选择器都带 .pp-gp-h 或 .pp-gp 一起写，才压得过属性页那份非分层样式。
+ */
+
+.pp-gp.dt-panel {
+  padding-inline: 0.75rem;
+}
+
+@media (width >= 48rem) {
+  .pp-gp.dt-panel {
+    padding-inline: 1.25rem;
+  }
+}
+
+.dt-body {
+  padding-block: 1rem 0.75rem;
+}
+
+/* 今天面板的标题行：左标题，右今日积分 */
+.pp-gp-h.dt-head {
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.dt-today-point {
+  text-align: right;
+}
+
+.dt-today-point b {
+  display: block;
+  font-size: 1.625rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--color-season);
+}
+
+.dt-today-point small {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.75rem;
+  color: var(--color-muted);
+}
+
+/* 最近 30 天汇总：一行说明加两个数值块 */
+.dt-sum {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.875rem;
+}
+
+.dt-sum > p {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--color-heading);
+}
+
+.dt-sum dl {
+  display: flex;
+  flex: 1 1 22rem;
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.dt-stat {
+  display: flex;
+  flex: 1 1 0;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.625rem;
+  min-width: 0;
+  padding: 0.625rem 0.875rem;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 9px;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--color-warm-accent) 12%, transparent),
+    color-mix(in srgb, var(--color-warm-accent) 3%, transparent)
+  );
+}
+
+.dt-stat dt {
+  font-size: 0.875rem;
+  color: var(--color-content);
+}
+
+.dt-stat dd {
+  margin: 0;
+  font-size: 1.375rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--color-heading);
+  white-space: nowrap;
+}
+
+@media (width < 48rem) {
+  .dt-sum {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+
+  .dt-sum dl {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+  }
+
+  .dt-stat {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.375rem;
+    padding: 0.625rem 0.75rem;
+  }
+
+  .dt-stat dt {
+    font-size: 0.75rem;
+  }
+}
+
+/* 历史的一行：日期、三轮任务、积分。电脑上三轮各占一列，手机把任务挤成一排图标 */
+.dt-hrow {
+  display: grid;
+  grid-template-columns: 3.5rem 1fr auto;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  padding: 0.75rem 0.125rem;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.dt-slots {
+  display: flex;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.dt-hrow.is-now {
+  background: color-mix(in srgb, var(--color-warm-accent) 6%, transparent);
+}
+
+.dt-hcols {
+  display: none;
+}
+
+@media (width >= 48rem) {
+  .dt-hrow {
+    grid-template-columns: 3.875rem repeat(3, minmax(0, 1fr)) 4.375rem;
+    gap: 0.75rem;
+    padding-inline: 0.25rem;
+  }
+
+  .dt-slots {
+    display: contents;
+  }
+
+  .dt-hcols {
+    display: grid;
+    padding-block: 0.5rem;
+    border-bottom: 1px solid var(--color-line-strong);
+    font-size: 0.75rem;
+    color: var(--color-muted);
+  }
+
+  .dt-hcols-tasks {
+    grid-column: span 3;
+  }
+}
