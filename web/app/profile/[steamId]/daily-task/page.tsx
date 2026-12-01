@@ -70,7 +70,7 @@ export default function DailyTaskPage() {
     const key = FAILURE_KEY[loaded.httpStatus] ?? 'failed';
     return (
       <WarmPage>
-        <div className="pp-inner py-8">
+        <div className="warm-inner py-8">
           {loaded.httpStatus === 401 ? (
             <LoginPanel />
           ) : (
@@ -101,7 +101,7 @@ export default function DailyTaskPage() {
       </PageHero>
 
       {/* 电脑宽度左栏今天、右栏历史，约 5:7；更窄时按 DOM 顺序单列 */}
-      <div className="pp-inner pp-body">
+      <div className="warm-inner pp-body">
         <div className="grid gap-4 lg:grid-cols-[5fr_7fr] lg:items-start lg:gap-6">
           <div className="lg:sticky lg:top-[calc(var(--header-height)+1.5rem)]">
             <TodayCard

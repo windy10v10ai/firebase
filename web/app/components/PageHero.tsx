@@ -16,32 +16,34 @@ interface PageHeroProps {
   desktop: Framing & {
     /** 图片宽高比，决定左缘渐隐的范围 */
     ratio: number;
+    /** 电脑页头的最低高度，各状态（如有无规则说明）下页头一样高 */
+    minHeight?: string;
   };
   mobile: Framing & {
     /** 标题左下角压暗的横向范围与浓度 */
     radius: string;
     strength: number;
+    /** 手机页头的最低高度，页头内容少（只有标题）时让图撑得出来 */
+    minHeight?: string;
   };
-  /** 页头内容很少（只有标题）时给的最小高度，图才露得出来；有简介的页不用设 */
-  minHeight?: { desktop: string; mobile: string };
   children: ReactNode;
 }
 
 /** 操作类暖色页的页头：整张图可见，遮罩只压叠字区。样式在 globals.css 的 `.page-hero` */
-export default function PageHero({ image, desktop, mobile, minHeight, children }: PageHeroProps) {
+export default function PageHero({ image, desktop, mobile, children }: PageHeroProps) {
   const style = {
     '--hi': `url(${image})`,
     '--hz': desktop.zoom,
     '--har': desktop.ratio,
     '--hx': desktop.x,
     '--hy': desktop.y,
+    '--hmin': desktop.minHeight,
     '--hzm': mobile.zoom,
     '--hxm': mobile.x,
     '--hym': mobile.y,
     '--hrm': mobile.radius,
     '--hsm': mobile.strength,
-    '--hmin': minHeight?.desktop,
-    '--hminm': minHeight?.mobile,
+    '--hminm': mobile.minHeight,
   } as CSSProperties;
 
   return (

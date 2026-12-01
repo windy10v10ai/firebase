@@ -28,7 +28,7 @@ description: web/ 改动涉及页面行为时，用 Playwright 驱动无头 Chro
    }
    ```
 
-   自己建 context 时同样写 cookie：`context.addCookies([{ name: 'NEXT_LOCALE', value: 'ru', domain: 'localhost', path: '/' }])`。无头 Chrome CLI 截图用 `--accept-lang=zh-CN` / `en-US` / `ru-RU` 分三次拍。**俄语里残留的英文不一定是漏译**：英雄名与技能说明是同步进来的游戏数据，目前只有中英两份；Battle Points、Member Points 这类词游戏俄文里本来就保留英文
+   自己建 context 时同样写 cookie：`context.addCookies([{ name: 'NEXT_LOCALE', value: 'ru', domain: 'localhost', path: '/' }])`。无头 Chrome CLI 截图用 `--accept-lang=zh-CN` / `en-US` / `ru-RU` 分三次拍。**俄语里残留的英文不一定是漏译**：英雄名与技能说明是同步进来的游戏数据，目前只有中英两份
 
 ## 示例
 

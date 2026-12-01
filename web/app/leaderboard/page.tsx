@@ -11,7 +11,6 @@ import { useAuth } from '@/app/lib/auth';
 import { leaderboardQuery } from '@/app/lib/queries';
 import { WarmPage } from '@/app/profile/[steamId]/property/PropertyShell';
 
-import './leaderboard.css';
 import LeaderboardRow from './LeaderboardRow';
 import MyRankBar from './MyRankBar';
 
@@ -28,7 +27,7 @@ export default function LeaderboardPage() {
   if (!board && isError) {
     return (
       <WarmPage>
-        <div className="pp-inner py-8">
+        <div className="warm-inner py-8">
           <Notice title={t('failed.title')}>
             <p className="text-content">{t('failed.description')}</p>
           </Notice>
@@ -43,15 +42,21 @@ export default function LeaderboardPage() {
     <WarmPage busy={!board}>
       <PageHero
         image="/images/leaderboard-hero.webp"
-        minHeight={{ desktop: '140px', mobile: '112px' }}
-        desktop={{ zoom: '215px', ratio: 3, x: '-20px', y: '-10px' }}
-        mobile={{ zoom: '170px', x: '79%', y: '-6px', radius: '62%', strength: 0.82 }}
+        desktop={{ zoom: '215px', ratio: 3, x: '-20px', y: '-10px', minHeight: '140px' }}
+        mobile={{
+          zoom: '170px',
+          x: '79%',
+          y: '-6px',
+          radius: '62%',
+          strength: 0.82,
+          minHeight: '112px',
+        }}
       >
         <h1 className="title-primary">{t('title')}</h1>
       </PageHero>
-      <div className="pp-inner pp-body">
+      <div className="warm-inner pp-body">
         {/* overflow-clip 只裁圆角，不像 overflow-hidden 那样新建滚动容器，底栏的 sticky 才能贴住视口 */}
-        <section className="pp-gp lb-panel overflow-clip">
+        <section className="slate-panel overflow-clip">
           <div className="flex h-10 items-center gap-3 border-b border-line bg-panel-soft px-3 text-sm text-muted md:px-4">
             <span className="w-11 shrink-0 text-center">{t('columns.rank')}</span>
             <span>{t('columns.player')}</span>

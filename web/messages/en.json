@@ -835,6 +835,7 @@
     },
     "stats": {
       "awakened": "Awakened",
+      "awakenedTotal": "of {total}",
       "battlePoint": "Usable Battle Points",
       "memberPoint": "Usable Member Points"
     },

@@ -118,7 +118,7 @@ export default function TodayCard({
   const canRefresh = snapshot !== null && snapshot.refreshRemaining > 0;
 
   return (
-    <section className="pp-gp dt-panel">
+    <section className="slate-panel pp-gp dt-panel">
       <div className="pp-gp-h dt-head">
         <h2>{t('today')}</h2>
         <div className="dt-today-point">
