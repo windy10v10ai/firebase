@@ -301,8 +301,6 @@
 @layer base {
   html {
     scroll-padding-top: var(--header-height);
-    /* 全宽页面用 100cqw 取页面宽度：vw 在滚动锁定、滚动条消失时会变，整页跟着跳 */
-    container-type: inline-size;
   }
 
   body {
