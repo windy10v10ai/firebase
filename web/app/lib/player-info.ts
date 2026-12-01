@@ -38,9 +38,27 @@ export interface CheckInResult extends CheckInStatus {
   player: PlayerInfo;
 }
 
-export interface CompensationStatus {
-  seasonPoint: number;
-  claimed: boolean;
+export interface CheckInFlip {
+  day: string;
+  /** 大奖格那次只发大奖、不翻积分牌，所以没有积分 */
+  type?: 'season' | 'member';
+  amount?: number;
+  prize?: { type: CheckInPrizeType; amount: number };
+}
+
+export type CheckInPrizeType = 'memberDays' | 'resetVoucher';
+
+export interface CheckInPrize {
+  at: number;
+  type: CheckInPrizeType;
+  amount: number;
+}
+
+export interface CheckInBoard {
+  period: string;
+  checkedToday: boolean;
+  flips: CheckInFlip[];
+  prizes: CheckInPrize[];
 }
 
 export interface PropertyItem {
@@ -74,7 +92,8 @@ export interface PlayerInfo {
   properties?: PropertyItem[];
   awakenedHeroes?: string[];
   checkIn?: CheckInStatus;
-  compensation?: CompensationStatus;
+  checkInBoard?: CheckInBoard;
+  resetVoucher?: number;
 }
 
 /** 重置属性的价码，与 api 的 player-property.service.ts 保持一致 */
@@ -95,7 +114,7 @@ export function memberStatusKey(member?: MemberInfo): string {
 /** 取个人主页要的全部数据，按 URL 里的 id 请求，不从登录态取 uid */
 export function fetchPlayerInfo(steamId: string) {
   return apiFetch<PlayerInfo>(
-    `/api/player/${steamId}/info?include=member,statsLifetime,heroAwakening,compensation`,
+    `/api/player/${steamId}/info?include=member,statsLifetime,heroAwakening,checkInBoard`,
   );
 }
 
@@ -106,7 +125,7 @@ export function fetchPlayerMember(steamId: string) {
 
 /** 属性页要的数据，等级与可用积分本来就在响应里，一次请求够了 */
 export function fetchPlayerProperties(steamId: string) {
-  return apiFetch<PlayerInfo>(`/api/player/${steamId}/info?include=property`);
+  return apiFetch<PlayerInfo>(`/api/player/${steamId}/info?include=property,checkInBoard`);
 }
 
 /** 打开或关闭别人看自己主页的权限 */
@@ -122,18 +141,18 @@ export function claimCheckIn(steamId: string) {
   return apiFetch<CheckInResult>(`/api/player/${steamId}/check-in`, { method: 'POST' });
 }
 
-// 与 api 的 event-rewards.service.ts 同一段时间：页面据此在首帧就决定补偿行出不出现，能不能领以接口为准
-const COMPENSATION_START = Date.parse('2026-11-19T00:00:00.000Z');
-const COMPENSATION_END = Date.parse('2026-11-30T23:59:59.999Z');
+// 与 api 的 check-in-board.config.ts 同一个开放时间：页面据此在首帧就决定签到行出不出现，能不能签以接口为准
+const CHECK_IN_BOARD_START = Date.parse('2026-12-01T00:00:00.000Z');
+const CHECK_IN_BOARD_END = Date.parse('2027-01-01T00:00:00.000Z');
 
-/** 网站补偿是否在领取期内 */
-export function isCompensationOpen(now = Date.now()): boolean {
-  return now >= COMPENSATION_START && now <= COMPENSATION_END;
+/** 签到板是否在 12 月限时活动期内 */
+export function isCheckInBoardOpen(now = Date.now()): boolean {
+  return now >= CHECK_IN_BOARD_START && now < CHECK_IN_BOARD_END;
 }
 
-/** 领取网站补偿，响应是刷新后的玩家信息 */
-export function claimCompensation(steamId: string) {
-  return apiFetch<PlayerInfo>(`/api/player/${steamId}/compensation`, { method: 'POST' });
+/** 翻牌签到，奖励由服务器决定，响应是带最新签到板的玩家信息 */
+export function flipCheckInBoard(steamId: string) {
+  return apiFetch<PlayerInfo>(`/api/player/${steamId}/check-in-board`, { method: 'POST' });
 }
 
 /** level 是升到的目标等级，不是增量 */
@@ -144,8 +163,8 @@ export function upgradeProperty(steamId: string, name: string, level: number) {
   });
 }
 
-export function resetProperties(steamId: string, useMemberPoint: boolean) {
-  return apiFetch<PlayerInfo>(`/api/player/${steamId}/property?useMemberPoint=${useMemberPoint}`, {
-    method: 'DELETE',
-  });
+/** 用洗点券时只传 useVoucher，不带积分参数，回滚到旧版 API 时请求会被直接拒绝而不是误扣积分 */
+export function resetProperties(steamId: string, useMemberPoint: boolean, useVoucher = false) {
+  const query = useVoucher ? 'useVoucher=true' : `useMemberPoint=${useMemberPoint}`;
+  return apiFetch<PlayerInfo>(`/api/player/${steamId}/property?${query}`, { method: 'DELETE' });
 }

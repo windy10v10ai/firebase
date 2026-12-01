@@ -11,6 +11,7 @@ import { AnalyticsModule } from './analytics/analytics.module';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { AuthModule } from './auth/auth.module';
+import { CheckInBoardModule } from './check-in-board/check-in-board.module';
 import { EventRewardsModule } from './event-rewards/event-rewards.module';
 import { FeedbackModule } from './feedback/feedback.module';
 import { GameModule } from './game/game.module';
@@ -56,6 +57,7 @@ export const FIRESTORE_PROJECT_ID = process.env.E2E_FIRESTORE_PROJECT_ID ?? 'win
     PlayerInfoModule,
     PlayerPropertyModule,
     EventRewardsModule,
+    CheckInBoardModule,
     AnalyticsModule,
     AuthModule,
     SecretModule,

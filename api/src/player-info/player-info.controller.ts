@@ -1,7 +1,9 @@
 import {
+  BadRequestException,
   Body,
   Controller,
   Delete,
+  ForbiddenException,
   Get,
   Param,
   ParseArrayPipe,
@@ -13,7 +15,7 @@ import {
 } from '@nestjs/common';
 import { ApiOperation, ApiQuery, ApiTags } from '@nestjs/swagger';
 
-import { EventRewardsService } from '../event-rewards/event-rewards.service';
+import { CheckInBoardService } from '../check-in-board/check-in-board.service';
 import { MembersService } from '../members/members.service';
 import { UsePlayerMemberPointsDto } from '../player/dto/use-player-member-points.dto';
 import { PlayerService } from '../player/player.service';
@@ -43,7 +45,7 @@ export class PlayerInfoController {
     private readonly playerService: PlayerService,
     private readonly playerHeroAwakeningService: PlayerHeroAwakeningService,
     private readonly membersService: MembersService,
-    private readonly eventRewardsService: EventRewardsService,
+    private readonly checkInBoardService: CheckInBoardService,
   ) {}
 
   @AllowLocal()
@@ -62,11 +64,15 @@ export class PlayerInfoController {
     @Query('include', new ParseArrayPipe({ items: String, separator: ',', optional: true }))
     include: PlayerInfoInclude[] = [],
     @CanViewPrivate() canViewPrivate: boolean,
+    @CurrentServerType() serverType: SERVER_TYPE,
   ): Promise<PlayerInfoDto> {
     if (!canViewPrivate) {
       return this.playerInfoService.findPublicPlayerInfoBySteamId(steamId, include);
     }
-    return this.playerInfoService.findPlayerInfoBySteamId(steamId, include);
+    // 签到板与洗点券只给网站上的本人，游戏服务器带 key 也拿不到
+    const allowed =
+      serverType === SERVER_TYPE.WEB ? include : include.filter((item) => item !== 'checkInBoard');
+    return this.playerInfoService.findPlayerInfoBySteamId(steamId, allowed);
   }
 
   @AllowLocal()
@@ -90,11 +96,24 @@ export class PlayerInfoController {
   }
 
   @AllowWeb()
-  @Post(':steamId/compensation')
-  @ApiOperation({ summary: 'Claim the one-time web compensation' })
-  async claimCompensation(@Param('steamId', ParseIntPipe) steamId: number): Promise<PlayerInfoDto> {
-    await this.eventRewardsService.claimWebCompensation(steamId);
-    return this.playerInfoService.findPlayerInfoBySteamId(steamId, ['member', 'compensation']);
+  @Post(':steamId/check-in-board')
+  @ApiOperation({ summary: "Flip a card for today's check-in board reward" })
+  async checkInBoard(
+    @Param('steamId', ParseIntPipe) steamId: number,
+    @CurrentServerType() serverType: SERVER_TYPE,
+  ): Promise<PlayerInfoDto> {
+    // AllowWeb 同时放行游戏服务器的 key，签到只接受网站上的本人
+    if (serverType !== SERVER_TYPE.WEB) {
+      throw new ForbiddenException();
+    }
+    const board = await this.checkInBoardService.checkIn(steamId);
+    const info = await this.playerInfoService.findPlayerInfoBySteamId(steamId, [
+      'member',
+      'checkInBoard',
+    ]);
+    // 以本次写入的签到板为准，响应期间跨过 UTC 0 点也不会读成另一天的板
+    info.checkInBoard = board;
+    return info;
   }
 
   @AllowWeb()
@@ -106,7 +125,10 @@ export class PlayerInfoController {
     @CurrentServerType() serverType: SERVER_TYPE,
   ): Promise<PlayerInfoDto> {
     await this.playerPropertyService.upgrade({ steamId, ...dto }, serverType);
-    return this.playerInfoService.findPlayerInfoBySteamId(steamId, ['property']);
+    return this.playerInfoService.findPlayerInfoBySteamId(
+      steamId,
+      serverType === SERVER_TYPE.WEB ? ['property', 'checkInBoard'] : ['property'],
+    );
   }
 
   @AllowWeb()
@@ -114,11 +136,25 @@ export class PlayerInfoController {
   @ApiOperation({ summary: 'Reset player properties' })
   async resetPlayerProperty(
     @Param('steamId', ParseIntPipe) steamId: number,
-    @Query('useMemberPoint', ParseBoolPipe) useMemberPoint: boolean,
+    @Query('useMemberPoint', new ParseBoolPipe({ optional: true }))
+    useMemberPoint: boolean | undefined,
+    @Query('useVoucher', new ParseBoolPipe({ optional: true })) useVoucher: boolean | undefined,
     @CurrentServerType() serverType: SERVER_TYPE,
   ): Promise<PlayerInfoDto> {
-    await this.playerPropertyService.reset(steamId, useMemberPoint, serverType);
-    return this.playerInfoService.findPlayerInfoBySteamId(steamId, ['property']);
+    // 只有用券时可以不传 useMemberPoint；旧版 API 把它当必填，网站回滚后用券请求会被直接拒绝
+    if (useMemberPoint === undefined && !useVoucher) {
+      throw new BadRequestException();
+    }
+    await this.playerPropertyService.reset(
+      steamId,
+      useMemberPoint ?? false,
+      serverType,
+      useVoucher,
+    );
+    return this.playerInfoService.findPlayerInfoBySteamId(
+      steamId,
+      serverType === SERVER_TYPE.WEB ? ['property', 'checkInBoard'] : ['property'],
+    );
   }
 
   @AllowWeb()

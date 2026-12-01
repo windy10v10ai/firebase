@@ -78,11 +78,11 @@ export default function PropertyPage() {
   );
 
   const handleReset = useCallback(
-    async (useMemberPoint: boolean) => {
+    async (useMemberPoint: boolean, useVoucher = false) => {
       setBusy(RESET_KEY);
       setFailedAction(null);
       try {
-        const info = await resetProperties(steamId, useMemberPoint);
+        const info = await resetProperties(steamId, useMemberPoint, useVoucher);
         void applyPlayerWrite(queryClient, steamId, playerPropertiesQuery(steamId).queryKey, info);
         setPending({});
         setDialogOpen(false);
@@ -203,6 +203,7 @@ export default function PropertyPage() {
           busy={busy === RESET_KEY}
           useableSeasonPoint={info.useableSeasonPoint ?? 0}
           useableMemberPoint={info.useableMemberPoint ?? 0}
+          resetVoucher={info.resetVoucher ?? 0}
           onClose={() => setDialogOpen(false)}
           onConfirm={handleReset}
         />

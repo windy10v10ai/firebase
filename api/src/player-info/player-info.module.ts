@@ -1,7 +1,7 @@
 import { Module } from '@nestjs/common';
 
 import { AnalyticsModule } from '../analytics/analytics.module';
-import { EventRewardsModule } from '../event-rewards/event-rewards.module';
+import { CheckInBoardModule } from '../check-in-board/check-in-board.module';
 import { LocalHostModule } from '../local-host/local-host.module';
 import { MembersModule } from '../members/members.module';
 import { PlayerModule } from '../player/player.module';
@@ -20,7 +20,7 @@ import { PlayerInfoService } from './player-info.service';
     AnalyticsModule,
     PlayerHeroAwakeningModule,
     LocalHostModule,
-    EventRewardsModule,
+    CheckInBoardModule,
   ],
   controllers: [PlayerInfoController],
   providers: [PlayerInfoService, PlayerDtoAssembler],

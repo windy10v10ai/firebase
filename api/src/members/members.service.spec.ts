@@ -340,3 +340,94 @@ describe('MembersService.checkIn', () => {
     expect(playerService.upsertAddPoint).not.toHaveBeenCalled();
   });
 });
+
+describe('MembersService.addGiftDays', () => {
+  const source = { reason: 'event_reward' };
+  let repository: { findById: jest.Mock; create: jest.Mock; update: jest.Mock };
+  let bigQueryService: { recordMemberChange: jest.Mock };
+  let service: MembersService;
+  let stored: Member | null;
+
+  beforeEach(() => {
+    jest.useFakeTimers().setSystemTime(new Date('2026-12-15T08:00:00Z'));
+    stored = null;
+    repository = {
+      findById: jest.fn(async () => (stored ? { ...stored } : null)),
+      create: jest.fn(async (member: Member) => {
+        stored = member;
+      }),
+      update: jest.fn(async (member: Member) => {
+        stored = member;
+      }),
+    };
+    bigQueryService = { recordMemberChange: jest.fn() };
+    service = new MembersService(repository as never, null, bigQueryService as never);
+  });
+
+  afterEach(() => {
+    jest.useRealTimers();
+  });
+
+  it('没有会员记录：从今天起 7 天高级会员，周期起点是今天', async () => {
+    const result = await service.addGiftDays(1, 7, source);
+
+    expect(result.level).toBe(MemberLevel.PREMIUM);
+    expect(result.expireDateString).toBe('2026-12-22');
+    expect(stored.periodStartDate).toEqual(new Date('2026-12-15T00:00:00Z'));
+  });
+
+  it('普通会员有效：仍是普通会员，到期日顺延，周期起点与其他字段不变', async () => {
+    stored = buildMember({
+      expireDate: new Date('2026-12-20T00:00:00Z'),
+      periodStartDate: new Date('2026-11-20T00:00:00Z'),
+      lastDailyDate: new Date('2026-12-14T00:00:00Z'),
+    });
+
+    const result = await service.addGiftDays(1, 7, source);
+
+    expect(result.level).toBe(MemberLevel.NORMAL);
+    expect(result.expireDateString).toBe('2026-12-27');
+    expect(stored.periodStartDate).toEqual(new Date('2026-11-20T00:00:00Z'));
+    expect(stored.lastDailyDate).toEqual(new Date('2026-12-14T00:00:00Z'));
+  });
+
+  it('高级会员今天到期：仍有效，从今天顺延', async () => {
+    stored = buildMember({
+      level: MemberLevel.PREMIUM,
+      expireDate: new Date('2026-12-15T00:00:00Z'),
+      periodStartDate: new Date('2026-11-20T00:00:00Z'),
+    });
+
+    const result = await service.addGiftDays(1, 7, source);
+
+    expect(result.level).toBe(MemberLevel.PREMIUM);
+    expect(result.expireDateString).toBe('2026-12-22');
+    expect(stored.periodStartDate).toEqual(new Date('2026-11-20T00:00:00Z'));
+  });
+
+  it('普通会员昨天过期：变成高级会员，从今天起算并重置周期起点', async () => {
+    stored = buildMember({
+      expireDate: new Date('2026-12-14T00:00:00Z'),
+      periodStartDate: new Date('2026-11-01T00:00:00Z'),
+    });
+
+    const result = await service.addGiftDays(1, 7, source);
+
+    expect(result.level).toBe(MemberLevel.PREMIUM);
+    expect(result.expireDateString).toBe('2026-12-22');
+    expect(stored.periodStartDate).toEqual(new Date('2026-12-15T00:00:00Z'));
+  });
+
+  it('记入会员记录表：写入前是旧状态，来源原样传入', async () => {
+    stored = buildMember({ expireDate: new Date('2026-12-20T00:00:00Z') });
+
+    const result = await service.addGiftDays(1, 7, source);
+
+    expect(bigQueryService.recordMemberChange).toHaveBeenCalledWith(
+      { steamId: 1, month: 0, level: MemberLevel.NORMAL },
+      expect.objectContaining({ expireDate: new Date('2026-12-20T00:00:00Z') }),
+      result,
+      source,
+    );
+  });
+});

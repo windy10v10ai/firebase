@@ -18,7 +18,8 @@ const PRIVATE_FIELDS = [
   'disconnectCount',
   'lastMatchTime',
   'checkIn',
-  'compensation',
+  'checkInBoard',
+  'resetVoucher',
 ] as const;
 
 @Injectable()
@@ -45,7 +46,7 @@ export class PlayerInfoService {
   ): Promise<PlayerInfoDto> {
     const dto = await this.findPlayerInfoBySteamId(
       steamId,
-      include.filter((item) => item !== 'setting'),
+      include.filter((item) => item !== 'setting' && item !== 'checkInBoard'),
     );
     for (const field of PRIVATE_FIELDS) {
       delete dto[field];

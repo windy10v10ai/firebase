@@ -1,6 +1,6 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 
-import { WebCompensationDto } from '../../event-rewards/dto/web-compensation.dto';
+import { CheckInBoardDto } from '../../check-in-board/dto/check-in-board.dto';
 import { MemberDto } from '../../members/dto/member.dto';
 import { PlayerSetting } from '../../player/entities/player-setting.entity';
 import { PlayerStatsLifetime } from '../../player/entities/player-stats-lifetime.entity';
@@ -43,5 +43,5 @@ export class PlayerInfoDto extends Player {
   @ApiPropertyOptional()
   checkIn?: PlayerCheckInDto;
   @ApiPropertyOptional()
-  compensation?: WebCompensationDto;
+  checkInBoard?: CheckInBoardDto;
 }

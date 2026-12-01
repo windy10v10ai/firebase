@@ -46,8 +46,7 @@
     },
     "intro": {
       "title": "Sign in to see your own data",
-      "description": "Sign in with Steam to see your match record, Battle Points and Member Points, and to spend attribute points, reset them and awaken heroes.",
-      "privacy": "You type your password on Steam's own site; we only receive your Steam ID."
+      "description": "Sign in with Steam to see your match record, Battle Points and Member Points, and to spend attribute points, reset them and awaken heroes."
     },
     "summary": {
       "profileLink": "Profile",
@@ -189,7 +188,9 @@
       "title": "Changelog",
       "latest": "Latest",
       "entries": {
-        "v0_9_1": ["Fixed rooms sometimes taking in more players than the player limit"],
+        "v0_9_1": [
+          "Fixed rooms sometimes taking in more players than the player limit"
+        ],
         "v0_9_0": [
           "Added support for the anime edition map"
         ],
@@ -240,7 +241,9 @@
         "v0_3_4": [
           "Fixed a VAC warning when starting an Arcade game without closing Dota 2 after a launcher game"
         ],
-        "v0_3_0": ["One-click updates"],
+        "v0_3_0": [
+          "One-click updates"
+        ],
         "v0_2_0": [
           "First release: one click runs a local server and joins it for a smoother late game"
         ]
@@ -407,7 +410,9 @@
     "items": {
       "legalName": {
         "title": "Legal Name",
-        "content": ["Windy (Individual)"]
+        "content": [
+          "Windy (Individual)"
+        ]
       },
       "address": {
         "title": "Address",
@@ -423,15 +428,21 @@
       },
       "email": {
         "title": "Email Address",
-        "content": ["windy10v10ai@gmail.com"]
+        "content": [
+          "windy10v10ai@gmail.com"
+        ]
       },
       "operator": {
         "title": "Head of Operator",
-        "content": ["Windy"]
+        "content": [
+          "Windy"
+        ]
       },
       "otherFees": {
         "title": "Additional Fees",
-        "content": ["Payment processing fee: Fees will be charged according to the payment method"]
+        "content": [
+          "Payment processing fee: Fees will be charged according to the payment method"
+        ]
       },
       "refundPolicy": {
         "title": "Exchanges and returns policy",
@@ -469,7 +480,9 @@
       },
       "price": {
         "title": "Price",
-        "content": ["10v10AI Membership Subscription: CN¥29.8/month or US$4/month"]
+        "content": [
+          "10v10AI Membership Subscription: CN¥29.8/month or US$4/month"
+        ]
       }
     }
   },
@@ -732,16 +745,17 @@
     "reset": {
       "button": "Reset",
       "title": "Reset attributes",
-      "description": "Clears every level you have added and refunds all attribute points so you can spend them again. Only usable points are charged — total points, lifetime points and your levels stay exactly as they are.",
+      "description": "Reset your attributes and get all attribute points back. Using a voucher costs no points.",
       "useBattle": "Spend {cost} usable battle points",
       "battleShort": "You have {have} usable battle points, {need} short.",
       "useMember": "Spend {cost} usable member points",
       "memberShort": "You have {have} usable member points, {need} short.",
-      "cancel": "Cancel"
+      "cancel": "Cancel",
+      "useVoucher": "Use a reset voucher ({count} left)"
     },
     "error": {
       "upgrade": "The upgrade did not go through — the points may already have been spent elsewhere. The page now shows the latest state; try again.",
-      "reset": "The reset did not go through, probably for want of usable points. The page now shows the latest state."
+      "reset": "Couldn't reset. Please check and try again."
     },
     "names": {
       "property_cooldown_percentage": "Cooldown",
@@ -1037,6 +1051,7 @@
     "loginShort": "Sign in",
     "loginTooltip": "Redirects to Steam's official login page. We only get your Steam ID.",
     "acceleratorHint": "New tab won't load? Turn on your <b>accelerator</b> for <b>Steam</b>.",
+    "acceleratorTrigger": "Page won't load?",
     "loggedInAs": "ID {uid}",
     "signOut": "Sign out",
     "callback": {
@@ -1082,29 +1097,55 @@
     }
   },
   "checkIn": {
-    "title": "Daily check-in",
+    "title": "Daily member points",
     "available": "Claim {amount} member points",
     "availableWithCatchUp": "Includes {days} makeup day(s), claim {amount} member points",
-    "action": "Check in",
-    "pending": "Checking in…",
-    "done": "Checked in today",
-    "nextTime": "Available again after 00:00 UTC",
+    "action": "Claim",
+    "pending": "Claiming…",
+    "done": "Claimed today",
+    "nextTime": "Resets every day at 00:00 UTC",
     "detailDaily": "Today's check-in",
     "detailCatchUp": "Makeup x{days} day(s)",
     "detailNote": "Up to 7 makeup days; forfeited once membership expires",
-    "failed": "Check-in failed, please try again"
+    "failed": "Couldn't claim. Please try again."
   },
-  "compensation": {
-    "title": "Battle Points compensation",
-    "available": "Claim <points>{amount}</points> Battle Points by Nov 30",
-    "action": "Claim",
-    "pending": "Claiming…",
-    "done": "Claimed",
-    "arrived": "Received",
-    "oncePerAccount": "One claim per account",
-    "detail": "Battle Points",
-    "failed": "Claim failed, please try again",
-    "loginHint": "Log in to claim <points>{amount}</points> Battle Points as compensation, by Nov 30"
+  "checkInBoard": {
+    "subtitle": "Thanks for being with us",
+    "nextPrize": "{days, plural, one {<b>#</b> more day to claim <m>{prize}</m>} other {<b>#</b> more days to claim <m>{prize}</m>}}",
+    "todayDone": "Checked in today",
+    "action": "Check in today",
+    "view": "View check-in board",
+    "todayReward": "Today's reward",
+    "unitSeason": "Battle Points",
+    "unitMember": "Member Points",
+    "today": "Today",
+    "complete": "All check-ins done this month",
+    "refresh": "Resets every day at 00:00 UTC",
+    "failed": "Check-in didn't go through. Please try again.",
+    "close": "Close",
+    "loginHint": "Check in every day for points. Keep checking in to win days of membership and a reset voucher.",
+    "prize": {
+      "memberDays": "{days, plural, one {# day} other {# days}} of membership",
+      "resetVoucher": "a reset voucher",
+      "resetVouchers": "{count} reset vouchers"
+    },
+    "title": "6th Anniversary Check-in Event",
+    "unconfirmed": "Couldn't confirm your check-in yet. Please refresh the page to see the result.",
+    "rare": "Rare",
+    "total": "Days checked in: {count}",
+    "prizeShort": {
+      "memberDays": "{days, plural, one {# day} other {# days}}",
+      "resetVoucher": "Voucher"
+    },
+    "tapToday": "Tap today's square to check in",
+    "todayCell": "Check in today",
+    "todayCellPrize": "Check in today to claim {prize}",
+    "prizeHint": "Check in today to get <m>{prize}</m>",
+    "resultLive": "Today's reward: {reward}",
+    "cellSeason": "Check-in #{n}: got {amount} Battle Points",
+    "cellMember": "Check-in #{n}: got {amount} Member Points",
+    "cellPrizeDone": "Check-in #{n}: claimed {prize}",
+    "cellPrizeLocked": "Check in {n, plural, one {# day} other {# days}} in total to claim {prize}"
   },
   "shareCard": {
     "siteDescription": "Official site of the DOTA2 10v10 AI custom map: stats, attributes and hero awakening",

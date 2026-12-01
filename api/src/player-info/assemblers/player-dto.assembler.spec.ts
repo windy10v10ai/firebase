@@ -1,4 +1,4 @@
-import { EventRewardsService } from '../../event-rewards/event-rewards.service';
+import { CheckInBoardService } from '../../check-in-board/check-in-board.service';
 import { MembersService } from '../../members/members.service';
 import { Player } from '../../player/entities/player.entity';
 import { PlayerSettingService } from '../../player/player-setting.service';
@@ -18,8 +18,8 @@ function makeAssembler(): PlayerDtoAssembler {
     { findBySteamId: jest.fn().mockResolvedValue(null) } as unknown as PlayerStatsLifetimeService,
     { findBySteamId: jest.fn().mockResolvedValue([]) } as unknown as PlayerHeroAwakeningService,
     {
-      getWebCompensation: jest.fn().mockResolvedValue(undefined),
-    } as unknown as EventRewardsService,
+      getBoard: jest.fn().mockResolvedValue(undefined),
+    } as unknown as CheckInBoardService,
   );
 }
 

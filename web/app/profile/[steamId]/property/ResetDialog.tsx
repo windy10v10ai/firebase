@@ -13,8 +13,9 @@ interface ResetDialogProps {
   busy: boolean;
   useableSeasonPoint: number;
   useableMemberPoint: number;
+  resetVoucher: number;
   onClose: () => void;
-  onConfirm: (useMemberPoint: boolean) => void;
+  onConfirm: (useMemberPoint: boolean, useVoucher?: boolean) => void;
 }
 
 export default function ResetDialog({
@@ -22,6 +23,7 @@ export default function ResetDialog({
   busy,
   useableSeasonPoint,
   useableMemberPoint,
+  resetVoucher,
   onClose,
   onConfirm,
 }: ResetDialogProps) {
@@ -62,6 +64,16 @@ export default function ResetDialog({
           <p className="leading-relaxed text-content">{t('description')}</p>
         </div>
         <div className="flex flex-col gap-2.5">
+          {resetVoucher > 0 ? (
+            <button
+              type="button"
+              disabled={busy}
+              onClick={() => onConfirm(false, true)}
+              className="btn-primary w-full"
+            >
+              {t('useVoucher', { count: resetVoucher })}
+            </button>
+          ) : null}
           <button
             type="button"
             disabled={busy || seasonShort > 0}

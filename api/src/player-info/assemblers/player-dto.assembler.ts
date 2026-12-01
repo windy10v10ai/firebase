@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 
-import { EventRewardsService } from '../../event-rewards/event-rewards.service';
+import { CheckInBoardService } from '../../check-in-board/check-in-board.service';
 import { MemberDto } from '../../members/dto/member.dto';
 import { MembersService } from '../../members/members.service';
 import { Player } from '../../player/entities/player.entity';
@@ -12,7 +12,7 @@ import { PlayerPropertyService } from '../../player-property/player-property.ser
 import { PlayerInfoDto } from '../dto/player-info.dto';
 
 export type PlayerInfoInclude =
-  'member' | 'property' | 'setting' | 'statsLifetime' | 'heroAwakening' | 'compensation';
+  'member' | 'property' | 'setting' | 'statsLifetime' | 'heroAwakening' | 'checkInBoard';
 
 @Injectable()
 export class PlayerDtoAssembler {
@@ -22,7 +22,7 @@ export class PlayerDtoAssembler {
     private readonly membersService: MembersService,
     private readonly playerStatsLifetimeService: PlayerStatsLifetimeService,
     private readonly playerHeroAwakeningService: PlayerHeroAwakeningService,
-    private readonly eventRewardsService: EventRewardsService,
+    private readonly checkInBoardService: CheckInBoardService,
   ) {}
 
   async assemblePlayerInfoDto(
@@ -38,7 +38,7 @@ export class PlayerDtoAssembler {
     dto.useableLevel = this.calculateUseableLevel(dto);
     this.calculateUseablePoints(dto);
 
-    const [properties, playerSetting, member, statsLifetime, heroAwakenings, compensation] =
+    const [properties, playerSetting, member, statsLifetime, heroAwakenings, checkInBoard] =
       await Promise.all([
         include.includes('property') ? this.playerPropertyService.findBySteamId(+player.id) : null,
         include.includes('setting')
@@ -51,8 +51,8 @@ export class PlayerDtoAssembler {
         include.includes('heroAwakening')
           ? this.playerHeroAwakeningService.findBySteamId(+player.id)
           : null,
-        include.includes('compensation')
-          ? this.eventRewardsService.getWebCompensation(+player.id)
+        include.includes('checkInBoard')
+          ? this.checkInBoardService.getBoard(+player.id)
           : undefined,
       ]);
 
@@ -69,8 +69,12 @@ export class PlayerDtoAssembler {
     if (include.includes('statsLifetime')) {
       dto.statsLifetime = statsLifetime ?? undefined;
     }
-    if (compensation) {
-      dto.compensation = compensation;
+    if (checkInBoard) {
+      dto.checkInBoard = checkInBoard;
+    }
+    // 洗点券只随签到板一起给本人，其余调用方不应看到
+    if (!include.includes('checkInBoard')) {
+      delete dto.resetVoucher;
     }
     if (include.includes('heroAwakening')) {
       dto.awakenedHeroes = (heroAwakenings ?? []).map(({ heroName }) => heroName);

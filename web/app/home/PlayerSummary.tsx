@@ -5,10 +5,11 @@ import { ChevronRight } from 'lucide-react';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 
+import CheckInBoardRow from '@/app/components/CheckInBoardRow';
 import CheckInRow, { hasCheckIn } from '@/app/components/CheckInRow';
-import CompensationRow from '@/app/components/CompensationRow';
 import IdWithCopy from '@/app/components/IdWithCopy';
 import PlayerAvatar from '@/app/components/PlayerAvatar';
+import { ApiError } from '@/app/lib/api';
 import { memberStatusKey, type PlayerInfo } from '@/app/lib/player-info';
 import { playerPagePath } from '@/app/lib/player-path';
 import { applyPlayerWrite, playerInfoQuery } from '@/app/lib/queries';
@@ -23,6 +24,7 @@ export default function PlayerSummary({ uid }: { uid: string }) {
   const infoQuery = useQuery(playerInfoQuery(uid));
   const info = infoQuery.data ?? null;
   // 面板结构始终不变，失败时数值显示为横线，高度不随请求结果变化
+  const notFound = infoQuery.error instanceof ApiError && infoQuery.error.status === 404;
   const failed = !info && infoQuery.isError;
   const profile = useSteamProfile(uid);
 
@@ -120,7 +122,7 @@ export default function PlayerSummary({ uid }: { uid: string }) {
 
         <CheckInRow info={info} steamId={uid} buttonVariant="cta" onClaimed={applyWrite} />
 
-        <CompensationRow info={info} steamId={uid} buttonVariant="cta" onClaimed={applyWrite} />
+        <CheckInBoardRow info={info} steamId={uid} notFound={notFound} onFlipped={applyWrite} />
 
         <Link href={profilePath} className="btn-glass h-11 gap-1 text-sm md:hidden">
           {t('profileLink')}

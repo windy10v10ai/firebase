@@ -71,6 +71,7 @@ const BUTTON_VARIANTS = [
   'danger',
   'season',
   'member',
+  'event',
 ] as const;
 
 function SwatchGrid({ items }: { items: Swatch[] }) {

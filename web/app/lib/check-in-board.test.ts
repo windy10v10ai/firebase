@@ -1,0 +1,51 @@
+import { describe, expect, it } from 'vitest';
+
+import { nextPrize, todayPrize } from './check-in-board';
+
+import type { CheckInBoard } from './player-info';
+
+const PRIZES = [
+  { at: 4, type: 'memberDays' as const, amount: 3 },
+  { at: 12, type: 'resetVoucher' as const, amount: 1 },
+];
+
+function boardWith(count: number): CheckInBoard {
+  return {
+    period: '2026-12',
+    checkedToday: false,
+    flips: Array.from({ length: count }, (_, i) => ({
+      day: `2026-12-${String(i + 1).padStart(2, '0')}`,
+      type: 'season' as const,
+      amount: 50,
+    })),
+    prizes: PRIZES,
+  };
+}
+
+describe('nextPrize', () => {
+  it('还没签：下一个大奖是第一格大奖', () => {
+    expect(nextPrize(boardWith(0))).toEqual({ days: 4, prize: PRIZES[0] });
+  });
+
+  it('刚好签满一个大奖：看下一个', () => {
+    expect(nextPrize(boardWith(4))).toEqual({ days: 8, prize: PRIZES[1] });
+  });
+
+  it('大奖都拿完了：没有下一个', () => {
+    expect(nextPrize(boardWith(12))).toBeNull();
+  });
+});
+
+describe('todayPrize', () => {
+  it('今天要签的是大奖格：返回该大奖', () => {
+    expect(todayPrize(boardWith(3))).toEqual(PRIZES[0]);
+  });
+
+  it('今天要签的不是大奖格：null', () => {
+    expect(todayPrize(boardWith(2))).toBeNull();
+  });
+
+  it('今天已签：null', () => {
+    expect(todayPrize({ ...boardWith(4), checkedToday: true })).toBeNull();
+  });
+});
