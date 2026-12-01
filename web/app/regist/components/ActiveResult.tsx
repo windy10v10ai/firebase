@@ -8,20 +8,21 @@ import type { PlatformType } from '../../types/platform';
 
 interface ActiveResultProps {
   activeType: PlatformType;
-  errorMsg?: string;
+  uncertain?: boolean;
   onRetry: () => void;
   result: boolean;
 }
 
-const ActiveResult = ({ activeType, errorMsg, onRetry, result }: ActiveResultProps) => {
+const ActiveResult = ({ activeType, uncertain, onRetry, result }: ActiveResultProps) => {
   const t = useTranslations('manualActive');
   const router = useRouter();
   const message = result
     ? t('avticeResult.success.message')
-    : errorMsg ||
-      (activeType === 'afdian'
+    : uncertain
+      ? t('avticeResult.error.uncertainMessage')
+      : activeType === 'afdian'
         ? t('avticeResult.error.afdianMessage')
-        : t('avticeResult.error.kofiMessage'));
+        : t('avticeResult.error.kofiMessage');
 
   return (
     <section className="card-container card-pad flex flex-col items-center gap-6 text-center">

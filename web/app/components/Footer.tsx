@@ -7,6 +7,7 @@ const COPYRIGHT_START_YEAR = 2025;
 
 export default async function Footer() {
   const t = await getTranslations('navigation');
+  const tFooter = await getTranslations('footer');
 
   return (
     <footer className="border-t border-line bg-surface">
@@ -42,12 +43,12 @@ export default async function Footer() {
               {t('disclosure')}
             </Link>
           </div>
-          {/* 窄屏放不下一行，折行点固定在句子之间，不让 All rights reserved. 被拆开 */}
+          {/* 窄屏放不下一行，折行点固定在句子之间，不让版权声明被拆开 */}
           <p className="text-center text-sm text-muted">
             <span className="whitespace-nowrap">
               © {COPYRIGHT_START_YEAR}–{new Date().getFullYear()} Windy10v10ai.
             </span>{' '}
-            <span className="whitespace-nowrap">All rights reserved.</span>
+            <span className="whitespace-nowrap">{tFooter('rights')}</span>
           </p>
         </div>
       </div>

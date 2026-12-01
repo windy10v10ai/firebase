@@ -34,7 +34,7 @@
   "home": {
     "title": "DOTA2 10v10 AI Custom Map",
     "workshop": {
-      "description": "Subscribe to our map on Steam Workshop. Your support drives our continuous updates.",
+      "description": "Subscribe to the map on Steam Workshop. It is free to play.",
       "subscribe": "Get the map"
     },
     "feedback": {
@@ -84,11 +84,11 @@
       },
       "awaken": {
         "title": "Hero Awakening",
-        "description": "Awakened heroes, unlock and randomise"
+        "description": "See awakened heroes, or awaken one by choice or at random"
       },
       "dailyTask": {
         "title": "Daily Tasks",
-        "description": "Preview and refresh your daily tasks"
+        "description": "See today’s tasks, and refresh them"
       },
       "wiki": {
         "title": "Wiki",
@@ -103,7 +103,7 @@
       "downloadLauncher": "Download launcher"
     },
     "memberCard": {
-      "description": "Monthly Member Points, a skill draft that picks 1 of 8, and exclusive member BUFFs"
+      "description": "Member Points with your subscription, a skill draft that picks 1 of 8, and exclusive member BUFFs"
     }
   },
   "launch": {
@@ -116,18 +116,18 @@
       "multiplayer": "Multiplayer",
       "records": "Latest data, match points and daily tasks",
       "smooth": "Smooth late game",
-      "noteOffline": "When the game can't reach the server it runs in offline mode: membership, attributes and awakenings use the data from the last map update, and points and stats are not recorded.",
+      "noteOffline": "When you start from the Arcade, the server can occasionally be unreachable. The game then runs in offline mode: membership, attributes and awakenings use the data from the last map update, and this game’s points and stats are not recorded.",
       "yes": "Yes",
       "no": "No",
       "partial": "So-so"
     },
     "launcher": {
       "name": "Windy10v10AI Launcher",
-      "lead": "Play solo or online, team up in public rooms, and enjoy a smoother game.",
+      "lead": "Smoother late game. Play solo, open a room for friends, or team up in public rooms.",
       "download": "Download launcher",
       "desktopOnly": "The launcher runs on a computer. Open this page on your computer to download it.",
-      "blockedSummary": "Warning when downloading or opening? See how to allow it",
-      "suspiciousMac": "macOS may block the launcher the first time you open it. Install and allow it with the steps below:",
+      "blockedSummary": "Warning when downloading or opening?",
+      "suspiciousMac": "On first launch, your Mac may show a warning. Follow the two steps below to install and open it.",
       "appleSilicon": "For Apple silicon (M1 and later)",
       "openSource": "Its code is <github>open source on GitHub</github>",
       "codeSigning": "Launcher notes",
@@ -159,7 +159,7 @@
     "console": {
       "summary": "Don't want to download software? Start from the console",
       "badge": "Solo only",
-      "intro": "Enter a command to start a game. Solo only. For multiplayer, start from the Arcade or use the launcher.",
+      "intro": "To play with friends, start from the Arcade or use the launcher.",
       "step1": "In Dota 2 settings, tick Enable Console and bind a key to Console",
       "step2": "Back at the main menu, press the hotkey (default <key>/</key>) to open the console",
       "step3": "Enter one of the commands below for the difficulty you want",
@@ -255,8 +255,8 @@
     }
   },
   "membership": {
-    "title": "10v10AI Premium Membership",
-    "description": "Subscribe to get the following benefits (please leave your Dota2 friend ID in the message to auto-activate)",
+    "title": "Membership benefits",
+    "description": "Subscribe to get the following benefits",
     "benefits": [
       "Membership points: 1000 points instantly per subscribed month, plus 100 points for each daily check-in, with up to 7 makeup days",
       "Skill draft upgraded to a pick-1-of-8, with the 2 extra skills more likely to be advanced abilities",
@@ -267,7 +267,7 @@
       "One free reroll each for the starting active and passive skill draft"
     ],
     "manualActive": {
-      "prompt": "Forgot to leave your Dota2 friend ID when subscribing, so membership was not activated automatically? Activate manually:",
+      "prompt": "Membership not active yet? Activate it manually:",
       "afdian": "Afdian",
       "kofi": "Ko-fi"
     },
@@ -275,7 +275,7 @@
     "recommended": "Suggested",
     "status": {
       "loginTitle": "Log in to see your membership",
-      "loginDescription": "Log in to buy a membership or Member Points",
+      "loginDescription": "Alipay and Stripe payments also require signing in.",
       "none": "No membership",
       "noneDescription": "Subscribe to unlock all the benefits below",
       "premium": "Premium Member",
@@ -310,7 +310,7 @@
     },
     "idNote": "When paying, put your Dota2 Friend ID in the message:",
     "idNoteGuest": "When paying, put your Dota2 Friend ID in the message. Log in to see it",
-    "forgotId": "Forgot to include your ID? ",
+    "forgotId": "Membership not active yet? ",
     "manualActivate": "Activate manually",
     "member": {
       "title": "Premium Membership",
@@ -329,19 +329,19 @@
     },
     "points": {
       "title": "Buy Member Points",
-      "subtitle": "Already a member? Use points to raise your Member Level and upgrade attributes",
+      "subtitle": "Buy Member Points to raise your Member Level. Each level up gives 1 attribute point.",
       "unit": "points",
       "save": "Save {amount}"
     },
     "stripePay": {
       "title": "Stripe payment result",
       "checking": "Confirming your payment",
-      "checkingHint": "Payment received. It usually takes a few seconds. You can close this window, and it will still be credited automatically.",
+      "checkingHint": "The payment result is still being confirmed. You can close this window and check back later.",
       "slow": {
         "title": "Still confirming",
-        "hint": "Paid orders are always credited automatically. Check back later."
+        "hint": "If Stripe already shows the payment as successful, check back later to see it credited."
       },
-      "refresh": "Refresh status"
+      "refresh": "Check payment result"
     },
     "pay": {
       "title": "Pay with Alipay",
@@ -361,22 +361,22 @@
       "pointsPaid": "<em>{points}</em> Member Points received",
       "expired": {
         "title": "QR code expired",
-        "hint": "This order was closed and nothing was charged. Generate a new one to continue",
+        "hint": "If you have already paid, check the result in Alipay first. If not, you can generate a new QR code.",
         "action": "Generate new QR code"
       },
       "failed": {
         "title": "Order failed",
-        "hint": "Something went wrong with the network. Please try again later",
+        "hint": "Couldn’t generate the payment QR code right now. Please try again later.",
         "action": "Retry"
       },
       "rateLimited": {
-        "title": "Too many unpaid orders",
+        "title": "No more Alipay orders for today",
         "hint": "Please try again tomorrow, or use another payment method"
       }
     }
   },
   "footer": {
-    "copyright": "© 2025 Windy10v10ai. All rights reserved."
+    "rights": "All rights reserved."
   },
   "codeSigning": {
     "title": "Launcher notes",
@@ -388,8 +388,8 @@
       "download": "The only download location is the <launch>Start the game</launch> page on this site. The launcher also updates itself from here."
     },
     "team": {
-      "title": "Team and roles",
-      "body": "Only <maintainer>windy</maintainer> can publish the launcher, and windy reviews and approves every change and release to keep it safe."
+      "title": "Review and releases",
+      "body": "Only <maintainer>windy</maintainer> can publish the launcher, and windy reviews and approves every change and release."
     },
     "changes": {
       "title": "Changes to your computer",
@@ -475,28 +475,28 @@
     }
   },
   "manualActive": {
-    "afdianTitle": "Afdian Membership Activation",
-    "kofiTitle": "Ko-fi Membership Activation",
-    "afdianDescription": "For users who have purchased but failed to activate membership automatically, you can manually activate it by entering your Dota2 friend ID and Afdian Order No on this page.",
-    "kofiDescription": "For users who have purchased but failed to activate membership automatically, you can manually activate it by entering your Dota2 friend ID and Ko-fi Email Address on this page.",
+    "afdianTitle": "Activate membership (Afdian)",
+    "kofiTitle": "Activate membership (Ko-fi)",
+    "afdianDescription": "Paid on Afdian but membership isn’t active yet? Enter your Dota2 friend ID and Afdian order number.",
+    "kofiDescription": "Paid on Ko-fi but membership isn’t active yet? Enter your Dota2 friend ID and the email you used to pay.",
     "input": {
       "steamId": {
         "title": "Dota2 Friend ID",
-        "placeholder": "Please enter your Dota2 friend ID",
-        "help": "Please enter a valid Dota2 friend ID, format: numbers only, up to 10 digits",
+        "placeholder": "Enter your Dota2 friend ID",
+        "help": "Enter a Dota2 friend ID of 1 to 10 digits.",
         "helpLink": "How to find your Dota2 friend ID?",
         "steamAutoFill": "Fill in with Steam sign-in"
       },
       "afdianOrderId": {
         "title": "Afdian Order No",
-        "placeholder": "Please enter your Afdian Order No",
-        "help": "Please enter a valid Afdian Order No, format: numbers only, 24-30 digits",
+        "placeholder": "Enter your Afdian order number",
+        "help": "An Afdian order number has 24 to 30 digits. Please copy it in full.",
         "helpLink": "How to find your Afdian Order No?"
       },
       "kofiMailAddress": {
-        "title": "Ko-fi Email Address",
-        "placeholder": "Please enter your Ko-fi Email Address",
-        "help": "Please enter a valid Ko-fi Email Address, format: user@example.com"
+        "title": "Ko-fi payment email",
+        "placeholder": "Enter the email you used to pay on Ko-fi",
+        "help": "Check that the email is complete, for example user@example.com."
       }
     },
     "submitButton": {
@@ -505,13 +505,14 @@
     },
     "avticeResult": {
       "success": {
-        "message": "Your membership has been successfully activated. Thank you for your support!\n\nSign in with Steam here and your profile will show your membership status and expiry date.",
+        "message": "Membership activated. Sign in with Steam and check your profile for your membership status and expiry date.",
         "btnText": "Return to Home"
       },
       "error": {
-        "afdianMessage": "Please check if your Dota2 friend ID and Afdian Order No are correct.\nIf the problem persists, please contact us for manual processing.",
-        "kofiMessage": "No unactivated orders found.\nIf you have already subscribed, it may have been activated automatically. Sign in with Steam here and your profile will show your membership status and expiry date.\nIf no membership shows up there either, please check if your Dota2 friend ID and Ko-fi email address are correct, or contact us for manual processing.",
-        "btnText": "Try Again"
+        "afdianMessage": "Membership isn’t active yet. Please check your Dota2 friend ID and Afdian order number.\nIf it still doesn’t work, contact us.",
+        "kofiMessage": "No pending order found.\nIf you have already paid, sign in with Steam and check your profile to see whether membership is active.\nIf it isn’t, check your Dota2 friend ID and the email you used on Ko-fi, or contact us.",
+        "btnText": "Try Again",
+        "uncertainMessage": "We couldn’t confirm the activation result for now.\nCheck your membership status on your profile first. If it isn’t active, try again."
       }
     }
   },
@@ -519,15 +520,15 @@
     "loading": "Loading player data",
     "private": {
       "title": "This player's profile is not public",
-      "description": "This player has chosen to keep it to themselves.",
+      "description": "Only visible to the player themselves.",
       "ownerHint": "Is this your profile?"
     },
     "noRecord": {
       "title": "No record for this player",
-      "description": "Data shows up after you finish a game."
+      "description": "No recorded games for this player yet."
     },
     "failed": {
-      "title": "Failed to load",
+      "title": "Can’t show this player’s profile right now",
       "description": "Please refresh the page and try again."
     },
     "identity": {
@@ -560,12 +561,12 @@
       "conduct": "Conduct Score",
       "conductInfo": {
         "ariaLabel": "About Conduct Score",
-        "intro": "Reflects your in-game behavior. Default 100, cap 120.",
-        "changesTitle": "Score changes (team games only)",
-        "changesFinish": "Finish a game <pos>+1</pos> (only below 100)",
-        "changesEarlyLeave": "Leave mid-game <neg>-5</neg> (solo / all quit doesn't count)",
-        "changesCommend": "Commended <pos>+2</pos> / Reported <neg>-2</neg> (same player counts at most once per week)",
-        "multiplierTitle": "End-game points multiplier (team games only)",
+        "intro": "Starts at 100, up to 120.",
+        "changesTitle": "Score changes in team games",
+        "changesFinish": "Finish a game <pos>+1</pos> when below 100",
+        "changesEarlyLeave": "Leave mid-game <neg>-5</neg>. No penalty in solo games or when everyone quits",
+        "changesCommend": "Commended <pos>+2</pos>, reported <neg>-2</neg>. Repeat ratings from the same player within 7 days don’t stack, and changing a rating replaces the old one.",
+        "multiplierTitle": "Battle Points multiplier in team games",
         "tierExcellent": "110 and above",
         "tierNormal": "80 – 109",
         "tierWatch": "60 – 79",
@@ -588,7 +589,7 @@
       "title": "Recent Form",
       "matches": "Last {count} matches",
       "needMore": "Play {count} more to unlock",
-      "failed": "Unavailable right now",
+      "failed": "Recent form can’t be shown right now",
       "axes": {
         "damage": "Damage",
         "participation": "Fights",
@@ -600,7 +601,7 @@
     },
     "recent": {
       "title": "Recent Matches",
-      "note": "The latest {count} matches show first; keep scrolling to load older ones.",
+      "note": "Showing the latest {count} matches. Scroll down to see older ones.",
       "loadingMore": "Loading…",
       "loadMoreFailed": "Couldn't load older matches",
       "retry": "Retry",
@@ -641,7 +642,7 @@
       "intellect": "Intelligence",
       "recipe": "{name} Recipe",
       "empty": "No matches recorded yet.",
-      "failed": "Recent matches are unavailable right now. Please try again later."
+      "failed": "Recent matches can’t be shown right now. Please try again later."
     },
     "member": {
       "premium": "Premium Member",
@@ -675,10 +676,10 @@
     "loading": "Loading attributes",
     "noRecord": {
       "title": "No record for this player",
-      "description": "Check that the ID is correct."
+      "description": "This player has no attribute record yet. You can check the Dota2 friend ID."
     },
     "failed": {
-      "title": "Could not load",
+      "title": "Can’t show attributes right now",
       "description": "Refresh and try again, or come back in a little while."
     },
     "title": "Attributes",
@@ -744,8 +745,8 @@
     "reset": {
       "prompt": "Want to start over?",
       "button": "Reset attributes",
-      "nothing": "Nothing spent yet, nothing to reset",
-      "zero": "You’re out of points. Level up your Battle Level or Member Level to earn more.",
+      "nothing": "Nothing spent yet",
+      "zero": "Each Battle Level or Member Level you gain gives 1 attribute point.",
       "title": "Reset attributes",
       "description": "All your attribute points come back, so you can spend them again.",
       "choose": "Choose how to reset",
@@ -766,9 +767,9 @@
       "text": "Sample values below. Sign in to see your own."
     },
     "error": {
-      "upgrade": "Didn’t go through. Your points may have been spent elsewhere. Updated to the latest.",
+      "upgrade": "Didn’t go through. Your points have been refreshed, so check how many are left.",
       "unknown": "Couldn’t confirm whether it went through. Refresh the page to check.",
-      "reset": "Couldn’t reset. Please check and try again."
+      "reset": "Couldn’t confirm whether the reset went through. Check your points before trying again."
     },
     "names": {
       "property_cooldown_percentage": "Cooldown",
@@ -811,7 +812,7 @@
     "unlocked": "Awakened",
     "emptyOthers": "No heroes awakened yet.",
     "freeTrial": "FREE",
-    "iconMissing": "No icon",
+    "iconMissing": "Icon unavailable",
     "rules": {
       "title": "Permanent Awaken",
       "colon": ": ",
@@ -819,7 +820,7 @@
       "direct": "<b>8000</b> <season>usable Battle Points</season> or <b>4000</b> <member>usable Member Points</member> to awaken a chosen hero.",
       "randomLabel": "Random Draw",
       "random": "half price, <b>4000</b> <season>usable Battle Points</season> or <b>2000</b> <member>usable Member Points</member> to pick 1 of 3 random heroes.",
-      "note": "Only usable points are spent; total points and levels stay. Awakening is permanent and irreversible, even if the ability changes in later patches."
+      "note": "Awakening only spends usable points; total points and levels stay. It is permanent and can’t be undone once confirmed. If the ability changes in later patches, the hero stays awakened."
     },
     "stats": {
       "awakened": "Awakened",
@@ -829,12 +830,12 @@
     },
     "dialog": {
       "loginToAwaken": "Sign in to awaken this hero",
-      "question": "Choose the points to spend to awaken this hero",
+      "question": "Choose which points to awaken with",
       "alreadyUnlocked": "Awakened",
       "useBattle": "{cost} usable Battle Points",
       "useMember": "{cost} usable Member Points",
-      "battleShort": "You have {have} Battle Points, {need} short",
-      "memberShort": "You have {have} Member Points, {need} short"
+      "battleShort": "You have {have} usable Battle Points, {need} short",
+      "memberShort": "You have {have} usable Member Points, {need} short"
     },
     "random": {
       "title": "Random Awaken",
@@ -842,18 +843,18 @@
       "threePick": "random 1 of 3",
       "draw": "Draw",
       "select": "Select",
-      "poolShort": "Fewer than 3 heroes available to awaken.",
-      "candidatesTitle": "Choose a hero to awaken permanently (half price)",
-      "candidatesDesc": "Spend 4000 Battle Points or 2000 Member Points to draw 3 random heroes, then pick 1 to awaken for good.",
+      "poolShort": "Fewer than 3 heroes left to awaken, so random awakening isn’t available yet.",
+      "candidatesTitle": "Pick 1 of 3 heroes to awaken permanently",
+      "candidatesDesc": "Confirming spends 4000 usable Battle Points or 2000 usable Member Points.",
       "close": "Close"
     },
     "error": {
-      "unlock": "Awakening failed. No points were spent. Please try again later.",
-      "random": "Draw failed. No points were spent. Please try again later."
+      "unlock": "Couldn’t confirm whether the awakening went through. Check your awakening records and usable points before trying again.",
+      "random": "Couldn’t show the drawn heroes. This step costs no points. Please try again later."
     },
     "noRecord": {
       "title": "No record yet",
-      "description": "There is no record for this Steam ID yet."
+      "description": "This player has no awakening records yet."
     },
     "failed": {
       "title": "Could not load",
@@ -878,12 +879,12 @@
     "refreshFailed": "Refresh failed. Try again in a moment.",
     "noCandidate": "No tasks available right now. Check back next match.",
     "allDone": "All {total} rounds completed today",
-    "history": "History",
+    "history": "Task history",
     "reward": "+{n}",
     "star": "{n} stars",
     "columns": {
       "date": "Date",
-      "tasks": "Completed",
+      "tasks": "Completed tasks",
       "points": "Battle Points"
     },
     "summary": {
@@ -931,16 +932,16 @@
       }
     },
     "private": {
-      "title": "This record is private",
-      "description": "Daily tasks are only visible to the signed-in owner."
+      "title": "Daily tasks are visible only to their owner",
+      "description": "Sign in to see your own daily tasks."
     },
     "noRecord": {
       "title": "No record yet",
-      "description": "There is no record for this Steam ID yet."
+      "description": "This player has no daily task records yet."
     },
     "failed": {
-      "title": "Could not load",
-      "description": "Daily tasks are unavailable right now. Please try again later."
+      "title": "Can’t show daily tasks right now",
+      "description": "Please refresh the page and try again later."
     }
   },
   "leaderboard": {
@@ -952,9 +953,9 @@
     "myRank": "My rank",
     "you": "You",
     "loginPrompt": "Log in to see your rank",
-    "locateMe": "Jump to my position",
+    "locateMe": "Jump to my rank",
     "failed": {
-      "title": "Failed to load the leaderboard",
+      "title": "Can’t show the leaderboard right now",
       "description": "Please refresh the page and try again."
     }
   },
@@ -1013,7 +1014,7 @@
       "abilities": "Abilities Wiki",
       "items": "Items Wiki"
     },
-    "description": "Abilities and items in the game. Shop items are grouped by price; in the lottery, T1 is the rarest.",
+    "description": "Browse abilities and items in the game. Shop items are grouped by price; lottery items are grouped by rarity, and T1 is the rarest.",
     "tabs": {
       "abilities": "Abilities",
       "items": "Items"
@@ -1052,8 +1053,8 @@
       "ability": "{pool}, {tier}"
     },
     "empty": "No results for “{query}”",
-    "emptyOther": "No “{query}” in {current}. {other} has {count, plural, one {# match} other {# matches}}.",
-    "switchTo": "Go to {other}",
+    "emptyOther": "No “{query}” found in {current}. Found {count, plural, one {# match} other {# matches}} in {other}.",
+    "switchTo": "View {other} results",
     "iconMissing": "No icon"
   },
   "auth": {
@@ -1065,14 +1066,14 @@
     },
     "login": "Sign in with Steam",
     "loginShort": "Sign in",
-    "loginTooltip": "Redirects to Steam's official login page. We only get your Steam ID.",
+    "loginTooltip": "Go to Steam’s official page to sign in",
     "acceleratorHint": "Page won't load? Try an <b>accelerator</b> for <b>Steam</b>.",
     "acceleratorTrigger": "Page won't load?",
     "loggedInAs": "ID {uid}",
     "signOut": "Sign out",
     "callback": {
       "title": "Signing in",
-      "description": "You're back from Steam. We're signing you in to the site, then we'll take you back to where you were.",
+      "description": "Signing you in to this site. You’ll return to the page you were on when it finishes.",
       "steps": {
         "steam": "Steam sign-in",
         "site": "Sign in to the site",
@@ -1085,10 +1086,10 @@
       "home": "Back to home",
       "failTitle": "Sign-in didn't finish",
       "failVerify": "We couldn't confirm this Steam sign-in. Please sign in with Steam again.",
-      "failVerifyUnreached": "Steam already confirmed you, but your network couldn't reach this site. Just try again.",
-      "failSignIn": "We couldn't reach the sign-in service, most likely a network hiccup. Steam already confirmed you, so just try again.",
-      "acceleratorOffHint": "If you have an accelerator on, turn it off first, then click Try again.",
-      "blockedHint": "Try a different browser, or turn off ad blockers and the web protection in your security software.",
+      "failVerifyUnreached": "You’re back from Steam, but signing in to this site isn’t finished. Click “Try again”.",
+      "failSignIn": "Steam sign-in went through, but signing in to this site isn’t finished. Click “Try again”.",
+      "acceleratorOffHint": "If you’re already back on this site, turn off the accelerator first, then try again.",
+      "blockedHint": "Try a different browser. If a blocker says it blocked this site, allow only this site and try again.",
       "feedback": "Report this problem",
       "feedbackSummary": "Signing in to the website failed.",
       "diag": {
@@ -1113,7 +1114,7 @@
     }
   },
   "checkIn": {
-    "title": "Daily member points",
+    "title": "Claim daily member points",
     "available": "Claim {amount} member points",
     "availableWithCatchUp": "Includes {days} makeup day(s), claim {amount} member points",
     "action": "Claim",
@@ -1122,13 +1123,13 @@
     "nextTime": "Resets every day at 00:00 UTC",
     "detailDaily": "Today's check-in",
     "detailCatchUp": "Makeup x{days} day(s)",
-    "detailNote": "Up to 7 makeup days; forfeited once membership expires",
+    "detailNote": "Up to 7 makeup days. After membership expires, days you haven’t made up can no longer be claimed.",
     "failed": "Couldn't claim. Please try again."
   },
   "checkInBoard": {
     "subtitle": "Thanks for being with us",
     "nextPrize": "{days, plural, one {<b>#</b> more day to claim <m>{prize}</m>} other {<b>#</b> more days to claim <m>{prize}</m>}}",
-    "todayDone": "Checked in today",
+    "todayDone": "Checked in today. View the board",
     "action": "Check in today",
     "view": "View check-in board",
     "todayReward": "Today's reward",
@@ -1146,7 +1147,7 @@
       "resetVouchers": "{count} reset vouchers"
     },
     "title": "6th Anniversary Check-in Event",
-    "unconfirmed": "Couldn't confirm your check-in yet. Please refresh the page to see the result.",
+    "unconfirmed": "Couldn’t confirm whether the check-in went through. Refresh the page to see the board.",
     "rare": "Rare",
     "total": "Days checked in: {count}",
     "prizeShort": {
@@ -1167,15 +1168,15 @@
     "siteDescription": "Official site of the DOTA2 10v10 AI custom map: stats, attributes and hero awakening",
     "playerFallback": "Player {steamId}",
     "profileHeadline": "{name}’s 10v10 AI stats",
-    "profileStats": "Played {matches, plural, one {# game} other {# games}} with a {winRate, number, percent} win rate. Check out your stats",
-    "profileNoMatches": "See {name}’s stats. Yours are here too"
+    "profileStats": "Recorded {matches, plural, one {# game} other {# games}}, {winRate, number, percent} win rate",
+    "profileNoMatches": "{name} has no recorded games yet"
   },
   "searchSnippet": {
     "homeName": "Dota 2 10v10 AI Custom Map",
     "home": "A PVE Dota 2 custom map where 10 players team up against 10 crazy AI bots. 4+3 ability draft. Check your stats, upgrade hero attributes, unlock awakenings, and start steadier games with the launcher.",
     "abilities": "Every ability you can draw in Windy10v10AI, with descriptions and values.",
     "items": "Shop and lottery items in Windy10v10AI, sorted by price and rarity.",
-    "launch": "Get the Windy10v10AI launcher for smoother, lag-free games. Play solo or host a room for your friends.",
+    "launch": "Start games with the Windy10v10AI launcher for a smoother late game. Play solo or open a room for friends.",
     "membership": "Windy10v10AI membership benefits and how to subscribe.",
     "leaderboard": "Windy10v10AI player leaderboard.",
     "legal": "The Windy10v10AI terms of service and privacy policy: service, points and membership, payment and refunds, information collected, retention and contact."
@@ -1208,9 +1209,9 @@
     "problemCue": "Briefly say what happened, e.g. which minute or which hero",
     "suggestionCue": "Tell us your idea, e.g. a feature you want or something too strong or too weak",
     "steamId": "Dota2 Friend ID",
-    "steamIdPlaceholder": "Please enter your Dota2 friend ID",
-    "steamIdHelp": "Please enter a valid Dota2 friend ID, format: numbers only, up to 10 digits",
-    "signInInstead": "Sign in with Steam to skip this",
+    "steamIdPlaceholder": "Enter your Dota2 friend ID",
+    "steamIdHelp": "Enter a Dota2 friend ID of 1 to 10 digits, not starting with 0.",
+    "signInInstead": "Or sign in with Steam and skip this.",
     "privacy": "See the <link>Privacy Policy</link> for how we use what you send.",
     "send": "Send",
     "sending": "Sending...",
@@ -1218,8 +1219,8 @@
     "thanks": "Feedback received, thank you!",
     "another": "Send another",
     "errors": {
-      "failed": "Could not send. Check your network and try again.",
-      "tooMany": "Too many reports. Please try again in a while.",
+      "failed": "Couldn’t send your feedback. Please try again later.",
+      "tooMany": "You can’t send more feedback for now. Please try again later.",
       "dailyLimit": "We received too many reports today. Please try again tomorrow."
     }
   },
