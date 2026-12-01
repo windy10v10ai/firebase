@@ -962,6 +962,7 @@
       "player": "Player"
     },
     "myRank": "My rank",
+    "you": "You",
     "loginPrompt": "Log in to see your rank",
     "locateMe": "Jump to my position",
     "failed": {
