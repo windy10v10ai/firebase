@@ -25,7 +25,7 @@ const link = (href: string) => {
 
 const external = (href: string) => {
   const ExternalLink = (chunks: React.ReactNode) => (
-    <a href={href} target="_blank" rel="noopener noreferrer" className="link-inline break-all">
+    <a href={href} target="_blank" rel="noopener noreferrer" className="link-inline">
       {chunks}
     </a>
   );
