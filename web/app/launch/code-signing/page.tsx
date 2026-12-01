@@ -4,6 +4,7 @@ import { useTranslations } from 'next-intl';
 import Section from '../../components/Section';
 import { pageTitle } from '../../lib/page-title';
 import { LAUNCHER_BUILD_URL, LAUNCHER_MAINTAINER_URL, LAUNCHER_SOURCE_URL } from '../launcher';
+import PrivacyRedirect from './PrivacyRedirect';
 
 export const generateMetadata = pageTitle('codeSigning', 'title', { path: '/launch/code-signing' });
 
@@ -16,7 +17,6 @@ const external = (href: string) => {
   return ExternalLink;
 };
 
-// 已发布的启动器按 #privacy 锚点链接到这一节，锚点不能改
 export default function CodeSigningPage() {
   const t = useTranslations('codeSigning');
   const launch = (chunks: React.ReactNode) => (
@@ -27,6 +27,7 @@ export default function CodeSigningPage() {
 
   return (
     <div className="mx-auto max-w-3xl space-y-8">
+      <PrivacyRedirect />
       <h1 className="title-primary">{t('title')}</h1>
       <p className="text-content text-pretty">{t('intro')}</p>
 
@@ -49,18 +50,6 @@ export default function CodeSigningPage() {
           <li>{t('changes.files')}</li>
           <li>{t('changes.settings')}</li>
         </ul>
-      </Section>
-
-      <Section id="privacy" title={t('privacy.title')}>
-        <p className="text-content text-pretty">
-          {t.rich('privacy.line', {
-            link: (chunks) => (
-              <Link href="/legal/terms#privacy" className="link-inline">
-                {chunks}
-              </Link>
-            ),
-          })}
-        </p>
       </Section>
     </div>
   );

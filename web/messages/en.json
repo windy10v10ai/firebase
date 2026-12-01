@@ -396,10 +396,6 @@
       "title": "Changes to your computer",
       "files": "The launcher does not modify any original Dota 2 files. It only adds the files needed to run the map.",
       "settings": "It remembers your last choices and saves player avatars, so it opens faster next time."
-    },
-    "privacy": {
-      "title": "Privacy",
-      "line": "See the <link>Privacy Policy</link> for what information the launcher uses."
     }
   },
   "disclosure": {
@@ -1279,7 +1275,7 @@
           {
             "title": "Information We Collect",
             "items": [
-              "ID, and the nickname and avatar from your public Steam profile",
+              "Dota2 ID, and the nickname and avatar from your public Steam profile",
               "Game records: match results, points, attribute upgrades, awakenings, membership and game settings",
               "Network addresses used for settlement and online play",
               "Feedback you send, and game logs you choose to attach in the launcher",
