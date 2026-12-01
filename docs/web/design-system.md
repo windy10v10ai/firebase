@@ -303,7 +303,8 @@
 | 英雄伤害 / 承受伤害 | `public/icons/hero-damage.png` / `damage-taken.png` |
 | 治疗 | `public/icons/healing.png` |
 | 力 / 敏 / 智 / 全属性 | `public/icons/strength.png` / `agility.png` / `intellect.png` / `universal.png` |
-| 击杀 / 助攻 / 补刀 / 推塔 / 眩晕时长 / 肉山击杀 | lucide `swords` / `handshake` / `axe` / `tower-control` / `zap` / `skull`，取值见 `daily-task/TaskIcon.tsx` 的 `METRIC_ICON` |
+| 击杀 / 助攻 / 补刀 / 推塔 / 眩晕时长 / 肉山击杀 | `public/icons/kills.png` / `assists.png` / `last-hits.png` / `towers.png` / `stun.png` / `roshan.png`，Dota 风格重画的 32px 图标，取值见 `config/game-icons.ts` |
+| 死亡 | lucide `ghost`，没有对应的游戏图标 |
 
 - **图标上表头，不上每一行**：同一个符号在十行里重复是噪音，表头出现一次加上列对齐已经说明归属。没有表头的窄屏例外——那一列数字只能靠图标说明自己是什么
 - **图标要带 `alt`**，值就是它顶替掉的那个列名；纯装饰（旁边已有文字）时 `alt` 留空

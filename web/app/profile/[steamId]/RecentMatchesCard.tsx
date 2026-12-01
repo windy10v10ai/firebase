@@ -1,7 +1,7 @@
 'use client';
 
 import { useInfiniteQuery, useQuery } from '@tanstack/react-query';
-import { ChevronDown, Skull, TowerControl, Zap, type LucideIcon } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import { useEffect, useMemo, useRef, useState } from 'react';
 
@@ -400,14 +400,6 @@ export default function RecentMatchesCard({ steamId }: { steamId: string }) {
     </>
   );
 
-  /** 没有手绘素材的概念用 lucide；与生涯数据、每日任务共用同一个概念对同一个图标 */
-  const withLucideIcon = (Icon: LucideIcon, text: string) => (
-    <>
-      <Icon className="size-3.25 shrink-0" aria-hidden="true" />
-      {text}
-    </>
-  );
-
   /** 列名缩写成 Слож.、LH 才放得下，全称收进提示里 */
   const headCell = (className: string, full: string, trigger: ReactNode) => (
     <InfoPopover label={full} compact className={className} trigger={trigger}>
@@ -436,7 +428,7 @@ export default function RecentMatchesCard({ steamId }: { steamId: string }) {
             value: match.healing.toLocaleString(locale),
           },
           {
-            label: withLucideIcon(Zap, t('stuns')),
+            label: withIcon(GAME_ICON.stun, t('stuns')),
             value: Math.round(match.stuns).toLocaleString(locale),
           },
         ],
@@ -450,11 +442,11 @@ export default function RecentMatchesCard({ steamId }: { steamId: string }) {
             value: match.totalGoldEarned.toLocaleString(locale),
           },
           {
-            label: withLucideIcon(TowerControl, tStats('towerKills')),
+            label: withIcon(GAME_ICON.towers, tStats('towerKills')),
             value: match.towerKills.toLocaleString(locale),
           },
           {
-            label: withLucideIcon(Skull, t('roshanKills')),
+            label: withIcon(GAME_ICON.roshan, t('roshanKills')),
             value: match.roshanKills.toLocaleString(locale),
           },
         ],
