@@ -141,6 +141,69 @@ describe('ProxyController (e2e)', () => {
     expect(invalidProxy.text).toContain('ERR:bad_request');
   });
 
+  it('accepts lottery rounds through POST and proxy, and validates rounds', async () => {
+    const lottery = {
+      customMatchId: 'e2e-lottery-rounds',
+      version: 'test',
+      difficulty: 5,
+      playerCount: 1,
+      dotaTimeMsec: 60000,
+      steamId: 123,
+      heroName: 'npc_dota_hero_axe',
+      teamId: 2,
+      isWin: true,
+      rounds: [
+        {
+          lotteryType: 'item',
+          dotaTimeSec: 300,
+          pool: 'treasured',
+          candidates: [{ name: 'item_blink', level: 3 }],
+          picked: 'item_blink',
+        },
+        {
+          lotteryType: 'item',
+          dotaTimeSec: 600,
+          pool: 'default',
+          candidates: [{ name: 'item_blink', level: 3 }],
+        },
+      ],
+    };
+    const direct = await request(app.getHttpServer())
+      .post('/api/game/lottery-rounds')
+      .set('x-api-key', localKey)
+      .send(lottery);
+    expect(direct.status).toBe(201);
+    expect(direct.text).toBe('OK');
+    const proxy = await request(app.getHttpServer())
+      .get('/api/proxy/game-lottery-rounds-post')
+      .query({
+        requestId: 'lottery_1',
+        apiKey: localKey,
+        body: Buffer.from(JSON.stringify(lottery)).toString('base64url'),
+      });
+    expect(proxy.status).toBe(200);
+    expect(JSON.parse(decodeProxyTitle(proxy.text).data)).toEqual({});
+    const invalid = { ...lottery, rounds: [] };
+    await request(app.getHttpServer())
+      .post('/api/game/lottery-rounds')
+      .set('x-api-key', localKey)
+      .send({ ...lottery, rounds: [{ ...lottery.rounds[0], lotteryType: 'unknown' }] })
+      .expect(400);
+    await request(app.getHttpServer())
+      .post('/api/game/lottery-rounds')
+      .set('x-api-key', localKey)
+      .send(invalid)
+      .expect(400);
+    const invalidProxy = await request(app.getHttpServer())
+      .get('/api/proxy/game-lottery-rounds-post')
+      .query({
+        requestId: 'lottery_2',
+        apiKey: localKey,
+        body: Buffer.from(JSON.stringify(invalid)).toString('base64url'),
+      });
+    expect(invalidProxy.text).toContain('ERR:bad_request');
+  });
+
   describe('game-end-local-post', () => {
     const steamId = 310030002;
     const payload = {
