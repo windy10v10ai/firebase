@@ -14,7 +14,7 @@ const SLOT_CLASS = 'flex min-h-7 min-w-0 items-center gap-2';
 
 /**
  * 一轮任务的槽位：图标、指标短名、星级，不写目标值。
- * 手机只留图标，名字与星级仍给读屏。`task` 为空时按 `fallback` 显示进行中、没完成的占位或加载骨架。
+ * `task` 为空时按 `fallback` 显示进行中、没完成的占位或加载骨架。
  */
 export default function TaskSlot({
   task,
@@ -30,25 +30,14 @@ export default function TaskSlot({
       return (
         <div className={SLOT_CLASS}>
           <span className="size-7 shrink-0 animate-pulse rounded-md bg-line" aria-hidden="true" />
-          <span className="max-md:hidden">
-            <Skeleton>击杀</Skeleton>
-          </span>
+          <Skeleton>击杀</Skeleton>
         </div>
       );
     }
     return fallback === 'pending' ? (
-      <div className={SLOT_CLASS}>
-        <span
-          className="size-7 shrink-0 rounded-md border border-dashed border-line-strong md:hidden"
-          aria-hidden="true"
-        />
-        <span className="text-sm text-muted max-md:sr-only">{t('inProgress')}</span>
-      </div>
+      <div className={`${SLOT_CLASS} text-sm text-muted`}>{t('inProgress')}</div>
     ) : (
-      <div
-        className={`${SLOT_CLASS} text-faint max-md:w-7 max-md:justify-center`}
-        aria-hidden="true"
-      >
+      <div className={`${SLOT_CLASS} text-faint`} aria-hidden="true">
         —
       </div>
     );
@@ -58,7 +47,7 @@ export default function TaskSlot({
   return (
     <div className={SLOT_CLASS}>
       <TaskIcon task={task} />
-      <div className="flex min-w-0 flex-1 flex-col gap-0.5 max-md:sr-only">
+      <div className="flex min-w-0 flex-1 flex-col gap-0.5">
         <span className="text-xs leading-tight break-words hyphens-auto text-content md:text-[13px]">
           {t(`metric.${task.metric}`)}
         </span>

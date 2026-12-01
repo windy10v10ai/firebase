@@ -95,7 +95,7 @@ export default function HistoryCard({ snapshot }: { snapshot: DailyTaskSnapshot 
                       <TaskSlot key={slot} task={null} fallback="loading" />
                     ))}
                   </div>
-                  <span className="text-right">
+                  <span className="dt-pts text-right">
                     <Skeleton>+000</Skeleton>
                   </span>
                 </li>
@@ -113,7 +113,7 @@ export default function HistoryCard({ snapshot }: { snapshot: DailyTaskSnapshot 
                     ))}
                   </div>
                   <span
-                    className={`text-right text-sm font-bold ${
+                    className={`dt-pts text-right text-sm font-bold ${
                       snapshot.todaySeasonPoint > 0 ? 'text-season' : 'text-muted'
                     }`}
                   >
@@ -130,7 +130,7 @@ export default function HistoryCard({ snapshot }: { snapshot: DailyTaskSnapshot 
                         <TaskSlot key={slot} task={entry.tasks[slot] ?? null} />
                       ))}
                     </div>
-                    <span className="text-right text-sm font-bold text-season">
+                    <span className="dt-pts text-right text-sm font-bold text-season">
                       {t('reward', { n: entry.seasonPoint })}
                     </span>
                   </li>

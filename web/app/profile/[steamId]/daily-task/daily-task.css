@@ -121,18 +121,25 @@
   }
 }
 
-/* 历史的一行：日期、三轮任务、积分。电脑上三轮各占一列，手机把任务挤成一排图标 */
+/* 历史的一行：手机上日期与积分在上，三轮任务在下占满一行等分；电脑上五列一排 */
 .dt-hrow {
   display: grid;
-  grid-template-columns: 3.5rem 1fr auto;
+  grid-template-columns: 1fr auto;
   align-items: center;
   gap: 0.5rem 0.75rem;
   padding: 0.75rem 0.125rem;
   border-bottom: 1px solid var(--color-line);
 }
 
+.dt-pts {
+  order: 2;
+}
+
 .dt-slots {
-  display: flex;
+  order: 3;
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.5rem;
   min-width: 0;
 }
@@ -152,7 +159,12 @@
     padding-inline: 0.25rem;
   }
 
+  .dt-pts {
+    order: 0;
+  }
+
   .dt-slots {
+    order: 0;
     display: contents;
   }
 
