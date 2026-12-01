@@ -32,7 +32,7 @@ export function AwakenHeader({ above, children }: HeroProps) {
       mobile={{
         zoom: '190px',
         x: '58%',
-        y: '-6px',
+        y: '-30px',
         radius: '62%',
         strength: 0.82,
         minHeight: '128px',

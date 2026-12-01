@@ -258,15 +258,15 @@
   },
   "membership": {
     "title": "10v10AI会员订阅",
-    "description": "⭐订阅会员可以获得以下福利（赞助时，请留言Dota2好友ID以自动激活）",
+    "description": "订阅会员可以获得以下福利（赞助时，请留言Dota2好友ID以自动激活）",
     "benefits": [
-      "💎 会员积分：立即获得1000会员积分/订阅月数，每天签到再领100会员积分，可补签7天",
-      "🎯 开局抽选技能升级为8选1，新增的2个技能中有更高概率出现高级技能",
-      "🪙 解锁游戏内99999的金钱上限",
-      "🎁 藏宝箱抽选的物品可刷新一次",
-      "⚔️ 会员专属BUFF：+10攻击力 5%技能增强 +300HP +200MP",
-      "🛡️ 复活时间减少5秒，买活CD缩短至2分钟",
-      "🎮 开局抽选的主动/被动技能各可刷新一次"
+      "会员积分：立即获得1000会员积分/订阅月数，每天签到再领100会员积分，可补签7天",
+      "开局抽选技能升级为8选1，新增的2个技能中有更高概率出现高级技能",
+      "解锁游戏内99999的金钱上限",
+      "藏宝箱抽选的物品可刷新一次",
+      "会员专属BUFF：+10攻击力 5%技能增强 +300HP +200MP",
+      "复活时间减少5秒，买活CD缩短至2分钟",
+      "开局抽选的主动/被动技能各可刷新一次"
     ],
     "manualActive": {
       "prompt": "购买会员时忘记留言Dota2好友ID，没有自动激活？手动激活：",
@@ -323,7 +323,8 @@
       "perMonth": "/月",
       "subscribeAfdian": "前往爱发电订阅",
       "subscribeKofi": "前往 Ko-fi 订阅",
-      "oneTime": "一次性购买，不自动续费，到账即生效",
+      "oneTime": "一次性购买，不会自动续费",
+      "oneTimeNote": "付款后立即到账",
       "redirecting": "正在跳转",
       "orderFailed": "下单失败，请稍后再试",
       "perMonthApprox": "约{amount}/月"
@@ -698,7 +699,7 @@
       "title": "属性点",
       "usableLabel": "可用属性点",
       "usedLabel": "已加属性点",
-      "of": "共{total}",
+      "of": "上限{total}点",
       "battleLevel": "勇士等级",
       "memberLevel": "会员等级"
     },
@@ -718,7 +719,7 @@
     },
     "card": {
       "perCell": "每级{value}",
-      "skillPerLevel": "每级2点",
+      "skillPerLevel": "每级+1技能点",
       "skillValue": "{value}点",
       "oneShot": "一次激活",
       "owned": "已激活",
@@ -1076,7 +1077,7 @@
     "login": "通过 Steam 登录",
     "loginShort": "登录",
     "loginTooltip": "跳转到 Steam 官方页面登录，网站只获取你的 Steam ID",
-    "acceleratorHint": "跳转的页面打不开？记得用 <b>加速器</b> 加速 <b>Steam</b>",
+    "acceleratorHint": "页面打不开？试试用<b>加速器</b>加速 <b>Steam</b>",
     "acceleratorTrigger": "页面打不开？",
     "loggedInAs": "ID {uid}",
     "signOut": "退出",
@@ -1116,10 +1117,10 @@
     },
     "profileTooltip": "查看个人主页",
     "panel": {
-      "title": "需要 Steam 登录",
-      "why": "这个页面要读取和修改你在 Windy10v10AI 的游戏数据，先确认你是本人。",
-      "scope": "只获取你的 Steam ID，就是你的 Dota2 ID。",
-      "safety": "点下面的按钮跳到 steamcommunity.com 登录，密码输在 Steam 官网，本站拿不到。已经登录 Steam 的话点一下就回来了。"
+      "title": "登录后查看",
+      "intro": "用 Steam 登录，看你自己的数据。",
+      "safety": "只会读取你的 Steam ID，密码在 Steam 官网输入，本站不会知道。",
+      "quick": "已经登录 Steam 的话，点一下就回来。"
     }
   },
   "checkIn": {

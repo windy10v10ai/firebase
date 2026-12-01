@@ -6,7 +6,7 @@ import { useTranslations } from 'next-intl';
 import { useCallback, useMemo, useState, type ReactNode } from 'react';
 
 import LoginPanel from '@/app/components/LoginPanel';
-import Notice from '@/app/components/Notice';
+import Notice, { NoticePage } from '@/app/components/Notice';
 import OwnerBackLink from '@/app/components/OwnerBackLink';
 import PrivateProfileNotice from '@/app/components/PrivateProfileNotice';
 import Skeleton from '@/app/components/ui/skeleton';
@@ -144,11 +144,7 @@ export default function AwakenRoute() {
         </Notice>
       );
     }
-    return (
-      <AwakenPage>
-        <div className="warm-inner py-8">{content}</div>
-      </AwakenPage>
-    );
+    return <NoticePage>{content}</NoticePage>;
   }
 
   const info = loaded?.info ?? null;

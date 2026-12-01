@@ -4,7 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 import { useTranslations } from 'next-intl';
 import { useRef } from 'react';
 
-import Notice from '@/app/components/Notice';
+import Notice, { NoticePage } from '@/app/components/Notice';
 import PageHero from '@/app/components/PageHero';
 import Skeleton from '@/app/components/ui/skeleton';
 import { useAuth } from '@/app/lib/auth';
@@ -26,13 +26,11 @@ export default function LeaderboardPage() {
 
   if (!board && isError) {
     return (
-      <WarmPage>
-        <div className="warm-inner py-8">
-          <Notice title={t('failed.title')}>
-            <p className="text-content">{t('failed.description')}</p>
-          </Notice>
-        </div>
-      </WarmPage>
+      <NoticePage>
+        <Notice title={t('failed.title')}>
+          <p className="text-content">{t('failed.description')}</p>
+        </Notice>
+      </NoticePage>
     );
   }
 
@@ -46,7 +44,7 @@ export default function LeaderboardPage() {
         mobile={{
           zoom: '170px',
           x: '79%',
-          y: '-6px',
+          y: '-12px',
           radius: '62%',
           strength: 0.82,
           minHeight: '112px',

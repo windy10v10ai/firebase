@@ -35,7 +35,7 @@ export default function ProfileHero({ steamId, info, profile, isSelf }: ProfileH
     <PageHero
       image="/images/profile-hero.webp"
       desktop={{ zoom: '230px', ratio: 3, x: '0px', y: '-20px' }}
-      mobile={{ zoom: '170px', x: '100%', y: '-6px', radius: '80%', strength: 0.92 }}
+      mobile={{ zoom: '170px', x: '100%', y: '-16px', radius: '80%', strength: 0.92 }}
     >
       <div className="flex items-center gap-3 md:gap-4">
         <span className="flex size-14 shrink-0 items-center justify-center overflow-hidden rounded-full border border-line-strong bg-panel md:size-[4.5rem]">

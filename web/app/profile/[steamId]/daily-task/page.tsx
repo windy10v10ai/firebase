@@ -6,7 +6,7 @@ import { useTranslations } from 'next-intl';
 import { useCallback, useState } from 'react';
 
 import LoginPanel from '@/app/components/LoginPanel';
-import Notice from '@/app/components/Notice';
+import Notice, { NoticePage } from '@/app/components/Notice';
 import PageHero from '@/app/components/PageHero';
 import { ApiError } from '@/app/lib/api';
 import { refreshDailyTask, type DailyTaskSnapshot } from '@/app/lib/daily-task';
@@ -69,17 +69,15 @@ export default function DailyTaskPage() {
     // 页面不判断登录，看得到看不到由接口说了算
     const key = FAILURE_KEY[loaded.httpStatus] ?? 'failed';
     return (
-      <WarmPage>
-        <div className="warm-inner py-8">
-          {loaded.httpStatus === 401 ? (
-            <LoginPanel />
-          ) : (
-            <Notice title={t(`${key}.title`)}>
-              <p className="text-content">{t(`${key}.description`)}</p>
-            </Notice>
-          )}
-        </div>
-      </WarmPage>
+      <NoticePage>
+        {loaded.httpStatus === 401 ? (
+          <LoginPanel />
+        ) : (
+          <Notice title={t(`${key}.title`)}>
+            <p className="text-content">{t(`${key}.description`)}</p>
+          </Notice>
+        )}
+      </NoticePage>
     );
   }
 
@@ -94,7 +92,7 @@ export default function DailyTaskPage() {
       <PageHero
         image="/images/daily-task-hero.webp"
         desktop={{ zoom: '190px', ratio: 3, x: '0px', y: '-10px' }}
-        mobile={{ zoom: '170px', x: '100%', y: '-6px', radius: '80%', strength: 0.92 }}
+        mobile={{ zoom: '170px', x: '100%', y: '-16px', radius: '80%', strength: 0.92 }}
       >
         <h1 className="title-primary">{t('title')}</h1>
         <p className="pp-hero-intro">{t('intro')}</p>

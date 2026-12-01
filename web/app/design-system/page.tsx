@@ -144,9 +144,9 @@ const FEATURES = [
 ];
 
 const BRAND_TEXT_CLASS: Record<string, string> = {
-  afdian: 'text-afdian',
+  afdian: 'text-afdian-text',
   kofi: 'text-kofi',
-  alipay: 'text-alipay',
+  alipay: 'text-alipay-text',
   stripe: 'text-stripe-text',
 };
 

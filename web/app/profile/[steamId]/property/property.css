@@ -360,9 +360,19 @@
   position: relative;
   display: grid;
   align-items: center;
-  grid-template-columns: 40px minmax(0, 1fr) 96px 3.5rem 7.5rem;
+  /* 名字列定宽，同一面板里每行的进度条起止一致；条占剩下的全部空间 */
+  grid-template-columns: 40px 10rem minmax(5rem, 1fr) 4.75rem 7.5rem;
   column-gap: 0.625rem;
   height: 4.25rem;
+}
+
+/* 访客与示例没有按钮，不留操作列 */
+.pp-row.is-view {
+  grid-template-columns: 40px 10rem minmax(5rem, 1fr) 4.75rem;
+}
+
+.pp-row.is-view .pp-act {
+  display: none;
 }
 
 .pp-row.is-flash::before {
@@ -494,7 +504,8 @@ html:lang(ru) .pp-name {
 }
 
 @media (width < 48rem) {
-  .pp-row {
+  .pp-row,
+  .pp-row.is-view {
     grid-template-columns: 44px minmax(0, 1fr) 2.625rem 6.625rem;
     column-gap: 0.375rem;
     row-gap: 4px;
@@ -568,6 +579,10 @@ html:lang(ru) .pp-name {
 
   .pp-val.is-state {
     font-size: 0.6875rem;
+  }
+
+  .pp-row.is-view .pp-act {
+    display: flex;
   }
 
   .pp-act {

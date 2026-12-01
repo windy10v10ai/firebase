@@ -7,6 +7,7 @@ import { useEffect } from 'react';
 
 import ActionCard from '@/app/components/ActionCard';
 import LoginPanel from '@/app/components/LoginPanel';
+import { NoticePage } from '@/app/components/Notice';
 import { useAuth } from '@/app/lib/auth';
 import { playerPagePath } from '@/app/lib/player-path';
 
@@ -47,9 +48,9 @@ export default function MyPage() {
   }
   if (subPath === '') {
     return (
-      <div className="space-y-6">
-        <LoginPanel />
-        <div className="mx-auto max-w-xl">
+      <NoticePage>
+        <div className="mx-auto max-w-3xl space-y-4 md:space-y-6">
+          <LoginPanel />
           <ActionCard
             href="/leaderboard"
             Icon={Trophy}
@@ -60,8 +61,12 @@ export default function MyPage() {
             hoverClassName="hover:border-season-border"
           />
         </div>
-      </div>
+      </NoticePage>
     );
   }
-  return <LoginPanel />;
+  return (
+    <NoticePage>
+      <LoginPanel />
+    </NoticePage>
+  );
 }

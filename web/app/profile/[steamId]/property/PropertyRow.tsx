@@ -164,7 +164,7 @@ export default function PropertyRow({
   return (
     <div className="pp-rcell">
       <div
-        className={`pp-row ${flash ? 'is-flash' : ''} ${error ? 'has-error' : ''}`}
+        className={`pp-row ${flash ? 'is-flash' : ''} ${error ? 'has-error' : ''} ${mode === 'view' ? 'is-view' : ''}`}
         style={{ '--c': def.color } as CSSProperties}
       >
         {/* eslint-disable-next-line @next/next/no-img-element -- 固定尺寸的本地小图，不需要 next/image 的裁剪与响应式 */}

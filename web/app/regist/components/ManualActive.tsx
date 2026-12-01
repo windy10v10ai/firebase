@@ -132,7 +132,7 @@ const ManualActive = ({ activeType }: ManualActiveProps) => {
           <div className="space-y-3">
             {/* 标题就是平台名，属于品牌标识，用平台自己的颜色 */}
             <h1
-              className={`title-primary ${activeType === 'afdian' ? 'text-afdian' : 'text-kofi'}`}
+              className={`title-primary ${activeType === 'afdian' ? 'text-afdian-text' : 'text-kofi'}`}
             >
               {activeType === 'afdian' ? t('afdianTitle') : t('kofiTitle')}
             </h1>

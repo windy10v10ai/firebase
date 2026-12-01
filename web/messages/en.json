@@ -258,15 +258,15 @@
   },
   "membership": {
     "title": "10v10AI Premium Membership",
-    "description": "⭐Subscribe to get the following benefits (please leave your Dota2 friend ID in the message to auto-activate)",
+    "description": "Subscribe to get the following benefits (please leave your Dota2 friend ID in the message to auto-activate)",
     "benefits": [
-      "💎 Membership points: 1000 points instantly per subscribed month, plus 100 points for each daily check-in, with up to 7 makeup days",
-      "🎯 Skill draft upgraded to a pick-1-of-8, with the 2 extra skills more likely to be advanced abilities",
-      "🪙 Unlocks the in-game 99999 gold cap",
-      "🎁 One free reroll for treasure chest item drops",
-      "⚔️ Exclusive membership BUFF: +10 attack, +5% spell amplification, +300 HP, +200 MP",
-      "🛡️ Respawn time reduced by 5 seconds, buyback cooldown reduced to 2 minutes",
-      "🎮 One free reroll each for the starting active and passive skill draft"
+      "Membership points: 1000 points instantly per subscribed month, plus 100 points for each daily check-in, with up to 7 makeup days",
+      "Skill draft upgraded to a pick-1-of-8, with the 2 extra skills more likely to be advanced abilities",
+      "Unlocks the in-game 99999 gold cap",
+      "One free reroll for treasure chest item drops",
+      "Exclusive membership BUFF: +10 attack, +5% spell amplification, +300 HP, +200 MP",
+      "Respawn time reduced by 5 seconds, buyback cooldown reduced to 2 minutes",
+      "One free reroll each for the starting active and passive skill draft"
     ],
     "manualActive": {
       "prompt": "Forgot to leave your Dota2 friend ID when subscribing, so membership was not activated automatically? Activate manually:",
@@ -323,7 +323,8 @@
       "perMonth": "/mo",
       "subscribeAfdian": "Subscribe on Afdian",
       "subscribeKofi": "Subscribe on Ko-fi",
-      "oneTime": "One-time payment, No auto-renewal, Active once paid",
+      "oneTime": "One-time payment, no auto-renewal",
+      "oneTimeNote": "Active right after payment",
       "redirecting": "Redirecting",
       "orderFailed": "Couldn't create the order. Please try again later",
       "perMonthApprox": "≈ {amount}/mo"
@@ -698,7 +699,7 @@
       "title": "Attribute points",
       "usableLabel": "Usable attribute points",
       "usedLabel": "Attribute points spent",
-      "of": "of {total}",
+      "of": "{total} max",
       "battleLevel": "Battle Level",
       "memberLevel": "Member Level"
     },
@@ -718,7 +719,7 @@
     },
     "card": {
       "perCell": "{value} per level",
-      "skillPerLevel": "2 pts per level",
+      "skillPerLevel": "+1 skill pt per level",
       "skillValue": "{value}",
       "oneShot": "One-time",
       "owned": "Active",
@@ -1076,7 +1077,7 @@
     "login": "Sign in with Steam",
     "loginShort": "Sign in",
     "loginTooltip": "Redirects to Steam's official login page. We only get your Steam ID.",
-    "acceleratorHint": "New tab won't load? Turn on your <b>accelerator</b> for <b>Steam</b>.",
+    "acceleratorHint": "Page won't load? Try an <b>accelerator</b> for <b>Steam</b>.",
     "acceleratorTrigger": "Page won't load?",
     "loggedInAs": "ID {uid}",
     "signOut": "Sign out",
@@ -1116,10 +1117,10 @@
     },
     "profileTooltip": "View your profile",
     "panel": {
-      "title": "Steam sign-in required",
-      "why": "This page reads and changes your Windy10v10AI game data, so we need to confirm it belongs to you.",
-      "scope": "We only get your Steam ID, the same number as your Dota2 ID.",
-      "safety": "The button below takes you to steamcommunity.com. Your password is entered on Steam, never on this site. If you are already signed in to Steam, one click brings you back."
+      "title": "Sign in to view",
+      "intro": "Sign in with Steam to see your own data.",
+      "safety": "We only read your Steam ID. Your password is entered on Steam, and this site never sees it.",
+      "quick": "Already signed in to Steam? One click and you are back."
     }
   },
   "checkIn": {

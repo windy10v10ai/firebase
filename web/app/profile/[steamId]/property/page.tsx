@@ -7,7 +7,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import InfoPopover from '@/app/components/InfoPopover';
 import LoginPanel from '@/app/components/LoginPanel';
-import Notice from '@/app/components/Notice';
+import Notice, { NoticePage } from '@/app/components/Notice';
 import OwnerBackLink from '@/app/components/OwnerBackLink';
 import PrivateProfileNotice from '@/app/components/PrivateProfileNotice';
 import { ApiError } from '@/app/lib/api';
@@ -239,11 +239,7 @@ export default function PropertyPage() {
         </Notice>
       );
     }
-    return (
-      <WarmPage>
-        <div className="warm-inner py-8">{content}</div>
-      </WarmPage>
-    );
+    return <NoticePage>{content}</NoticePage>;
   }
 
   const mode = isSelf ? 'edit' : 'view';

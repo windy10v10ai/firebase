@@ -54,17 +54,17 @@ const PLATFORM_STYLE: Record<
   alipay: {
     tier: 'border-t-alipay hover:border-x-alipay/50 hover:border-b-alipay/50',
     tabOn: 'border-alipay bg-alipay/10',
-    desc: 'text-alipay',
+    desc: 'text-alipay-text',
     note: 'border-alipay/35 bg-alipay/8',
-    link: 'text-alipay',
+    link: 'text-alipay-text',
     currency: '¥',
   },
   afdian: {
     tier: 'border-t-afdian hover:border-x-afdian/50 hover:border-b-afdian/50',
     tabOn: 'border-afdian bg-afdian/10',
-    desc: 'text-afdian',
+    desc: 'text-afdian-text',
     note: 'border-afdian/35 bg-afdian/8',
-    link: 'text-afdian',
+    link: 'text-afdian-text',
     currency: '¥',
   },
   stripe: {
@@ -219,11 +219,17 @@ export default function PurchaseSection({ steamId, onAlipay }: PurchaseSectionPr
     ) : null;
 
   const memberSubtitle =
-    platform === 'alipay'
-      ? t('member.subtitle')
-      : platform === 'stripe'
-        ? t('member.oneTime')
-        : t('member.monthly');
+    platform === 'alipay' ? (
+      t('member.subtitle')
+    ) : platform === 'stripe' ? (
+      <>
+        {t('member.oneTime')}
+        <br />
+        {t('member.oneTimeNote')}
+      </>
+    ) : (
+      t('member.monthly')
+    );
 
   const memberTitle = (
     <div className="flex flex-col gap-1">

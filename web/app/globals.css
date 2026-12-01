@@ -30,7 +30,7 @@
 
   --color-heading: #fafafa;
   --color-content: #d4d4d8;
-  --color-muted: #8b8b93;
+  --color-muted: #9696a0;
   --color-faint: #5d5d66;
 
   /* 暖色主题里的分组标题色，与会员金同值但不表示会员，取值与用法见 docs/web/design-system.md「暖色主题」 */
@@ -114,6 +114,8 @@
   --color-alipay: #1677ff;
   --color-stripe: #635bff;
   /* 品牌原色压在深底上不到 4.5:1，文字用浅一档 */
+  --color-afdian-text: #a885ee;
+  --color-alipay-text: #5c9dff;
   --color-stripe-text: #8f89ff;
 
   --color-success: #7fd47f;
@@ -224,7 +226,7 @@ body:has(.warm-page) :is(header, footer) {
   --color-line-strong: #46464e;
   --color-heading: #fafafa;
   --color-content: #d4d4d8;
-  --color-muted: #8b8b93;
+  --color-muted: #9696a0;
   --color-faint: #5d5d66;
 }
 
@@ -242,6 +244,8 @@ main:has(.warm-page) {
 
 .warm-page {
   position: relative;
+  /* 页头图在页头底边以下延伸（z-index 为负），要落在页面底色之上、内容之下 */
+  isolation: isolate;
   flex: 1 0 auto;
   background: var(--color-surface);
   color: var(--color-content);
@@ -281,9 +285,10 @@ main:has(.warm-page) {
  * 规格与理由见 docs/web/design-system.md「页头图」。
  */
 .page-hero {
+  --hbleed: 120px;
   position: relative;
+  z-index: -1;
   isolation: isolate;
-  overflow: hidden;
   display: flex;
   align-items: flex-end;
 }
@@ -297,28 +302,30 @@ main:has(.warm-page) {
   pointer-events: none;
 }
 
-/* 图片按高度缩放、靠右；左缘渐隐进底色 */
+/* 图片按高度缩放、靠右；左缘渐隐进底色；页头底边以下再露出 --hbleed 高度，由不透明渐隐到透明，叠在内容后面 */
 .page-hero::before {
+  bottom: calc(var(--hbleed) * -1);
   background: var(--hi) no-repeat;
   background-size: auto var(--hz);
   background-position: right var(--hx, 0px) top var(--hy, 0px);
-  mask-image: linear-gradient(
-    90deg,
-    transparent calc(100% - var(--hx, 0px) - var(--hz) * var(--har, 3)),
-    #000 calc(100% - var(--hx, 0px) - var(--hz) * var(--har, 3) * 0.667)
-  );
-}
-
-/* 遮罩只压左侧叠字区，底部只留最后 3% 的窄过渡 */
-.page-hero::after {
-  background:
+  mask-image:
     linear-gradient(
       90deg,
-      color-mix(in srgb, var(--color-surface) 94%, transparent) 0,
-      color-mix(in srgb, var(--color-surface) 88%, transparent) 32%,
-      transparent 54%
+      transparent calc(100% - var(--hx, 0px) - var(--hz) * var(--har, 3)),
+      #000 calc(100% - var(--hx, 0px) - var(--hz) * var(--har, 3) * 0.667)
     ),
-    linear-gradient(180deg, transparent 97%, var(--color-surface) 100%);
+    linear-gradient(180deg, #000 calc(100% - var(--hbleed)), transparent 100%);
+  mask-composite: intersect;
+}
+
+/* 遮罩只压左侧叠字区 */
+.page-hero::after {
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--color-surface) 94%, transparent) 0,
+    color-mix(in srgb, var(--color-surface) 88%, transparent) 32%,
+    transparent 54%
+  );
 }
 
 @media (width >= 48rem) {
@@ -335,7 +342,8 @@ main:has(.warm-page) {
   .page-hero::before {
     background-size: auto var(--hzm);
     background-position: var(--hxm, 80%) var(--hym, 0px);
-    mask-image: none;
+    mask-image: linear-gradient(180deg, #000 calc(100% - var(--hbleed)), transparent 100%);
+    mask-composite: add;
   }
 
   /* 图铺满页头，可读性靠标题所在左下角的局部压暗与文字阴影 */
@@ -351,8 +359,7 @@ main:has(.warm-page) {
         90deg,
         color-mix(in srgb, var(--color-surface) 45%, transparent) 0,
         transparent 40%
-      ),
-      linear-gradient(180deg, transparent 96%, var(--color-surface) 100%);
+      );
   }
 
   .page-hero h1 {
