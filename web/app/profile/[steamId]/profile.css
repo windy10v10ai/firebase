@@ -1,4 +1,4 @@
-/* 暖色外壳复用属性页的 WarmPage 与 .pp-inner；这里只补个人主页自己的卡片样式 */
+/* 暖色外壳复用 WarmPage 与公共的 .warm-inner；这里只补个人主页自己的卡片样式 */
 
 /* 页内所有卡片都是石板纹面板，与属性页的分组面板同一套 */
 .pf-root .card-container {

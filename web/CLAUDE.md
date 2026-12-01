@@ -93,7 +93,7 @@ Next.js 前端，部署在 Firebase App Hosting（windy10v10ai.com）。全仓�
 - **组件里取语言用 `useLocale()`，cookie 名用 `LOCALE_COOKIE`**，不写字面量
 - **语言控件不得超过 44px 宽**：再宽在 375 会把头部这一行顶出视口
 - **横排导航加项前先确认放得下**：768 最多四项，让位的项在 `config/nav.ts` 标 `desktopOnly`；新增语言要量 1024 已登录这一档，放不下六项就在 `i18n/locales.ts` 给它标 `compactNav`
-- **俄文译法先查 game 仓库的 `game/resource/addon_russian.txt`**，游戏里已有的说法照搬；游戏俄文里保持英文的专有名词（Battle Points、Member Points、Battle Level、Member Level）网站也不译
+- **俄文译法先查 game 仓库的 `game/resource/addon_russian.txt`**，游戏里已有的说法照搬，勇士积分、勇士等级、会员积分、会员等级四个词也一样（Боевые очки、Боевой уровень、Очки подписки、Уровень подписки），句中随语法变格
 - **俄文里带数量的句子用 ICU plural 写全 `one` / `few` / `many` / `other`**，英文原文没有 plural 也一样；传入的参数必须是数字，不能是 `toLocaleString()` 之后的字符串
 - **浏览器验证与 PR 截图三种语言都过**，不只是改了文案才过：缺 key 不会让页面崩，只在 console 的 `MISSING_MESSAGE` 里看得到；俄语文案最长，布局改动最容易在俄语上撑破
 
@@ -152,7 +152,7 @@ Next.js 前端，部署在 Firebase App Hosting（windy10v10ai.com）。全仓�
 - **功能色只上图标与图标底块**：`text-feature-*` 与 `bg-feature-*-soft`。首页卡片、头部菜单、个人主页入口卡三处用同一个颜色、同一个图标。新功能上线按 design-system.md「功能色」的扩展顺序取色，先加 token
 - **品牌色只上平台自己的标识**（平台名、图标、平台自己的页面标题，如激活页），不上按钮、描边、悬停；会员页购买区的平台标签、说明条与档位卡的顶条和悬停描边是唯一例外，见 design-system.md「品牌色」。新增品牌加 token，并在 design-system.md「品牌色」登记它和站内哪个颜色同色系
 - **暖色页面给外层加 `theme-warm`，不在调用点写暖色值**：它改写中性色 token，弹窗不跟着变；规格见 design-system.md「暖色主题」
-- **暖色页面的页头用 `PageHero`**，页面只传图片与取景参数，不自己写页头遮罩；全宽页面放开外壳 `main` 的宽度上限（`main:has(.pp-page)`），不用 `100vw`，也不在 `html` 上加 `container-type`。规格见 design-system.md「页头图」
+- **暖色页面的页头用 `PageHero`**，页面只传图片与取景参数，不自己写页头遮罩；全宽页面放开外壳 `main` 的宽度上限（外层挂 `warm-page`，内容区挂 `warm-inner`），不用 `100vw`，也不在 `html` 上加 `container-type`；分组面板与提示条用 `.slate-panel`。规格见 design-system.md「页头图」
 - **折扣标签用 `discount`，不用 `danger`**，形状与限免标签一致，见 design-system.md「状态色」
 
 ## 按钮
