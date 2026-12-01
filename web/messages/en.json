@@ -686,9 +686,6 @@
     }
   },
   "property": {
-    "preview": {
-      "hint": "Sign in to spend points"
-    },
     "loading": "Loading attributes",
     "noRecord": {
       "title": "No record for this player",
@@ -704,9 +701,9 @@
       "title": "Attribute points",
       "usableLabel": "Usable attribute points",
       "usedLabel": "Attribute points spent",
+      "of": "of {total}",
       "battleLevel": "Battle Level",
-      "memberLevel": "Member Level",
-      "staged": "{count, plural, one {# point} other {# points}} selected, tap Upgrade to spend"
+      "memberLevel": "Member Level"
     },
     "group": {
       "instant": {
@@ -723,39 +720,69 @@
       }
     },
     "card": {
-      "maxValue": "Max <b>{value}</b>",
       "perCell": "{value} per level",
-      "skillCost": "{cost} attribute points per level",
+      "skillPerLevel": "2 pts per level",
       "skillValue": "{value}",
-      "oneShot": "One-time activation",
+      "oneShot": "One-time",
       "owned": "Active",
       "notOwned": "Inactive",
-      "staged": "Will activate",
-      "scalingTip": "Scales with hero level: one level unlocks every 2 hero levels, and there is no value at hero level 1",
-      "skillTip": "Only 1 point every 4 hero levels",
-      "cellTip": "Level {cell}, active from hero level {heroLevel}",
-      "oneShotTip": "Fully active in game right after activation",
-      "upgrade": "Upgrade",
+      "upgrade": "+1 Lv",
+      "max": "Max",
       "activate": "Activate",
-      "oneShotCost": "Costs {cost} attribute points",
       "maxed": "Maxed",
-      "decrease": "One level fewer",
-      "increase": "One level more"
+      "ariaCost": "{name}, {label}, costs {cost}"
+    },
+    "confirm": {
+      "cancel": "Cancel",
+      "activate": {
+        "title": "Activate {name}",
+        "body": "Costs {cost, plural, one {# point} other {# points}}.",
+        "ok": "Activate"
+      },
+      "skillPlus": {
+        "title": "Upgrade bonus skill points",
+        "body": "Costs {cost, plural, one {# point} other {# points}} for {gain, plural, one {# more skill point} other {# more skill points}}.",
+        "ok": "Upgrade"
+      },
+      "skillMax": {
+        "title": "Max out bonus skill points",
+        "body": "Costs {cost, plural, one {# point} other {# points}} for {gain, plural, one {# more skill point} other {# more skill points}}.",
+        "ok": "Max"
+      },
+      "max": {
+        "title": "Max out {name}",
+        "body": "Costs {cost, plural, one {# point} other {# points}}, from level {level} to 8.",
+        "ok": "Max"
+      }
     },
     "reset": {
-      "button": "Reset",
+      "prompt": "Want to start over?",
+      "button": "Reset attributes",
+      "nothing": "Nothing spent yet, nothing to reset",
+      "zero": "You’re out of points. Level up your Battle Level or Member Level to earn more.",
       "title": "Reset attributes",
-      "description": "Reset your attributes and get all attribute points back. Using a voucher costs no points.",
-      "useBattle": "Spend {cost} usable battle points",
-      "battleShort": "You have {have} usable battle points, {need} short.",
-      "useMember": "Spend {cost} usable member points",
-      "memberShort": "You have {have} usable member points, {need} short.",
-      "cancel": "Cancel",
-      "useVoucher": "Use a reset voucher ({count} left)"
+      "description": "All your attribute points come back, so you can spend them again.",
+      "choose": "Choose how to reset",
+      "close": "Close",
+      "voucher": "Use 1 reset voucher",
+      "voucherHave": "You have {count}",
+      "battle": "{cost} usable Battle Points",
+      "member": "{cost} usable Member Points",
+      "have": "You have {count}",
+      "short": "{count} short"
+    },
+    "login": {
+      "title": "Sign in to spend your own points",
+      "description": "You’re looking at this player’s attributes."
+    },
+    "sample": {
+      "tag": "Sample",
+      "text": "Sample values. Sign in to see your own."
     },
     "error": {
-      "upgrade": "The upgrade did not go through — the points may already have been spent elsewhere. The page now shows the latest state; try again.",
-      "reset": "Couldn't reset. Please check and try again."
+      "upgrade": "Didn’t go through. Your points may have been spent elsewhere. Updated to the latest.",
+      "unknown": "Couldn’t confirm whether it went through. Refresh the page to check.",
+      "reset": "Couldn’t reset. Please check and try again."
     },
     "names": {
       "property_cooldown_percentage": "Cooldown",
