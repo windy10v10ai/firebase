@@ -1,0 +1,4 @@
+/* 暖色外壳与石板面板复用属性页的 WarmPage、.pp-gp；榜单行自带内边距，面板不留内衬 */
+.pp-gp.lb-panel {
+  padding: 0;
+}

@@ -22,11 +22,13 @@ interface PageHeroProps {
     radius: string;
     strength: number;
   };
+  /** 页头内容很少（只有标题）时给的最小高度，图才露得出来；有简介的页不用设 */
+  minHeight?: { desktop: string; mobile: string };
   children: ReactNode;
 }
 
 /** 操作类暖色页的页头：整张图可见，遮罩只压叠字区。样式在 globals.css 的 `.page-hero` */
-export default function PageHero({ image, desktop, mobile, children }: PageHeroProps) {
+export default function PageHero({ image, desktop, mobile, minHeight, children }: PageHeroProps) {
   const style = {
     '--hi': `url(${image})`,
     '--hz': desktop.zoom,
@@ -38,6 +40,8 @@ export default function PageHero({ image, desktop, mobile, children }: PageHeroP
     '--hym': mobile.y,
     '--hrm': mobile.radius,
     '--hsm': mobile.strength,
+    '--hmin': minHeight?.desktop,
+    '--hminm': minHeight?.mobile,
   } as CSSProperties;
 
   return (

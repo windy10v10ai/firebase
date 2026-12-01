@@ -220,7 +220,7 @@
 }
 
 /*
- * 页面头图：操作类暖色页共用的页头，取景由页面用 --hi、--hz、--har、--hx、--hy（电脑）与 --hzm、--hxm、--hym、--hrm、--hsm（手机）给出。
+ * 页面头图：操作类暖色页共用的页头，取景由页面用 --hi、--hz、--har、--hx、--hy（电脑）与 --hzm、--hxm、--hym、--hrm、--hsm（手机）给出，只有标题的页可再给 --hmin、--hminm 定最小高度。
  * 规格与理由见 docs/web/design-system.md「页头图」。
  */
 .page-hero {
@@ -266,6 +266,10 @@
 }
 
 @media (width < 48rem) {
+  .page-hero {
+    min-height: var(--hminm, var(--hmin, 0));
+  }
+
   .page-hero::before {
     background-size: auto var(--hzm);
     background-position: var(--hxm, 80%) var(--hym, 0px);
