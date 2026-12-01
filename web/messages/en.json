@@ -1251,7 +1251,7 @@
         "title": "What gets sent when I use the launcher?",
         "items": [
           "Your solo match results and points are also sent to us after each game. In online play, the room host’s launcher sends the results.",
-          "When you host or join a room, the host and the players who join can see each other’s network addresses. Online play data sometimes passes through our servers. Relay servers only forward game data and never look at what is in it.",
+          "When you host or join a room, the launcher uses network addresses to connect the host and the players who join. They are not shown to other players. Online play data sometimes passes through our servers. Relay servers only forward game data and never look at what is in it.",
           "The launcher checks for updates, and remembers your interface choices and avatars on your computer. It does not modify any original Dota 2 files."
         ]
       },
@@ -1259,13 +1259,13 @@
         "title": "What is sent along with feedback?",
         "paragraphs": [
           "We use the feedback you send to find problems and improve the game. A report may include your Friend ID, your version, or what was happening in the game.",
-          "When you send feedback from the launcher, you can untick “Attach game logs” before sending. When it is ticked, the logs may include your nickname, your Friend ID and the network addresses of the players you were online with."
+          "When you send feedback from the launcher, you can untick “Attach game logs” before sending. When it is ticked, the logs may include your nickname, your Friend ID and online connection details."
         ]
       },
       {
         "title": "What do you receive when I pay?",
         "paragraphs": [
-          "Payments are handled by Alipay, Afdian, Stripe or Ko-fi. The platform sends us the order details, which may include the name, email or other contact info you entered. We use order records to check payments and deliver membership or points to your account. When you pay by card through Stripe, this site does not store your card number."
+          "Payments are completed on Alipay, Afdian, Stripe or Ko-fi. This site does not store your card number, payment password or other payment details. The platform sends us the order details, which may include the name, email or other contact info you entered. We use order records to check payments and deliver membership or points to your account."
         ]
       },
       {
@@ -1301,7 +1301,7 @@
       }
     ],
     "related": "See also the <terms>Terms of Service</terms>.",
-    "lastUpdate": "Last updated: December 1, 2026"
+    "lastUpdate": "Last updated: December 2, 2026"
   },
   "terms": {
     "title": "Terms of Service",
