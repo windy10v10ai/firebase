@@ -46,7 +46,7 @@
     },
     "intro": {
       "title": "Войдите, чтобы увидеть свои данные",
-      "description": "Войдите через Steam, чтобы видеть статистику матчей, Battle Points и Member Points, распределять и сбрасывать очки атрибутов и пробуждать героев."
+      "description": "Войдите через Steam, чтобы видеть статистику матчей, боевые очки и очки подписки, распределять и сбрасывать очки атрибутов и пробуждать героев."
     },
     "summary": {
       "profileLink": "Профиль",
@@ -55,8 +55,8 @@
         "tooltip": "Копировать",
         "copied": "Скопировано"
       },
-      "battleLevel": "Battle Level",
-      "memberLevel": "Member Level",
+      "battleLevel": "Боевой уровень",
+      "memberLevel": "Уровень подписки",
       "usablePoints": "Доступные очки",
       "member": {
         "premium": "Premium-подписчик",
@@ -75,7 +75,7 @@
       "title": "Основные разделы",
       "profile": {
         "title": "Профиль",
-        "description": "Статистика матчей, Battle Level и Member Level, доступные очки"
+        "description": "Статистика матчей, боевой уровень и уровень подписки, доступные очки"
       },
       "property": {
         "title": "Атрибуты",
@@ -95,14 +95,14 @@
       },
       "leaderboard": {
         "title": "Таблица лидеров",
-        "description": "Топ-500 по Battle Points и ваше место"
+        "description": "Топ-500 по боевым очкам и ваше место"
       }
     },
     "hero": {
       "downloadLauncher": "Скачать лаунчер"
     },
     "memberCard": {
-      "description": "Member Points каждый месяц, выбор стартовых способностей расширен до 1 из 8 и эксклюзивные баффы подписчика",
+      "description": "Очки подписки каждый месяц, выбор стартовых способностей расширен до 1 из 8 и эксклюзивные баффы подписчика",
       "capsule": "Преимущества подписки"
     }
   },
@@ -259,7 +259,7 @@
     "title": "10v10AI Premium-подписка",
     "description": "⭐Оформите подписку и получите следующие преимущества (укажите в сообщении свой ID друга в Dota2 для автоматической активации)",
     "benefits": [
-      "💎 Member Points: 1000 очков сразу за каждый оплаченный месяц и ещё 100 очков за каждую ежедневную отметку, пропущенные отметки восстанавливаются до 7 дней",
+      "💎 Очки подписки: 1000 очков сразу за каждый оплаченный месяц и ещё 100 очков за каждую ежедневную отметку, пропущенные отметки восстанавливаются до 7 дней",
       "🎯 Выбор способностей расширен до 1 из 8, причём 2 дополнительные способности чаще оказываются продвинутыми",
       "🪙 Снимает ограничение золота в 99999 в игре",
       "🎁 Одна бесплатная замена предметов, выпавших из сундуков с сокровищами",
@@ -276,8 +276,8 @@
     "recommended": "Советуем",
     "status": {
       "loginTitle": "Войдите, чтобы увидеть подписку",
-      "loginDescription": "Покупать подписку и Member Points можно после входа",
-      "none": "Нет Member",
+      "loginDescription": "Покупать подписку и очки подписки можно после входа",
+      "none": "Нет подписки",
       "noneDescription": "Оформите подписку, чтобы получить все бонусы ниже",
       "premium": "Premium-подписчик",
       "normal": "Подписчик",
@@ -328,8 +328,8 @@
       "perMonthApprox": "≈ {amount}/мес"
     },
     "points": {
-      "title": "Купить Member Points",
-      "subtitle": "Уже подписчик? Очки поднимут Member Level и прокачают атрибуты",
+      "title": "Купить очки подписки",
+      "subtitle": "Уже подписчик? Очки поднимут уровень подписки и прокачают атрибуты",
       "unit": "очков",
       "save": "−{amount}"
     },
@@ -351,14 +351,14 @@
       "done": "Готово",
       "qrAlt": "QR-код для оплаты в Alipay",
       "memberSubject": "Premium-подписка · {months}",
-      "pointsSubject": "Member Points · {points}",
+      "pointsSubject": "Очки подписки · {points}",
       "creating": "Создаём QR-код",
       "waiting": "Ожидаем оплату",
       "waitingHint": "Откройте «Сканировать» в Alipay. QR-код действует 2 часа",
       "waitingHintMobile": "Отсканируйте Alipay на другом телефоне или сделайте скриншот и выберите его из галереи в «Сканировать»",
       "memberPaid": "Premium активирован на <em>{months}</em>",
       "paidExpire": "Действует до",
-      "pointsPaid": "Начислено <em>{points}</em> Member Points",
+      "pointsPaid": "Начислено <em>{points}</em> очков подписки",
       "expired": {
         "title": "QR-код истёк",
         "hint": "Заказ закрыт, деньги не списаны. Создайте новый QR-код",
@@ -549,8 +549,8 @@
         "tooltip": "Копировать",
         "copied": "Скопировано"
       },
-      "battleLevel": "Battle Level",
-      "memberLevel": "Member Level",
+      "battleLevel": "Боевой уровень",
+      "memberLevel": "Уровень подписки",
       "conductNet": "Похвалы минус жалобы",
       "cumulative": "Всего {total}",
       "remainingToLevel": "{amount} до уровня {level}",
@@ -625,7 +625,7 @@
         "duration": "Время",
         "kda": "K / D / A",
         "lastHits": "Добив.",
-        "points": "Battle Points"
+        "points": "Боевые очки"
       },
       "columnsFull": {
         "difficulty": "Сложность",
@@ -696,14 +696,14 @@
       "description": "Обновите страницу или загляните немного позже."
     },
     "title": "Атрибуты",
-    "intro": "Тратьте очки атрибутов на усиление героя. Улучшения постоянны и действуют в каждой игре. Каждый новый Battle Level и Member Level даёт 1 очко.",
+    "intro": "Тратьте очки атрибутов на усиление героя. Улучшения постоянны и действуют в каждой игре. Каждый новый боевой уровень и уровень подписки даёт 1 очко.",
     "points": {
       "title": "Очки атрибутов",
       "usableLabel": "Доступные очки атрибутов",
       "usedLabel": "Вложено очков атрибутов",
       "of": "из {total}",
-      "battleLevel": "Battle Level",
-      "memberLevel": "Member Level"
+      "battleLevel": "Боевой уровень",
+      "memberLevel": "Уровень подписки"
     },
     "group": {
       "instant": {
@@ -759,15 +759,15 @@
       "prompt": "Хотите перераспределить?",
       "button": "Сбросить",
       "nothing": "Пока ничего не вложено, сбрасывать нечего",
-      "zero": "Очки закончились. Повышайте Battle Level или Member Level, чтобы получить ещё.",
+      "zero": "Очки закончились. Повышайте боевой уровень или уровень подписки, чтобы получить ещё.",
       "title": "Сбросить атрибуты",
       "description": "Все очки атрибутов вернутся, и вы сможете распределить их заново.",
       "choose": "Выберите способ сброса",
       "close": "Закрыть",
       "voucher": "Использовать 1 купон",
       "voucherHave": "Есть {count}",
-      "battle": "{cost} доступных Battle Points",
-      "member": "{cost} доступных Member Points",
+      "battle": "{cost} доступных боевых очков",
+      "member": "{cost} доступных очков подписки",
       "have": "Есть {count}",
       "short": "Не хватает {count}"
     },
@@ -830,24 +830,24 @@
       "title": "Постоянное пробуждение",
       "colon": ": ",
       "directLabel": "Выбранный герой",
-      "direct": "<b>8000</b> <season>доступных Battle Points</season> или <b>4000</b> <member>доступных Member Points</member> — пробудить выбранного героя.",
+      "direct": "<b>8000</b> <season>доступных боевых очков</season> или <b>4000</b> <member>доступных очков подписки</member> — пробудить выбранного героя.",
       "randomLabel": "Случайный выбор",
-      "random": "вдвое дешевле: <b>4000</b> <season>доступных Battle Points</season> или <b>2000</b> <member>доступных Member Points</member> — выбрать 1 из 3 случайных героев.",
+      "random": "вдвое дешевле: <b>4000</b> <season>доступных боевых очков</season> или <b>2000</b> <member>доступных очков подписки</member> — выбрать 1 из 3 случайных героев.",
       "note": "Тратятся только доступные очки, общие очки и уровни не снижаются. Пробуждение постоянное и необратимое, даже если способность изменят в будущих патчах."
     },
     "stats": {
       "awakened": "Пробуждено",
-      "battlePoint": "Доступно Battle Points",
-      "memberPoint": "Доступно Member Points"
+      "battlePoint": "Доступно боевых очков",
+      "memberPoint": "Доступно очков подписки"
     },
     "dialog": {
       "loginToAwaken": "Войдите, чтобы пробудить этого героя",
       "question": "Выберите очки для траты, чтобы пробудить этого героя",
       "alreadyUnlocked": "Пробуждён",
-      "useBattle": "{cost} доступных Battle Points",
-      "useMember": "{cost} доступных Member Points",
-      "battleShort": "У вас {have} Battle Points, не хватает {need}",
-      "memberShort": "У вас {have} Member Points, не хватает {need}"
+      "useBattle": "{cost} доступных боевых очков",
+      "useMember": "{cost} доступных очков подписки",
+      "battleShort": "У вас {have} боевых очков, не хватает {need}",
+      "memberShort": "У вас {have} очков подписки, не хватает {need}"
     },
     "random": {
       "title": "Случайное пробуждение",
@@ -857,7 +857,7 @@
       "select": "Выбрать",
       "poolShort": "Доступно менее 3 героев для пробуждения.",
       "candidatesTitle": "Выберите героя для пробуждения навсегда (вдвое дешевле)",
-      "candidatesDesc": "Потратьте 4000 доступных Battle Points или 2000 доступных Member Points. Пробудите одного из этих 3 случайно выбранных героев.",
+      "candidatesDesc": "Потратьте 4000 доступных боевых очков или 2000 доступных очков подписки. Пробудите одного из этих 3 случайно выбранных героев.",
       "close": "Закрыть"
     },
     "error": {
@@ -878,7 +878,7 @@
     "intro": "Три раунда в день, в каждом — одно задание из трёх.",
     "loading": "Загрузка ежедневных заданий",
     "today": "Сегодня",
-    "todayPoint": "Battle Points за сегодня",
+    "todayPoint": "Боевые очки за сегодня",
     "roundProgress": "Выполнено раундов: {done} из {total}",
     "round": "Раунд {round}",
     "roundLabel": "Раунд {round}",
@@ -897,12 +897,12 @@
     "columns": {
       "date": "Дата",
       "tasks": "Выполнено",
-      "points": "Battle Points"
+      "points": "Боевые очки"
     },
     "summary": {
       "title": "{days, plural, one {Последний # день} few {Последние # дня} many {Последние # дней} other {Последние # дня}}",
       "days": "Дней с заданиями",
-      "points": "Получено Battle Points",
+      "points": "Получено боевых очков",
       "dayCount": "{n, plural, one {# день} few {# дня} many {# дней} other {# дня}}"
     },
     "metric": {
@@ -957,7 +957,7 @@
     }
   },
   "leaderboard": {
-    "title": "Таблица лидеров по Battle Points",
+    "title": "Таблица лидеров по боевым очкам",
     "columns": {
       "rank": "Ранг",
       "player": "Игрок"
@@ -1124,9 +1124,9 @@
     }
   },
   "checkIn": {
-    "title": "Ежедневные Member Points",
-    "available": "Получить {amount} Member Points",
-    "availableWithCatchUp": "Восстановлено дней: {days}, получить {amount} Member Points",
+    "title": "Ежедневные очки подписки",
+    "available": "Получить {amount} очков подписки",
+    "availableWithCatchUp": "Восстановлено дней: {days}, получить {amount} очков подписки",
     "action": "Получить",
     "pending": "Получаем…",
     "done": "Сегодня уже получено",
@@ -1143,8 +1143,8 @@
     "action": "Отметиться сегодня",
     "view": "Открыть календарь наград",
     "todayReward": "Награда за сегодня",
-    "unitSeason": "Battle Points",
-    "unitMember": "Member Points",
+    "unitSeason": "боевых очков",
+    "unitMember": "очков подписки",
     "today": "Сегодня",
     "complete": "Все отметки за месяц собраны",
     "refresh": "Обновляется каждый день в 00:00 UTC",
@@ -1169,8 +1169,8 @@
     "todayCellPrize": "Отметиться сегодня и получить {prize}",
     "prizeHint": "Отметьтесь сегодня и получите <m>{prize}</m>",
     "resultLive": "Награда за сегодня: {reward}",
-    "cellSeason": "Отметка №{n}: {amount} Battle Points",
-    "cellMember": "Отметка №{n}: {amount} Member Points",
+    "cellSeason": "Отметка №{n}: {amount} боевых очков",
+    "cellMember": "Отметка №{n}: {amount} очков подписки",
     "cellPrizeDone": "Отметка №{n}: получено — {prize}",
     "cellPrizeLocked": "Нужно {n, plural, one {# день} few {# дня} many {# дней} other {# дня}} отметок, чтобы получить {prize}"
   },

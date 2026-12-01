@@ -48,12 +48,12 @@
 
 | 概念 | 中文文案 | 英文文案 | 俄文文案 | API 字段 |
 |---|---|---|---|---|
-| 勇士积分 | 勇士积分（可用 / 累计） | Battle Points (usable / total) | Battle Points（доступно / всего） | `seasonPointTotal`、`useableSeasonPoint` |
-| 勇士等级 | 勇士等级 | Battle Level | Battle Level | `seasonLevel` |
-| 会员积分 | 会员积分（可用 / 累计） | Member Points (usable / total) | Member Points（доступно / всего） | `memberPointTotal`、`useableMemberPoint` |
-| 会员等级 | 会员等级 | Member Level | Member Level | `memberLevel` |
+| 勇士积分 | 勇士积分（可用 / 累计） | Battle Points (usable / total) | Боевые очки（доступно / всего） | `seasonPointTotal`、`useableSeasonPoint` |
+| 勇士等级 | 勇士等级 | Battle Level | Боевой уровень | `seasonLevel` |
+| 会员积分 | 会员积分（可用 / 累计） | Member Points (usable / total) | Очки подписки（доступно / всего） | `memberPointTotal`、`useableMemberPoint` |
+| 会员等级 | 会员等级 | Member Level | Уровень подписки | `memberLevel` |
 
-网站标准支持中、英、俄三种语言。俄文里这四个词保持英文，与 game 仓库的 `addon_russian.txt` 一致；其余俄文译法也先查那份文件。
+网站标准支持中、英、俄三种语言。俄文里这四个词用 game 仓库 `addon_russian.txt` 的译法，随句子变格（боевых очков、очков подписки 等）；其余俄文译法也先查那份文件。
 
 「赛季」是旧说法，新写的界面文案、设计文档一律不再用。`web/` 新建的 i18n key 与变量名用 `battle`，只有直接照抄 API 响应的类型定义保留 `season`——转换就发生在这一层。
 
