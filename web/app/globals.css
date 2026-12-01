@@ -219,9 +219,90 @@
   --color-faint: #5d5d66;
 }
 
+/*
+ * 页面头图：操作类暖色页共用的页头，取景由页面用 --hi、--hz、--har、--hx、--hy（电脑）与 --hzm、--hxm、--hym、--hrm、--hsm（手机）给出。
+ * 规格与理由见 docs/web/design-system.md「页头图」。
+ */
+.page-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  min-height: var(--hmin, 0);
+}
+
+.page-hero::before,
+.page-hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* 图片按高度缩放、靠右；左缘渐隐进底色 */
+.page-hero::before {
+  background: var(--hi) no-repeat;
+  background-size: auto var(--hz);
+  background-position: right var(--hx, 0px) top var(--hy, 0px);
+  mask-image: linear-gradient(
+    90deg,
+    transparent calc(100% - var(--hx, 0px) - var(--hz) * var(--har, 3)),
+    #000 calc(100% - var(--hx, 0px) - var(--hz) * var(--har, 3) * 0.667)
+  );
+}
+
+/* 遮罩只压左侧叠字区，底部只留最后 3% 的窄过渡 */
+.page-hero::after {
+  background:
+    linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--color-surface) 94%, transparent) 0,
+      color-mix(in srgb, var(--color-surface) 88%, transparent) 32%,
+      transparent 54%
+    ),
+    linear-gradient(180deg, transparent 97%, var(--color-surface) 100%);
+}
+
+@media (width < 48rem) {
+  .page-hero::before {
+    background-size: auto var(--hzm);
+    background-position: var(--hxm, 80%) var(--hym, 0px);
+    mask-image: none;
+  }
+
+  /* 图铺满页头，可读性靠标题所在左下角的局部压暗与文字阴影 */
+  .page-hero::after {
+    background:
+      radial-gradient(
+        ellipse var(--hrm, 62%) 80% at 0% 100%,
+        color-mix(in srgb, var(--color-surface) calc(var(--hsm, 0.82) * 100%), transparent) 0,
+        color-mix(in srgb, var(--color-surface) 55%, transparent) 55%,
+        transparent 100%
+      ),
+      linear-gradient(
+        90deg,
+        color-mix(in srgb, var(--color-surface) 45%, transparent) 0,
+        transparent 40%
+      ),
+      linear-gradient(180deg, transparent 96%, var(--color-surface) 100%);
+  }
+
+  .page-hero h1 {
+    text-shadow: 0 2px 8px rgb(0 0 0 / 0.85);
+  }
+
+  .page-hero p {
+    text-shadow: 0 1px 6px rgb(0 0 0 / 0.85);
+  }
+}
+
 @layer base {
   html {
     scroll-padding-top: var(--header-height);
+    /* 全宽页面用 100cqw 取页面宽度：vw 在滚动锁定、滚动条消失时会变，整页跟着跳 */
+    container-type: inline-size;
   }
 
   body {

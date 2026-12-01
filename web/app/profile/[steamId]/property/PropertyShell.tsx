@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import { useEffect, useState, type ReactNode } from 'react';
 
+import PageHero from '@/app/components/PageHero';
 import SteamLoginButton from '@/app/components/SteamLoginButton';
 import Skeleton from '@/app/components/ui/skeleton';
 import { PROPERTY_GROUPS, PROPERTY_LIST, type PropertyDef } from '@/config/properties';
@@ -49,19 +50,19 @@ export function PropertyHero({ profileHref, seasonLevel, memberLevel, above }: H
   };
 
   return (
-    <section className="pp-hero">
-      <div className="pp-inner">
-        <div>
-          {above ? <div className="mb-2">{above}</div> : null}
-          <h1 className="title-primary">{t('title')}</h1>
-          <p className="pp-hero-intro">{t('intro')}</p>
-          <div className="flex flex-wrap gap-2">
-            {chip(t('points.battleLevel'), seasonLevel, 'is-season')}
-            {chip(t('points.memberLevel'), memberLevel, 'is-member')}
-          </div>
-        </div>
+    <PageHero
+      image="/images/property-hero.webp"
+      desktop={{ zoom: '330px', ratio: 16 / 9, x: '0px', y: '-62px' }}
+      mobile={{ zoom: '240px', x: '92%', y: '-45px', radius: '85%', strength: 0.9 }}
+    >
+      {above ? <div className="mb-2">{above}</div> : null}
+      <h1 className="title-primary">{t('title')}</h1>
+      <p className="pp-hero-intro">{t('intro')}</p>
+      <div className="flex flex-wrap gap-2">
+        {chip(t('points.battleLevel'), seasonLevel, 'is-season')}
+        {chip(t('points.memberLevel'), memberLevel, 'is-member')}
       </div>
-    </section>
+    </PageHero>
   );
 }
 

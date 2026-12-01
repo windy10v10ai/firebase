@@ -7,8 +7,8 @@
 /* 暖色页面铺满屏宽，抵消外壳的留白，页头图才能到边 */
 .pp-page {
   position: relative;
-  width: 100vw;
-  margin-left: calc(50% - 50vw);
+  width: 100cqw;
+  margin-left: calc(50% - 50cqw);
   margin-block: -1.5rem;
   background: var(--color-surface);
   color: var(--color-content);
@@ -32,49 +32,10 @@
   }
 }
 
-/* 页头 */
-.pp-hero {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  min-height: 11rem;
-  display: flex;
-  align-items: flex-end;
-}
-
-.pp-hero::before,
-.pp-hero::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-}
-
-.pp-hero::before {
-  background: url('/images/property-hero.webp') 70% 30% / cover;
-}
-
-.pp-hero::after {
-  background:
-    linear-gradient(
-      90deg,
-      color-mix(in srgb, var(--color-surface) 94%, transparent) 0,
-      color-mix(in srgb, var(--color-surface) 76%, transparent) 42%,
-      color-mix(in srgb, var(--color-surface) 16%, transparent) 100%
-    ),
-    linear-gradient(180deg, transparent 55%, var(--color-surface) 100%);
-}
-
-.pp-hero .pp-inner {
-  width: 100%;
-  padding-block: 2.125rem 1.875rem;
-}
-
+/* 页头文字，头图本身是 PageHero */
 .pp-hero-intro {
   margin: 0.5rem 0 0.875rem;
   max-width: 48ch;
-  min-height: 4.1875rem;
   font-size: 0.875rem;
   color: var(--color-content);
 }
@@ -123,41 +84,8 @@
 }
 
 @media (width < 48rem) {
-  .pp-hero h1 {
-    font-size: 1.5rem;
-  }
-
-  .pp-hero {
-    min-height: 11.125rem;
-  }
-
-  .pp-hero::before {
-    background-position: 75% 30%;
-  }
-
-  .pp-hero::after {
-    background:
-      linear-gradient(
-        90deg,
-        color-mix(in srgb, var(--color-surface) 94%, transparent) 0,
-        color-mix(in srgb, var(--color-surface) 72%, transparent) 62%,
-        color-mix(in srgb, var(--color-surface) 18%, transparent) 100%
-      ),
-      linear-gradient(
-        180deg,
-        color-mix(in srgb, var(--color-surface) 15%, transparent) 0,
-        transparent 40%,
-        var(--color-surface) 100%
-      );
-  }
-
-  .pp-hero .pp-inner {
-    padding-block: 1.875rem 1.125rem;
-  }
-
   .pp-hero-intro {
     max-width: 34ch;
-    min-height: 5.0625rem;
     margin-block: 0.375rem 0.875rem;
     font-size: 0.8125rem;
     line-height: 1.55;
