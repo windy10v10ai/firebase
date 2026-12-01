@@ -160,7 +160,12 @@ describe('ProxyController (e2e)', () => {
           candidates: [{ name: 'item_blink', level: 3 }],
           picked: 'item_blink',
         },
-        { dotaTimeSec: 600, pool: 'default', candidates: [{ name: 'item_blink', level: 3 }] },
+        {
+          lotteryType: 'item',
+          dotaTimeSec: 600,
+          pool: 'default',
+          candidates: [{ name: 'item_blink', level: 3 }],
+        },
       ],
     };
     const direct = await request(app.getHttpServer())
