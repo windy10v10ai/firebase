@@ -44,12 +44,6 @@ const LIFETIME_ICON: Record<
   roshanKills: { kind: 'dota', src: GAME_ICON.roshan },
 };
 
-/** 击杀绿、死亡红，与近期战绩 K/D/A 同一套固定色 */
-const LIFETIME_VALUE_CLASS: Partial<Record<(typeof LIFETIME_KEYS)[number], string>> = {
-  kills: 'text-success',
-  deaths: 'text-danger',
-};
-
 function LifetimeIcon({ statKey }: { statKey: (typeof LIFETIME_KEYS)[number] }) {
   const entry = LIFETIME_ICON[statKey];
   if (entry.kind === 'dota') {
@@ -163,7 +157,6 @@ export default function StatsCard({
               </>
             ),
             value: info ? Math.round(info.statsLifetime?.[key] ?? 0).toLocaleString() : null,
-            valueClassName: LIFETIME_VALUE_CLASS[key],
           }))}
         />
       </div>

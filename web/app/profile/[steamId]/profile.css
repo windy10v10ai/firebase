@@ -1,39 +1,7 @@
-/* 个人主页的暖色外壳：整页铺满屏宽，内容区仍按站点版心居中。规格见 docs/web/design-system.md「暖色主题」 */
-main:has(.pf-page) {
-  display: flex;
-  flex-direction: column;
-  max-width: none;
-  padding-inline: 0;
-}
-
-.pf-page {
-  flex: 1;
-  position: relative;
-  margin-block: -1.5rem;
-  background: var(--color-surface);
-  color: var(--color-content);
-}
-
-@media (width >= 48rem) {
-  .pf-page {
-    margin-block: -2rem;
-  }
-}
-
-.pf-inner {
-  max-width: 80rem;
-  margin-inline: auto;
-  padding: 0.75rem 0.75rem 1.5rem;
-}
-
-@media (width >= 48rem) {
-  .pf-inner {
-    padding: 1rem 1rem 2.25rem;
-  }
-}
+/* 暖色外壳复用属性页的 WarmPage 与 .pp-inner；这里只补个人主页自己的卡片样式 */
 
 /* 页内所有卡片都是石板纹面板，与属性页的分组面板同一套 */
-.pf-page .card-container {
+.pf-root .card-container {
   border-color: var(--color-line-strong);
   background:
     linear-gradient(
@@ -48,7 +16,7 @@ main:has(.pf-page) {
 }
 
 /* 卡片标题：米金色，18px */
-.pf-page .title-secondary {
+.pf-root .title-secondary {
   font-size: 1.125rem;
   color: var(--color-warm-accent);
 }

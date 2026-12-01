@@ -47,7 +47,7 @@ const SKELETON_ROWS = 3;
 const COLUMNS_CLASS =
   'md:grid-cols-[3px_48px_32px_28px_minmax(72px,0.6fr)_minmax(48px,0.8fr)_minmax(96px,0.9fr)_minmax(46px,0.85fr)_minmax(56px,0.95fr)_minmax(64px,0.95fr)_minmax(48px,0.6fr)_16px] lg:grid-cols-[3px_48px_32px_28px_minmax(84px,0.6fr)_minmax(52px,0.7fr)_minmax(100px,0.8fr)_minmax(46px,0.7fr)_minmax(60px,0.8fr)_minmax(68px,0.8fr)_minmax(68px,0.8fr)_minmax(52px,0.6fr)_16px]';
 // 手机一行排不下十项，只留难度、英雄、等级、K/D/A、时长与积分
-const ROW_CLASS = `flex w-full items-center gap-2.5 border-t border-line px-3 py-2.5 text-left md:grid md:gap-x-3 md:px-4 ${COLUMNS_CLASS}`;
+const ROW_CLASS = `flex w-full items-center gap-2.5 border-t border-line px-1 py-2.5 text-left md:grid md:gap-x-3 ${COLUMNS_CLASS}`;
 const DESKTOP_ONLY = 'hidden md:block';
 const WIDE_ONLY = 'hidden lg:block';
 const NUMBER_CELL = 'text-right text-[13px] tabular-nums text-muted';
@@ -479,8 +479,8 @@ export default function RecentMatchesCard({ steamId }: { steamId: string }) {
   };
 
   return (
-    <section className="card-container @container pt-4 pb-2" aria-busy={!loaded}>
-      <div className="flex items-center gap-1.5 px-3 md:px-4">
+    <section className="card-container card-pad @container" aria-busy={!loaded}>
+      <div className="pf-card-h flex items-center gap-1.5">
         <h2 className="title-secondary">{t('title')}</h2>
         <InfoPopover label={t('noteLabel')}>
           <p className="text-content">{t('note', { count: RECENT_MATCH_LIMIT })}</p>
@@ -489,7 +489,7 @@ export default function RecentMatchesCard({ steamId }: { steamId: string }) {
 
       {/* 表头把每局都要横着比的几项换成结算界面的图标：窄列放得下，玩家也认得出 */}
       <div
-        className={`mt-3 px-4 pb-2 text-xs text-muted md:items-center md:gap-x-3 ${
+        className={`mt-3 px-1 pb-2 text-xs text-muted md:items-center md:gap-x-3 ${
           hasRows ? 'hidden md:grid' : 'hidden'
         } ${COLUMNS_CLASS}`}
       >
@@ -532,9 +532,9 @@ export default function RecentMatchesCard({ steamId }: { steamId: string }) {
           ))}
         </ul>
       ) : loaded.status === 'failed' ? (
-        <p className="px-3 pt-2 pb-4 text-sm text-muted md:px-4">{t('failed')}</p>
+        <p className="px-1 pt-4 text-sm text-muted">{t('failed')}</p>
       ) : loaded.matches.length === 0 ? (
-        <p className="px-3 pt-2 pb-4 text-sm text-muted md:px-4">{t('empty')}</p>
+        <p className="px-1 pt-4 text-sm text-muted">{t('empty')}</p>
       ) : (
         <ul>
           {/* 列表只随整次加载替换，下标就是这一行的身份；matchId 控制台开局恒为 0，当不了 key */}
@@ -615,7 +615,7 @@ export default function RecentMatchesCard({ steamId }: { steamId: string }) {
                   />
                 </button>
                 {open ? (
-                  <div className="@container border-t border-line bg-panel-soft px-3 py-3 md:px-4">
+                  <div className="@container border-t border-line bg-panel-soft px-1 py-3">
                     {/* 出装一行要 400 多像素，并排后三组数据变窄会挤断俄文标签，所以按面板宽度决定放右侧还是下方 */}
                     <div
                       className={`grid gap-x-7 gap-y-4 ${
@@ -690,7 +690,7 @@ export default function RecentMatchesCard({ steamId }: { steamId: string }) {
       )}
       {/* 底部提示：加载中、失败可重试、已到头；哨兵在加载中和失败时都不挂，失败后不会自己反复请求 */}
       {query.data?.hasMore ? (
-        <div className="px-3 pt-3 pb-2 text-center text-sm text-muted md:px-4" aria-live="polite">
+        <div className="px-1 pt-3 text-center text-sm text-muted" aria-live="polite">
           {historyFailed ? (
             <div className="flex items-center justify-center gap-3">
               <span>{t('loadMoreFailed')}</span>
