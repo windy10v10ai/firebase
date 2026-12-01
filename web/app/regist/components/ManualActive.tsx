@@ -27,7 +27,8 @@ interface ActivationResponse {
 }
 
 interface ActivationResult {
-  errorMessage?: string;
+  // 请求本身出了异常，激活结果未知
+  uncertain?: boolean;
   success: boolean;
 }
 
@@ -89,11 +90,8 @@ const ManualActive = ({ activeType }: ManualActiveProps) => {
       if (response.result) {
         void invalidatePlayerState(queryClient, formValues.steamId);
       }
-    } catch (error) {
-      setActivationResult({
-        errorMessage: error instanceof Error ? error.message : String(error),
-        success: false,
-      });
+    } catch {
+      setActivationResult({ uncertain: true, success: false });
     } finally {
       setIsLoading(false);
     }
@@ -124,7 +122,7 @@ const ManualActive = ({ activeType }: ManualActiveProps) => {
         <ActiveResult
           activeType={activeType}
           result={activationResult.success}
-          errorMsg={activationResult.errorMessage}
+          uncertain={activationResult.uncertain}
           onRetry={() => setActivationResult(null)}
         />
       ) : (

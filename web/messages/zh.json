@@ -34,7 +34,7 @@
   "home": {
     "title": "DOTA2 10v10 AI<br></br>自定义地图",
     "workshop": {
-      "description": "在 Steam 创意工坊订阅我们的地图，<br></br>您的支持是我们持续更新的动力",
+      "description": "在 Steam 创意工坊订阅地图，免费游玩。",
       "subscribe": "获得地图"
     },
     "feedback": {
@@ -84,11 +84,11 @@
       },
       "awaken": {
         "title": "英雄觉醒",
-        "description": "已觉醒英雄、解锁与随机"
+        "description": "查看已觉醒英雄，也可指定或随机觉醒"
       },
       "dailyTask": {
         "title": "每日任务",
-        "description": "预览与刷新每日任务"
+        "description": "查看今天的任务，也可刷新"
       },
       "wiki": {
         "title": "百科",
@@ -103,7 +103,7 @@
       "downloadLauncher": "下载启动器"
     },
     "memberCard": {
-      "description": "每月领会员积分，开局抽选技能升级为8选1，还有会员专属BUFF"
+      "description": "开通会员得会员积分，开局抽选技能升级为8选1，还有会员专属增益。"
     }
   },
   "launch": {
@@ -114,20 +114,20 @@
       "launcher": "启动器",
       "launcherHint": "推荐",
       "multiplayer": "多人联机",
-      "records": "最新数据、结算积分、每日任务",
+      "records": "使用最新数据、记录积分和战绩、完成每日任务",
       "smooth": "后期流畅",
-      "noteOffline": "连不上服务器时是离线模式：会员、属性、觉醒沿用地图更新时的数据，积分与战绩不记录。",
+      "noteOffline": "从游廊启动时，偶尔可能连不上服务器。这时会进入离线模式，会员、属性和觉醒沿用地图上次更新时的数据，这局的积分和战绩也不会记录。",
       "yes": "支持",
       "no": "不支持",
       "partial": "一般"
     },
     "launcher": {
       "name": "Windy10v10AI 启动器",
-      "lead": "可以单机、联机，公开房间组队，游戏更流畅。",
+      "lead": "游戏后期更流畅。可以单人玩，也能开房和朋友一起玩，或在公开房间组队。",
       "download": "下载启动器",
       "desktopOnly": "启动器在电脑上运行，请用电脑打开本页下载。",
-      "blockedSummary": "下载或打开时弹出警告？点这里看怎么放行",
-      "suspiciousMac": "macOS 第一次打开可能拦截，按下面的步骤安装并允许运行。",
+      "blockedSummary": "下载或打开时弹出警告？",
+      "suspiciousMac": "第一次打开时，Mac 可能会弹出提示。按下面两步安装和打开。",
       "appleSilicon": "适用于 Apple 芯片（M1 及以上）",
       "openSource": "代码已在 <github>GitHub 开源</github>",
       "codeSigning": "启动器说明",
@@ -157,9 +157,9 @@
       }
     },
     "console": {
-      "summary": "不想下载软件？用控制台命令开局",
+      "summary": "不想下载软件？用控制台命令启动",
       "badge": "仅单人",
-      "intro": "输入命令开局，只能单人。想多人联机请从游廊开局或用启动器开局。",
+      "intro": "想和朋友一起玩，请从游廊启动或用启动器启动。",
       "step1": "在 Dota 2 设置里勾上「启用控制台」，并给「控制台」设一个快捷键",
       "step2": "回到主界面，按快捷键（默认 <key>/</key>）打开控制台",
       "step3": "按想玩的难度，输入下方一条命令",
@@ -251,23 +251,23 @@
     },
     "homeCard": {
       "title": "启动方式",
-      "body": "用启动器开局，更流畅，还能开房让朋友加入"
+      "body": "用启动器启动，更流畅，还能开房让朋友加入"
     }
   },
   "membership": {
-    "title": "10v10AI会员订阅",
-    "description": "订阅会员可以获得以下福利（赞助时，请留言Dota2好友ID以自动激活）",
+    "title": "会员权益",
+    "description": "订阅会员可获得以下权益",
     "benefits": [
-      "会员积分：立即获得1000会员积分/订阅月数，每天签到再领100会员积分，可补签7天",
+      "每购买1个月会员，立即获得1000会员积分，每天签到再领100会员积分，最多可补签7天",
       "开局抽选技能升级为8选1，新增的2个技能中有更高概率出现高级技能",
       "解锁游戏内99999的金钱上限",
       "藏宝箱抽选的物品可刷新一次",
-      "会员专属BUFF：+10攻击力 5%技能增强 +300HP +200MP",
-      "复活时间减少5秒，买活CD缩短至2分钟",
-      "开局抽选的主动/被动技能各可刷新一次"
+      "会员专属增益：攻击力+10，技能增强+5%，生命值+300，魔法值+200",
+      "复活时间缩短5秒，买活冷却缩短至2分钟",
+      "开局抽选的主动技能和被动技能各可刷新一次"
     ],
     "manualActive": {
-      "prompt": "购买会员时忘记留言Dota2好友ID，没有自动激活？手动激活：",
+      "prompt": "会员还没激活？选择付款方式手动激活：",
       "afdian": "爱发电",
       "kofi": "Ko-fi"
     },
@@ -275,7 +275,7 @@
     "recommended": "推荐",
     "status": {
       "loginTitle": "登录后查看会员状态",
-      "loginDescription": "登录后才能购买会员与会员积分",
+      "loginDescription": "支付宝和 Stripe 付款也需要先登录。",
       "none": "未开通会员",
       "noneDescription": "开通后享有下方全部权益",
       "premium": "高级会员",
@@ -289,13 +289,13 @@
       "alipay": {
         "name": "支付宝",
         "desc": "最优惠，扫码即付",
-        "note": "点档位出二维码，用支付宝扫码付款，付完自动到账",
-        "noteGuest": "登录后点档位出二维码，用支付宝扫码付款，付完自动到账"
+        "note": "选好要买的项目，用支付宝扫码付款，付款后自动到账",
+        "noteGuest": "登录后选好要买的项目，用支付宝扫码付款，付款后自动到账"
       },
       "afdian": {
         "name": "爱发电",
         "desc": "更多支付方式，人民币支付",
-        "note": "点档位跳转到爱发电付款，付完自动到账"
+        "note": "选好要买的项目，去爱发电付款，付款后自动到账"
       },
       "stripe": {
         "name": "Stripe",
@@ -310,11 +310,11 @@
     },
     "idNote": "付款时请在留言里填写你的Dota2好友ID：",
     "idNoteGuest": "付款时请在留言里填写你的Dota2好友ID，登录即可查看",
-    "forgotId": "付款时忘记填 ID？",
+    "forgotId": "会员还没激活？",
     "manualActivate": "手动激活",
     "member": {
       "title": "开通高级会员",
-      "subtitle": "一次买得越多，每月越便宜",
+      "subtitle": "一次购买多个月，平均每月更便宜",
       "monthly": "按月订阅",
       "months": "{count}个月",
       "total": "共{amount}",
@@ -329,19 +329,19 @@
     },
     "points": {
       "title": "购买会员积分",
-      "subtitle": "已有会员？用积分快速提升会员等级、升级属性",
+      "subtitle": "购买会员积分可提升会员等级，会员等级每升1级，可得1点属性点",
       "unit": "积分",
       "save": "省{amount}"
     },
     "stripePay": {
       "title": "Stripe 付款结果",
       "checking": "正在确认付款",
-      "checkingHint": "付款已完成，通常几秒内到账。关闭本窗口也会自动到账。",
+      "checkingHint": "付款结果还在确认，你可以关闭本窗口，稍后回来查看。",
       "slow": {
         "title": "还在确认中",
-        "hint": "付款成功的订单一定会自动到账，可以稍后回来查看。"
+        "hint": "如果 Stripe 已显示付款成功，请稍后回来查看到账情况。"
       },
-      "refresh": "刷新状态"
+      "refresh": "查看付款结果"
     },
     "pay": {
       "title": "支付宝扫码支付",
@@ -356,27 +356,27 @@
       "waiting": "等待付款",
       "waitingHint": "打开支付宝「扫一扫」，二维码2小时内有效",
       "waitingHintMobile": "用另一台手机的支付宝扫码，或截图后在支付宝「扫一扫」里从相册识别",
-      "memberPaid": "已开通 <em>{months}</em> 高级会员",
+      "memberPaid": "已开通<em>{months}</em>的高级会员",
       "paidExpire": "有效期至",
-      "pointsPaid": "<em>{points}</em> 会员积分已到账",
+      "pointsPaid": "<em>{points}</em>会员积分已到账",
       "expired": {
         "title": "二维码已过期",
-        "hint": "这笔订单已关闭，没有扣款。重新生成一张即可",
+        "hint": "如果已经付款，请先在支付宝查看付款结果。还没付款的话，可以重新生成二维码。",
         "action": "重新生成二维码"
       },
       "failed": {
         "title": "下单失败",
-        "hint": "网络出了点问题，请稍后再试",
+        "hint": "暂时没能生成付款二维码，请稍后再试。",
         "action": "重试"
       },
       "rateLimited": {
-        "title": "未付款的订单太多了",
+        "title": "今天暂时不能再用支付宝下单",
         "hint": "请明天再试，或换用其他付款方式"
       }
     }
   },
   "footer": {
-    "copyright": "© 2025 Windy10v10ai. 保留所有权利。"
+    "rights": "保留所有权利。"
   },
   "codeSigning": {
     "title": "启动器说明",
@@ -388,8 +388,8 @@
       "download": "唯一的下载地址是本站<launch>启动游戏</launch>页，启动器的自动更新也从这里下载。"
     },
     "team": {
-      "title": "团队与角色",
-      "body": "只有 <maintainer>windy</maintainer> 有权限发布启动器，每次改动和发布都由 windy 审核、批准，确保安全。"
+      "title": "审核与发布",
+      "body": "只有 <maintainer>windy</maintainer> 有权限发布启动器，每次改动和发布都由 windy 审核、批准。"
     },
     "changes": {
       "title": "对电脑的改动",
@@ -475,28 +475,28 @@
     }
   },
   "manualActive": {
-    "afdianTitle": "爱发电会员激活",
-    "kofiTitle": "Ko-fi会员激活",
-    "afdianDescription": "已购买但未能自动激活会员的用户，可在本页面中输入 Dota2好友ID 和 爱发电订单号 进行手动激活。",
-    "kofiDescription": "已购买但未能自动激活会员的用户，可在本页面中输入 Dota2好友ID 和 Ko-fi邮箱地址 进行手动激活。",
+    "afdianTitle": "激活会员（爱发电）",
+    "kofiTitle": "激活会员（Ko-fi）",
+    "afdianDescription": "在爱发电付款后，会员还没激活？填写你的Dota2好友ID和爱发电订单号。",
+    "kofiDescription": "在 Ko-fi 付款后，会员还没激活？填写你的Dota2好友ID和付款时用的邮箱。",
     "input": {
       "steamId": {
         "title": "Dota2好友ID",
-        "placeholder": "请输入您的Dota2好友ID",
-        "help": "请输入正确的Dota2好友ID，格式为10位以下纯数字",
-        "helpLink": "如何找到您的Dota2好友ID？",
+        "placeholder": "填写你的Dota2好友ID",
+        "help": "请填写1到10位数字的Dota2好友ID。",
+        "helpLink": "查找你的Dota2好友ID",
         "steamAutoFill": "用 Steam 登录自动填入"
       },
       "afdianOrderId": {
         "title": "爱发电订单号",
-        "placeholder": "请输入您的爱发电订单号",
-        "help": "请输入正确的爱发电订单号，格式为24-30位纯数字",
-        "helpLink": "如何找到您的爱发电订单号？"
+        "placeholder": "填写你的爱发电订单号",
+        "help": "爱发电订单号有24到30位数字，请完整复制。",
+        "helpLink": "查找你的爱发电订单号"
       },
       "kofiMailAddress": {
-        "title": "Ko-fi邮箱地址",
-        "placeholder": "请输入您的Ko-fi邮箱地址",
-        "help": "请输入正确的Ko-fi邮箱地址，如：user@example.com"
+        "title": "Ko-fi付款邮箱",
+        "placeholder": "填写你在 Ko-fi 付款时用的邮箱",
+        "help": "请检查邮箱是否写完整，例如 user@example.com。"
       }
     },
     "submitButton": {
@@ -505,13 +505,14 @@
     },
     "avticeResult": {
       "success": {
-        "message": "您的会员已成功激活，感谢您的支持！\n\n用 Steam 登录本站，在个人主页可以看到会员状态与有效期。",
+        "message": "会员已激活。用 Steam 登录后，到个人主页查看会员状态和有效期。",
         "btnText": "返回首页"
       },
       "error": {
-        "afdianMessage": "请检查您的Dota2好友ID和爱发电订单号是否正确。\n如果仍有问题，请联系人工处理。",
-        "kofiMessage": "没有找到未激活的订单。\n如果您已成功订阅，可能已经自动激活了。用 Steam 登录本站，在个人主页就能看到会员状态与有效期。\n那里也没有会员时，请检查您的Dota2好友ID和Ko-fi邮箱地址是否正确，或联系人工处理。",
-        "btnText": "重新输入"
+        "afdianMessage": "会员还没激活。请核对你的Dota2好友ID和爱发电订单号。\n还没解决的话，可以联系我们。",
+        "kofiMessage": "没找到待激活的订单。\n如果你已付款，可以用 Steam 登录，在个人主页看看会员是否已生效。\n如果还没激活，请核对Dota2好友ID和付款时用的 Ko-fi 邮箱，也可以联系我们。",
+        "btnText": "重新输入",
+        "uncertainMessage": "暂时没能确认激活结果。\n请先到个人主页查看会员状态，如果还没激活，再试一次。"
       }
     }
   },
@@ -519,15 +520,15 @@
     "loading": "正在读取玩家数据",
     "private": {
       "title": "这位玩家的资料未公开",
-      "description": "玩家设置了只有自己能看。",
+      "description": "仅本人可见。",
       "ownerHint": "这是你的主页？"
     },
     "noRecord": {
       "title": "没有这位玩家的记录",
-      "description": "打完一局就会有数据。"
+      "description": "这位玩家还没有已记录的游戏。"
     },
     "failed": {
-      "title": "读取失败",
+      "title": "暂时看不到这位玩家的资料",
       "description": "请稍后刷新页面重试。"
     },
     "identity": {
@@ -560,12 +561,12 @@
       "conduct": "行为分",
       "conductInfo": {
         "ariaLabel": "行为分说明",
-        "intro": "反映游戏内行为，默认100分，上限120分。",
-        "changesTitle": "分数变化（仅限组队）",
-        "changesFinish": "完成一局 <pos>+1</pos>（未满100时）",
-        "changesEarlyLeave": "中途退出游戏 <neg>-5</neg>（单人 / 全员退出不计）",
-        "changesCommend": "被点赞 <pos>+2</pos> / 被举报 <neg>-2</neg>（同一玩家每周最多生效一次）",
-        "multiplierTitle": "组队局结算积分倍率",
+        "intro": "初始100分，最高120分。",
+        "changesTitle": "组队时的行为分变化",
+        "changesFinish": "低于100分时，打完一局 <pos>+1</pos>",
+        "changesEarlyLeave": "中途退出 <neg>-5</neg>，单人游戏或全员退出时不扣分",
+        "changesCommend": "被点赞 <pos>+2</pos>，被举报 <neg>-2</neg>。同一玩家7天内重复评价不叠加，改评会替换原评价。",
+        "multiplierTitle": "组队游戏的勇士积分倍率",
         "tierExcellent": "110分及以上",
         "tierNormal": "80–109分",
         "tierWatch": "60–79分",
@@ -588,7 +589,7 @@
       "title": "近期表现",
       "matches": "最近{count}场",
       "needMore": "再玩{count}局后显示",
-      "failed": "暂时取不到",
+      "failed": "暂时看不到近期表现",
       "axes": {
         "damage": "输出",
         "participation": "参战",
@@ -600,7 +601,7 @@
     },
     "recent": {
       "title": "近期战绩",
-      "note": "先显示最近{count}场，往下滚动会继续加载更早的战绩。",
+      "note": "先看最近{count}场，往下滑还能看更早的战绩。",
       "loadingMore": "加载中…",
       "loadMoreFailed": "没能加载更早的战绩",
       "retry": "重试",
@@ -618,7 +619,7 @@
       "columnsFull": {
         "difficulty": "难度",
         "level": "英雄等级",
-        "duration": "对局时长"
+        "duration": "游戏时长"
       },
       "win": "胜",
       "loss": "负",
@@ -640,8 +641,8 @@
       "agility": "敏捷",
       "intellect": "智力",
       "recipe": "图纸（{name}）",
-      "empty": "还没有记录的对局。",
-      "failed": "近期战绩暂时取不到，稍后再试。"
+      "empty": "还没有已记录的游戏。",
+      "failed": "暂时看不到近期战绩，请稍后再试。"
     },
     "member": {
       "premium": "高级会员",
@@ -675,10 +676,10 @@
     "loading": "正在读取属性",
     "noRecord": {
       "title": "没有这个玩家的记录",
-      "description": "确认一下 ID 有没有抄错。"
+      "description": "这位玩家还没有属性记录。可以核对一下Dota2好友ID。"
     },
     "failed": {
-      "title": "读取失败",
+      "title": "暂时看不到属性加点",
       "description": "刷新一下再试，还不行就过一会儿再来。"
     },
     "title": "属性加点",
@@ -744,10 +745,10 @@
     "reset": {
       "prompt": "想重新加点？",
       "button": "重置属性",
-      "nothing": "还没有加过点，没有可重置的",
-      "zero": "属性点用完了，升级勇士等级或会员等级可以再拿。",
+      "nothing": "还没加点",
+      "zero": "勇士等级或会员等级每升1级，各得1点属性点。",
       "title": "重置属性",
-      "description": "重置后退回全部属性点，可以重新加。",
+      "description": "重置后会返还已用的属性点，你可以重新加点。",
       "choose": "选择重置方式",
       "close": "关闭",
       "voucher": "用1张洗点券",
@@ -766,9 +767,9 @@
       "text": "下面是示例数据，登录后显示你自己的"
     },
     "error": {
-      "upgrade": "没加上，可用属性点可能在别处用掉了，已为你更新到最新。",
-      "unknown": "暂时没法确认有没有加上，刷新页面看一下。",
-      "reset": "没能洗点，请确认后再试"
+      "upgrade": "这次没加上。属性点已更新，请查看剩余点数。",
+      "unknown": "暂时无法确认是否加点成功，请刷新页面查看。",
+      "reset": "暂时无法确认是否已重置。请先查看属性点，再决定是否重试。"
     },
     "names": {
       "property_cooldown_percentage": "冷却时间",
@@ -811,7 +812,7 @@
     "unlocked": "已觉醒",
     "emptyOthers": "还没有觉醒英雄。",
     "freeTrial": "限免",
-    "iconMissing": "缺图",
+    "iconMissing": "图标暂不可用",
     "rules": {
       "title": "永久觉醒",
       "colon": "：",
@@ -819,7 +820,7 @@
       "direct": "<b>8000</b><season>可用勇士积分</season>或<b>4000</b><member>可用会员积分</member>，觉醒指定英雄。",
       "randomLabel": "随机抽选",
       "random": "半价，<b>4000</b><season>可用勇士积分</season>或<b>2000</b><member>可用会员积分</member>，从3个随机英雄中选1个。",
-      "note": "只扣可用积分，累计积分与等级不变。觉醒永久生效、不可撤销，技能随版本改动也不受影响。"
+      "note": "觉醒只扣可用积分，累计积分和等级照常保留。觉醒永久有效，确认后无法撤销。技能随版本调整时，已觉醒的英雄仍保持觉醒。"
     },
     "stats": {
       "awakened": "已觉醒",
@@ -829,12 +830,12 @@
     },
     "dialog": {
       "loginToAwaken": "登录后觉醒这个英雄",
-      "question": "选择消耗的积分，觉醒该英雄",
+      "question": "选择用哪种积分觉醒",
       "alreadyUnlocked": "已觉醒",
       "useBattle": "{cost}可用勇士积分",
       "useMember": "{cost}可用会员积分",
-      "battleShort": "勇士积分{have}，还差{need}",
-      "memberShort": "会员积分{have}，还差{need}"
+      "battleShort": "可用勇士积分{have}，还差{need}",
+      "memberShort": "可用会员积分{have}，还差{need}"
     },
     "random": {
       "title": "随机觉醒",
@@ -842,18 +843,18 @@
       "threePick": "随机3选1",
       "draw": "抽选",
       "select": "选择",
-      "poolShort": "可觉醒英雄不足3个",
-      "candidatesTitle": "选择一个英雄永久觉醒（积分减半）",
-      "candidatesDesc": "花4000勇士积分或2000会员积分，随机出3个英雄，选1个永久觉醒",
+      "poolShort": "剩余可觉醒英雄少于3个，暂时不能随机觉醒。",
+      "candidatesTitle": "从3个英雄中选1个永久觉醒",
+      "candidatesDesc": "确认觉醒时，扣除4000可用勇士积分或2000可用会员积分。",
       "close": "关闭"
     },
     "error": {
-      "unlock": "觉醒失败，积分未扣除。请稍后再试。",
-      "random": "抽选失败，未消耗积分。请稍后再试。"
+      "unlock": "暂时无法确认是否觉醒成功。请先查看觉醒记录和可用积分，再决定是否重试。",
+      "random": "暂时没能显示抽到的英雄，这一步不用花积分。请稍后再试。"
     },
     "noRecord": {
       "title": "暂无记录",
-      "description": "这个 Steam ID 还没有记录。"
+      "description": "这位玩家还没有觉醒记录。"
     },
     "failed": {
       "title": "读取失败",
@@ -871,19 +872,19 @@
     "roundLabel": "第{round}轮",
     "inProgress": "进行中",
     "notStarted": "未开始",
-    "unlockAfter": "完成第{round}轮后出现",
+    "unlockAfter": "完成第{round}轮后解锁",
     "refresh": "刷新任务",
     "refreshing": "刷新中",
     "refreshed": "已刷新",
     "refreshFailed": "刷新失败，稍后再试。",
     "noCandidate": "暂时没有可做的任务，下一局再来看看。",
     "allDone": "今日{total}轮任务已全部完成",
-    "history": "历史",
+    "history": "任务记录",
     "reward": "+{n}",
     "star": "{n}星",
     "columns": {
       "date": "日期",
-      "tasks": "完成任务",
+      "tasks": "已完成任务",
       "points": "勇士积分"
     },
     "summary": {
@@ -931,16 +932,16 @@
       }
     },
     "private": {
-      "title": "这份记录看不了",
-      "description": "每日任务只有本人登录后才能查看。"
+      "title": "每日任务仅本人可见",
+      "description": "登录后可查看自己的每日任务。"
     },
     "noRecord": {
       "title": "暂无记录",
-      "description": "这个 Steam ID 还没有记录。"
+      "description": "这位玩家还没有每日任务记录。"
     },
     "failed": {
-      "title": "读取失败",
-      "description": "暂时拿不到每日任务，请稍后再试。"
+      "title": "暂时看不到每日任务",
+      "description": "请稍后刷新页面重试。"
     }
   },
   "leaderboard": {
@@ -951,10 +952,10 @@
     },
     "myRank": "我的排名",
     "you": "你",
-    "loginPrompt": "登录后查看我的排名",
-    "locateMe": "定位到我的位置",
+    "loginPrompt": "登录后查看你的排名",
+    "locateMe": "跳到我的排名",
     "failed": {
-      "title": "排行榜读取失败",
+      "title": "暂时看不到排行榜",
       "description": "请稍后刷新页面重试。"
     }
   },
@@ -969,7 +970,7 @@
       "toggle": "切换",
       "target": "单位目标",
       "point": "点目标",
-      "unitOrPoint": "点目标"
+      "unitOrPoint": "单位或点目标"
     },
     "targeting": {
       "label": "影响：",
@@ -992,7 +993,7 @@
       "label": "无视减益免疫：",
       "yes": "是",
       "no": "否",
-      "alliesYesEnemiesNo": "对友无视，对敌无效"
+      "alliesYesEnemiesNo": "对友方是，对敌方否"
     },
     "dispellable": {
       "label": "能否驱散：",
@@ -1013,7 +1014,7 @@
       "abilities": "技能百科",
       "items": "物品百科"
     },
-    "description": "游戏里的技能与物品。商店物品按价格分档，抽奖物品 T1 最稀有。",
+    "description": "查看游戏里的技能与物品。商店物品按价格分档，抽奖物品按稀有度分档，最稀有的一档标为T1。",
     "tabs": {
       "abilities": "技能",
       "items": "物品"
@@ -1042,7 +1043,7 @@
     },
     "price": {
       "below": "{price, number}以下",
-      "range": "{min, number} – {max, number}",
+      "range": "{min, number}至{max, number}",
       "above": "{price, number}以上"
     },
     "tag": {
@@ -1052,8 +1053,8 @@
       "ability": "{pool}，{tier}"
     },
     "empty": "没有找到「{query}」",
-    "emptyOther": "{current}里没有「{query}」，{other}里有{count}件",
-    "switchTo": "切到{other}",
+    "emptyOther": "{current}里没找到「{query}」，{other}里找到{count}件。",
+    "switchTo": "查看{other}结果",
     "iconMissing": "无图"
   },
   "auth": {
@@ -1065,14 +1066,14 @@
     },
     "login": "通过 Steam 登录",
     "loginShort": "登录",
-    "loginTooltip": "跳转到 Steam 官方页面登录，网站只获取你的 Steam ID",
+    "loginTooltip": "前往 Steam 官方页面登录",
     "acceleratorHint": "页面打不开？试试用<b>加速器</b>加速 <b>Steam</b>",
     "acceleratorTrigger": "页面打不开？",
     "loggedInAs": "ID {uid}",
-    "signOut": "退出",
+    "signOut": "退出登录",
     "callback": {
       "title": "正在登录",
-      "description": "已经从 Steam 回来，正在登录网站，完成后自动回到刚才的页面。",
+      "description": "正在登录本站，完成后会回到刚才的页面。",
       "steps": {
         "steam": "Steam 登录",
         "site": "登录网站",
@@ -1084,11 +1085,11 @@
       "relogin": "重新登录",
       "home": "返回首页",
       "failTitle": "登录没有完成",
-      "failVerify": "没能确认这次 Steam 登录，需要重新去 Steam 登录一次。",
-      "failVerifyUnreached": "Steam 那一步已经通过，是网络没连上本站，再试一次就行。",
-      "failSignIn": "没能连上登录服务，多半是网络不稳。Steam 那一步已经通过，直接再试一次就行。",
-      "acceleratorOffHint": "开着加速器的话，先关掉再点「再试一次」。",
-      "blockedHint": "换个浏览器再试，或者关掉广告拦截插件和安全软件的网页防护。",
+      "failVerify": "这次 Steam 登录没能确认，请重新用 Steam 登录。",
+      "failVerifyUnreached": "已从 Steam 返回，本站登录还没完成。请点「再试一次」。",
+      "failSignIn": "Steam 登录已通过，本站登录还没完成。请点「再试一次」。",
+      "acceleratorOffHint": "如果已经回到本站，可以先关掉加速器，再试一次。",
+      "blockedHint": "可以换个浏览器再试。如果拦截插件提示拦住了本站，可以只允许本站后再试。",
       "feedback": "反馈这个问题",
       "feedbackSummary": "登录网站失败。",
       "diag": {
@@ -1113,7 +1114,7 @@
     }
   },
   "checkIn": {
-    "title": "会员每日积分",
+    "title": "每日领取会员积分",
     "available": "可领{amount}会员积分",
     "availableWithCatchUp": "含补签{days}天，可领{amount}会员积分",
     "action": "领取",
@@ -1122,20 +1123,20 @@
     "nextTime": "每天早上8点刷新（北京时间）",
     "detailDaily": "今日签到",
     "detailCatchUp": "补签{days}天",
-    "detailNote": "补签最多7天，会员过期后作废",
+    "detailNote": "最多补签7天。会员到期后，没补签的天数就不能再补领。",
     "failed": "领取失败，请重试"
   },
   "checkInBoard": {
     "subtitle": "感谢一路同行",
     "nextPrize": "还有<b>{days}</b>天，可以领取<m>{prize}</m>",
-    "todayDone": "今日已签到",
+    "todayDone": "今天已签，查看签到板",
     "action": "今日签到",
     "view": "查看签到板",
     "todayReward": "今日奖励",
     "unitSeason": "勇士积分",
     "unitMember": "会员积分",
     "today": "今天",
-    "complete": "本月签到全部完成",
+    "complete": "本月已签满",
     "refresh": "每天早上8点刷新（北京时间）",
     "failed": "签到失败，请重试",
     "close": "关闭",
@@ -1146,7 +1147,7 @@
       "resetVouchers": "洗点券×{count}"
     },
     "title": "6周年签到活动",
-    "unconfirmed": "暂时没能确认签到结果，请刷新页面查看",
+    "unconfirmed": "暂时无法确认是否签到成功，请刷新页面查看签到板。",
     "rare": "稀有",
     "total": "累计签到{count}天",
     "prizeShort": {
@@ -1166,16 +1167,16 @@
   "shareCard": {
     "siteDescription": "DOTA2 10v10 AI 自定义地图官网：查看战绩、属性加点、英雄觉醒",
     "playerFallback": "玩家 {steamId}",
-    "profileHeadline": "{name} 的 10v10 AI 战绩",
-    "profileStats": "征战{matches, number}场，胜率 {winRate, number, percent}，来看看你的战绩",
-    "profileNoMatches": "来看看 {name} 的战绩，你的战绩也在这里"
+    "profileHeadline": "{name}的10v10 AI战绩",
+    "profileStats": "已记录{matches, number}场游戏，胜率{winRate, number, percent}",
+    "profileNoMatches": "{name}还没有已记录的游戏"
   },
   "searchSnippet": {
     "homeName": "DOTA2 10v10 AI 自定义地图",
-    "home": "PVE 风格的 DOTA2 自定义地图，10位玩家联手挑战10个疯狂的 AI。4+3技能抽选，在网站查看战绩、给英雄加属性、解锁觉醒，用启动器开局更稳。",
+    "home": "PVE 风格的 DOTA2 自定义地图，10位玩家联手挑战10个疯狂的 AI。4+3技能抽选，在网站查看战绩、给英雄加属性、解锁觉醒，用启动器启动更稳。",
     "abilities": "Windy10v10AI 里能抽到的全部技能，附说明与数值。",
     "items": "Windy10v10AI 的商店物品与抽奖物品，按价格和稀有度分档。",
-    "launch": "下载 Windy10v10AI 启动器，游戏更流畅、不卡顿，可以单机，也能开房和朋友一起玩。",
+    "launch": "用 Windy10v10AI 启动器启动游戏，后期更流畅。可以单人玩，也能开房和朋友一起玩。",
     "membership": "Windy10v10AI 会员的福利与订阅方式。",
     "leaderboard": "Windy10v10AI 玩家排行榜。",
     "legal": "Windy10v10AI 的用户协议与隐私政策：服务内容、积分与会员、付款与退款、收集的信息、保存期限和联系方式。"
@@ -1208,9 +1209,9 @@
     "problemCue": "简单说说发生了什么，比如第几分钟、哪个英雄",
     "suggestionCue": "说说你的想法，比如想加什么功能、哪里太强或太弱",
     "steamId": "Dota2好友ID",
-    "steamIdPlaceholder": "请输入您的Dota2好友ID",
-    "steamIdHelp": "请输入正确的Dota2好友ID，格式为10位以下纯数字",
-    "signInInstead": "用 Steam 登录就不用填",
+    "steamIdPlaceholder": "填写你的Dota2好友ID",
+    "steamIdHelp": "请填写1到10位数字的Dota2好友ID，第一位不能是0。",
+    "signInInstead": "也可以用 Steam 登录，就不用填好友ID。",
     "privacy": "提交的内容怎么使用，见<link>隐私政策</link>。",
     "send": "发送",
     "sending": "发送中…",
@@ -1218,9 +1219,9 @@
     "thanks": "已收到你的反馈，谢谢！",
     "another": "再写一条",
     "errors": {
-      "failed": "发送失败，请检查网络后再试一次。",
-      "tooMany": "反馈太频繁了，请过一会儿再试。",
-      "dailyLimit": "今天收到的反馈太多了，请明天再试。"
+      "failed": "这条反馈没能发出，请稍后再试。",
+      "tooMany": "你暂时不能再发送反馈，请稍后再试。",
+      "dailyLimit": "今天暂时无法接收更多反馈。每天早上8点（北京时间）恢复接收。"
     }
   },
   "legal": {
