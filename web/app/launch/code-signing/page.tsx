@@ -55,7 +55,7 @@ export default function CodeSigningPage() {
         <p className="text-content text-pretty">
           {t.rich('privacy.line', {
             link: (chunks) => (
-              <Link href="/legal/privacy" className="link-inline">
+              <Link href="/legal/terms#privacy" className="link-inline">
                 {chunks}
               </Link>
             ),

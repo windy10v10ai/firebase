@@ -236,7 +236,7 @@ export default function FeedbackPage() {
             <p className="text-sm text-muted">
               {t.rich('privacy', {
                 link: (chunks) => (
-                  <Link href="/legal/privacy" className="link-inline">
+                  <Link href="/legal/terms#privacy" className="link-inline">
                     {chunks}
                   </Link>
                 ),
