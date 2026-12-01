@@ -47,7 +47,7 @@
     },
     "intro": {
       "title": "登录查看自己的数据",
-      "description": "用 Steam 登录，就能在网站上看战绩、勇士与会员积分，并给英雄属性加点、洗点、解锁觉醒。"
+      "description": "登录后看战绩和积分，给英雄加点、觉醒"
     },
     "summary": {
       "profileLink": "个人主页",
@@ -65,7 +65,7 @@
         "expireDate": "有效期至：{date}",
         "expired": "会员已过期"
       },
-      "remainingToLevel": "距 {level} 级还差 {amount}"
+      "remainingToLevel": "距{level}级还差{amount}"
     },
     "sample": {
       "tag": "示例",
@@ -96,15 +96,14 @@
       },
       "leaderboard": {
         "title": "排行榜",
-        "description": "勇士积分前 500 名与我的排名"
+        "description": "勇士积分前500名，还有你的排名"
       }
     },
     "hero": {
       "downloadLauncher": "下载启动器"
     },
     "memberCard": {
-      "description": "每月领会员积分，开局抽选技能升级为 8 选 1，还有会员专属 BUFF",
-      "capsule": "查看会员福利"
+      "description": "每月领会员积分，开局抽选技能升级为8选1，还有会员专属BUFF"
     }
   },
   "launch": {
@@ -252,8 +251,7 @@
     },
     "homeCard": {
       "title": "启动方式",
-      "body": "用启动器开局，游戏更流畅、不卡顿，支持多人联机。",
-      "capsule": "游廊和启动器，怎么选？"
+      "body": "用启动器开局，更流畅，还能开房让朋友加入"
     }
   },
   "membership": {
@@ -763,8 +761,8 @@
       "close": "关闭",
       "voucher": "用1张洗点券",
       "voucherHave": "现有{count}张",
-      "battle": "{cost} 可用勇士积分",
-      "member": "{cost} 可用会员积分",
+      "battle": "{cost}可用勇士积分",
+      "member": "{cost}可用会员积分",
       "have": "现有{count}",
       "short": "还差{count}"
     },
@@ -842,10 +840,10 @@
       "loginToAwaken": "登录后觉醒这个英雄",
       "question": "选择消耗的积分，觉醒该英雄",
       "alreadyUnlocked": "已觉醒",
-      "useBattle": "{cost} 可用勇士积分",
-      "useMember": "{cost} 可用会员积分",
-      "battleShort": "勇士积分 {have}，还差 {need}",
-      "memberShort": "会员积分 {have}，还差 {need}"
+      "useBattle": "{cost}可用勇士积分",
+      "useMember": "{cost}可用会员积分",
+      "battleShort": "勇士积分{have}，还差{need}",
+      "memberShort": "会员积分{have}，还差{need}"
     },
     "random": {
       "title": "随机觉醒",
@@ -855,7 +853,7 @@
       "select": "选择",
       "poolShort": "可觉醒英雄不足3个",
       "candidatesTitle": "选择一个英雄永久觉醒（积分减半）",
-      "candidatesDesc": "消耗 4000 可用勇士积分，或 2000 可用会员积分。从随机 3 个候选英雄中选 1 个永久觉醒。",
+      "candidatesDesc": "花4000勇士积分或2000会员积分，随机出3个英雄，选1个永久觉醒",
       "close": "关闭"
     },
     "error": {
@@ -891,7 +889,7 @@
     "allDone": "今日{total}轮任务已全部完成",
     "history": "历史",
     "reward": "+{n}",
-    "star": "{n} 星",
+    "star": "{n}星",
     "columns": {
       "date": "日期",
       "tasks": "完成任务",
@@ -1052,17 +1050,18 @@
       "drop": "掉落合成"
     },
     "price": {
-      "below": "{price, number} 以下",
+      "below": "{price, number}以下",
       "range": "{min, number} – {max, number}",
-      "above": "{price, number} 以上"
+      "above": "{price, number}以上"
     },
     "tag": {
-      "shop": "商店 · {price, number} 金",
-      "drop": "商店 · 掉落合成",
-      "lottery": "抽奖 · {tier}"
+      "shop": "商店，{price, number}金",
+      "drop": "商店，掉落合成",
+      "lottery": "抽奖，{tier}",
+      "ability": "{pool}，{tier}"
     },
     "empty": "没有找到「{query}」",
-    "emptyOther": "{current}里没有「{query}」，{other}里有 {count} 件",
+    "emptyOther": "{current}里没有「{query}」，{other}里有{count}件",
     "switchTo": "切到{other}",
     "iconMissing": "无图"
   },
@@ -1088,8 +1087,8 @@
         "site": "登录网站",
         "redirect": "回到刚才的页面"
       },
-      "waited": "已等 {seconds} 秒",
-      "attempt": "第 {attempt} 次尝试",
+      "waited": "已等{seconds}秒",
+      "attempt": "第{attempt}次尝试",
       "retry": "再试一次",
       "relogin": "重新登录",
       "home": "返回首页",
@@ -1149,7 +1148,7 @@
     "refresh": "每天早上8点刷新（北京时间）",
     "failed": "签到失败，请重试",
     "close": "关闭",
-    "loginHint": "每天签到领积分，累计签到还能领会员和洗点券",
+    "loginHint": "每天签到领积分，累计还能领会员和洗点券",
     "prize": {
       "memberDays": "{days}天会员",
       "resetVoucher": "洗点券",
@@ -1177,12 +1176,12 @@
     "siteDescription": "DOTA2 10v10 AI 自定义地图官网：查看战绩、属性加点、英雄觉醒",
     "playerFallback": "玩家 {steamId}",
     "profileHeadline": "{name} 的 10v10 AI 战绩",
-    "profileStats": "征战 {matches, number} 场，胜率 {winRate, number, percent}，来看看你的战绩",
+    "profileStats": "征战{matches, number}场，胜率 {winRate, number, percent}，来看看你的战绩",
     "profileNoMatches": "来看看 {name} 的战绩，你的战绩也在这里"
   },
   "searchSnippet": {
     "homeName": "DOTA2 10v10 AI 自定义地图",
-    "home": "PVE 风格的 DOTA2 自定义地图，10 位玩家联手挑战 10 个疯狂的 AI。4+3 技能抽选，在网站查看战绩、给英雄加属性、解锁觉醒，用启动器开局更稳。",
+    "home": "PVE 风格的 DOTA2 自定义地图，10位玩家联手挑战10个疯狂的 AI。4+3技能抽选，在网站查看战绩、给英雄加属性、解锁觉醒，用启动器开局更稳。",
     "abilities": "Windy10v10AI 里能抽到的全部技能，附说明与数值。",
     "items": "Windy10v10AI 的商店物品与抽奖物品，按价格和稀有度分档。",
     "launch": "下载 Windy10v10AI 启动器，游戏更流畅、不卡顿，可以单机，也能开房和朋友一起玩。",
@@ -1199,7 +1198,7 @@
       "suggestion": "提出建议"
     },
     "topics": "相关内容",
-    "upToTwo": "最多 2 个",
+    "upToTwo": "最多2个",
     "topicNames": {
       "hero": "英雄",
       "ability": "技能",

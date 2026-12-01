@@ -377,10 +377,14 @@ function LoginCallbackContent() {
               />
               <span className={STEP_LABEL_CLASS[state]}>{t(`steps.${step}`)}</span>
               {state === 'active' && waiting && stageElapsedMs >= SHOW_ELAPSED_AFTER_MS ? (
-                <span className="text-muted">
-                  · {t('waited', { seconds: Math.floor(stageElapsedMs / 1000) })}
-                  {attempt > 1 ? ` · ${t('attempt', { attempt })}` : null}
-                </span>
+                <>
+                  <span className="text-muted">
+                    {t('waited', { seconds: Math.floor(stageElapsedMs / 1000) })}
+                  </span>
+                  {attempt > 1 ? (
+                    <span className="text-muted">{t('attempt', { attempt })}</span>
+                  ) : null}
+                </>
               ) : null}
             </li>
           );

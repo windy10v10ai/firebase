@@ -92,9 +92,7 @@
   --color-link-hover: #f0955a;
   --color-link-border: rgba(224, 122, 60, 0.5);
 
-  /* 可点击卡片上的操作胶囊与圆形箭头：半透明描边在任何卡片底上都只比底亮一点，文字比正文色暖一档 */
-  --color-capsule-border: rgba(255, 255, 255, 0.18);
-  --color-capsule-text: #d6d2cf;
+  /* 可点击卡片的圆形箭头：半透明描边在任何卡片底上都只比底亮一点 */
   --color-arrow-border: rgba(255, 255, 255, 0.16);
 
   /* 功能色只上各功能的图标与图标底块，数值、按钮、标题都不跟 */

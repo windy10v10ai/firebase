@@ -20,7 +20,7 @@ interface RandomCardProps {
 }
 
 const DISCOUNT_CLASS =
-  'rounded border border-discount bg-black/60 px-1.5 text-[11px] font-bold text-discount';
+  'rounded border border-discount bg-black/60 px-1.5 text-xs font-bold text-discount';
 /* 与英雄卡的限免标签同一套排法：左边放一个等宽的隐形占位，标题才落在正中；放不下时标签换到第二行 */
 const DISCOUNT_SPACER_CLASS = `${DISCOUNT_CLASS} invisible shrink-0`;
 
@@ -82,7 +82,7 @@ export default function RandomCard({ preview, enabled, poolShort, onClick }: Ran
       </span>
       {/* 标签换到第二行时副标题跟着下移，免得和标签叠在一起 */}
       <span
-        className={`absolute inset-x-2.5 text-center text-[11px] leading-relaxed text-member/85 [text-shadow:0_1px_3px_rgba(0,0,0,0.9)] ${
+        className={`absolute inset-x-2.5 text-center text-xs leading-relaxed text-member/85 [text-shadow:0_1px_3px_rgba(0,0,0,0.9)] ${
           wrap ? 'top-12' : 'top-11'
         }`}
       >

@@ -24,7 +24,7 @@ const COMPARE_ROWS: { labelKey: string; arcade: Cell; launcher: Cell }[] = [
 ];
 
 const HINT_CLASS =
-  'mt-1 inline-block rounded-full border border-success/40 bg-success/10 px-1.5 text-[10px] leading-4 font-medium text-success md:px-2 md:text-xs md:leading-5';
+  'mt-1 inline-block rounded-full border border-success/40 bg-success/10 px-1.5 text-xs leading-4 font-medium text-success md:px-2 md:text-xs md:leading-5';
 
 const CUSTOM_GAME_ID = '2307479570';
 
@@ -133,7 +133,7 @@ export default function LaunchPage() {
           <span className="min-w-0 flex-1 text-[15px] font-bold text-heading md:text-base">
             {t('console.summary')}
           </span>
-          <span className="shrink-0 rounded-full border border-line-strong px-2 text-[11px] leading-[18px] text-content">
+          <span className="shrink-0 rounded-full border border-line-strong px-2 text-xs leading-[18px] text-content">
             {t('console.badge')}
           </span>
         </summary>

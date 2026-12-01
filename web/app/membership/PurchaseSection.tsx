@@ -44,7 +44,7 @@ interface PurchaseSectionProps {
 }
 
 const DISCOUNT_CLASS =
-  'rounded border border-discount bg-black/60 px-1.5 text-[11px] font-bold text-discount';
+  'rounded border border-discount bg-black/60 px-1.5 text-xs font-bold text-discount';
 
 // 整块购买区只属于选中的平台，顶条与悬停描边都用平台色回答「现在用哪家付」；底色仍是中性色
 const PLATFORM_STYLE: Record<
@@ -530,7 +530,7 @@ export default function PurchaseSection({ steamId, onAlipay }: PurchaseSectionPr
                   </span>
                   {RECOMMENDED_PLATFORMS.includes(key) ? (
                     <span className={RECOMMEND_CLASS}>
-                      <span className="block bg-success/10 px-1.5 text-[11px] leading-4 font-medium whitespace-nowrap text-success lg:px-2 lg:text-xs lg:leading-5">
+                      <span className="block bg-success/10 px-1.5 text-xs leading-4 font-medium whitespace-nowrap text-success lg:px-2 lg:text-xs lg:leading-5">
                         {t('recommended')}
                       </span>
                     </span>

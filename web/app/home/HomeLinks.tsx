@@ -24,8 +24,6 @@ export default function HomeLinks() {
           tileClassName="bg-member-soft"
           title={t('navigation.membership')}
           description={t('home.memberCard.description')}
-          capsule={t('home.memberCard.capsule')}
-          capsuleBelow
           hoverClassName="hover:border-member-border"
         />
         <ActionCard
@@ -36,8 +34,6 @@ export default function HomeLinks() {
           tileClassName="bg-cta-soft"
           title={t('launch.homeCard.title')}
           description={t('launch.homeCard.body')}
-          capsule={t('launch.homeCard.capsule')}
-          capsuleBelow
         />
       </section>
       <section className={ROW_CLASS}>
