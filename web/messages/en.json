@@ -399,7 +399,7 @@
   "disclosure": {
     "title": "Business Disclosure",
     "description": "According to the requirements of the Specified Commercial Transactions Act, we hereby disclose the following business information.",
-    "lastUpdate": "Last updated: November 30, 2026",
+    "lastUpdate": "Last updated: December 2, 2026",
     "items": {
       "legalName": {
         "title": "Legal Name",
@@ -434,18 +434,15 @@
       "otherFees": {
         "title": "Additional Fees",
         "content": [
-          "Payment processing fee: Fees will be charged according to the payment method"
+          "Payment processing fees are charged according to the payment method"
         ]
       },
       "refundPolicy": {
         "title": "Exchanges and returns policy",
         "content": [
-          "Membership Service Cancellation:",
-          "You can cancel your membership subscription at any time on the payment platform",
-          "After cancellation, you can continue to use the service until the end of your current subscription period",
+          "You can cancel your membership subscription at any time on the payment platform, and continue to use the service until the end of your current subscription period",
           "Used membership services are non-refundable",
-          "Special Circumstances:",
-          "We will handle special circumstances on a case-by-case basis"
+          "Special circumstances are handled on a case-by-case basis"
         ]
       },
       "serviceTime": {
@@ -457,11 +454,8 @@
       "paymentMethods": {
         "title": "Accepted Payment Methods",
         "content": [
-          "Alipay",
-          "Afdian",
-          "Stripe",
-          "Ko-fi",
-          "Note: available payment methods and settlement currency vary by payment platform"
+          "Alipay, Afdian, Stripe, Ko-fi",
+          "Available payment methods and settlement currency vary by payment platform"
         ]
       },
       "paymentCycle": {
