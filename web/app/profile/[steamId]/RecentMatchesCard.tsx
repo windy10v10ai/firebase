@@ -96,7 +96,7 @@ function DifficultyBadge({ difficulty, customLabel }: { difficulty: number; cust
     Number.isInteger(difficulty) && difficulty >= MIN_DIFFICULTY && difficulty <= MAX_DIFFICULTY;
   return (
     // 宽度写死：按文字伸缩时「自定义」比 N8 宽一截，后面的等级、头像、英雄名各行就错开了
-    <span className="inline-flex w-12 shrink-0 items-center justify-center rounded border border-line-strong bg-panel-raised px-1 py-px text-[10px] font-semibold whitespace-nowrap text-content">
+    <span className="inline-flex w-12 shrink-0 items-center justify-center rounded border border-line-strong bg-panel-raised px-1 py-px text-xs font-semibold whitespace-nowrap text-content">
       {known ? `N${difficulty}` : customLabel}
     </span>
   );
@@ -572,13 +572,13 @@ export default function RecentMatchesCard({ steamId }: { steamId: string }) {
                         {heroLabel(match.heroName, locale)}
                       </span>
                       {match.isDisconnected ? (
-                        <span className="shrink-0 rounded bg-control px-1.5 py-px text-[11px] text-muted">
+                        <span className="shrink-0 rounded bg-control px-1.5 py-px text-xs text-muted">
                           {t('disconnected')}
                         </span>
                       ) : null}
                     </span>
                     {/* 手机把结果交给色条，等级、时长与 K/D/A 挪到第二行 */}
-                    <span className="flex items-center gap-2.5 text-[11px] tabular-nums text-muted md:hidden">
+                    <span className="flex items-center gap-2.5 text-xs tabular-nums text-muted md:hidden">
                       <span>{t('levelShort', { n: match.level })}</span>
                       <span>{kda}</span>
                       <span>{formatDuration(match.durationSec)}</span>

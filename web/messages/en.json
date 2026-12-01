@@ -47,7 +47,7 @@
     },
     "intro": {
       "title": "Sign in to see your own data",
-      "description": "Sign in with Steam to see your match record, Battle Points and Member Points, and to spend attribute points, reset them and awaken heroes."
+      "description": "Sign in to see your match record and points, and to spend attribute points and awaken heroes."
     },
     "summary": {
       "profileLink": "Profile",
@@ -96,15 +96,14 @@
       },
       "leaderboard": {
         "title": "Leaderboard",
-        "description": "Top 500 by Battle Points, and your rank"
+        "description": "Top 500 by Battle Points, plus your own rank"
       }
     },
     "hero": {
       "downloadLauncher": "Download launcher"
     },
     "memberCard": {
-      "description": "Earn Member Points every month, upgrade your starting skill draft to pick 1 of 8, and get exclusive member BUFFs",
-      "capsule": "See member benefits"
+      "description": "Monthly Member Points, a skill draft that picks 1 of 8, and exclusive member BUFFs"
     }
   },
   "launch": {
@@ -252,8 +251,7 @@
     },
     "homeCard": {
       "title": "How to launch",
-      "body": "Start with the launcher for smoother, lag-free games, with multiplayer support.",
-      "capsule": "Arcade or launcher?"
+      "body": "Start with the launcher for smoother games, and open a room so friends can join."
     }
   },
   "membership": {
@@ -851,7 +849,7 @@
       "select": "Select",
       "poolShort": "Fewer than 3 heroes available to awaken.",
       "candidatesTitle": "Choose a hero to awaken permanently (half price)",
-      "candidatesDesc": "Spend 4000 usable Battle Points, or 2000 usable Member Points. Awaken one of these 3 randomly drawn heroes.",
+      "candidatesDesc": "Spend 4000 Battle Points or 2000 Member Points to draw 3 random heroes, then pick 1 to awaken for good.",
       "close": "Close"
     },
     "error": {
@@ -1053,9 +1051,10 @@
       "above": "{price, number}+"
     },
     "tag": {
-      "shop": "Shop · {price, number} gold",
-      "drop": "Shop · Drops & crafting",
-      "lottery": "Lottery · {tier}"
+      "shop": "Shop, {price, number} gold",
+      "drop": "Shop, drops and crafting",
+      "lottery": "Lottery, {tier}",
+      "ability": "{pool}, {tier}"
     },
     "empty": "No results for “{query}”",
     "emptyOther": "No “{query}” in {current}. {other} has {count, plural, one {# match} other {# matches}}.",
@@ -1145,7 +1144,7 @@
     "refresh": "Resets every day at 00:00 UTC",
     "failed": "Check-in didn't go through. Please try again.",
     "close": "Close",
-    "loginHint": "Check in every day for points. Keep checking in to win days of membership and a reset voucher.",
+    "loginHint": "Check in every day for points, and keep going to win membership days and reset vouchers.",
     "prize": {
       "memberDays": "{days, plural, one {# day} other {# days}} of membership",
       "resetVoucher": "a reset voucher",

@@ -112,7 +112,7 @@ export function WikiIcon({
     />
   ) : (
     <span
-      className={`${sizeClass} flex shrink-0 items-center justify-center border-2 border-dashed bg-panel-soft text-[10px] text-muted ${
+      className={`${sizeClass} flex shrink-0 items-center justify-center border-2 border-dashed bg-panel-soft text-xs text-muted ${
         plain ? 'rounded-sm border-line' : `rounded-md ${TIER_CLASS[entry.tier].border}`
       }`}
     >

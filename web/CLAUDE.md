@@ -136,7 +136,7 @@ Next.js 前端，部署在 Firebase App Hosting（windy10v10ai.com）。全仓�
 - **页头、页脚这类每页都有的站内 `Link` 写 `prefetch={false}`**，正文里的链接不用加。理由见 [docs/web/README.md](../docs/web/README.md)「渲染方式」
 - **醒目的高亮只给能点的东西**：主色块、光晕、动画留给按钮和可选项，不可点的状态（如签到板上已签的格子）用克制的样式，免得玩家不知道该点哪里。能点的靠样式和动效看出能点（悬停抬起、轻微漂浮），不加「点我」之类的文字
 - **能点的一律手型，靠 `globals.css` base 层的全局规则**，调用点不写 `cursor-pointer`。可点击的控件用 `<button>` 或 `<a>` / `Link`，不用 `<div onClick>`
-- **能点的卡片用 `ActionCard`**（`app/components/ActionCard.tsx`）：图标底块、标题与说明、可选的操作胶囊、右侧 36px 圆形箭头，规格见 design-system.md「可点击卡片」。操作文字放进胶囊，不写成橙色字或粗体字；说明较长的宽卡传 `capsuleBelow`，首页暖色底上传 `translucent`
+- **能点的卡片用 `ActionCard`**（`app/components/ActionCard.tsx`）：图标底块、标题与说明、右侧 36px 圆形箭头，规格见 design-system.md「可点击卡片」。卡内不写「去 X」这类操作文字，首页暖色底上传 `translucent`
 - **列表里整行是链接时右侧放 `ChevronRight`（`text-muted`），悬停要有看得见的变化**；不能点的不放箭头
 - **文字链接不用橙色**：正文里的链接用 `.link-inline`（标题色加下划线），导航类链接用 `.link-hover`（静止中性、悬停提亮）
 - **悬停描边随归属，只用 `*-border` 档不用满色**：属于勇士的入口用 `hover:border-season-border`，属于会员的用 `hover:border-member-border`，其余用 `.card-hover`
