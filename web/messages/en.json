@@ -29,8 +29,7 @@
       "game": "Game",
       "community": "Community & help"
     },
-    "privacy": "Privacy Policy",
-    "terms": "Terms of Service"
+    "legal": "Terms and Privacy Policy"
   },
   "home": {
     "title": "DOTA2 10v10 AI Custom Map",
@@ -1189,8 +1188,7 @@
     "launch": "Get the Windy10v10AI launcher for smoother, lag-free games. Play solo or host a room for your friends.",
     "membership": "Windy10v10AI membership benefits and how to subscribe.",
     "leaderboard": "Windy10v10AI player leaderboard.",
-    "privacy": "What Windy10v10AI records, how it is used, how long it is kept, and how to ask us to show or delete your information.",
-    "terms": "The basic rules for using the Windy10v10AI map, website and launcher: payment, points, membership and cheating."
+    "legal": "The Windy10v10AI terms of service and privacy policy: service, points and membership, payment and refunds, information collected, retention and contact."
   },
   "feedback": {
     "title": "Report / Suggest",
@@ -1235,121 +1233,93 @@
       "dailyLimit": "We received too many reports today. Please try again tomorrow."
     }
   },
-  "privacyPolicy": {
-    "title": "Privacy Policy",
-    "intro": "This page explains what we record when you use the Windy10v10AI website, map and launcher, how we use it, and how long we keep it.",
-    "sections": [
+  "legal": {
+    "title": "Terms of Service and Privacy Policy",
+    "intro": "This page sets out the rules for using the Windy10v10AI map, website and launcher, and how we handle your information. By using the service, you agree to this page.",
+    "parts": [
       {
-        "title": "What is recorded when I sign in and play?",
-        "items": [
-          "We use your Dota2 Friend ID to identify your account, and read your nickname and avatar from your public Steam profile. We never receive your Steam password.",
-          "We record match results, heroes and items. We also save your points, attribute upgrades, awakenings, membership and game settings. Likes and reports count toward your Conduct Score.",
-          "When we settle matches, run online play and guard against point farming, we may use your network address and the country or region it roughly points to."
+        "title": "Terms of Service",
+        "sections": [
+          {
+            "title": "Service",
+            "paragraphs": [
+              "Windy10v10AI is a Dota 2 custom map that is free to play on the Steam Workshop. The website and launcher provide supporting features for the map."
+            ]
+          },
+          {
+            "title": "Points and Membership",
+            "paragraphs": [
+              "Battle Points are earned by playing. Member Points are earned by purchase or the daily member check-in. Points and membership benefits are used only in the game and on this site, and cannot be exchanged for cash."
+            ]
+          },
+          {
+            "title": "Payment and Refunds",
+            "paragraphs": [
+              "Membership and Member Points can be purchased through Alipay, Afdian, Stripe or Ko-fi. One-time purchases do not renew automatically, and monthly subscriptions can be cancelled on the payment platform. For prices and refund rules, see the <disclosure>Business Disclosure</disclosure>."
+            ]
+          },
+          {
+            "title": "Fair Play",
+            "paragraphs": [
+              "Cheating and exploiting bugs to gain points are prohibited. Violating accounts may have related progress cleared or be banned."
+            ]
+          },
+          {
+            "title": "Changes to the Service",
+            "paragraphs": [
+              "Map content is adjusted with version updates."
+            ]
+          }
         ]
       },
       {
-        "title": "What gets sent when I use the launcher?",
-        "items": [
-          "Your solo match results and points are also sent to us after each game. In online play, the room host’s launcher sends the results.",
-          "When you host or join a room, the host and the players who join can see each other’s network addresses. Online play data sometimes passes through our servers. Relay servers only forward game data and never look at what is in it.",
-          "The launcher checks for updates, and remembers your interface choices and avatars on your computer. It does not modify any original Dota 2 files."
-        ]
-      },
-      {
-        "title": "What is sent along with feedback?",
-        "paragraphs": [
-          "We use the feedback you send to find problems and improve the game. A report may include your Friend ID, your version, or what was happening in the game.",
-          "When you send feedback from the launcher, you can untick “Attach game logs” before sending. When it is ticked, the logs may include your nickname, your Friend ID and the network addresses of the players you were online with."
-        ]
-      },
-      {
-        "title": "What do you receive when I pay?",
-        "paragraphs": [
-          "Payments are handled by Alipay, Afdian, Stripe or Ko-fi. The platform sends us the order details, which may include the name, email or other contact info you entered. We use order records to check payments and deliver membership or points to your account. When you pay by card through Stripe, this site does not store your card number."
-        ]
-      },
-      {
-        "title": "Who can see my information?",
-        "items": [
-          "Your profile is public by default. Visitors can see your nickname, avatar, games played, win rate, attributes and awakenings. They cannot see your point balance, membership expiry, check-ins, Conduct Score, recent matches or daily tasks. You can turn off “Public profile” on the identity card of your profile page.",
-          "The Battle Points leaderboard shows rank, nickname and avatar, or your Friend ID if there is no nickname. You may still appear on it after turning off your public profile.",
-          "Steam provides sign-in and public profiles. Google helps us handle sign-in, storage and analytics. The site is delivered through Cloudflare. Payment platforms handle orders. We do not sell your information."
-        ]
-      },
-      {
-        "title": "How does the site do analytics?",
-        "paragraphs": [
-          "We use Google Analytics to see how the site and its features are used. After you sign in, site visit statistics are linked to your Friend ID. Statistics for starting games, settling matches and purchases also use your Friend ID.",
-          "The site uses cookies to remember your language, sign-in status, nickname and avatar, for up to one year. Google Analytics also uses cookies to count visits."
-        ]
-      },
-      {
-        "title": "How long is my information kept?",
-        "items": [
-          "Feedback and attached game logs are deleted automatically after 90 days.",
-          "Room hosting and joining records are deleted automatically after 30 days.",
-          "Match results, points, membership records and some statistics are kept long-term.",
-          "A small number of network address records used to guard against point farming are kept longer.",
-          "Our servers keep operation logs for troubleshooting."
-        ]
-      },
-      {
-        "title": "How do I ask to see or delete my information?",
-        "paragraphs": [
-          "You can contact us through the <feedback>feedback page</feedback>. If you need a reply, email the address on the <disclosure>Business Disclosure</disclosure> page. Please include your Friend ID and what you would like us to do."
+        "title": "Privacy Policy",
+        "id": "privacy",
+        "sections": [
+          {
+            "title": "Information We Collect",
+            "items": [
+              "ID, and the nickname and avatar from your public Steam profile",
+              "Game records: match results, points, attribute upgrades, awakenings, membership and game settings",
+              "Network addresses used for settlement and online play",
+              "Feedback you send, and game logs you choose to attach in the launcher",
+              "Order records",
+              "Website analytics, and cookies used to remember your language and sign-in status"
+            ]
+          },
+          {
+            "title": "Purpose of Use",
+            "paragraphs": [
+              "To provide game and website features, settle points, deliver membership, prevent cheating, troubleshoot problems and improve the game."
+            ]
+          },
+          {
+            "title": "Visibility",
+            "paragraphs": [
+              "Your profile is public by default and can be turned off on your profile page. The leaderboard shows rank, nickname and avatar."
+            ]
+          },
+          {
+            "title": "Third-Party Services",
+            "paragraphs": [
+              "This service uses Steam, Google, Cloudflare and the payment platforms above. This site does not store card numbers, payment passwords or other payment details, and does not sell user information."
+            ]
+          },
+          {
+            "title": "Retention",
+            "paragraphs": [
+              "Feedback and game logs are kept for 90 days, online play records for 30 days, and game records and order records long-term."
+            ]
+          },
+          {
+            "title": "Contact",
+            "paragraphs": [
+              "You can contact us via the <qq>QQ group</qq>, <discord>Discord</discord> or the <feedback>feedback page</feedback>."
+            ]
+          }
         ]
       }
     ],
-    "related": "See also the <terms>Terms of Service</terms>.",
-    "lastUpdate": "Last updated: December 1, 2026"
-  },
-  "terms": {
-    "title": "Terms of Service",
-    "intro": "By using the Windy10v10AI map, website or launcher, you accept these terms.",
-    "sections": [
-      {
-        "title": "Do I have to pay to play?",
-        "paragraphs": [
-          "Windy10v10AI is a Dota 2 custom map that is free to play on the Steam Workshop. To learn about the launcher, see the <launch>launcher notes</launch>."
-        ]
-      },
-      {
-        "title": "How do I earn points, and what are they for?",
-        "items": [
-          "Battle Points are earned by playing. Member Points can be purchased, or earned through the daily member check-in.",
-          "Points can be used to upgrade attributes and awaken heroes. Points and membership benefits cannot be exchanged for cash.",
-          "If you switched Steam accounts and want to move your progress or membership, contact us through the <feedback>feedback page</feedback>."
-        ]
-      },
-      {
-        "title": "When does membership take effect? Does it renew automatically?",
-        "items": [
-          "Membership can be used once it has been credited. If you paid through Afdian or Ko-fi and it has not arrived, you can activate it manually at the bottom of the <membership>membership page</membership>.",
-          "One-time purchases do not renew automatically. Monthly subscriptions are charged every month. You can cancel any time on the payment platform and keep using membership until the current period ends.",
-          "Membership service already used is not refunded. Special cases are handled individually. For prices, payment methods and refund details, see the <disclosure>Business Disclosure</disclosure>."
-        ]
-      },
-      {
-        "title": "Which behaviors affect points?",
-        "items": [
-          "There are caps on the Battle Points you can earn per game and per day.",
-          "Please do not farm points, submit results repeatedly, forge or tamper with game data, or exploit bugs to get points. Once cheating is confirmed, we will reset the related game progress. In serious cases, we may ban the account.",
-          "In team games, quitting midway may lower your Conduct Score. Being reported may lower it, and being liked may raise it."
-        ]
-      },
-      {
-        "title": "Will the map be updated? What if I can’t connect?",
-        "paragraphs": [
-          "When the map updates, heroes, abilities, values and gameplay may change. When you start from the Arcade, you sometimes can’t connect to the server. You can still play that game offline, but its points are not added to your account."
-        ]
-      },
-      {
-        "title": "Who do I contact if something goes wrong?",
-        "paragraphs": [
-          "For questions or suggestions, tell us on the <feedback>feedback page</feedback>. If you need a reply, use the email on the <disclosure>Business Disclosure</disclosure> page. For how we handle personal information, see the <privacy>Privacy Policy</privacy>."
-        ]
-      }
-    ],
-    "lastUpdate": "Last updated: December 1, 2026"
+    "lastUpdate": "Last updated: December 2, 2026"
   }
 }
