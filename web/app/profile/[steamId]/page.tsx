@@ -6,7 +6,7 @@ import { useParams } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 
 import LoginPanel from '@/app/components/LoginPanel';
-import Notice from '@/app/components/Notice';
+import Notice, { NoticePage } from '@/app/components/Notice';
 import PrivateProfileNotice from '@/app/components/PrivateProfileNotice';
 import Skeleton from '@/app/components/ui/skeleton';
 import { ApiError } from '@/app/lib/api';
@@ -75,19 +75,17 @@ export default function ProfilePage() {
     // 页面不判断登录，看得到看不到由接口说了算
     const key = FAILURE_KEY[httpStatus] ?? 'failed';
     return (
-      <WarmPage>
-        <div className="warm-inner pf-root py-6 md:py-10">
-          {httpStatus === 401 ? (
-            <LoginPanel />
-          ) : httpStatus === 403 ? (
-            <PrivateProfileNotice />
-          ) : (
-            <Notice title={t(`${key}.title`)}>
-              <p className="text-content">{t(`${key}.description`)}</p>
-            </Notice>
-          )}
-        </div>
-      </WarmPage>
+      <NoticePage>
+        {httpStatus === 401 ? (
+          <LoginPanel />
+        ) : httpStatus === 403 ? (
+          <PrivateProfileNotice />
+        ) : (
+          <Notice title={t(`${key}.title`)}>
+            <p className="text-content">{t(`${key}.description`)}</p>
+          </Notice>
+        )}
+      </NoticePage>
     );
   }
 

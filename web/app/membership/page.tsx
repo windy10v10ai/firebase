@@ -1,6 +1,7 @@
 'use client';
 
 import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { Coins, Dices, Gem, HeartPulse, Package, Sparkles, Star, Swords } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { useTranslations } from 'next-intl';
@@ -19,13 +20,8 @@ import StripeResultDialog from './StripeResultDialog';
 
 const STRIPE_ORDER_PARAM = 'stripeOrderId';
 
-// emoji 的字形画得比排版宽度宽，紧跟其后的汉字会被压住，所以让 emoji 单独占一列
-const LEADING_EMOJI = /^(\p{Extended_Pictographic}️?)\s*/u;
-
-function splitLeadingEmoji(text: string): [string | null, string] {
-  const matched = text.match(LEADING_EMOJI);
-  return matched ? [matched[1]!, text.slice(matched[0].length)] : [null, text];
-}
+// 与 messages 里 membership.benefits 的顺序一一对应
+const BENEFIT_ICONS = [Gem, Sparkles, Coins, Package, Swords, HeartPulse, Dices];
 
 const MANUAL_ACTIVE_LINKS = [
   {
@@ -37,21 +33,6 @@ const MANUAL_ACTIVE_LINKS = [
     labelKey: 'membership.manualActive.kofi',
   },
 ];
-
-function EmojiLead({ text }: { text: string }) {
-  const [emoji, rest] = splitLeadingEmoji(text);
-  if (!emoji) {
-    return <>{text}</>;
-  }
-  return (
-    <>
-      <span aria-hidden="true" className="mr-1.5">
-        {emoji}
-      </span>
-      {rest}
-    </>
-  );
-}
 
 export default function MembershipPage() {
   const t = useTranslations();
@@ -104,7 +85,7 @@ export default function MembershipPage() {
       <PageHero
         image="/images/member-hero.webp"
         desktop={{ zoom: '300px', ratio: 3, x: '0px', y: '-78px' }}
-        mobile={{ zoom: '190px', x: '95%', y: '-50px', radius: '85%', strength: 0.9 }}
+        mobile={{ zoom: '190px', x: '95%', y: '-64px', radius: '85%', strength: 0.9 }}
       >
         <h1 className="title-primary">{t('navigation.membership')}</h1>
       </PageHero>
@@ -122,18 +103,25 @@ export default function MembershipPage() {
           </h2>
           <div className="space-y-5">
             <p className="text-content text-center text-base max-md:text-left lg:text-lg">
-              <EmojiLead text={t('membership.description')} />
+              <Star
+                className="mr-1.5 inline-block size-[1em] -translate-y-px text-member-strong"
+                strokeWidth={1.7}
+                aria-hidden="true"
+              />
+              {t('membership.description')}
             </p>
 
             <ul className="space-y-3">
               {t.raw('membership.benefits').map((benefit: string, index: number) => {
-                const [emoji, rest] = splitLeadingEmoji(benefit);
+                const Icon = BENEFIT_ICONS[index]!;
                 return (
-                  <li key={index} className="flex items-start gap-2 text-content">
-                    <span aria-hidden="true" className="w-6 shrink-0 text-center">
-                      {emoji}
-                    </span>
-                    <span className="flex-1">{rest}</span>
+                  <li key={index} className="flex items-start gap-2.5 text-content">
+                    <Icon
+                      className="mt-0.5 size-5 shrink-0 text-member-strong"
+                      strokeWidth={1.7}
+                      aria-hidden="true"
+                    />
+                    <span className="flex-1">{benefit}</span>
                   </li>
                 );
               })}
