@@ -713,7 +713,7 @@
     },
     "card": {
       "perCell": "{value} за уровень",
-      "skillPerLevel": "+1 очко прокачки за уровень",
+      "skillPerLevel": "+1 очко прокачки за ур.",
       "skillValue": "{value}",
       "oneShot": "Одноразово",
       "owned": "Активно",
