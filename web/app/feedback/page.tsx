@@ -108,7 +108,7 @@ export default function FeedbackPage() {
   };
 
   return (
-    <div className="mx-auto w-full max-w-2xl space-y-8">
+    <div className="mx-auto w-full max-w-3xl space-y-8">
       <div className="space-y-3">
         <h1 className="title-primary">{t('title')}</h1>
         <p className="text-content">
@@ -236,7 +236,7 @@ export default function FeedbackPage() {
             <p className="text-sm text-muted">
               {t.rich('privacy', {
                 link: (chunks) => (
-                  <Link href="/launch/code-signing#privacy" className="link-inline">
+                  <Link href="/legal/terms#privacy" className="link-inline">
                     {chunks}
                   </Link>
                 ),

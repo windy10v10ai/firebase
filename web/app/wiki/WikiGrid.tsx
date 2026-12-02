@@ -149,7 +149,7 @@ export default function WikiGrid({ kind, categories, locale }: WikiGridProps) {
                     className={`flex min-h-11 items-center justify-center gap-1.5 rounded-[7px] px-4 text-sm whitespace-nowrap transition-colors max-md:flex-1 lg:min-h-8.5 ${
                       current
                         ? 'bg-panel-raised font-semibold text-heading'
-                        : 'text-content hover:text-heading'
+                        : 'text-content hover:bg-control-hover hover:text-heading'
                     }`}
                   >
                     {c.label}
@@ -177,7 +177,7 @@ export default function WikiGrid({ kind, categories, locale }: WikiGridProps) {
                 <a
                   key={group.key}
                   href={`#${group.key}`}
-                  className="flex min-h-9 items-center rounded-full border border-line-strong px-3.5 text-sm text-content transition-colors hover:border-link hover:text-heading"
+                  className="flex min-h-9 items-center rounded-full border border-line-strong bg-control px-3.5 text-sm text-content transition-colors hover:bg-control-hover hover:text-heading"
                 >
                   {group.title}
                 </a>
@@ -242,11 +242,11 @@ export default function WikiGrid({ kind, categories, locale }: WikiGridProps) {
                         onClick={() => setOpenKey(entry.key)}
                         className="group flex w-full flex-col items-center gap-1.5 rounded-md py-1 text-center"
                       >
-                        <span className="rounded-md transition-[filter] group-hover:brightness-125">
+                        <span className="rounded-md transition-[filter] group-hover:brightness-115">
                           <WikiIcon kind={kind} entry={entry} size="cell" />
                         </span>
                         {/* 俄文长单词比格子还宽，不断词会压到相邻格子 */}
-                        <span className="line-clamp-2 w-full text-xs leading-4 [overflow-wrap:anywhere] text-content group-hover:text-heading">
+                        <span className="line-clamp-2 w-full text-xs leading-4 [overflow-wrap:anywhere] [:lang(zh)_&]:[text-wrap:balance] text-content transition-colors group-hover:text-heading">
                           {entry.label}
                         </span>
                       </button>

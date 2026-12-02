@@ -2,6 +2,10 @@
 
 /* 配色分工与取值见 docs/web/design-system.md */
 @theme {
+  /* 全站悬停与过渡的统一时长与缓动，调用点写 transition-colors 等即可，不再单独写时长 */
+  --default-transition-duration: 150ms;
+  --default-transition-timing-function: ease-out;
+
   /* 正文用系统字体：中文网页字体要拆成上百个分片按需下载，首次访问与缓存后看到的字体不一致 */
   /* 西文字体在前，汉字逐字回落到各平台的简体中文字体；emoji 落到兜底字体时比排版宽度宽，会压住后面的汉字，所以点名 emoji 字体 */
   --font-sans:
@@ -21,17 +25,25 @@
   --color-control-active: #19191c;
   /* 菜单项图标底块里的中性项：不属于任何功能色 */
   --color-icon-tile: rgba(255, 255, 255, 0.06);
+  /* 进度条与格子的空槽底 */
+  --color-track: rgba(255, 255, 255, 0.09);
 
   --color-heading: #fafafa;
   --color-content: #d4d4d8;
-  --color-muted: #8b8b93;
+  --color-muted: #9696a0;
   --color-faint: #5d5d66;
+
+  /* 暖色主题里的分组标题色，与会员金同值但不表示会员，取值与用法见 docs/web/design-system.md「暖色主题」 */
+  --color-warm-accent: #e0caa5;
+  --color-warm-accent-dim: #a58a5c;
 
   /* 勇士一律紫、会员一律金，两者都不拿来当交互色 */
   --color-season: #a874ea;
   --color-season-strong: #9b5de0;
   --color-season-soft: rgba(155, 93, 224, 0.12);
   --color-season-border: rgba(155, 93, 224, 0.4);
+  /* 常驻描边已是 -border 档的卡片（觉醒卡），悬停再深一档，仍不用满色 */
+  --color-season-border-hover: rgba(155, 93, 224, 0.7);
   /* 深色底上的浅紫文字，用于满级与暂存提示 */
   --color-season-light: #c4a3f3;
 
@@ -39,6 +51,7 @@
   --color-member-strong: #daa520;
   --color-member-soft: rgba(218, 165, 32, 0.11);
   --color-member-border: rgba(218, 165, 32, 0.4);
+  --color-member-border-hover: rgba(218, 165, 32, 0.7);
 
   /* 网站主色（余烬橙）：主按钮是杏色竖向渐变配黑字，比实底亮橙安静，按钮多的页面也不刺眼 */
   --color-primary-from: #cf8048;
@@ -79,9 +92,7 @@
   --color-link-hover: #f0955a;
   --color-link-border: rgba(224, 122, 60, 0.5);
 
-  /* 可点击卡片上的操作胶囊与圆形箭头：半透明描边在任何卡片底上都只比底亮一点，文字比正文色暖一档 */
-  --color-capsule-border: rgba(255, 255, 255, 0.18);
-  --color-capsule-text: #d6d2cf;
+  /* 可点击卡片的圆形箭头：半透明描边在任何卡片底上都只比底亮一点 */
   --color-arrow-border: rgba(255, 255, 255, 0.16);
 
   /* 功能色只上各功能的图标与图标底块，数值、按钮、标题都不跟 */
@@ -101,6 +112,8 @@
   --color-alipay: #1677ff;
   --color-stripe: #635bff;
   /* 品牌原色压在深底上不到 4.5:1，文字用浅一档 */
+  --color-afdian-text: #a885ee;
+  --color-alipay-text: #5c9dff;
   --color-stripe-text: #8f89ff;
 
   --color-success: #7fd47f;
@@ -183,6 +196,179 @@
   }
 }
 
+/*
+ * 暖色主题：暖色页的内容区套上它，站点头部与页脚跟着页面走（页面是暖色它们才暖），改写的是中性色那一组 token，里面的组件不用改。
+ * 弹窗不跟着变暖，下面把 dialog 的这几个 token 还原成默认值，取值要与 @theme 里的保持一致。
+ */
+.theme-warm,
+main:has(.warm-page),
+body:has(.warm-page) :is(header, footer) {
+  --color-surface: #0c0a09;
+  --color-panel: #151210;
+  --color-panel-soft: #1a1613;
+  --color-panel-raised: #221d19;
+  --color-line: rgb(224 202 165 / 0.16);
+  --color-line-strong: rgb(224 202 165 / 0.32);
+  --color-heading: #f3ece0;
+  --color-content: #cdc3b2;
+  --color-muted: #aaa090;
+  --color-faint: #5f574c;
+}
+
+.theme-warm dialog {
+  --color-surface: #101012;
+  --color-panel: #18181b;
+  --color-panel-soft: #1f1f23;
+  --color-panel-raised: #27272b;
+  --color-line: #2e2e33;
+  --color-line-strong: #46464e;
+  --color-heading: #fafafa;
+  --color-content: #d4d4d8;
+  --color-muted: #9696a0;
+  --color-faint: #5d5d66;
+}
+
+/*
+ * 暖色页面铺满屏宽，页头图才能到边：放开外壳的宽度上限与留白，不用 vw 撑出去。
+ * 外壳改成纵向 flex 让暖色底撑到页脚，内容短（错误态、无权限）时下面不露出站点默认底色。
+ */
+main:has(.warm-page) {
+  display: flex;
+  flex-direction: column;
+  max-width: none;
+  padding: 0;
+  background: var(--color-surface);
+}
+
+.warm-page {
+  position: relative;
+  /* 页头图在页头底边以下延伸（z-index 为负），要落在页面底色之上、内容之下 */
+  isolation: isolate;
+  flex: 1 0 auto;
+  background: var(--color-surface);
+  color: var(--color-content);
+}
+
+/* 铺满屏宽的页面里，内容回到 7xl 的宽度 */
+.warm-inner {
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: 0.75rem;
+}
+
+@media (width >= 48rem) {
+  .warm-inner {
+    padding-inline: 1rem;
+  }
+}
+
+/* 分组面板与提示条：石板纹 */
+.slate-panel {
+  border: 1px solid var(--color-line-strong);
+  border-radius: 10px;
+  background:
+    linear-gradient(
+      color-mix(in srgb, var(--color-surface) 86%, transparent),
+      color-mix(in srgb, var(--color-surface) 90%, transparent)
+    ),
+    url('/images/slate.webp') center / cover;
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--color-warm-accent) 22%, transparent),
+    inset 0 0 0 1px rgb(0 0 0 / 0.4),
+    0 10px 30px -18px #000;
+}
+
+/*
+ * 页面头图：操作类暖色页共用的页头，取景由页面用 --hi、--hz、--har、--hx、--hy、--hmin（电脑）与 --hzm、--hxm、--hym、--hrm、--hsm、--hminm（手机）给出。
+ * 规格与理由见 docs/web/design-system.md「页头图」。
+ */
+.page-hero {
+  --hbleed: 120px;
+  position: relative;
+  z-index: -1;
+  isolation: isolate;
+  display: flex;
+  align-items: flex-end;
+}
+
+.page-hero::before,
+.page-hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* 图片按高度缩放、靠右；左缘渐隐进底色；页头底边以下再露出 --hbleed 高度，由不透明渐隐到透明，叠在内容后面 */
+.page-hero::before {
+  bottom: calc(var(--hbleed) * -1);
+  background: var(--hi) no-repeat;
+  background-size: auto var(--hz);
+  background-position: right var(--hx, 0px) top var(--hy, 0px);
+  mask-image:
+    linear-gradient(
+      90deg,
+      transparent calc(100% - var(--hx, 0px) - var(--hz) * var(--har, 3)),
+      #000 calc(100% - var(--hx, 0px) - var(--hz) * var(--har, 3) * 0.667)
+    ),
+    linear-gradient(180deg, #000 calc(100% - var(--hbleed)), transparent 100%);
+  mask-composite: intersect;
+}
+
+/* 遮罩只压左侧叠字区 */
+.page-hero::after {
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--color-surface) 94%, transparent) 0,
+    color-mix(in srgb, var(--color-surface) 88%, transparent) 32%,
+    transparent 54%
+  );
+}
+
+@media (width >= 48rem) {
+  .page-hero {
+    min-height: var(--hmin, 0);
+  }
+}
+
+@media (width < 48rem) {
+  .page-hero {
+    min-height: var(--hminm, 0);
+  }
+
+  .page-hero::before {
+    background-size: auto var(--hzm);
+    background-position: var(--hxm, 80%) var(--hym, 0px);
+    mask-image: linear-gradient(180deg, #000 calc(100% - var(--hbleed)), transparent 100%);
+    mask-composite: add;
+  }
+
+  /* 图铺满页头，可读性靠标题所在左下角的局部压暗与文字阴影 */
+  .page-hero::after {
+    background:
+      radial-gradient(
+        ellipse var(--hrm, 62%) 80% at 0% 100%,
+        color-mix(in srgb, var(--color-surface) calc(var(--hsm, 0.82) * 100%), transparent) 0,
+        color-mix(in srgb, var(--color-surface) 55%, transparent) 55%,
+        transparent 100%
+      ),
+      linear-gradient(
+        90deg,
+        color-mix(in srgb, var(--color-surface) 45%, transparent) 0,
+        transparent 40%
+      );
+  }
+
+  .page-hero h1 {
+    text-shadow: 0 2px 8px rgb(0 0 0 / 0.85);
+  }
+
+  .page-hero p {
+    text-shadow: 0 1px 6px rgb(0 0 0 / 0.85);
+  }
+}
+
 @layer base {
   html {
     scroll-padding-top: var(--header-height);
@@ -194,13 +380,28 @@
   }
 
   /* Tailwind 4 的 preflight 不给按钮手型光标，全局补上，调用点不单独写 */
-  button:not(:disabled),
+  button:not(:disabled):not([aria-disabled='true']),
   [role='button']:not([aria-disabled='true']) {
     cursor: pointer;
   }
 
-  button:disabled {
+  button:disabled,
+  [aria-disabled='true'] {
     cursor: not-allowed;
+  }
+
+  /* 中文没有空格可断，窄屏常把末行挤成一个字；pretty 让浏览器给末行多留几个字 */
+  p,
+  li,
+  dd,
+  figcaption,
+  blockquote {
+    text-wrap: pretty;
+  }
+
+  /* 线条图标统一线宽：lucide 默认 2 偏粗，与首页卡片的图标对不上；调用点单独指定过线宽的不受影响 */
+  svg.lucide[stroke-width='2'] {
+    stroke-width: 1.7;
   }
 
   /* 模态弹窗打开时锁住页面，手指在弹窗或遮罩上滑动不带着背后的页面滚；留住滚动条槽位，电脑上页面不左右跳 */
@@ -246,9 +447,25 @@
     @apply transition-colors hover:border-link-border;
   }
 
-  /* 导航类链接：静止中性，悬停提亮 */
+  /* 导航类链接：静止中性，悬停提亮；静止文字色由它自带，元素上不再写 text-*，否则 utilities 层盖过它、悬停失效 */
   .link-hover {
-    @apply transition-colors hover:text-heading;
+    @apply text-content transition-colors hover:text-heading;
+  }
+
+  /* 窄屏上小链接的点击区垫到 44px，视觉不变；宽屏有鼠标，不垫 */
+  @media (width < 48rem) {
+    .hit-pad {
+      position: relative;
+    }
+
+    .hit-pad::after {
+      content: '';
+      position: absolute;
+      inset-inline: 0;
+      top: 50%;
+      height: max(100%, 44px);
+      transform: translateY(-50%);
+    }
   }
 
   /* 正文里的内联链接靠下划线认出来，不靠颜色：橙色只做标记，不写字 */
@@ -497,6 +714,15 @@
  * 首页顶部头部透明、压在首屏图上，控件换成半透明底才看得清。
  * 写在 layer 之外：控件自己的 bg-control 等工具类在 utilities 层，按层顺序会盖过 components 层里的规则。
  */
+body:has(.warm-page) header .header-control {
+  background-color: rgb(255 255 255 / 0.04);
+  border-color: var(--color-line-strong);
+}
+
+body:has(.warm-page) header .header-control:hover {
+  background-color: rgb(255 255 255 / 0.1);
+}
+
 header[data-transparent] .header-control {
   background-color: var(--color-glass);
   border-color: var(--color-glass-border);

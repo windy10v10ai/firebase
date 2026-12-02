@@ -44,7 +44,7 @@ interface PurchaseSectionProps {
 }
 
 const DISCOUNT_CLASS =
-  'rounded border border-discount bg-black/60 px-1.5 text-[11px] font-bold text-discount';
+  'rounded border border-discount bg-black/60 px-1.5 text-xs font-bold text-discount';
 
 // 整块购买区只属于选中的平台，顶条与悬停描边都用平台色回答「现在用哪家付」；底色仍是中性色
 const PLATFORM_STYLE: Record<
@@ -54,17 +54,17 @@ const PLATFORM_STYLE: Record<
   alipay: {
     tier: 'border-t-alipay hover:border-x-alipay/50 hover:border-b-alipay/50',
     tabOn: 'border-alipay bg-alipay/10',
-    desc: 'text-alipay',
+    desc: 'text-alipay-text',
     note: 'border-alipay/35 bg-alipay/8',
-    link: 'text-alipay',
+    link: 'text-alipay-text',
     currency: '¥',
   },
   afdian: {
     tier: 'border-t-afdian hover:border-x-afdian/50 hover:border-b-afdian/50',
     tabOn: 'border-afdian bg-afdian/10',
-    desc: 'text-afdian',
+    desc: 'text-afdian-text',
     note: 'border-afdian/35 bg-afdian/8',
-    link: 'text-afdian',
+    link: 'text-afdian-text',
     currency: '¥',
   },
   stripe: {
@@ -219,11 +219,17 @@ export default function PurchaseSection({ steamId, onAlipay }: PurchaseSectionPr
     ) : null;
 
   const memberSubtitle =
-    platform === 'alipay'
-      ? t('member.subtitle')
-      : platform === 'stripe'
-        ? t('member.oneTime')
-        : t('member.monthly');
+    platform === 'alipay' ? (
+      t('member.subtitle')
+    ) : platform === 'stripe' ? (
+      <>
+        {t('member.oneTime')}
+        <br />
+        {t('member.oneTimeNote')}
+      </>
+    ) : (
+      t('member.monthly')
+    );
 
   const memberTitle = (
     <div className="flex flex-col gap-1">
@@ -493,7 +499,7 @@ export default function PurchaseSection({ steamId, onAlipay }: PurchaseSectionPr
   );
 
   return (
-    <section ref={sectionRef} className="card-container card-pad flex flex-col gap-4 scroll-mt-4">
+    <section ref={sectionRef} className="slate-panel card-pad flex flex-col gap-4 scroll-mt-4">
       <div
         role="tablist"
         aria-label={t('platformLabel')}
@@ -530,7 +536,7 @@ export default function PurchaseSection({ steamId, onAlipay }: PurchaseSectionPr
                   </span>
                   {RECOMMENDED_PLATFORMS.includes(key) ? (
                     <span className={RECOMMEND_CLASS}>
-                      <span className="block bg-success/10 px-1.5 text-[11px] leading-4 font-medium whitespace-nowrap text-success lg:px-2 lg:text-xs lg:leading-5">
+                      <span className="block bg-success/10 px-1.5 text-xs leading-4 font-medium whitespace-nowrap text-success lg:px-2 lg:text-xs lg:leading-5">
                         {t('recommended')}
                       </span>
                     </span>

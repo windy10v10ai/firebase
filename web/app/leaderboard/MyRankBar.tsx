@@ -18,7 +18,7 @@ import type { ReactNode, RefObject } from 'react';
 const BAR_OCCLUSION_MARGIN = '0px 0px -72px 0px';
 
 const BAR_CLASS =
-  'sticky bottom-0 z-10 flex h-16 w-full items-center gap-3 border-t border-line-strong bg-panel-raised px-3 text-left shadow-[inset_2px_0_0_var(--color-season-strong)] md:h-17 md:px-4';
+  'sticky bottom-0 z-10 flex h-16 w-full items-center gap-3 border-t border-line-strong bg-panel-raised px-3 text-left shadow-[inset_0_2px_0_var(--color-season-strong)] md:h-17 md:px-4';
 
 type Direction = 'up' | 'down' | null;
 

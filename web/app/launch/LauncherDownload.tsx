@@ -79,7 +79,7 @@ export default function LauncherDownload() {
               className={`min-h-11 rounded-[7px] px-5 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link lg:min-h-9 ${
                 platform === tab
                   ? 'bg-panel text-heading ring-1 ring-link-border ring-inset'
-                  : 'text-muted hover:text-heading'
+                  : 'text-muted hover:bg-control-hover hover:text-heading'
               }`}
             >
               {tab === 'mac' ? 'Mac' : 'Windows'}
@@ -115,9 +115,9 @@ export default function LauncherDownload() {
           <a
             href={isMac ? LAUNCHER_MAC_URL : LAUNCHER_URL}
             download={isMac ? LAUNCHER_MAC_FILE_NAME : LAUNCHER_FILE_NAME}
-            className="btn-cta"
+            className="btn-cta min-h-13 px-8 text-base lg:min-h-13"
           >
-            <Download className="size-[18px]" aria-hidden="true" />
+            <Download className="size-5" aria-hidden="true" />
             {t('download')}
           </a>
           <span className="flex items-center justify-center gap-2 text-xs whitespace-nowrap text-muted">
@@ -153,7 +153,7 @@ export default function LauncherDownload() {
         </>
       ) : (
         <details className="group border-t border-line pt-4">
-          <summary className="flex cursor-pointer list-none items-center gap-2 text-[15px] text-content md:text-base [&::-webkit-details-marker]:hidden">
+          <summary className="-mx-2 -my-2.5 flex cursor-pointer list-none items-center gap-2 rounded-md px-2 py-2.5 text-[15px] text-content transition-colors hover:bg-panel-soft hover:text-heading md:text-base [&::-webkit-details-marker]:hidden">
             <ChevronRight
               className="size-4 shrink-0 text-muted transition-transform group-open:rotate-90"
               aria-hidden="true"
@@ -172,7 +172,10 @@ export default function LauncherDownload() {
 
       <p className="flex flex-wrap items-center gap-x-4 gap-y-1.5 border-t border-line pt-4 text-[13px] text-muted">
         <span>{t.rich('openSource', { github })}</span>
-        <Link href="/launch/code-signing" className="link-hover underline">
+        <Link
+          href="/launch/code-signing"
+          className="underline transition-colors hover:text-heading"
+        >
           {t('codeSigning')}
         </Link>
       </p>

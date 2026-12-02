@@ -289,8 +289,8 @@ namespace Windy10v10AI.Launcher
         public static string SuggestionCue { get { return Pick("说说你的想法，比如想加什么功能、哪里太强或太弱", "Tell us your idea, e.g. a feature you want or something too strong or too weak", "Расскажите, что думаете: например, какую функцию добавить или что слишком сильное или слабое"); } }
         public static string AttachLog { get { return Pick("附带游戏日志", "Attach game logs", "Приложить игровые логи"); } }
         public static string AttachLogHint { get { return Pick("能帮我们更快找到并解决问题", "Helps us find and fix the problem faster", "Поможет быстрее решить проблему"); } }
-        public static string PrivacyNote { get { return Pick("发送即表示同意 ", "By sending, you agree to the ", "Отправляя, вы соглашаетесь с "); } }
-        public static string PrivacyLink { get { return Pick("隐私政策", "Privacy Policy", "политикой конфиденциальности"); } }
+        public static string PrivacyNote { get { return Pick("提交的内容怎么使用，见", "See the ", "Как мы используем отправленное, см. в "); } }
+        public static string PrivacyLink { get { return Pick("隐私政策", "Privacy Policy", "Политике конфиденциальности"); } }
         public static string Send { get { return Pick("发送", "Send", "Отправить"); } }
         public static string Sending { get { return Pick("发送中…", "Sending...", "Отправка…"); } }
         public static string Resend { get { return Pick("重新发送", "Send again", "Отправить снова"); } }

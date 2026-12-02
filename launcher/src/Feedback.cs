@@ -141,7 +141,7 @@ namespace Windy10v10AI.Launcher
     {
         const int MaxTopics = 2;
         const int MaxDescription = 1000;
-        const string PrivacyUrl = Updater.DownloadPage + "/code-signing#privacy";
+        const string PrivacyUrl = "https://windy10v10ai.com/legal/terms#privacy";
         static readonly string[] TopicIds = { "hero", "ability", "awaken", "item", "bot", "balance", "ui", "member", "lag", "launcher", "web" };
 
         readonly FeedbackContext context;

@@ -12,6 +12,8 @@ interface InfoPopoverProps {
   className?: string;
   /** 一两个词的短提示，弹层按内容收宽 */
   compact?: boolean;
+  /** 触发元素本身是个不可用的操作，说明就是它为什么不可用：外观标为禁用，仍可悬停、点按看说明 */
+  disabled?: boolean;
 }
 
 const VIEWPORT_MARGIN = 16;
@@ -33,6 +35,7 @@ export default function InfoPopover({
   trigger,
   className,
   compact = false,
+  disabled = false,
 }: InfoPopoverProps) {
   const [open, setOpen] = useState(false);
   const [offsetLeft, setOffsetLeft] = useState(0);
@@ -92,6 +95,7 @@ export default function InfoPopover({
         type="button"
         aria-label={label}
         aria-expanded={open}
+        aria-disabled={disabled || undefined}
         onClick={() => setOpen((value) => !value)}
         onFocus={() => setOpen(true)}
         onBlur={() => setOpen(false)}

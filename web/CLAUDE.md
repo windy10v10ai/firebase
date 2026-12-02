@@ -52,16 +52,17 @@ Next.js 前端，部署在 Firebase App Hosting（windy10v10ai.com）。全仓�
 
 - **只告诉玩家怎么做，不解释为什么这样设计**：平台限制、技术原因、方案取舍不进界面文案。写「付款时请在留言里填写你的 Dota2 好友 ID」，不写「Ko-fi 带不了 ID，所以请……」；理由留在设计文档与 PR
 - **说明启动器做了什么时（签名政策、隐私说明），用玩家能懂、让人安心的短句**：一件事一句话，说它对玩家有什么用；不写文件路径、文件夹名这类技术细节，也不展开卸载、清理步骤。路径和细节读起来像在藏东西，反而让人害怕
-- **进度和时间提示按玩家口吻写**：进度写累计数，下一步写还差多少，不用分数，不用系统提示腔。「已签 9 / 28，再签 5 天领 2 天会员」→「累计签到9天」「还有3天，可以领取洗点券」；「明天北京时间 08:00 后再来」→「每天早上8点刷新（北京时间）」。写文案时自己先站在玩家角度逐条读一遍；设计把关、代码审查、PR 验收碰到界面文案时，同样逐条审「玩家读着是否自然」
+- **法律页（用户协议、隐私政策、商业披露）用客观中立的陈述**：小标题用名词，不写问答式标题，不写过细的行为细节和额外承诺
+- **进度和时间提示按玩家口吻写**：进度写累计数，下一步写还差多少，句子式的进度与说明文案不用分数，不用系统提示腔；字数计数、可用/总属性点这类紧凑的计数器和数值块可以用「x / y」。「已签 9 / 28，再签 5 天领 2 天会员」→「累计签到9天」「还有3天，可以领取洗点券」；「明天北京时间 08:00 后再来」→「每天早上8点刷新（北京时间）」。写文案时自己先站在玩家角度逐条读一遍；设计把关、代码审查、PR 验收碰到界面文案时，同样逐条审「玩家读着是否自然」
 - **中文里数字前后不加空格**：「累计签到9天」「6周年」；要强调数字用加粗或字色，不靠空格
 - **几段信息分开呈现，不用「·」拼成一行**：拆成各自的标签、分行或表格列。「·」拼接是 AI 生成界面的典型痕迹，玩家也分不清哪段是主信息
 - **中文标题、副标题要分行时按意思断**：断在停顿处（逗号后、短语之间），不把一个词拆到两行，如「DOTA2 10v10 AI / 自定义地图」。手动断行用 `<br>` 或分成两个块，只在会折行的宽度生效；英文、俄文照常自动折行
 
-## 文案里的开局方式
+## 文案里的启动方式
 
-用词与入口写法见[根目录 CLAUDE.md](../.claude/CLAUDE.md) 的「用语」，理由见 [docs/web/README.md](../docs/web/README.md) 的「开局方式与命名」。
+用词与入口写法见[根目录 CLAUDE.md](../.claude/CLAUDE.md) 的「用语」，理由见 [docs/web/README.md](../docs/web/README.md) 的「启动方式与命名」。
 
-- **两种开局方式的对比只写在 `/launch`**，别的页面放一句提示加链接
+- **两种启动方式的对比只写在 `/launch`**，别的页面放一句提示加链接
 - **启动器的版本号只改 `app/launch/launcher.ts` 一处**：发新版时把 exe 以 `Windy10v10AI-<version>.exe` 放进 `public/downloads/`，删掉旧版文件；Mac 的 DMG 与 ZIP（`Windy10v10AI-<version>-macos-arm64.dmg` / `.zip`）不进 git，上传到桶 `windy10v10ai-launcher` 的 `mac/` 目录，由 `next.config.ts` 转发到 `/downloads/` 下。下载链接与页面上的版本跟着变；`LAUNCHER_MAC_VERSION` 为 `null` 时页面不显示 Mac tab。玩家存下来的名字由 `next.config.ts` 的 `Content-Disposition` 按扩展名固定为 `Windy10v10AI.exe` / `Windy10v10AI.dmg`
 
 ## 加载态
@@ -93,7 +94,7 @@ Next.js 前端，部署在 Firebase App Hosting（windy10v10ai.com）。全仓�
 - **组件里取语言用 `useLocale()`，cookie 名用 `LOCALE_COOKIE`**，不写字面量
 - **语言控件不得超过 44px 宽**：再宽在 375 会把头部这一行顶出视口
 - **横排导航加项前先确认放得下**：768 最多四项，让位的项在 `config/nav.ts` 标 `desktopOnly`；新增语言要量 1024 已登录这一档，放不下六项就在 `i18n/locales.ts` 给它标 `compactNav`
-- **俄文译法先查 game 仓库的 `game/resource/addon_russian.txt`**，游戏里已有的说法照搬；游戏俄文里保持英文的专有名词（Battle Points、Member Points、Battle Level、Member Level）网站也不译
+- **俄文译法先查 game 仓库的 `game/resource/addon_russian.txt`**，游戏里已有的说法照搬，勇士积分、勇士等级、会员积分、会员等级四个词也一样（Боевые очки、Боевой уровень、Очки подписки、Уровень подписки），句中随语法变格
 - **俄文里带数量的句子用 ICU plural 写全 `one` / `few` / `many` / `other`**，英文原文没有 plural 也一样；传入的参数必须是数字，不能是 `toLocaleString()` 之后的字符串
 - **浏览器验证与 PR 截图三种语言都过**，不只是改了文案才过：缺 key 不会让页面崩，只在 console 的 `MISSING_MESSAGE` 里看得到；俄语文案最长，布局改动最容易在俄语上撑破
 
@@ -120,8 +121,8 @@ Next.js 前端，部署在 Firebase App Hosting（windy10v10ai.com）。全仓�
 | 类 | 用在 |
 |---|---|
 | `.card-pad` | 整块区域卡：身份卡、等级卡、战绩卡、会员卡、`Section`、`Notice`、激活表单 |
-| `.card-pad-sm` | 网格里成排出现的条目卡：属性卡、首页与个人主页的入口卡，以及同尺寸的提示条 |
-| `.box-pad` | 卡片内部的嵌入块：属性点卡的数据框、战绩卡的概览框 |
+| `.card-pad-sm` | 网格里成排出现的条目卡：首页与个人主页的入口卡，以及同尺寸的提示条 |
+| `.box-pad` | 卡片内部的嵌入块：战绩卡的概览框 |
 
 - **调用点不写 `p-*` / `px-*` / `py-*`**，挂上面的类；要调尺度改类，全站跟着变
 - 某一边要单独让位时仍挂对应的类，只用方向 utility 覆盖那一边——utility 层排在 components 层之后，覆盖总会生效
@@ -135,10 +136,11 @@ Next.js 前端，部署在 Firebase App Hosting（windy10v10ai.com）。全仓�
 - **页头、页脚这类每页都有的站内 `Link` 写 `prefetch={false}`**，正文里的链接不用加。理由见 [docs/web/README.md](../docs/web/README.md)「渲染方式」
 - **醒目的高亮只给能点的东西**：主色块、光晕、动画留给按钮和可选项，不可点的状态（如签到板上已签的格子）用克制的样式，免得玩家不知道该点哪里。能点的靠样式和动效看出能点（悬停抬起、轻微漂浮），不加「点我」之类的文字
 - **能点的一律手型，靠 `globals.css` base 层的全局规则**，调用点不写 `cursor-pointer`。可点击的控件用 `<button>` 或 `<a>` / `Link`，不用 `<div onClick>`
-- **能点的卡片用 `ActionCard`**（`app/components/ActionCard.tsx`）：图标底块、标题与说明、可选的操作胶囊、右侧 36px 圆形箭头，规格见 design-system.md「可点击卡片」。操作文字放进胶囊，不写成橙色字或粗体字；说明较长的宽卡传 `capsuleBelow`，首页暖色底上传 `translucent`
+- **能点的卡片用 `ActionCard`**（`app/components/ActionCard.tsx`）：图标底块、标题与说明、右侧 36px 圆形箭头，规格见 design-system.md「可点击卡片」。卡内不写「去 X」这类操作文字，首页暖色底上传 `translucent`
 - **列表里整行是链接时右侧放 `ChevronRight`（`text-muted`），悬停要有看得见的变化**；不能点的不放箭头
 - **文字链接不用橙色**：正文里的链接用 `.link-inline`（标题色加下划线），导航类链接用 `.link-hover`（静止中性、悬停提亮）
-- **悬停描边随归属**：属于勇士的入口用 `hover:border-season-border`，属于会员的用 `hover:border-member-border`，其余用 `.card-hover`
+- **悬停描边随归属，只用 `*-border` 档不用满色**：属于勇士的入口用 `hover:border-season-border`，属于会员的用 `hover:border-member-border`，其余用 `.card-hover`
+- **`.link-hover` 的元素上不再写 `text-*`**：文字色由它自带，元素上同时写文字色会让悬停失效。理由见 [docs/web/design-system.md](../docs/web/design-system.md)「文字链接」
 - **整行链接里子元素各自写了文字颜色时，外层的 `link-hover` 看不出变化**。这种链接改用 `group`，在子元素上写 `group-hover:`
 - **需要解释的地方用 `InfoPopover`，不散写原生 `title`**：它在有鼠标时悬停展开、触屏点击展开。触发元素可以换成被解释的东西自己（表头图标、缩写列名），命中区撑满整格；短提示传 `compact`。`title` 只留给被 `truncate` 截断的文字与装饰图片的替代文本，理由见 [docs/web/design-system.md](../docs/web/design-system.md)「提示与说明」
 
@@ -151,6 +153,8 @@ Next.js 前端，部署在 Firebase App Hosting（windy10v10ai.com）。全仓�
 - **交互反馈用主色标记档 `link` 系列**：当前页标记、焦点框、转圈、`.card-hover` 都是它。**`text-link` 不上文字**，只给图标与转圈；链接文字见「可点击元素」
 - **功能色只上图标与图标底块**：`text-feature-*` 与 `bg-feature-*-soft`。首页卡片、头部菜单、个人主页入口卡三处用同一个颜色、同一个图标。新功能上线按 design-system.md「功能色」的扩展顺序取色，先加 token
 - **品牌色只上平台自己的标识**（平台名、图标、平台自己的页面标题，如激活页），不上按钮、描边、悬停；会员页购买区的平台标签、说明条与档位卡的顶条和悬停描边是唯一例外，见 design-system.md「品牌色」。新增品牌加 token，并在 design-system.md「品牌色」登记它和站内哪个颜色同色系
+- **暖色页面给外层加 `theme-warm`，不在调用点写暖色值**：它改写中性色 token，弹窗不跟着变；规格见 design-system.md「暖色主题」
+- **暖色页面的页头用 `PageHero`**，页面只传图片与取景参数，不自己写页头遮罩；全宽页面放开外壳 `main` 的宽度上限（外层挂 `warm-page`，内容区挂 `warm-inner`），不用 `100vw`，也不在 `html` 上加 `container-type`；分组面板与提示条用 `.slate-panel`。规格见 design-system.md「页头图」
 - **折扣标签用 `discount`，不用 `danger`**，形状与限免标签一致，见 design-system.md「状态色」
 
 ## 按钮
@@ -159,8 +163,9 @@ Next.js 前端，部署在 Firebase App Hosting（windy10v10ai.com）。全仓�
 
 | 操作 | 写法 |
 |---|---|
-| 花勇士积分，或与游戏里是同一个操作（加点、觉醒） | `.btn-season`，暂存一步用 `.btn-season-outline` |
-| 花会员积分 | `.btn-member` |
+| 真正花勇士积分的操作（重置属性弹窗、觉醒） | `.btn-season`，暂存一步用 `.btn-season-outline` |
+| 属性页行内的「升1级」「升满」「激活」 | `.btn-secondary`，确认框里的确认用 `.btn-primary` |
+| 真正花会员积分的操作（重置属性弹窗、觉醒） | `.btn-member` |
 | 一屏里最想让人点的操作（首页首屏领积分、`/launch` 的下载） | `.btn-cta` |
 | 限时活动的入口（如 6周年签到活动） | `.btn-event`（`Button` 的 `variant="event"`），黑底面板上加 `.btn-event-dark` |
 | 提交、重试、跳转、去外部平台订阅或付款 | `.btn-primary`，即 `Button` 的默认 `variant` |
@@ -172,7 +177,7 @@ Next.js 前端，部署在 Firebase App Hosting（windy10v10ai.com）。全仓�
 
 - **一屏的主按钮与强调按钮只放少数几个**：多了分不出轻重，拿不准时用 `.btn-primary`
 - **请求进行中用 `Button` 的 `loading`**：按钮内转圈并禁用，文案由调用方换成进行时。不盖整页遮罩
-- **游戏按钮（`.btn-season`、`.btn-member`）的取值照搬游戏仓库的 `buttons.less`，不改**，属性、觉醒页要与游戏内同名操作长得一样
+- **游戏按钮（`.btn-season`、`.btn-member`）的取值照搬游戏仓库的 `buttons.less`，不改**，觉醒页、重置属性弹窗要与游戏内同名操作长得一样
 - **标题字体只收了顶栏与页面大标题的字**（`font-heading`，`.title-primary` 已带上）。改了 `navigation.*`、键名为 `title` 或以 `Title` 结尾的文案，或语言名，跑 `npm run font:heading` 并提交 `app/fonts/` 下的产物，CI 的 `font:heading:check` 会拦下漏跑的情况。文案带接口数据（玩家昵称、英雄名等）的位置不用 `font-heading`，收不全的字会退回系统字体，一行里混两种字形。理由见 [docs/web/README.md](../docs/web/README.md) 的字体一行
 
 ## 数据同步

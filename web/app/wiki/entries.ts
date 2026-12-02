@@ -16,7 +16,7 @@ export interface WikiEntry {
   group: string;
   tier: number;
   label: string;
-  /** 提示框标题下那一行，如「主动 · T4」「商店 · 12,500 金」 */
+  /** 提示框标题下那一行，如「主动，T4」「商店，12,500金」 */
   tag: string;
   /** 商店里能买的才有，提示框标题下照游戏显示金币价格 */
   price?: number;
@@ -40,7 +40,7 @@ export function abilityEntries(locale: string, t: WikiTranslate): WikiEntry[] {
       group: entry.group,
       tier: entry.tier,
       label: abilityLabel(entry.name, locale),
-      tag: `${t(`poolShort.${entry.group}`)} · ${tierLabel(entry.tier)}`,
+      tag: t('tag.ability', { pool: t(`poolShort.${entry.group}`), tier: tierLabel(entry.tier) }),
       icon: asset?.icon ? abilityIconPath(asset.icon) : null,
       search: searchText(asset),
     };

@@ -15,7 +15,7 @@ import { useBadgeWrap } from './use-badge-wrap';
 import type { AwakenHero } from '@/config/awaken';
 
 const BADGE_CLASS =
-  'rounded border border-success bg-black/60 px-1.5 text-[11px] font-bold text-success';
+  'rounded border border-success bg-black/60 px-1.5 text-xs font-bold text-success';
 /* 左边配平用的空位不参与压缩：挤不下时整行换成两行，压它会让名字跟着缩出省略号 */
 const BADGE_SPACER_CLASS = `${BADGE_CLASS} invisible shrink-0`;
 
@@ -85,10 +85,10 @@ export default function AwakenCard({
           ? { type: 'button' as const, onClick: () => onOpen(hero), disabled: !known }
           : {})}
         aria-label={hero.name[locale]}
-        className={`relative block aspect-[145/190] w-full overflow-hidden rounded-[10px] border text-left transition-colors ${
+        className={`relative block aspect-[145/190] w-full overflow-hidden rounded-[10px] border text-left transition-[border-color,filter] enabled:hover:brightness-110 ${
           unlocked
             ? 'border-member-strong shadow-[0_0_0_1px_rgba(218,165,32,0.35),0_0_14px_rgba(218,165,32,0.3)]'
-            : 'border-season-border hover:border-season'
+            : 'border-season-border enabled:hover:border-season-border-hover'
         }`}
       >
         <img
@@ -155,7 +155,7 @@ export default function AwakenCard({
               className="size-11.5 rounded-[5px] border border-heading/20 shadow-[0_2px_8px_rgba(0,0,0,0.6)]"
             />
           ) : (
-            <span className="flex size-11.5 items-center justify-center rounded-[5px] border border-dashed border-heading/35 bg-black/45 text-[10px] text-muted">
+            <span className="flex size-11.5 items-center justify-center rounded-[5px] border border-dashed border-heading/35 bg-black/45 text-xs text-muted">
               {t('iconMissing')}
             </span>
           )}

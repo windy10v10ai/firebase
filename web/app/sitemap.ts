@@ -14,6 +14,7 @@ const PUBLIC_PATHS = [
   '/regist/kofi',
   '/regist/afdian',
   '/legal/disclosure',
+  '/legal/terms',
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

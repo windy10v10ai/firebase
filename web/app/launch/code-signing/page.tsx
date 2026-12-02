@@ -4,6 +4,7 @@ import { useTranslations } from 'next-intl';
 import Section from '../../components/Section';
 import { pageTitle } from '../../lib/page-title';
 import { LAUNCHER_BUILD_URL, LAUNCHER_MAINTAINER_URL, LAUNCHER_SOURCE_URL } from '../launcher';
+import PrivacyRedirect from './PrivacyRedirect';
 
 export const generateMetadata = pageTitle('codeSigning', 'title', { path: '/launch/code-signing' });
 
@@ -16,7 +17,6 @@ const external = (href: string) => {
   return ExternalLink;
 };
 
-// 启动器内的反馈窗口按此路径链接隐私一节，路径不能改
 export default function CodeSigningPage() {
   const t = useTranslations('codeSigning');
   const launch = (chunks: React.ReactNode) => (
@@ -25,10 +25,17 @@ export default function CodeSigningPage() {
     </Link>
   );
 
+  const privacy = (chunks: React.ReactNode) => (
+    <Link href="/legal/terms#privacy" className="link-inline">
+      {chunks}
+    </Link>
+  );
+
   return (
-    <div className="mx-auto max-w-4xl space-y-8">
+    <div className="mx-auto max-w-3xl space-y-8">
+      <PrivacyRedirect />
       <h1 className="title-primary">{t('title')}</h1>
-      <p className="text-content text-pretty">{t('intro')}</p>
+      <p className="text-content text-pretty">{t.rich('intro', { privacy })}</p>
 
       <Section title={t('build.title')}>
         <ul className="list-disc space-y-2 pl-5 text-content text-pretty">
@@ -48,14 +55,6 @@ export default function CodeSigningPage() {
         <ul className="list-disc space-y-2 pl-5 text-content text-pretty">
           <li>{t('changes.files')}</li>
           <li>{t('changes.settings')}</li>
-        </ul>
-      </Section>
-
-      <Section id="privacy" title={t('privacy.title')}>
-        <ul className="list-disc space-y-2 pl-5 text-content text-pretty">
-          <li>{t('privacy.update')}</li>
-          <li>{t('privacy.online')}</li>
-          <li>{t('privacy.data')}</li>
         </ul>
       </Section>
     </div>

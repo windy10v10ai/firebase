@@ -1,5 +1,6 @@
 import { ChevronRight } from 'lucide-react';
 import Link from 'next/link';
+import { useTranslations } from 'next-intl';
 
 import PlayerAvatar from '@/app/components/PlayerAvatar';
 import { playerPagePath } from '@/app/lib/player-path';
@@ -29,12 +30,15 @@ function rankChipClass(rank: number): string {
 }
 
 export default function LeaderboardRow({ ref, rank, player, isMe }: LeaderboardRowProps) {
+  const t = useTranslations('leaderboard');
   return (
     <li
       ref={ref}
       aria-current={isMe ? 'true' : undefined}
       className={`border-b border-panel-raised ${
-        isMe ? 'bg-season-soft shadow-[inset_2px_0_0_var(--color-season-strong)]' : ''
+        isMe
+          ? 'bg-season-soft shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-season-strong)_35%,transparent)]'
+          : ''
       }`}
     >
       {/* 滚动时大量行进出视口，逐行预取等于白发大量请求 */}
@@ -59,6 +63,11 @@ export default function LeaderboardRow({ ref, rank, player, isMe }: LeaderboardR
         >
           {player.personaName ?? player.steamId}
         </span>
+        {isMe ? (
+          <span className="shrink-0 rounded border border-season-strong/50 px-1.5 text-xs text-season">
+            {t('you')}
+          </span>
+        ) : null}
         <ChevronRight
           className="size-4 shrink-0 text-muted transition-colors group-hover:text-heading"
           aria-hidden="true"

@@ -144,7 +144,7 @@ function CardFront({ flip }: { flip: CheckInFlip }) {
   if (flip.prize) {
     return (
       <span className="check-in-card-face check-in-card-front is-prize gap-1.5 px-2">
-        <span className="relative text-[11px] text-muted">{t('todayReward')}</span>
+        <span className="relative text-xs text-muted">{t('todayReward')}</span>
         <PrizeIcon prize={flip.prize} className="relative size-8 text-member-strong" />
         <span className="relative text-center text-sm leading-tight font-bold text-member">
           {prizeName(flip.prize)}
@@ -155,7 +155,7 @@ function CardFront({ flip }: { flip: CheckInFlip }) {
   const rare = flip.type === 'member';
   return (
     <span className={`check-in-card-face check-in-card-front ${rare ? 'is-rare' : ''}`}>
-      <span className="relative text-[11px] text-muted">{t('todayReward')}</span>
+      <span className="relative text-xs text-muted">{t('todayReward')}</span>
       <img
         src={rare ? GAME_ICON.memberPoint : GAME_ICON.battlePoint}
         alt=""

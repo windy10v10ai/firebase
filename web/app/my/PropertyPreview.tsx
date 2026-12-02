@@ -3,75 +3,72 @@
 import { useTranslations } from 'next-intl';
 
 import SteamLoginButton from '@/app/components/SteamLoginButton';
-import PropertyCard from '@/app/profile/[steamId]/property/PropertyCard';
-import { PROPERTY_GROUPS, PROPERTY_LIST } from '@/config/properties';
+import PropertyRow from '@/app/profile/[steamId]/property/PropertyRow';
+import {
+  PointsBar,
+  PropertyGroups,
+  PropertyHero,
+  WarmPage,
+} from '@/app/profile/[steamId]/property/PropertyShell';
 
-const CHIP_CLASS = 'inline-flex min-h-9 items-center rounded-lg border px-3 text-sm font-bold';
+/** 示例玩家：勇士等级 28、会员等级 14，共 42 点，加了 32 点，还剩 10 点可用 */
+const SAMPLE_LEVELS: Record<string, number> = {
+  cd: 5,
+  move: 3,
+  truestrike: 8,
+  amp: 8,
+  atkrange: 2,
+  armor: 4,
+  skillpoint: 2,
+};
+const SAMPLE_TOTAL = 42;
+const SAMPLE_SEASON_LEVEL = 28;
+const SAMPLE_MEMBER_LEVEL = 14;
 
-/** 未登录时的属性页：数值全部来自本地配置，不请求接口，登录入口吸在头部下面 */
+/** 未登录时的属性页：数值是本地示例，不请求接口，整块用虚线框标出，顶部是登录入口 */
 export default function PropertyPreview() {
   const t = useTranslations('property');
+  const used = Object.values(SAMPLE_LEVELS).reduce((sum, level) => sum + level, 0);
 
   return (
-    <div className="space-y-6">
-      <div className="space-y-1.5">
-        <h1 className="title-primary">{t('title')}</h1>
-        <p className="text-sm text-muted">{t('intro')}</p>
-      </div>
-
-      <section
-        aria-label={t('points.title')}
-        className="sticky top-[calc(var(--header-height)+0.5rem)] z-10 -mx-1 bg-surface px-1 pb-2 before:absolute before:inset-x-0 before:-top-2 before:h-2 before:bg-surface"
-      >
-        <div className="card-container flex flex-col gap-3 px-4 py-3 md:flex-row md:items-center md:gap-5 md:py-2.5">
-          <p className="flex flex-wrap items-center justify-center gap-2.5 md:justify-start">
-            <span className={`${CHIP_CLASS} border-season-border bg-season-soft text-season`}>
-              {t('points.battleLevel')}
+    <WarmPage>
+      <PropertyHero
+        profileHref={null}
+        seasonLevel={SAMPLE_SEASON_LEVEL}
+        memberLevel={SAMPLE_MEMBER_LEVEL}
+      />
+      <div className="warm-inner pp-body">
+        <div className="pp-sample rounded-[10px] border border-dashed border-line-strong">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2.5 border-b border-dashed border-line px-[1.125rem] py-3.5">
+            <span className="inline-flex h-6 items-center rounded-xl border border-line-strong bg-panel-soft px-2.5 text-xs text-content">
+              {t('sample.tag')}
             </span>
-            <span aria-hidden="true" className="text-lg font-bold text-muted">
-              +
-            </span>
-            <span
-              className={`${CHIP_CLASS} border-member-border bg-member-soft text-member-strong`}
-            >
-              {t('points.memberLevel')}
-            </span>
-            <span aria-hidden="true" className="text-lg font-bold text-muted">
-              =
-            </span>
-            <span className="font-bold text-heading">{t('points.title')}</span>
-          </p>
-          <span className="text-center text-sm text-muted md:ml-auto md:text-right">
-            {t('preview.hint')}
-          </span>
-          <SteamLoginButton size="wide" className="w-full md:w-auto" />
+            <p className="m-0 min-w-[12.5rem] flex-1 text-[0.8125rem] text-content">
+              {t('sample.text')}
+            </p>
+            <SteamLoginButton size="wide" className="pp-login-btn" />
+          </div>
+          <PointsBar
+            number={SAMPLE_TOTAL - used}
+            total={SAMPLE_TOTAL}
+            used={used}
+            label={t('points.usableLabel')}
+          />
+          <div className="pp-body">
+            <PropertyGroups
+              renderRow={(def) => (
+                <PropertyRow
+                  key={def.name}
+                  def={def}
+                  level={SAMPLE_LEVELS[def.icon] ?? 0}
+                  usable={0}
+                  mode="sample"
+                />
+              )}
+            />
+          </div>
         </div>
-      </section>
-
-      {PROPERTY_GROUPS.map((group) => (
-        <section key={group} className="space-y-3">
-          <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-            <h2 className="title-secondary">{t(`group.${group}.title`)}</h2>
-            <span className="text-sm text-muted">{t(`group.${group}.hint`)}</span>
-          </div>
-          <div className="grid grid-cols-1 gap-2.5 lg:grid-cols-2">
-            {PROPERTY_LIST.filter((def) => def.group === group).map((def) => (
-              <PropertyCard
-                key={def.name}
-                def={def}
-                level={0}
-                pendingCells={0}
-                usablePoints={null}
-                busy={false}
-                readOnly
-                preview
-                onPendingChange={() => {}}
-                onUpgrade={() => {}}
-              />
-            ))}
-          </div>
-        </section>
-      ))}
-    </div>
+      </div>
+    </WarmPage>
   );
 }

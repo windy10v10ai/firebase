@@ -6,11 +6,15 @@ import { useTranslations } from 'next-intl';
 import { useCallback, useState } from 'react';
 
 import LoginPanel from '@/app/components/LoginPanel';
-import Notice from '@/app/components/Notice';
+import Notice, { NoticePage } from '@/app/components/Notice';
+import PageHero from '@/app/components/PageHero';
 import { ApiError } from '@/app/lib/api';
 import { refreshDailyTask, type DailyTaskSnapshot } from '@/app/lib/daily-task';
 import { dailyTaskQuery } from '@/app/lib/queries';
 
+import { WarmPage } from '../property/PropertyShell';
+
+import './daily-task.css';
 import HistoryCard from './HistoryCard';
 import TodayCard from './TodayCard';
 
@@ -63,44 +67,51 @@ export default function DailyTaskPage() {
 
   if (loaded?.status === 'failed') {
     // 页面不判断登录，看得到看不到由接口说了算
-    if (loaded.httpStatus === 401) {
-      return <LoginPanel />;
-    }
     const key = FAILURE_KEY[loaded.httpStatus] ?? 'failed';
     return (
-      <Notice title={t(`${key}.title`)}>
-        <p className="text-content">{t(`${key}.description`)}</p>
-      </Notice>
+      <NoticePage>
+        {loaded.httpStatus === 401 ? (
+          <LoginPanel />
+        ) : (
+          <Notice title={t(`${key}.title`)}>
+            <p className="text-content">{t(`${key}.description`)}</p>
+          </Notice>
+        )}
+      </NoticePage>
     );
   }
 
   return (
-    <div className="grid gap-6" aria-busy={!snapshot}>
+    <WarmPage busy={!snapshot}>
       {snapshot ? null : (
         <p role="status" className="sr-only">
           {t('loading')}
         </p>
       )}
 
-      <div>
+      <PageHero
+        image="/images/daily-task-hero.webp"
+        desktop={{ zoom: '190px', ratio: 3, x: '0px', y: '-10px' }}
+        mobile={{ zoom: '170px', x: '100%', y: '-16px', radius: '80%', strength: 0.92 }}
+      >
         <h1 className="title-primary">{t('title')}</h1>
-        <p className="mt-2 text-sm text-muted">{t('intro')}</p>
-      </div>
+        <p className="pp-hero-intro">{t('intro')}</p>
+      </PageHero>
 
-      {/* 电脑宽度左栏今天、右栏历史；更窄时按 DOM 顺序单列 */}
-      <div className="grid gap-6 lg:grid-cols-3 lg:items-start">
-        <div className="grid gap-6 lg:sticky lg:top-[calc(var(--header-height)+1.5rem)]">
-          <TodayCard
-            snapshot={snapshot}
-            refreshing={refreshing}
-            refreshFailed={refreshFailed}
-            onRefresh={handleRefresh}
-          />
-        </div>
-        <div className="lg:col-span-2">
+      {/* 电脑宽度左栏今天、右栏历史，约 5:7；更窄时按 DOM 顺序单列 */}
+      <div className="warm-inner pp-body">
+        <div className="grid gap-4 lg:grid-cols-[5fr_7fr] lg:items-start lg:gap-6">
+          <div className="lg:sticky lg:top-[calc(var(--header-height)+1.5rem)]">
+            <TodayCard
+              snapshot={snapshot}
+              refreshing={refreshing}
+              refreshFailed={refreshFailed}
+              onRefresh={handleRefresh}
+            />
+          </div>
           <HistoryCard snapshot={snapshot} />
         </div>
       </div>
-    </div>
+    </WarmPage>
   );
 }

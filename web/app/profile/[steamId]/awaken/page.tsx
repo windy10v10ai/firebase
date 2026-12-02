@@ -3,10 +3,10 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useParams } from 'next/navigation';
 import { useTranslations } from 'next-intl';
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useMemo, useState, type ReactNode } from 'react';
 
 import LoginPanel from '@/app/components/LoginPanel';
-import Notice from '@/app/components/Notice';
+import Notice, { NoticePage } from '@/app/components/Notice';
 import OwnerBackLink from '@/app/components/OwnerBackLink';
 import PrivateProfileNotice from '@/app/components/PrivateProfileNotice';
 import Skeleton from '@/app/components/ui/skeleton';
@@ -28,6 +28,15 @@ import { AWAKEN_HEROES, type AwakenHero } from '@/config/awaken';
 import AwakenCard from './AwakenCard';
 import AwakenDialog from './AwakenDialog';
 import AwakenRules from './AwakenRules';
+import {
+  AwakenBody,
+  AwakenHeader,
+  AwakenPage,
+  CARD_GRID_CLASS,
+  CardPanel,
+  Stat,
+  StatRow,
+} from './AwakenShell';
 import CandidatesDialog from './CandidatesDialog';
 import RandomCard from './RandomCard';
 
@@ -50,10 +59,7 @@ const RANDOM_PREVIEW = [
   .map((name) => HERO_BY_NAME.get(name))
   .filter((hero) => !!hero);
 
-const BOX_CLASS =
-  'box-pad flex flex-1 items-baseline justify-between gap-3 rounded-lg border border-line bg-control';
-
-export default function AwakenPage() {
+export default function AwakenRoute() {
   const t = useTranslations('awaken');
   const { steamId } = useParams<{ steamId: string }>();
   const isSelf = useIsSelf(steamId);
@@ -125,18 +131,20 @@ export default function AwakenPage() {
 
   if (loaded?.status === 'failed') {
     // 页面不判断登录，看得到看不到由接口说了算
+    let content: ReactNode;
     if (loaded.httpStatus === 401) {
-      return <LoginPanel />;
+      content = <LoginPanel />;
+    } else if (loaded.httpStatus === 403) {
+      content = <PrivateProfileNotice />;
+    } else {
+      const key = FAILURE_KEY[loaded.httpStatus] ?? 'failed';
+      content = (
+        <Notice title={t(`${key}.title`)}>
+          <p className="text-content">{t(`${key}.description`)}</p>
+        </Notice>
+      );
     }
-    if (loaded.httpStatus === 403) {
-      return <PrivateProfileNotice />;
-    }
-    const key = FAILURE_KEY[loaded.httpStatus] ?? 'failed';
-    return (
-      <Notice title={t(`${key}.title`)}>
-        <p className="text-content">{t(`${key}.description`)}</p>
-      </Notice>
-    );
+    return <NoticePage>{content}</NoticePage>;
   }
 
   const info = loaded?.info ?? null;
@@ -153,102 +161,106 @@ export default function AwakenPage() {
   const poolShort = !!info && remaining < AWAKEN_RANDOM_CANDIDATE_COUNT;
 
   return (
-    <div className="space-y-6" aria-busy={!info}>
+    <AwakenPage busy={!info}>
       {info ? null : (
         <p role="status" className="sr-only">
           {t('loading')}
         </p>
       )}
-      <div className="space-y-1.5">
-        {isSelf ? null : <OwnerBackLink steamId={steamId} />}
-        <h1 className="title-primary">{t('title')}</h1>
-      </div>
+      <AwakenHeader above={isSelf ? null : <OwnerBackLink steamId={steamId} />}>
+        {isSelf ? <AwakenRules placement="hero" /> : null}
+      </AwakenHeader>
 
-      {isSelf ? <AwakenRules /> : null}
+      <AwakenBody>
+        {isSelf ? <AwakenRules placement="panel" /> : null}
 
-      {/* 积分是五位数，三个并排时 768 放不下「可用勇士积分」这种长标签，会折行、高度还随数值长度变；一直到电脑档才排成一行 */}
-      <div className="flex flex-col gap-3 lg:flex-row">
-        <div className={BOX_CLASS}>
-          <span className="text-base text-muted">{t('stats.awakened')}</span>
-          <span className="flex items-baseline gap-1">
-            {/* 加载中整块代替「已觉醒 / 总数」：总数虽然是常量，分开显示会让那一横杠先到、数字后到 */}
+        <StatRow>
+          <Stat
+            label={t('stats.awakened')}
+            first={isSelf}
+            alone={!isSelf}
+            suffix={
+              // 加载中整块代替数字与总数：总数虽然是常量，分开显示会让它先到、数字后到
+              info ? t('stats.awakenedTotal', { total: AWAKEN_HEROES.length }) : null
+            }
+          >
             {info ? (
-              <>
-                <span className="text-3xl leading-none font-bold text-heading">
-                  {awakenedSet.size}
-                </span>
-                <span className="leading-none font-bold text-muted">/ {AWAKEN_HEROES.length}</span>
-              </>
+              <span className="text-heading">{awakenedSet.size}</span>
             ) : (
-              <span className="text-3xl leading-none font-bold">
-                <Skeleton>0 / 00</Skeleton>
-              </span>
+              <Skeleton>
+                0
+                <span className="ml-1 text-sm">
+                  {t('stats.awakenedTotal', { total: AWAKEN_HEROES.length })}
+                </span>
+              </Skeleton>
             )}
-          </span>
-        </div>
-        {isSelf ? (
-          <>
-            <div className={BOX_CLASS}>
-              <span className="text-base text-muted">{t('stats.battlePoint')}</span>
-              <span className="text-3xl leading-none font-bold text-season">
-                {info ? (
-                  (info.useableSeasonPoint ?? 0).toLocaleString()
-                ) : (
-                  <Skeleton>00,000</Skeleton>
-                )}
-              </span>
-            </div>
-            <div className={BOX_CLASS}>
-              <span className="text-base text-muted">{t('stats.memberPoint')}</span>
-              <span className="text-3xl leading-none font-bold text-member-strong">
-                {info ? (
-                  (info.useableMemberPoint ?? 0).toLocaleString()
-                ) : (
-                  <Skeleton>00,000</Skeleton>
-                )}
-              </span>
-            </div>
-          </>
+          </Stat>
+          {isSelf ? (
+            <>
+              <Stat label={t('stats.battlePoint')}>
+                <span className="text-season">
+                  {info ? (
+                    (info.useableSeasonPoint ?? 0).toLocaleString()
+                  ) : (
+                    <Skeleton>00,000</Skeleton>
+                  )}
+                </span>
+              </Stat>
+              <Stat label={t('stats.memberPoint')}>
+                <span className="text-member-strong">
+                  {info ? (
+                    (info.useableMemberPoint ?? 0).toLocaleString()
+                  ) : (
+                    <Skeleton>00,000</Skeleton>
+                  )}
+                </span>
+              </Stat>
+            </>
+          ) : null}
+        </StatRow>
+
+        {failed ? (
+          <p role="alert" className="card-container border-danger/40 p-4 text-sm text-danger">
+            {t(`error.${failed}`)}
+          </p>
         ) : null}
-      </div>
 
-      {failed ? (
-        <p role="alert" className="card-container border-danger/40 p-4 text-sm text-danger">
-          {t(`error.${failed}`)}
-        </p>
-      ) : null}
+        {isSelf ? null : info && awakenedSet.size === 0 ? (
+          <p className="text-muted">{t('emptyOthers')}</p>
+        ) : (
+          // 别人只关心他觉醒了哪些，未觉醒的卡对访客只是噪音
+          <CardPanel>
+            <div className={CARD_GRID_CLASS}>
+              {AWAKEN_HEROES.filter((hero) => awakenedSet.has(hero.heroName)).map((hero) => (
+                <AwakenCard key={hero.heroName} hero={hero} unlocked tooPoor={false} busy={false} />
+              ))}
+            </div>
+          </CardPanel>
+        )}
 
-      {isSelf ? null : info && awakenedSet.size === 0 ? (
-        <p className="text-muted">{t('emptyOthers')}</p>
-      ) : (
-        // 别人只关心他觉醒了哪些，未觉醒的卡对访客只是噪音
-        <div className="grid grid-cols-2 gap-3 md:grid-cols-4 lg:grid-cols-6">
-          {AWAKEN_HEROES.filter((hero) => awakenedSet.has(hero.heroName)).map((hero) => (
-            <AwakenCard key={hero.heroName} hero={hero} unlocked tooPoor={false} busy={false} />
-          ))}
-        </div>
-      )}
-
-      {isSelf ? (
-        <div className="grid grid-cols-2 gap-3 md:grid-cols-4 lg:grid-cols-6">
-          <RandomCard
-            preview={RANDOM_PREVIEW}
-            enabled={!busy && canAffordRandom && !poolShort}
-            poolShort={poolShort}
-            onClick={handleRandom}
-          />
-          {AWAKEN_HEROES.map((hero) => (
-            <AwakenCard
-              key={hero.heroName}
-              hero={hero}
-              unlocked={info ? awakenedSet.has(hero.heroName) : null}
-              tooPoor={!!info && !canAffordDirect}
-              busy={busy}
-              onOpen={(picked) => setTarget({ hero: picked, fromRandom: false })}
-            />
-          ))}
-        </div>
-      ) : null}
+        {isSelf ? (
+          <CardPanel>
+            <div className={CARD_GRID_CLASS}>
+              <RandomCard
+                preview={RANDOM_PREVIEW}
+                enabled={!busy && canAffordRandom && !poolShort}
+                poolShort={poolShort}
+                onClick={handleRandom}
+              />
+              {AWAKEN_HEROES.map((hero) => (
+                <AwakenCard
+                  key={hero.heroName}
+                  hero={hero}
+                  unlocked={info ? awakenedSet.has(hero.heroName) : null}
+                  tooPoor={!!info && !canAffordDirect}
+                  busy={busy}
+                  onOpen={(picked) => setTarget({ hero: picked, fromRandom: false })}
+                />
+              ))}
+            </div>
+          </CardPanel>
+        ) : null}
+      </AwakenBody>
 
       <CandidatesDialog
         open={candidatesOpen}
@@ -270,6 +282,6 @@ export default function AwakenPage() {
           onConfirm={handleConfirm}
         />
       ) : null}
-    </div>
+    </AwakenPage>
   );
 }

@@ -1,7 +1,7 @@
 'use client';
 
 import { useInfiniteQuery, useQuery } from '@tanstack/react-query';
-import { ChevronDown, Skull, TowerControl, Zap, type LucideIcon } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import { useEffect, useMemo, useRef, useState } from 'react';
 
@@ -47,7 +47,7 @@ const SKELETON_ROWS = 3;
 const COLUMNS_CLASS =
   'md:grid-cols-[3px_48px_32px_28px_minmax(72px,0.6fr)_minmax(48px,0.8fr)_minmax(96px,0.9fr)_minmax(46px,0.85fr)_minmax(56px,0.95fr)_minmax(64px,0.95fr)_minmax(48px,0.6fr)_16px] lg:grid-cols-[3px_48px_32px_28px_minmax(84px,0.6fr)_minmax(52px,0.7fr)_minmax(100px,0.8fr)_minmax(46px,0.7fr)_minmax(60px,0.8fr)_minmax(68px,0.8fr)_minmax(68px,0.8fr)_minmax(52px,0.6fr)_16px]';
 // 手机一行排不下十项，只留难度、英雄、等级、K/D/A、时长与积分
-const ROW_CLASS = `flex w-full items-center gap-2.5 border-t border-line px-3 py-2.5 text-left md:grid md:gap-x-3 md:px-4 ${COLUMNS_CLASS}`;
+const ROW_CLASS = `flex w-full items-center gap-2.5 border-t border-line px-1 py-2.5 text-left md:grid md:gap-x-3 ${COLUMNS_CLASS}`;
 const DESKTOP_ONLY = 'hidden md:block';
 const WIDE_ONLY = 'hidden lg:block';
 const NUMBER_CELL = 'text-right text-[13px] tabular-nums text-muted';
@@ -96,7 +96,7 @@ function DifficultyBadge({ difficulty, customLabel }: { difficulty: number; cust
     Number.isInteger(difficulty) && difficulty >= MIN_DIFFICULTY && difficulty <= MAX_DIFFICULTY;
   return (
     // 宽度写死：按文字伸缩时「自定义」比 N8 宽一截，后面的等级、头像、英雄名各行就错开了
-    <span className="inline-flex w-12 shrink-0 items-center justify-center rounded border border-line-strong bg-panel-raised px-1 py-px text-[10px] font-semibold whitespace-nowrap text-content">
+    <span className="inline-flex w-12 shrink-0 items-center justify-center rounded border border-line-strong bg-panel-raised px-1 py-px text-xs font-semibold whitespace-nowrap text-content">
       {known ? `N${difficulty}` : customLabel}
     </span>
   );
@@ -400,14 +400,6 @@ export default function RecentMatchesCard({ steamId }: { steamId: string }) {
     </>
   );
 
-  /** 没有手绘素材的概念用 lucide；与生涯数据、每日任务共用同一个概念对同一个图标 */
-  const withLucideIcon = (Icon: LucideIcon, text: string) => (
-    <>
-      <Icon className="size-3.25 shrink-0" aria-hidden="true" />
-      {text}
-    </>
-  );
-
   /** 列名缩写成 Слож.、LH 才放得下，全称收进提示里 */
   const headCell = (className: string, full: string, trigger: ReactNode) => (
     <InfoPopover label={full} compact className={className} trigger={trigger}>
@@ -436,7 +428,7 @@ export default function RecentMatchesCard({ steamId }: { steamId: string }) {
             value: match.healing.toLocaleString(locale),
           },
           {
-            label: withLucideIcon(Zap, t('stuns')),
+            label: withIcon(GAME_ICON.stun, t('stuns')),
             value: Math.round(match.stuns).toLocaleString(locale),
           },
         ],
@@ -450,11 +442,11 @@ export default function RecentMatchesCard({ steamId }: { steamId: string }) {
             value: match.totalGoldEarned.toLocaleString(locale),
           },
           {
-            label: withLucideIcon(TowerControl, tStats('towerKills')),
+            label: withIcon(GAME_ICON.towers, tStats('towerKills')),
             value: match.towerKills.toLocaleString(locale),
           },
           {
-            label: withLucideIcon(Skull, t('roshanKills')),
+            label: withIcon(GAME_ICON.roshan, t('roshanKills')),
             value: match.roshanKills.toLocaleString(locale),
           },
         ],
@@ -487,8 +479,8 @@ export default function RecentMatchesCard({ steamId }: { steamId: string }) {
   };
 
   return (
-    <section className="card-container @container pt-4 pb-2" aria-busy={!loaded}>
-      <div className="flex items-center gap-1.5 px-3 md:px-4">
+    <section className="card-container card-pad @container" aria-busy={!loaded}>
+      <div className="pf-card-h flex items-center gap-1.5">
         <h2 className="title-secondary">{t('title')}</h2>
         <InfoPopover label={t('noteLabel')}>
           <p className="text-content">{t('note', { count: RECENT_MATCH_LIMIT })}</p>
@@ -497,7 +489,7 @@ export default function RecentMatchesCard({ steamId }: { steamId: string }) {
 
       {/* 表头把每局都要横着比的几项换成结算界面的图标：窄列放得下，玩家也认得出 */}
       <div
-        className={`mt-3 px-4 pb-2 text-xs text-muted md:items-center md:gap-x-3 ${
+        className={`mt-3 px-1 pb-2 text-xs text-muted md:items-center md:gap-x-3 ${
           hasRows ? 'hidden md:grid' : 'hidden'
         } ${COLUMNS_CLASS}`}
       >
@@ -540,16 +532,16 @@ export default function RecentMatchesCard({ steamId }: { steamId: string }) {
           ))}
         </ul>
       ) : loaded.status === 'failed' ? (
-        <p className="px-3 pt-2 pb-4 text-sm text-muted md:px-4">{t('failed')}</p>
+        <p className="px-1 pt-4 text-sm text-muted">{t('failed')}</p>
       ) : loaded.matches.length === 0 ? (
-        <p className="px-3 pt-2 pb-4 text-sm text-muted md:px-4">{t('empty')}</p>
+        <p className="px-1 pt-4 text-sm text-muted">{t('empty')}</p>
       ) : (
         <ul>
           {/* 列表只随整次加载替换，下标就是这一行的身份；matchId 控制台开局恒为 0，当不了 key */}
           {loaded.matches.map((match, index) => {
             const open = openRow === index;
             const groups = detailGroups(match);
-            const kda = `${match.kills} / ${match.deaths} / ${match.assists}`;
+            const kda = `${match.kills}/${match.deaths}/${match.assists}`;
             return (
               <li key={index}>
                 <button
@@ -580,15 +572,16 @@ export default function RecentMatchesCard({ steamId }: { steamId: string }) {
                         {heroLabel(match.heroName, locale)}
                       </span>
                       {match.isDisconnected ? (
-                        <span className="shrink-0 rounded bg-control px-1.5 py-px text-[11px] text-muted">
+                        <span className="shrink-0 rounded bg-control px-1.5 py-px text-xs text-muted">
                           {t('disconnected')}
                         </span>
                       ) : null}
                     </span>
                     {/* 手机把结果交给色条，等级、时长与 K/D/A 挪到第二行 */}
-                    <span className="text-[11px] tabular-nums text-faint md:hidden">
-                      {t('levelShort', { n: match.level })} · {kda} ·{' '}
-                      {formatDuration(match.durationSec)}
+                    <span className="flex items-center gap-2.5 text-xs tabular-nums text-muted md:hidden">
+                      <span>{t('levelShort', { n: match.level })}</span>
+                      <span>{kda}</span>
+                      <span>{formatDuration(match.durationSec)}</span>
                     </span>
                   </span>
                   <span
@@ -622,7 +615,7 @@ export default function RecentMatchesCard({ steamId }: { steamId: string }) {
                   />
                 </button>
                 {open ? (
-                  <div className="@container border-t border-line bg-panel-soft px-3 py-3 md:px-4">
+                  <div className="@container border-t border-line bg-panel-soft px-1 py-3">
                     {/* 出装一行要 400 多像素，并排后三组数据变窄会挤断俄文标签，所以按面板宽度决定放右侧还是下方 */}
                     <div
                       className={`grid gap-x-7 gap-y-4 ${
@@ -697,7 +690,7 @@ export default function RecentMatchesCard({ steamId }: { steamId: string }) {
       )}
       {/* 底部提示：加载中、失败可重试、已到头；哨兵在加载中和失败时都不挂，失败后不会自己反复请求 */}
       {query.data?.hasMore ? (
-        <div className="px-3 pt-3 pb-2 text-center text-sm text-muted md:px-4" aria-live="polite">
+        <div className="px-1 pt-3 text-center text-sm text-muted" aria-live="polite">
           {historyFailed ? (
             <div className="flex items-center justify-center gap-3">
               <span>{t('loadMoreFailed')}</span>
