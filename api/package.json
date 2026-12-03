@@ -26,7 +26,7 @@
     "export:snapshot": "ts-node scripts/offline-snapshot/export-player-snapshot.ts"
   },
   "dependencies": {
-    "@google-cloud/bigquery": "^9.5.0",
+    "@google-cloud/bigquery": "^9.6.1",
     "@nestjs/common": "^12.6.3",
     "@nestjs/config": "^12.1.1",
     "@nestjs/core": "^12.6.3",
