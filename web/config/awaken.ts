@@ -4,7 +4,7 @@
 
 /** 生成时 game 仓库的位置，下次同步时用它算出变更说明。必定是 develop 上的提交 */
 export const AWAKEN_SOURCE = {
-  gameCommit: 'ab9e8ae8f7a7a1693b4c5f01d3dc700870ee6605',
+  gameCommit: '8dccc8393c590c9519e00ad90aa293259ca5456e',
   dotaVersion: '7.42',
 } as const;
 
@@ -85,6 +85,58 @@ export interface AwakenHero {
 
 /** 顺序照 game 的 AWAKEN_ABILITIES，新上线的觉醒排最前 */
 export const AWAKEN_HEROES: AwakenHero[] = [
+  {
+    heroName: 'npc_dota_hero_spirit_breaker',
+    abilityName: 'spirit_breaker_charge_of_darkness_awaken',
+    freeTrial: true,
+    art: 'spirit_breaker.8e691f0e.webp',
+    icon: 'spirit_breaker_charge_of_darkness.00290727.webp',
+    name: { zh: '裂魂人', en: 'Spirit Breaker', ru: 'Spirit Breaker' },
+    title: {
+      zh: "<font color='#d000ff'>暗影冲刺 觉醒</font>",
+      en: "<font color='#d000ff'>Charge of Darkness Awakened</font>",
+      ru: "<font color='#d000ff'>Charge of Darkness: пробуждение</font>",
+    },
+    desc: {
+      zh: "裂魂人盯紧一个敌方单位，开始无视一切物体的冲刺，起始为25%额外移速，1.5秒后达到最大速度。<br><br>途中经过的所有敌方单位和目标单位都将受到巨力重击。如果目标单位在到达前阵亡，裂魂人将他的目标改为原路径上最近的一个敌方单位。<br><br><font color='#d000ff'>觉醒强化：</font><br>身上移速最高的一双鞋，每点固定移速提高 <font color='#FFFFFF'><b>1%</b></font> 基础攻击力，吞噬急速之翼后仍计入。<br><font color='#FFFFFF'><b>点击地面</b></font>时冲向该处，到达后停下。冲刺途中<font color='#FFFFFF'><b>右键点击地面或小地图</b></font>，可以改去新的位置。<br>冲刺期间获得<font color='#FFCC66'>减益免疫</font>和60%魔法抗性。",
+      en: "Spirit Breaker fixes his sight on an enemy unit and starts charging through all objects, starting at 25% of the bonus speed and reaching his max speed after 1.5s.<br><br>All enemy units passed through and the targeted unit will be hit by a Greater Bash. If the targeted unit dies, Spirit Breaker will change his target to the nearest enemy unit to that location.<br><br><font color='#d000ff'>Awakening:</font><br>Your fastest pair of boots grants <font color='#FFFFFF'><b>1%</b></font> base attack damage per point of flat movement speed, and still counts after Wings of Haste is consumed.<br><font color='#FFFFFF'><b>Target the ground</b></font> to charge to that spot. While charging, <font color='#FFFFFF'><b>right-click the ground or the minimap</b></font> to head somewhere else.<br>Gains <font color='#FFCC66'>Debuff Immunity</font> and 60% Magic Resistance while charging.",
+      ru: "Герой мчится на врага, игнорируя все препятствия на своём пути. Вначале даётся 25% от дополнительной скорости, а её максимум достигается спустя 1.5 сек.<br><br>На цель разбега и на задетых по пути врагов сработает способность Greater Bash. Если цель умрёт во время разбега, герой переключится на ближайшего к ней врага.<br><br><font color='#d000ff'>Пробуждение:</font><br>Самая быстрая пара обуви увеличивает базовый урон атаки на <font color='#FFFFFF'><b>1%</b></font> за каждую единицу фиксированной скорости передвижения, в том числе после поглощения Wings of Haste.<br><font color='#FFFFFF'><b>Укажите точку на земле</b></font>, чтобы помчаться к ней. Во время разбега <font color='#FFFFFF'><b>щелчок правой кнопкой по земле или мини-карте</b></font> меняет точку назначения.<br>Во время разбега герой получает <font color='#FFCC66'>невосприимчивость к негативным эффектам</font> и 60% сопротивления магии.",
+    },
+    ability: {
+      behavior: 'unitOrPoint',
+      targeting: 'enemyUnits',
+      damageType: null,
+      piercesImmunity: 'no',
+      dispellable: null,
+      values: [
+        {
+          label: {
+            zh: '冲刺移速加成：',
+            en: 'CHARGE BONUS SPEED:',
+            ru: 'ДОП. СКОРОСТЬ ПРИ РАЗБЕГЕ:',
+          },
+          levels: ['275', '325', '375', '425', '475'],
+          percent: false,
+          aoe: false,
+          spellAmp: false,
+        },
+        {
+          label: {
+            zh: "<font color='#2dd5e4'>眩晕</font>时间：",
+            en: 'STUN DURATION:',
+            ru: 'ДЛИТЕЛЬНОСТЬ ОГЛУШЕНИЯ:',
+          },
+          levels: ['1.3', '1.6', '1.9', '2.2', '2.5'],
+          percent: false,
+          aoe: false,
+          spellAmp: false,
+        },
+      ],
+      cooldown: ['22', '19', '16', '13', '10'],
+      manaCost: ['90', '100', '110', '120', '130'],
+      lore: null,
+    },
+  },
   {
     heroName: 'npc_dota_hero_morphling',
     abilityName: 'special_bonus_unique_morphling_upgrade',
