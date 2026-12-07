@@ -1,90 +1,4 @@
 {
-  "item_tome_of_luoshu": {
-    "desc": {
-      "zh": "<h1>使用: 洛书祝福</h1> 永久获得 <br>+<b>100</b> 点全属性<br>+<b>30%</b> 状态抗性<br>+<b>50%</b> 技能增强<br>+<b>80%</b> 基础攻击力<br>+<b>200</b> 施法距离。<br>只可使用一次<br>可以分享给队友",
-      "en": "<h1>Use: Luoshu</h1> Permanently grants: <br>+<b>100</b> all attributes<br>+<b>80%</b> Base Attack Damage<br>+<b>30%</b> Status Resistance<br>+<b>50%</b> Spell Amplification<br>+<b>200</b> Cast Range<br><br>A hero can only use one.<br>Shareable with teammates.",
-      "ru": "<h1>Применение: Благословение Лошу</h1> Навсегда даёт: <br>+<b>100</b> ко всем атрибутам<br>+<b>30%</b> к сопротивлению эффектам<br>+<b>50%</b> к усилению заклинаний<br>+<b>80%</b> к базовому урону от атак<br>+<b>200</b> к дальности применения.<br>Можно использовать только один раз<br>Можно передавать союзникам"
-    },
-    "ability": {
-      "behavior": "noTarget",
-      "targeting": null,
-      "damageType": null,
-      "piercesImmunity": null,
-      "dispellable": null,
-      "values": [],
-      "cooldown": null,
-      "manaCost": null,
-      "lore": null
-    }
-  },
-  "item_passive_skill_tome": {
-    "desc": {
-      "zh": "<h1>使用: 学习被动技能</h1> 有更高概率获得强力技能，从 4 个随机被动技能中任选其一学习。<br>每名玩家整局最多使用 2 次，可刷新候选，可分享给队友<br>可在商店购买，不可出售，藏宝箱有概率出现",
-      "en": "<h1>Active: Learn Passive Skill</h1> Higher chance of strong abilities. Choose one passive ability to learn from 4 random options.<br>Each player can use this up to 2 times per game, choices can be rerolled, shareable with teammates.<br>Can be bought in the shop but cannot be sold. Has a chance to appear in treasure chests.",
-      "ru": "<h1>Применение: Изучить пассивный навык</h1> Повышенный шанс получить сильную способность: выберите один из 4 случайных пассивных навыков.<br>Каждый игрок может использовать предмет не более 2 раз за игру, варианты можно обновить, предмет можно передавать союзникам.<br>Можно купить в магазине, нельзя продать. Может выпасть из сундуков с сокровищами."
-    },
-    "ability": {
-      "behavior": "noTarget",
-      "targeting": null,
-      "damageType": null,
-      "piercesImmunity": null,
-      "dispellable": null,
-      "values": [],
-      "cooldown": [
-        "1.0"
-      ],
-      "manaCost": null,
-      "lore": {
-        "zh": "翻开它，便能习得前人沉淀的力量。",
-        "en": "Open it, and the power distilled by those before you becomes yours.",
-        "ru": "Откройте его — и сила, накопленная предшественниками, станет вашей."
-      }
-    }
-  },
-  "item_awaken_stone": {
-    "desc": {
-      "zh": "<h1>使用: 觉醒</h1> 唤醒英雄沉睡的力量，将一个技能蜕变为觉醒形态。<br><br>支持的英雄请在个人主页-觉醒页面查看。<br>可以分享给队友，不可购买出售，藏宝箱有概率出现。",
-      "en": "<h1>Active: Awaken</h1> Stir the hero's slumbering power, transfiguring one ability into its awakened form.<br><br>See supported heroes on the Profile - Awaken page.<br>Shareable with teammates. Cannot be purchased or sold. Has a chance to appear in treasure chests.",
-      "ru": "<h1>Применение: Пробуждение</h1> Будит дремлющую силу героя, превращая одну способность в её пробуждённую форму.<br><br>Список поддерживаемых героев смотрите на странице «Пробуждение» в профиле.<br>Можно передавать союзникам. Нельзя купить или продать. Может выпасть из сундуков с сокровищами."
-    },
-    "ability": {
-      "behavior": "noTarget",
-      "targeting": null,
-      "damageType": null,
-      "piercesImmunity": null,
-      "dispellable": null,
-      "values": [],
-      "cooldown": [
-        "1.0"
-      ],
-      "manaCost": null,
-      "lore": {
-        "zh": "一块能唤醒沉睡之力的石头。",
-        "en": "A stone that stirs dormant power awake.",
-        "ru": "Камень, пробуждающий дремлющую силу."
-      }
-    }
-  },
-  "item_inventory_slot_unlock": {
-    "desc": {
-      "zh": "<h1>使用：扩展行囊</h1>本局中永久解锁1个物品栏，使该栏位中的物品可以正常生效并主动使用。每名英雄最多使用3次。<br>可以分享给队友。",
-      "en": "<h1>Use: Expand Inventory</h1>Permanently unlocks 1 item slot for this match, allowing items in that slot to provide their effects and be actively used. Each hero can use up to 3.<br>Shareable with teammates.",
-      "ru": "<h1>Применение: Расширение инвентаря</h1>Навсегда открывает 1 слот предметов до конца матча, позволяя предметам в этом слоте давать свои эффекты и активно применяться. Каждый герой может использовать до 3 раз.<br>Можно передавать союзникам."
-    },
-    "ability": {
-      "behavior": "noTarget",
-      "targeting": null,
-      "damageType": null,
-      "piercesImmunity": null,
-      "dispellable": null,
-      "values": [],
-      "cooldown": [
-        "1.0"
-      ],
-      "manaCost": null,
-      "lore": null
-    }
-  },
   "item_fusion_hawkeye": {
     "desc": {
       "zh": "一种神秘的融合符文,蕴含着鹰眼的力量。击杀中立生物有概率获得。目前限时开放购买<br><br><font color='#FFCC66'>可合成:</font> 鹰眼炮台、鹰眼战机",
@@ -227,6 +141,92 @@
       "cooldown": null,
       "manaCost": null,
       "lore": null
+    }
+  },
+  "item_tome_of_luoshu": {
+    "desc": {
+      "zh": "<h1>使用: 洛书祝福</h1> 永久获得 <br>+<b>100</b> 点全属性<br>+<b>30%</b> 状态抗性<br>+<b>50%</b> 技能增强<br>+<b>80%</b> 基础攻击力<br>+<b>200</b> 施法距离。<br>只可使用一次<br>可以分享给队友",
+      "en": "<h1>Use: Luoshu</h1> Permanently grants: <br>+<b>100</b> all attributes<br>+<b>80%</b> Base Attack Damage<br>+<b>30%</b> Status Resistance<br>+<b>50%</b> Spell Amplification<br>+<b>200</b> Cast Range<br><br>A hero can only use one.<br>Shareable with teammates.",
+      "ru": "<h1>Применение: Благословение Лошу</h1> Навсегда даёт: <br>+<b>100</b> ко всем атрибутам<br>+<b>30%</b> к сопротивлению эффектам<br>+<b>50%</b> к усилению заклинаний<br>+<b>80%</b> к базовому урону от атак<br>+<b>200</b> к дальности применения.<br>Можно использовать только один раз<br>Можно передавать союзникам"
+    },
+    "ability": {
+      "behavior": "noTarget",
+      "targeting": null,
+      "damageType": null,
+      "piercesImmunity": null,
+      "dispellable": null,
+      "values": [],
+      "cooldown": null,
+      "manaCost": null,
+      "lore": null
+    }
+  },
+  "item_passive_skill_tome": {
+    "desc": {
+      "zh": "<h1>使用: 学习被动技能</h1> 有更高概率获得强力技能，从 4 个随机被动技能中任选其一学习。<br>每名玩家整局最多使用 2 次，可刷新候选，可分享给队友<br>可在商店购买，不可出售，藏宝箱有概率出现",
+      "en": "<h1>Active: Learn Passive Skill</h1> Higher chance of strong abilities. Choose one passive ability to learn from 4 random options.<br>Each player can use this up to 2 times per game, choices can be rerolled, shareable with teammates.<br>Can be bought in the shop but cannot be sold. Has a chance to appear in treasure chests.",
+      "ru": "<h1>Применение: Изучить пассивный навык</h1> Повышенный шанс получить сильную способность: выберите один из 4 случайных пассивных навыков.<br>Каждый игрок может использовать предмет не более 2 раз за игру, варианты можно обновить, предмет можно передавать союзникам.<br>Можно купить в магазине, нельзя продать. Может выпасть из сундуков с сокровищами."
+    },
+    "ability": {
+      "behavior": "noTarget",
+      "targeting": null,
+      "damageType": null,
+      "piercesImmunity": null,
+      "dispellable": null,
+      "values": [],
+      "cooldown": [
+        "1.0"
+      ],
+      "manaCost": null,
+      "lore": {
+        "zh": "翻开它，便能习得前人沉淀的力量。",
+        "en": "Open it, and the power distilled by those before you becomes yours.",
+        "ru": "Откройте его — и сила, накопленная предшественниками, станет вашей."
+      }
+    }
+  },
+  "item_inventory_slot_unlock": {
+    "desc": {
+      "zh": "<h1>使用：扩展行囊</h1>本局中永久解锁1个物品栏，使该栏位中的物品可以正常生效并主动使用。每名英雄最多使用3次。<br>可以分享给队友。",
+      "en": "<h1>Use: Expand Inventory</h1>Permanently unlocks 1 item slot for this match, allowing items in that slot to provide their effects and be actively used. Each hero can use up to 3.<br>Shareable with teammates.",
+      "ru": "<h1>Применение: Расширение инвентаря</h1>Навсегда открывает 1 слот предметов до конца матча, позволяя предметам в этом слоте давать свои эффекты и активно применяться. Каждый герой может использовать до 3 раз.<br>Можно передавать союзникам."
+    },
+    "ability": {
+      "behavior": "noTarget",
+      "targeting": null,
+      "damageType": null,
+      "piercesImmunity": null,
+      "dispellable": null,
+      "values": [],
+      "cooldown": [
+        "1.0"
+      ],
+      "manaCost": null,
+      "lore": null
+    }
+  },
+  "item_awaken_stone": {
+    "desc": {
+      "zh": "<h1>使用: 觉醒</h1> 唤醒英雄沉睡的力量，将一个技能蜕变为觉醒形态。<br><br>支持的英雄请在个人主页-觉醒页面查看。<br>可以分享给队友，不可购买出售，藏宝箱有概率出现。",
+      "en": "<h1>Active: Awaken</h1> Stir the hero's slumbering power, transfiguring one ability into its awakened form.<br><br>See supported heroes on the Profile - Awaken page.<br>Shareable with teammates. Cannot be purchased or sold. Has a chance to appear in treasure chests.",
+      "ru": "<h1>Применение: Пробуждение</h1> Будит дремлющую силу героя, превращая одну способность в её пробуждённую форму.<br><br>Список поддерживаемых героев смотрите на странице «Пробуждение» в профиле.<br>Можно передавать союзникам. Нельзя купить или продать. Может выпасть из сундуков с сокровищами."
+    },
+    "ability": {
+      "behavior": "noTarget",
+      "targeting": null,
+      "damageType": null,
+      "piercesImmunity": null,
+      "dispellable": null,
+      "values": [],
+      "cooldown": [
+        "1.0"
+      ],
+      "manaCost": null,
+      "lore": {
+        "zh": "一块能唤醒沉睡之力的石头。",
+        "en": "A stone that stirs dormant power awake.",
+        "ru": "Камень, пробуждающий дремлющую силу."
+      }
     }
   },
   "item_tome_of_ability_reset": {
@@ -426,35 +426,11 @@
       "lore": null
     }
   },
-  "item_candy_candy": {
-    "desc": {
-      "zh": "吃了这颗糖，就是一嘉人了。<br/>可以获得所有强化神符的加成效果，持续<b>40</b>秒。",
-      "en": "Eat this candy, you are a fan of Diana.<br/>Grants the effects of all Power Runes for <b>40</b> seconds (except Shield).",
-      "ru": "Съешьте эту конфету — и вы уже фанат Дианы.<br/>Даёт эффекты всех усиливающих рун на <b>40</b> сек."
-    },
-    "ability": {
-      "behavior": "target",
-      "targeting": "alliedHeroes",
-      "damageType": null,
-      "piercesImmunity": null,
-      "dispellable": null,
-      "values": [],
-      "cooldown": [
-        "120.0"
-      ],
-      "manaCost": null,
-      "lore": {
-        "zh": "嘉然，我好喜欢你啊！为了你，我要听猫中毒！",
-        "en": "Diana, I love you so much! For you, I'm going to listen to Cat Addiction!",
-        "ru": "Диана, ты мне так нравишься! Ради тебя я готов слушать «Кошачью зависимость»!"
-      }
-    }
-  },
   "item_horn_of_battle_greater": {
     "desc": {
-      "zh": "<h1>使用：征召群兵</h1>己方每条兵线召唤一波高级士兵，包括一个攻城单位和一个士兵旗手。可以在背包中使用。",
+      "zh": "<h1>使用：征召群兵</h1>己方每条兵线召唤一波高级士兵，如果摧毁了所有敌方兵营则是超级士兵，包括一个攻城单位和一个士兵旗手。可以在背包中使用。",
       "en": "<h1>Use: Grand Call to Arms</h1>Summons a wave of Super Creeps, or Mega Creeps, if all enemy barracks are destroyed, including a catapult and a flagbearer, in every lane for your team. Can be used from the backpack.",
-      "ru": "<h1>Использование: Grand Call to Arms</h1>Владелец гудит в великий рог битвы, чтобы призвать волну суперкрипов с катапультой и знаменосцем на каждую свою линию. Можно применить из ранца."
+      "ru": "<h1>Использование: Grand Call to Arms</h1>Владелец гудит в великий рог битвы, чтобы призвать волну суперкрипов (или мегакрипов, если у врага не осталось казарм) с катапультой и знаменосцем на каждую свою линию. Можно применить из ранца."
     },
     "ability": {
       "behavior": "noTarget",
@@ -524,6 +500,26 @@
       "lore": null
     }
   },
+  "item_treasure_slot_machine": {
+    "desc": {
+      "zh": "使用后消耗，在脚下掉落一个任意英雄都能拾取的钱袋。每名玩家的老虎机共享冷却。<br><br>掉落概率和金币数<br><b>60%</b>：<b>1000</b><br><b>25%</b>：<b>2000</b><br><b>10%</b>：<b>4000</b><br><b>4%</b>：<b>8000</b><br><b>1%</b>：<b>16000</b>",
+      "en": "Consumed on use. Drops a gold bag any hero can pick up. All slot machines share a cooldown for each player.<br><br>Drop chance and gold<br><b>60%</b>: <b>1000</b><br><b>25%</b>: <b>2000</b><br><b>10%</b>: <b>4000</b><br><b>4%</b>: <b>8000</b><br><b>1%</b>: <b>16000</b>",
+      "ru": "Расходуется при использовании. На землю падает мешок золота, который может подобрать любой герой. У всех автоматов одного игрока общая перезарядка.<br><br>Шанс выпадения и количество золота<br><b>60%</b>: <b>1000</b><br><b>25%</b>: <b>2000</b><br><b>10%</b>: <b>4000</b><br><b>4%</b>: <b>8000</b><br><b>1%</b>: <b>16000</b>"
+    },
+    "ability": {
+      "behavior": "noTarget",
+      "targeting": null,
+      "damageType": null,
+      "piercesImmunity": null,
+      "dispellable": null,
+      "values": [],
+      "cooldown": [
+        "90"
+      ],
+      "manaCost": null,
+      "lore": null
+    }
+  },
   "item_tome_of_knowledge": {
     "desc": {
       "zh": "<h1>使用：启迪</h1>直接获得<b>750</b>点经验值，而且己方在前两本书后每消耗一本知识之书，将额外获得<b>300</b>点经验。",
@@ -546,29 +542,11 @@
       }
     }
   },
-  "item_great_famango": {
+  "item_haste_moon_bundle": {
     "desc": {
-      "zh": "<h1>使用：吞食莲花</h1>立刻回复<b>2000</b>点生命和魔法。",
-      "en": "<h1>Use: Eat Lotus</h1> Instantly restores <b>2000</b> health and mana.",
-      "ru": "<h1>Использование: Eat Lotus</h1> Мгновенно восстанавливает <b>2000</b> здоровья и маны."
-    },
-    "ability": {
-      "behavior": "noTarget",
-      "targeting": "alliedHeroes",
-      "damageType": null,
-      "piercesImmunity": null,
-      "dispellable": null,
-      "values": [],
-      "cooldown": null,
-      "manaCost": null,
-      "lore": null
-    }
-  },
-  "item_treasure_slot_machine": {
-    "desc": {
-      "zh": "使用后消耗，在脚下掉落一个任意英雄都能拾取的钱袋。每名玩家的老虎机共享冷却。<br><br>掉落概率和金币数<br><b>60%</b>：<b>1000</b><br><b>25%</b>：<b>2000</b><br><b>10%</b>：<b>4000</b><br><b>4%</b>：<b>8000</b><br><b>1%</b>：<b>16000</b>",
-      "en": "Consumed on use. Drops a gold bag any hero can pick up. All slot machines share a cooldown for each player.<br><br>Drop chance and gold<br><b>60%</b>: <b>1000</b><br><b>25%</b>: <b>2000</b><br><b>10%</b>: <b>4000</b><br><b>4%</b>: <b>8000</b><br><b>1%</b>: <b>16000</b>",
-      "ru": "Расходуется при использовании. На землю падает мешок золота, который может подобрать любой герой. У всех автоматов одного игрока общая перезарядка.<br><br>Шанс выпадения и количество золота<br><b>60%</b>: <b>1000</b><br><b>25%</b>: <b>2000</b><br><b>10%</b>: <b>4000</b><br><b>4%</b>: <b>8000</b><br><b>1%</b>: <b>16000</b>"
+      "zh": "<h1>使用：永久升级</h1>使用后永久获得急速之翼的 <b>100</b> 移动速度，<b>25</b> 攻击速度，<b>8</b> 生命恢复，<b>5</b> 魔法恢复，以及真·银月之晶的 <b>100</b> 攻击速度和 <b>200</b> 昼夜视野。已经吞噬过急速之翼的只获得银月之晶，银月之晶可以重复叠加。可以交给队友使用。<br><br><h1>被动：古董</h1>只能从宝箱中获得。因为年代久远，属性和效果发生了一些奇特的变化。",
+      "en": "<h1>Use: Permanent Upgrade</h1>Permanently gain Wings of Haste's <b>100</b> movement speed, <b>25</b> attack speed, <b>8</b> health regeneration, and <b>5</b> mana regeneration, plus Moon Shard's <b>100</b> attack speed and <b>200</b> day and night vision. If the hero has already consumed Wings of Haste, only the Moon Shard is gained, and it stacks with itself. Can be given to teammates.<br><br><h1>Passive: Antique</h1>Can only be obtained from treasure chests. Over time, its stats and effects have changed in unusual ways.",
+      "ru": "<h1>Применение: Постоянное улучшение</h1>Навсегда даёт <b>100</b> к скорости передвижения, <b>25</b> к скорости атаки, <b>8</b> к восстановлению здоровья и <b>5</b> к восстановлению маны от Wings of Haste, а также <b>100</b> к скорости атаки и <b>200</b> к обзору днём и ночью от Истинный Moon Shard. Если герой уже поглотил Wings of Haste, даётся только Moon Shard, и он суммируется сам с собой. Можно передать союзнику.<br><br><h1>Пассивное: Антиквариат</h1>Можно получить только из сундуков с сокровищами. От времени его характеристики и эффекты необычно изменились."
     },
     "ability": {
       "behavior": "noTarget",
@@ -577,9 +555,191 @@
       "piercesImmunity": null,
       "dispellable": null,
       "values": [],
-      "cooldown": [
-        "90"
+      "cooldown": null,
+      "manaCost": null,
+      "lore": {
+        "zh": "快男必备，捡到就停不下来。",
+        "en": "Everything a speedster needs, wrapped in one chest.",
+        "ru": "Всё, что нужно скороходу, в одном сундуке."
+      }
+    }
+  },
+  "item_aghanim_bundle": {
+    "desc": {
+      "zh": "使用后获得阿哈利姆神杖与阿哈利姆魔晶。已拥有其中一件时只补另一件。<br><br><h1>被动：古董</h1>只能从宝箱中获得。因为年代久远，属性和效果发生了一些奇特的变化。",
+      "en": "Grants Aghanim's Scepter and Aghanim's Shard when used. If you already own one of them, only the other is granted.<br><br><h1>Passive: Antique</h1>Can only be obtained from treasure chests. Over time, its stats and effects have changed in unusual ways.",
+      "ru": "При использовании даёт Aghanim's Scepter и Aghanim's Shard. Если один из них уже есть, выдаётся только второй.<br><br><h1>Пассивное: Антиквариат</h1>Можно получить только из сундуков с сокровищами. От времени его характеристики и эффекты необычно изменились."
+    },
+    "ability": {
+      "behavior": "noTarget",
+      "targeting": null,
+      "damageType": null,
+      "piercesImmunity": null,
+      "dispellable": null,
+      "values": [],
+      "cooldown": null,
+      "manaCost": null,
+      "lore": {
+        "zh": "阿哈利姆把两样宝贝打了个包，省得你分两次许愿。",
+        "en": "Aghanim bundled both of his gifts so you would not have to wish twice.",
+        "ru": "Аghanim упаковал оба дара вместе, чтобы не пришлось загадывать дважды."
+      }
+    }
+  },
+  "item_heart_copy": {
+    "desc": {
+      "zh": "<h1><font color='#FFFF00'>主动：巨龙复苏</font></h1>立刻回复 <b>500</b>+<b>2%</b>最大生命值 的血量，对自身施加弱驱散效果。<br>获得持续 <b>5</b> 秒的额外回血buff，每秒恢复 <b>30</b>+<b>1%</b>最大生命值 的血量。<br><br><h1>被动：巨兽之血</h1>生命恢复提升缺失生命值的<b>1.5%</b>。<br><br><h1>被动：古董</h1>只能从宝箱中获得。因为年代久远，属性和效果发生了一些奇特的变化，并且可以做到跨级合成。",
+      "en": "<h1><font color='#FFFF00'>Active: Draconic Recovery</font></h1>Heal <b>500</b> + <b>2%</b> of max health and applies a dispel, then receive <b>30</b> + <b>1%</b> max health as health regeneration for <b>5</b> seconds afterward.<br><br>Dispel Type: Basic Dispel<br><br><h1>Passive: Behemoth's Blood</h1>Your health regeneration is increased by <b>1.5%</b> of your missing health.<br><br><h1>Passive: Antique</h1>Can only be obtained from treasure chests. Over time, its stats and effects have changed in unusual ways, and it can be used to skip upgrade tiers when combining.",
+      "ru": "<h1><font color='#FFFF00'>Активное: Драконье возрождение</font></h1>Мгновенно восстанавливает <b>500</b> + <b>2%</b> от максимального здоровья и накладывает на владельца нормальное развеивание.<br>Даёт дополнительный эффект восстановления здоровья на <b>5</b> сек., восстанавливая <b>30</b> + <b>1%</b> от максимального здоровья в секунду.<br><br><h1>Пассивное: Behemoth's Blood</h1>Восстановление здоровья увеличивается на <b>1.5%</b> от недостающего здоровья.<br><br><h1>Пассивное: Антиквариат</h1>Можно получить только из сундуков с сокровищами. От времени его характеристики и эффекты необычно изменились, и при сборке оно позволяет пропускать ступени улучшения."
+    },
+    "ability": {
+      "behavior": "noTarget",
+      "targeting": null,
+      "damageType": null,
+      "piercesImmunity": null,
+      "dispellable": null,
+      "values": [
+        {
+          "label": {
+            "zh": "力量",
+            "en": "Strength",
+            "ru": "к силе"
+          },
+          "sign": "+",
+          "levels": [
+            "30"
+          ],
+          "percent": false,
+          "aoe": false,
+          "spellAmp": false
+        },
+        {
+          "label": {
+            "zh": "最大生命值恢复",
+            "en": "Max Health Regen",
+            "ru": "макс. здоровья в секунду"
+          },
+          "sign": "+",
+          "levels": [
+            "0.5"
+          ],
+          "percent": true,
+          "aoe": false,
+          "spellAmp": false
+        },
+        {
+          "label": {
+            "zh": "生命值",
+            "en": "Health",
+            "ru": "к здоровью"
+          },
+          "sign": "+",
+          "levels": [
+            "100"
+          ],
+          "percent": false,
+          "aoe": false,
+          "spellAmp": false
+        },
+        {
+          "label": {
+            "zh": "闪避",
+            "en": "Evasion",
+            "ru": "к уклонению"
+          },
+          "sign": "+",
+          "levels": [
+            "15"
+          ],
+          "percent": true,
+          "aoe": false,
+          "spellAmp": false
+        }
       ],
+      "cooldown": [
+        "60"
+      ],
+      "manaCost": [
+        "400"
+      ],
+      "lore": {
+        "zh": "保存完好的心脏，来自早已绝种的怪兽，能提升携带者的耐久力。",
+        "en": "Preserved heart of an extinct monster, it bolsters the bearer's fortitude.",
+        "ru": "Сохранившееся сердце вымершего монстра, которое укрепляет стойкость владельца."
+      }
+    }
+  },
+  "item_hydras_breath_copy": {
+    "desc": {
+      "zh": "<h1>被动：瘴毒</h1>攻击会使目标中毒，每秒造成目标<b>2.5%</b>最大生命值的魔法伤害，持续<b>3</b>秒。<br><br><h1>被动：多头一体</h1>远程攻击有<b>60%</b>的概率向非原攻击目标的前方<b>120</b>度角内、攻击距离+<b>75</b>距离内的最多<b>4</b>个附近敌人发射额外弹道。额外弹道造成<b>20</b> + <b>30%</b>普通攻击伤害，并且不会触发瘴毒除外的击中效果。主攻击造成<b>20</b> + <b>100%</b>普通攻击伤害。<br><br><h1>被动：古董</h1>只能从宝箱中获得。因为年代久远，属性和效果发生了一些奇特的变化。",
+      "en": "<h1>Passive: Miasma</h1>Attacks poison enemies, dealing <b>2.5%</b> of the target's Max HP as Magical Damage per second for <b>3</b> seconds.<br><br><h1>Passive: Polycephaly</h1>Ranged attacks have a <b>60%</b> chance to fire additional projectiles at up to <b>4</b> nearby enemies with <b>75</b> extra range and within a <b>120</b> degree angle in front of the attacker. The additional projectiles deal <b>20</b> + <b>30%</b> damage of a normal attack and do not trigger on hit effects except for Miasma. The primary attack deals <b>20</b> + <b>100%</b> damage of a normal attack.<br><br><h1>Passive: Antique</h1>Can only be obtained from treasure chests. Over time, its stats and effects have changed in unusual ways.",
+      "ru": "<h1>Пассивное: Miasma</h1>Атаки отравляют врагов, каждую секунду нанося им магический урон в размере <b>2.5%</b> от их максимального здоровья на протяжении <b>3</b> сек.<br><br><h1>Пассивное: Polycephaly</h1>С вероятностью в <b>60%</b> каждая атака дальнего боя может поразить ещё до <b>4</b> целей в радиусе атаки + <b>75</b>. Дополнительные цели должны находиться в <b>120</b>-градусном конусе перед владельцем, получают <b>20</b> базового урона + <b>30%</b> урона от атак, и на них не срабатывают эффекты атаки, кроме Miasma. Основная цель получает <b>20</b> базового урона + <b>100%</b> урона от атак.<br><br><h1>Пассивное: Антиквариат</h1>Можно получить только из сундуков с сокровищами. От времени его характеристики и эффекты необычно изменились."
+    },
+    "ability": {
+      "behavior": "passive",
+      "targeting": null,
+      "damageType": null,
+      "piercesImmunity": null,
+      "dispellable": null,
+      "values": [
+        {
+          "label": {
+            "zh": "力量",
+            "en": "Strength",
+            "ru": "к силе"
+          },
+          "sign": "+",
+          "levels": [
+            "10"
+          ],
+          "percent": false,
+          "aoe": false,
+          "spellAmp": false
+        },
+        {
+          "label": {
+            "zh": "敏捷",
+            "en": "Agility",
+            "ru": "к ловкости"
+          },
+          "sign": "+",
+          "levels": [
+            "20"
+          ],
+          "percent": false,
+          "aoe": false,
+          "spellAmp": false
+        },
+        {
+          "label": {
+            "zh": "攻击力",
+            "en": "Damage",
+            "ru": "к урону"
+          },
+          "sign": "+",
+          "levels": [
+            "15"
+          ],
+          "percent": false,
+          "aoe": false,
+          "spellAmp": false
+        },
+        {
+          "label": {
+            "zh": "攻击距离<font color='#7d7d7d'>（仅远程）</font>",
+            "en": "Attack Range <font color='#7d7d7d'>(Ranged Only)</font>",
+            "ru": "к дальности атаки <font color='#7d7d7d'>(в дальнем бою)</font>"
+          },
+          "sign": "+",
+          "levels": [
+            "75"
+          ],
+          "percent": false,
+          "aoe": false,
+          "spellAmp": false
+        }
+      ],
+      "cooldown": null,
       "manaCost": null,
       "lore": null
     }
@@ -757,133 +917,6 @@
       }
     }
   },
-  "item_heart_copy": {
-    "desc": {
-      "zh": "<h1><font color='#FFFF00'>主动：巨龙复苏</font></h1>立刻回复 <b>500</b>+<b>2%</b>最大生命值 的血量，对自身施加弱驱散效果。<br>获得持续 <b>5</b> 秒的额外回血buff，每秒恢复 <b>30</b>+<b>1%</b>最大生命值 的血量。<br><br><h1>被动：巨兽之血</h1>生命恢复提升缺失生命值的<b>1.5%</b>。<br><br><h1>被动：古董</h1>只能从宝箱中获得。因为年代久远，属性和效果发生了一些奇特的变化，并且可以做到跨级合成。",
-      "en": "<h1><font color='#FFFF00'>Active: Draconic Recovery</font></h1>Heal <b>500</b> + <b>2%</b> of max health and applies a dispel, then receive <b>30</b> + <b>1%</b> max health as health regeneration for <b>5</b> seconds afterward.<br><br>Dispel Type: Basic Dispel<br><br><h1>Passive: Behemoth's Blood</h1>Your health regeneration is increased by <b>1.5%</b> of your missing health.<br><br><h1>Passive: Antique</h1>Can only be obtained from treasure chests. Over time, its stats and effects have changed in unusual ways, and it can be used to skip upgrade tiers when combining.",
-      "ru": "<h1><font color='#FFFF00'>Активное: Драконье возрождение</font></h1>Мгновенно восстанавливает <b>500</b> + <b>2%</b> от максимального здоровья и накладывает на владельца нормальное развеивание.<br>Даёт дополнительный эффект восстановления здоровья на <b>5</b> сек., восстанавливая <b>30</b> + <b>1%</b> от максимального здоровья в секунду.<br><br><h1>Пассивное: Behemoth's Blood</h1>Восстановление здоровья увеличивается на <b>1.5%</b> от недостающего здоровья.<br><br><h1>Пассивное: Антиквариат</h1>Можно получить только из сундуков с сокровищами. От времени его характеристики и эффекты необычно изменились, и при сборке оно позволяет пропускать ступени улучшения."
-    },
-    "ability": {
-      "behavior": "noTarget",
-      "targeting": null,
-      "damageType": null,
-      "piercesImmunity": null,
-      "dispellable": null,
-      "values": [
-        {
-          "label": {
-            "zh": "力量",
-            "en": "Strength",
-            "ru": "к силе"
-          },
-          "sign": "+",
-          "levels": [
-            "30"
-          ],
-          "percent": false,
-          "aoe": false,
-          "spellAmp": false
-        },
-        {
-          "label": {
-            "zh": "最大生命值恢复",
-            "en": "Max Health Regen",
-            "ru": "макс. здоровья в секунду"
-          },
-          "sign": "+",
-          "levels": [
-            "0.5"
-          ],
-          "percent": true,
-          "aoe": false,
-          "spellAmp": false
-        },
-        {
-          "label": {
-            "zh": "生命值",
-            "en": "Health",
-            "ru": "к здоровью"
-          },
-          "sign": "+",
-          "levels": [
-            "100"
-          ],
-          "percent": false,
-          "aoe": false,
-          "spellAmp": false
-        },
-        {
-          "label": {
-            "zh": "闪避",
-            "en": "Evasion",
-            "ru": "к уклонению"
-          },
-          "sign": "+",
-          "levels": [
-            "15"
-          ],
-          "percent": true,
-          "aoe": false,
-          "spellAmp": false
-        }
-      ],
-      "cooldown": [
-        "60"
-      ],
-      "manaCost": [
-        "400"
-      ],
-      "lore": {
-        "zh": "保存完好的心脏，来自早已绝种的怪兽，能提升携带者的耐久力。",
-        "en": "Preserved heart of an extinct monster, it bolsters the bearer's fortitude.",
-        "ru": "Сохранившееся сердце вымершего монстра, которое укрепляет стойкость владельца."
-      }
-    }
-  },
-  "item_aghanim_bundle": {
-    "desc": {
-      "zh": "使用后获得阿哈利姆神杖与阿哈利姆魔晶。已拥有其中一件时只补另一件。<br><br><h1>被动：古董</h1>只能从宝箱中获得。因为年代久远，属性和效果发生了一些奇特的变化。",
-      "en": "Grants Aghanim's Scepter and Aghanim's Shard when used. If you already own one of them, only the other is granted.<br><br><h1>Passive: Antique</h1>Can only be obtained from treasure chests. Over time, its stats and effects have changed in unusual ways.",
-      "ru": "При использовании даёт Aghanim's Scepter и Aghanim's Shard. Если один из них уже есть, выдаётся только второй.<br><br><h1>Пассивное: Антиквариат</h1>Можно получить только из сундуков с сокровищами. От времени его характеристики и эффекты необычно изменились."
-    },
-    "ability": {
-      "behavior": "noTarget",
-      "targeting": null,
-      "damageType": null,
-      "piercesImmunity": null,
-      "dispellable": null,
-      "values": [],
-      "cooldown": null,
-      "manaCost": null,
-      "lore": {
-        "zh": "阿哈利姆把两样宝贝打了个包，省得你分两次许愿。",
-        "en": "Aghanim bundled both of his gifts so you would not have to wish twice.",
-        "ru": "Аghanim упаковал оба дара вместе, чтобы не пришлось загадывать дважды."
-      }
-    }
-  },
-  "item_haste_moon_bundle": {
-    "desc": {
-      "zh": "<h1>使用：永久升级</h1>使用后永久获得急速之翼的 <b>100</b> 移动速度，<b>25</b> 攻击速度，<b>8</b> 生命恢复，<b>5</b> 魔法恢复，以及真·银月之晶的 <b>100</b> 攻击速度和 <b>200</b> 昼夜视野。已经吞噬过急速之翼的只获得银月之晶，银月之晶可以重复叠加。可以交给队友使用。<br><br><h1>被动：古董</h1>只能从宝箱中获得。因为年代久远，属性和效果发生了一些奇特的变化。",
-      "en": "<h1>Use: Permanent Upgrade</h1>Permanently gain Wings of Haste's <b>100</b> movement speed, <b>25</b> attack speed, <b>8</b> health regeneration, and <b>5</b> mana regeneration, plus Moon Shard's <b>100</b> attack speed and <b>200</b> day and night vision. If the hero has already consumed Wings of Haste, only the Moon Shard is gained, and it stacks with itself. Can be given to teammates.<br><br><h1>Passive: Antique</h1>Can only be obtained from treasure chests. Over time, its stats and effects have changed in unusual ways.",
-      "ru": "<h1>Применение: Постоянное улучшение</h1>Навсегда даёт <b>100</b> к скорости передвижения, <b>25</b> к скорости атаки, <b>8</b> к восстановлению здоровья и <b>5</b> к восстановлению маны от Wings of Haste, а также <b>100</b> к скорости атаки и <b>200</b> к обзору днём и ночью от Истинный Moon Shard. Если герой уже поглотил Wings of Haste, даётся только Moon Shard, и он суммируется сам с собой. Можно передать союзнику.<br><br><h1>Пассивное: Антиквариат</h1>Можно получить только из сундуков с сокровищами. От времени его характеристики и эффекты необычно изменились."
-    },
-    "ability": {
-      "behavior": "noTarget",
-      "targeting": null,
-      "damageType": null,
-      "piercesImmunity": null,
-      "dispellable": null,
-      "values": [],
-      "cooldown": null,
-      "manaCost": null,
-      "lore": {
-        "zh": "快男必备，捡到就停不下来。",
-        "en": "Everything a speedster needs, wrapped in one chest.",
-        "ru": "Всё, что нужно скороходу, в одном сундуке."
-      }
-    }
-  },
   "item_berserkers_sabatons_copy": {
     "desc": {
       "zh": "<h1>开关：莫尔迪基安之誓</h1>开启后将提供+<b>30</b>点攻击力，+<b>35</b>点力量和+<b>6</b>点护甲，并且可以穿过单位，转身速度更快，额外提升<b>20%</b>移动速度。另外提供最多<b>35%</b>减速抗性，随当前生命值的百分比减少而下降。每秒失去<b>40</b>点生命值。<br><br>生命流失并不会导致死亡，关闭后力量降低也不会导致死亡。多个鞋类物品提供的移动速度加成不叠加。<br><br><h1>被动：古董</h1>只能从宝箱中获得。因为年代久远，属性和效果发生了一些奇特的变化，并且可以做到跨级合成。",
@@ -1042,81 +1075,6 @@
         "en": "A deceptively swift blade imbued with resonant magic.",
         "ru": "Если бить достаточно быстро, противник просто не успеет заметить удар."
       }
-    }
-  },
-  "item_hydras_breath_copy": {
-    "desc": {
-      "zh": "<h1>被动：瘴毒</h1>攻击会使目标中毒，每秒造成目标<b>2.5%</b>最大生命值的魔法伤害，持续<b>3</b>秒。<br><br><h1>被动：多头一体</h1>远程攻击有<b>60%</b>的概率向非原攻击目标的前方<b>120</b>度角内、攻击距离+<b>75</b>距离内的最多<b>4</b>个附近敌人发射额外弹道。额外弹道造成<b>20</b> + <b>30%</b>普通攻击伤害，并且不会触发瘴毒除外的击中效果。主攻击造成<b>20</b> + <b>100%</b>普通攻击伤害。<br><br><h1>被动：古董</h1>只能从宝箱中获得。因为年代久远，属性和效果发生了一些奇特的变化。",
-      "en": "<h1>Passive: Miasma</h1>Attacks poison enemies, dealing <b>2.5%</b> of the target's Max HP as Magical Damage per second for <b>3</b> seconds.<br><br><h1>Passive: Polycephaly</h1>Ranged attacks have a <b>60%</b> chance to fire additional projectiles at up to <b>4</b> nearby enemies with <b>75</b> extra range and within a <b>120</b> degree angle in front of the attacker. The additional projectiles deal <b>20</b> + <b>30%</b> damage of a normal attack and do not trigger on hit effects except for Miasma. The primary attack deals <b>20</b> + <b>100%</b> damage of a normal attack.<br><br><h1>Passive: Antique</h1>Can only be obtained from treasure chests. Over time, its stats and effects have changed in unusual ways.",
-      "ru": "<h1>Пассивное: Miasma</h1>Атаки отравляют врагов, каждую секунду нанося им магический урон в размере <b>2.5%</b> от их максимального здоровья на протяжении <b>3</b> сек.<br><br><h1>Пассивное: Polycephaly</h1>С вероятностью в <b>60%</b> каждая атака дальнего боя может поразить ещё до <b>4</b> целей в радиусе атаки + <b>75</b>. Дополнительные цели должны находиться в <b>120</b>-градусном конусе перед владельцем, получают <b>20</b> базового урона + <b>30%</b> урона от атак, и на них не срабатывают эффекты атаки, кроме Miasma. Основная цель получает <b>20</b> базового урона + <b>100%</b> урона от атак.<br><br><h1>Пассивное: Антиквариат</h1>Можно получить только из сундуков с сокровищами. От времени его характеристики и эффекты необычно изменились."
-    },
-    "ability": {
-      "behavior": "passive",
-      "targeting": null,
-      "damageType": null,
-      "piercesImmunity": null,
-      "dispellable": null,
-      "values": [
-        {
-          "label": {
-            "zh": "力量",
-            "en": "Strength",
-            "ru": "к силе"
-          },
-          "sign": "+",
-          "levels": [
-            "10"
-          ],
-          "percent": false,
-          "aoe": false,
-          "spellAmp": false
-        },
-        {
-          "label": {
-            "zh": "敏捷",
-            "en": "Agility",
-            "ru": "к ловкости"
-          },
-          "sign": "+",
-          "levels": [
-            "20"
-          ],
-          "percent": false,
-          "aoe": false,
-          "spellAmp": false
-        },
-        {
-          "label": {
-            "zh": "攻击力",
-            "en": "Damage",
-            "ru": "к урону"
-          },
-          "sign": "+",
-          "levels": [
-            "15"
-          ],
-          "percent": false,
-          "aoe": false,
-          "spellAmp": false
-        },
-        {
-          "label": {
-            "zh": "攻击距离<font color='#7d7d7d'>（仅远程）</font>",
-            "en": "Attack Range <font color='#7d7d7d'>(Ranged Only)</font>",
-            "ru": "к дальности атаки <font color='#7d7d7d'>(в дальнем бою)</font>"
-          },
-          "sign": "+",
-          "levels": [
-            "75"
-          ],
-          "percent": false,
-          "aoe": false,
-          "spellAmp": false
-        }
-      ],
-      "cooldown": null,
-      "manaCost": null,
-      "lore": null
     }
   },
   "item_hand_of_midas_copy": {
@@ -1385,7 +1343,7 @@
           },
           "sign": "+",
           "levels": [
-            "76"
+            "37.6"
           ],
           "percent": false,
           "aoe": false,
@@ -9229,6 +9187,30 @@
         "zh": "禁忌之刃,斩断一切。",
         "en": "The forbidden blade, severing all.",
         "ru": "Запретный клинок рассекает всё."
+      }
+    }
+  },
+  "item_candy_candy": {
+    "desc": {
+      "zh": "吃了这颗糖，就是一嘉人了。<br/>可以获得所有强化神符的加成效果，持续<b>40</b>秒。",
+      "en": "Eat this candy, you are a fan of Diana.<br/>Grants the effects of all Power Runes for <b>40</b> seconds (except Shield).",
+      "ru": "Съешьте эту конфету — и вы уже фанат Дианы.<br/>Даёт эффекты всех усиливающих рун на <b>40</b> сек."
+    },
+    "ability": {
+      "behavior": "target",
+      "targeting": "alliedHeroes",
+      "damageType": null,
+      "piercesImmunity": null,
+      "dispellable": null,
+      "values": [],
+      "cooldown": [
+        "120.0"
+      ],
+      "manaCost": null,
+      "lore": {
+        "zh": "嘉然，我好喜欢你啊！为了你，我要听猫中毒！",
+        "en": "Diana, I love you so much! For you, I'm going to listen to Cat Addiction!",
+        "ru": "Диана, ты мне так нравишься! Ради тебя я готов слушать «Кошачью зависимость»!"
       }
     }
   },

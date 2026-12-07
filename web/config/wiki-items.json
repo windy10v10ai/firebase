@@ -1,6 +1,6 @@
 {
   "source": {
-    "gameCommit": "ab9e8ae8f7a7a1693b4c5f01d3dc700870ee6605",
+    "gameCommit": "8dccc8393c590c9519e00ad90aa293259ca5456e",
     "dotaVersion": "7.42"
   },
   "priceTiers": [
@@ -10,22 +10,6 @@
     30000
   ],
   "lottery": [
-    {
-      "name": "item_tome_of_luoshu",
-      "tier": 5
-    },
-    {
-      "name": "item_passive_skill_tome",
-      "tier": 5
-    },
-    {
-      "name": "item_awaken_stone",
-      "tier": 5
-    },
-    {
-      "name": "item_inventory_slot_unlock",
-      "tier": 5
-    },
     {
       "name": "item_fusion_hawkeye",
       "tier": 5
@@ -56,6 +40,22 @@
     },
     {
       "name": "item_fusion_agile",
+      "tier": 5
+    },
+    {
+      "name": "item_tome_of_luoshu",
+      "tier": 5
+    },
+    {
+      "name": "item_passive_skill_tome",
+      "tier": 5
+    },
+    {
+      "name": "item_inventory_slot_unlock",
+      "tier": 5
+    },
+    {
+      "name": "item_awaken_stone",
       "tier": 5
     },
     {
@@ -91,10 +91,6 @@
       "tier": 3
     },
     {
-      "name": "item_candy_candy",
-      "tier": 3
-    },
-    {
       "name": "item_horn_of_battle_greater",
       "tier": 3
     },
@@ -111,15 +107,27 @@
       "tier": 3
     },
     {
+      "name": "item_treasure_slot_machine",
+      "tier": 2
+    },
+    {
       "name": "item_tome_of_knowledge",
       "tier": 2
     },
     {
-      "name": "item_great_famango",
+      "name": "item_haste_moon_bundle",
       "tier": 2
     },
     {
-      "name": "item_treasure_slot_machine",
+      "name": "item_aghanim_bundle",
+      "tier": 2
+    },
+    {
+      "name": "item_heart_copy",
+      "tier": 2
+    },
+    {
+      "name": "item_hydras_breath_copy",
       "tier": 2
     },
     {
@@ -135,27 +143,11 @@
       "tier": 1
     },
     {
-      "name": "item_heart_copy",
-      "tier": 1
-    },
-    {
-      "name": "item_aghanim_bundle",
-      "tier": 1
-    },
-    {
-      "name": "item_haste_moon_bundle",
-      "tier": 1
-    },
-    {
       "name": "item_berserkers_sabatons_copy",
       "tier": 1
     },
     {
       "name": "item_echo_sabre_2_copy",
-      "tier": 1
-    },
-    {
-      "name": "item_hydras_breath_copy",
       "tier": 1
     },
     {
