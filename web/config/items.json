@@ -677,12 +677,6 @@
     "en": "Disperser",
     "ru": "Disperser"
   },
-  "item_disperser_chaos": {
-    "icon": "disperser_chaos.469e07d6.webp",
-    "zh": "混沌·散魂剑",
-    "en": "Chaotic Disperser",
-    "ru": "Хаотический Disperser"
-  },
   "item_divine_regalia": {
     "icon": "divine_regalia.f6d3e263.webp",
     "zh": "天赐华冠",
@@ -1097,12 +1091,6 @@
     "en": "Ironwood Nut",
     "ru": "Ironwood Nut"
   },
-  "item_forbidden_blade": {
-    "icon": "forbidden_blade.6f5f4a5b.webp",
-    "zh": "禁忌战刃",
-    "en": "Forbidden Blade",
-    "ru": "Запретный клинок"
-  },
   "item_forbidden_staff": {
     "icon": "forbidden_staff.add3be26.webp",
     "zh": "禁忌法锤",
@@ -1360,12 +1348,6 @@
     "zh": "天堂之戟",
     "en": "Heaven's Halberd",
     "ru": "Heaven's Halberd"
-  },
-  "item_heavens_halberd_v2": {
-    "icon": "heavens_halberd_v2.48101093.webp",
-    "zh": "无锋战戟",
-    "en": "Heaven's Lament",
-    "ru": "Плач небес"
   },
   "item_heavy_blade": {
     "icon": "heavy_blade.a67ac6fe.webp",
@@ -2111,12 +2093,6 @@
     "en": "Advanced Rune Transmuter",
     "ru": "Продвинутый преобразователь рун"
   },
-  "item_rune_transmuter_random": {
-    "icon": "rune_transmuter_random.93447780.webp",
-    "zh": "洗炼石",
-    "en": "Rune Signer",
-    "ru": "Камень перековки рун"
-  },
   "item_sacred_six_vein": {
     "icon": "sacred_six_vein.74effef5.webp",
     "zh": "六脉神剑",
@@ -2207,12 +2183,6 @@
     "en": "Shadow Staff",
     "ru": "Теневой посох"
   },
-  "item_shadow_judgment": {
-    "icon": "shadow_judgment.d81b4d26.webp",
-    "zh": "暗影裁决",
-    "en": "Shadow Judgment",
-    "ru": "Теневой приговор"
-  },
   "item_shawl": {
     "icon": "shawl.d8f2cfb3.webp",
     "zh": "披巾",
@@ -2284,6 +2254,12 @@
     "zh": "遗忘技能书",
     "en": "Skill Forget Tome",
     "ru": "Том забвения навыков"
+  },
+  "item_skypiercer": {
+    "icon": "skypiercer.0184d356.webp",
+    "zh": "破天之矛",
+    "en": "Skypiercer",
+    "ru": "Skypiercer"
   },
   "item_slippers": {
     "icon": "slippers.a05d8c2e.webp",
@@ -2674,6 +2650,12 @@
     "zh": "巫毒面具",
     "en": "Voodoo Mask",
     "ru": "Voodoo Mask"
+  },
+  "item_war_lament": {
+    "icon": "war_lament.379fddd7.webp",
+    "zh": "止战之殇",
+    "en": "Lament of War",
+    "ru": "Плач войны"
   },
   "item_ward_observer": {
     "icon": "ward_observer.671e0cc3.webp",

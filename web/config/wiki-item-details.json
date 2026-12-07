@@ -19,9 +19,9 @@
   },
   "item_fusion_forbidden": {
     "desc": {
-      "zh": "一种神秘的融合符文,蕴含着禁忌的力量。击杀中立生物有概率获得。目前限时开放购买<br><br><font color='#FFCC66'>可合成:</font> 禁忌法锤、禁忌战刃",
-      "en": "A mysterious fusion rune containing forbidden power. Can be obtained by killing neutral creeps. Currently available for limited-time purchase.<br><br><font color='#FFCC66'>Can craft:</font> Forbidden Staff, Forbidden Blade",
-      "ru": "Таинственная руна слияния, в которой заключена сила запрета. Может выпасть при убийстве нейтральных существ. Сейчас доступна для покупки ограниченное время.<br><br><font color='#FFCC66'>Можно создать:</font> Запретный молот, Запретный клинок"
+      "zh": "一种神秘的融合符文,蕴含着禁忌的力量。击杀中立生物有概率获得。目前限时开放购买<br><br><font color='#FFCC66'>可合成:</font> 禁忌法锤",
+      "en": "A mysterious fusion rune containing forbidden power. Can be obtained by killing neutral creeps. Currently available for limited-time purchase.<br><br><font color='#FFCC66'>Can craft:</font> Forbidden Staff",
+      "ru": "Таинственная руна слияния, в которой заключена сила запрета. Может выпасть при убийстве нейтральных существ. Сейчас доступна для покупки ограниченное время.<br><br><font color='#FFCC66'>Можно создать:</font> Запретный молот"
     },
     "ability": {
       "behavior": "passive",
@@ -91,9 +91,9 @@
   },
   "item_fusion_shadow": {
     "desc": {
-      "zh": "一种神秘的融合符文,蕴含着暗影的力量。击杀中立生物有概率获得。目前限时开放购买<br><br><font color='#FFCC66'>可合成:</font> 暗影裁决、暗影法杖",
-      "en": "A mysterious fusion rune containing shadow power. Can be obtained by killing neutral creeps. Currently available for limited-time purchase.<br><br><font color='#FFCC66'>Can craft:</font> Shadow Judgment, Shadow Staff",
-      "ru": "Таинственная руна слияния, в которой заключена сила тени. Может выпасть за убийство нейтральных существ. Сейчас доступна для покупки ограниченное время<br><br><font color='#FFCC66'>Можно создать:</font> Теневой приговор, Теневой посох"
+      "zh": "一种神秘的融合符文,蕴含着暗影的力量。击杀中立生物有概率获得。目前限时开放购买<br><br><font color='#FFCC66'>可合成:</font> 暗影法杖",
+      "en": "A mysterious fusion rune containing shadow power. Can be obtained by killing neutral creeps. Currently available for limited-time purchase.<br><br><font color='#FFCC66'>Can craft:</font> Shadow Staff",
+      "ru": "Таинственная руна слияния, в которой заключена сила тени. Может выпасть за убийство нейтральных существ. Сейчас доступна для покупки ограниченное время<br><br><font color='#FFCC66'>Можно создать:</font> Теневой посох"
     },
     "ability": {
       "behavior": "passive",
@@ -1357,9 +1357,9 @@
   },
   "item_treasure_raindrop": {
     "desc": {
-      "zh": "<h1>被动：魔法伤害格挡</h1>受到超过<b>800</b>点的<font color='#05CAFF'>魔法伤害</font>时消耗一层能量，最多格挡<b>80000</b>点伤害。<br><br>初始有<b>50</b>层能量，耗尽后物品消失。",
-      "en": "<h1>Passive: Magical Damage Block</h1>Consumes a charge to block up to <b>80000</b> damage from a hit that deals more than <b>800</b> <font color='#05CAFF'>magic damage</font>.<br><br>Starts with <b>50</b> charges. The item disappears when all charges are spent.",
-      "ru": "<h1>Пассивно: Блок магического урона</h1>Когда владелец получает больше <b>800</b> единиц <font color='#05CAFF'>магического урона</font> за раз, расходуется заряд и блокируется до <b>80000</b> урона.<br><br>Изначально имеет <b>50</b> зарядов. Предмет исчезает, когда все заряды израсходованы."
+      "zh": "<h1>被动：魔法伤害格挡</h1>受到超过<b>80</b>点的<font color='#05CAFF'>魔法伤害</font>时消耗一层能量，最多格挡<b>8000</b>点伤害。<br><br>初始有<b>50</b>层能量，耗尽后物品消失。",
+      "en": "<h1>Passive: Magical Damage Block</h1>Consumes a charge to block up to <b>8000</b> damage from a hit that deals more than <b>80</b> <font color='#05CAFF'>magic damage</font>.<br><br>Starts with <b>50</b> charges. The item disappears when all charges are spent.",
+      "ru": "<h1>Пассивно: Блок магического урона</h1>Когда владелец получает больше <b>80</b> единиц <font color='#05CAFF'>магического урона</font> за раз, расходуется заряд и блокируется до <b>8000</b> урона.<br><br>Изначально имеет <b>50</b> зарядов. Предмет исчезает, когда все заряды израсходованы."
     },
     "ability": {
       "behavior": "passive",
@@ -2456,127 +2456,6 @@
       }
     }
   },
-  "item_heavens_halberd_v2": {
-    "desc": {
-      "zh": "<h1><font color='#FFFF00'>主动：天堂冲击</font></h1>以自身为中心对<b>450</b>范围内单位进行缴械，并产生击退效果，击退<b>150</b>码，缴械持续时间：<b>2</b>+英雄当前力量/<b>300</b>秒,最长为<b>4</b>秒。<br><h1><font color='#FFFF00'>被动：以战止战</font></h1>普攻有<b>25%</b>概率对目标缴械<b>1</b>秒，每5秒可以触发一次。",
-      "en": "<h1>Active: Heaven's Rage</h1>Disarm all enemy units within <b>450</b> of yourself and knock them back <b>150</b> units.<br>Disarm Duration: <b>2</b>s + STR/<b>300</b> seconds. Max duration is <b>4</b> seconds.<br><h1>Passive: Heaven's Wrath</h1>Attacks have a <b>25%</b> chance of disarming the target for <b>1</b> seconds. This effect can only be triggered once every 5 seconds.",
-      "ru": "<h1><font color='#FFFF00'>Активное: Небесный удар</font></h1>Обезоруживает существ в радиусе <b>450</b> вокруг себя и отбрасывает их на <b>150</b> единиц. Длительность обезоруживания: <b>2</b> + текущая сила героя/<b>300</b> сек., максимум <b>4</b> сек.<br><h1><font color='#FFFF00'>Пассивное: Война против войны</font></h1>Обычные атаки с вероятностью <b>25%</b> обезоруживают цель на <b>1</b> сек. Эффект срабатывает не чаще раза в 5 сек."
-    },
-    "ability": {
-      "behavior": "noTarget",
-      "targeting": null,
-      "damageType": null,
-      "piercesImmunity": null,
-      "dispellable": null,
-      "values": [
-        {
-          "label": {
-            "zh": "闪避",
-            "en": "Evasion",
-            "ru": "к уклонению"
-          },
-          "sign": "+",
-          "levels": [
-            "30"
-          ],
-          "percent": true,
-          "aoe": false,
-          "spellAmp": false
-        },
-        {
-          "label": {
-            "zh": "力量",
-            "en": "Strength",
-            "ru": "к силе"
-          },
-          "sign": "+",
-          "levels": [
-            "50"
-          ],
-          "percent": false,
-          "aoe": false,
-          "spellAmp": false
-        },
-        {
-          "label": {
-            "zh": "生命回复",
-            "en": "Health Restoration",
-            "ru": "к пополнению здоровья"
-          },
-          "sign": "+",
-          "levels": [
-            "30"
-          ],
-          "percent": true,
-          "aoe": false,
-          "spellAmp": false
-        },
-        {
-          "label": {
-            "zh": "状态抗性",
-            "en": "Status Resistance",
-            "ru": "Сопротивление эффектам"
-          },
-          "sign": "+",
-          "levels": [
-            "20"
-          ],
-          "percent": true,
-          "aoe": false,
-          "spellAmp": false
-        },
-        {
-          "label": {
-            "zh": "魔法抗性",
-            "en": "Magic Resistance",
-            "ru": "к сопротивлению магии"
-          },
-          "sign": "+",
-          "levels": [
-            "30"
-          ],
-          "percent": true,
-          "aoe": false,
-          "spellAmp": false
-        },
-        {
-          "label": {
-            "zh": "技能吸血",
-            "en": "Spell Lifesteal",
-            "ru": "к вампиризму заклинаниями"
-          },
-          "sign": "+",
-          "levels": [
-            "20"
-          ],
-          "percent": true,
-          "aoe": false,
-          "spellAmp": false
-        },
-        {
-          "label": {
-            "zh": "魔法恢复",
-            "en": "Mana Regeneration",
-            "ru": "к восстановлению маны"
-          },
-          "sign": "+",
-          "levels": [
-            "7.6"
-          ],
-          "percent": false,
-          "aoe": false,
-          "spellAmp": false
-        }
-      ],
-      "cooldown": [
-        "25"
-      ],
-      "manaCost": [
-        "150"
-      ],
-      "lore": null
-    }
-  },
   "item_sphere_2": {
     "desc": {
       "zh": "<h1>被动：法术抵抗</h1>每<b>7.0</b>秒被动抵挡一次大部分指向性法术。<br><h1>主动：抵抗转移</h1>将抵挡状态暂时转移给一个友方单位，持续<b>7.0</b>秒。<br><br>施法距离：<b>900</b>",
@@ -3358,57 +3237,6 @@
         "en": "The regalia of a wizard with demigod-like powers.",
         "ru": "Скипетр колдуна, мощью сходного с полубогами."
       }
-    }
-  },
-  "item_disperser_chaos": {
-    "desc": {
-      "zh": "<h1>主动：抑制</h1>同时驱散佩戴者和目标。敌方目标会被减速<b>8.0</b>秒，友方目标则会提升移动速度和<b>40%</b>减速抗性，持续<b>5.0</b>秒。施法者总是会获得友军的加成效果。<br><br>移动速度减缓和提升效果在状态持续时间内初始均为<b>100%</b>，并且逐渐减少至0。<br>驱散类型：弱驱散<br><br><h1>被动：破法</h1>每次攻击将燃烧目标<b>150</b>点魔法，而且每燃烧一点魔法都会造成<b>1.0</b>点物理伤害。",
-      "en": "<h1>Active: Suppress</h1> Dispels both the wearer and the target. Enemy targets are slowed for <b>8.0</b> seconds. Allied targets gain bonus movespeed and <b>40%</b> slow resistance for <b>5.0</b> seconds. Caster is always granted the ally benefit on cast.<br><br>Both movement speed reduction and increase start at <b>100%</b> and gradually decrease to 0 over the course of the buff duration.<br>Dispel Type: Basic Dispel<br><br><h1>Passive: Manabreak</h1>Each attack burns <b>150</b> mana from the target, and deals <b>1.0</b> physical damage per burned mana.",
-      "ru": "<h1>Активное: Подавление</h1> Развеивает и владельца, и цель. Если целью был враг, также замедляет его передвижение на <b>8.0</b> сек., а если союзник — ускоряет на <b>5.0</b> сек. и даёт +<b>40%</b> к сопротивлению замедлениям. Бонусы для союзника накладываются и на самого владельца.<br><br>И замедление, и ускорение составляют <b>100%</b> в момент применения, а по мере действия постепенно снижаются до нуля.<br>Тип развеивания: нормальное<br><br><h1>Пассивное: Сжигание маны</h1> Каждая атака сжигает <b>150</b> маны врага и наносит ему <b>1.0</b> физического урона за единицу сожжённой маны."
-    },
-    "ability": {
-      "behavior": "target",
-      "targeting": "units",
-      "damageType": null,
-      "piercesImmunity": null,
-      "dispellable": "soft",
-      "values": [
-        {
-          "label": {
-            "zh": "敏捷",
-            "en": "Agility",
-            "ru": "к ловкости"
-          },
-          "sign": "+",
-          "levels": [
-            "80"
-          ],
-          "percent": false,
-          "aoe": false,
-          "spellAmp": false
-        },
-        {
-          "label": {
-            "zh": "智力",
-            "en": "Intelligence",
-            "ru": "к интеллекту"
-          },
-          "sign": "+",
-          "levels": [
-            "25"
-          ],
-          "percent": false,
-          "aoe": false,
-          "spellAmp": false
-        }
-      ],
-      "cooldown": [
-        "10.0"
-      ],
-      "manaCost": [
-        "75"
-      ],
-      "lore": null
     }
   },
   "item_revenants_brooch_ultra": {
@@ -4619,9 +4447,9 @@
   },
   "item_abyssal_blade_v2": {
     "desc": {
-      "zh": "<h1>主动：一闪</h1>瞬移到目标面前，并将其击晕<b>1.6</b>秒，造成<b>200</b>+<b>1</b>x[英雄力量]的纯粹伤害。<br><br>施法距离：<b>450</b><br><h1>被动：<font color='#F19B8F'>圣嘉然之力</font></h1>攻击目标时，近战有<b>25%</b> ，远程有<b>10%</b> 概率将其击晕<b>1.2</b>秒，并额外造成<b>240</b>点物理伤害。<br><h1>被动：<font color='#f15b47'>萧瑟</font></h1>受到物理攻击时，有<b>100%</b>概率格挡<b>120</b>点伤害。",
-      "en": "<h1>Active: Flash</h1>Teleport to a target enemy unit and stun it for <b>1.6</b> seconds and deals <b>200</b> plus <b>1</b> * your current strength as pure damage.<br><br>Pierces Debuff Immunity.<br><br>Cast Range: <b>450</b><br><h1>Passive: <font color='#F19B8F'>Power of Sacred Divination</font></h1>Grants melee heroes a <b>25%</b> chance on hit to stun the target for <b>1.2</b> seconds and deal <b>240</b> bonus physical damage. Bash chance for ranged heroes is <b>10%</b>.<br><h1>Passive: <font color='#f15b47'>Bleak</font></h1>Grants a <b>100%</b> chance to block <b>120</b> damage from incoming attacks for both melee and ranged heroes.",
-      "ru": "<h1>Активное: Вспышка</h1>Мгновенно перемещает вас к цели, оглушает её на <b>1.6</b> сек. и наносит <b>200</b>+<b>1</b>x[сила героя] чистого урона.<br><br>Дальность применения: <b>450</b><br><h1>Пассивное: <font color='#F19B8F'>Сила Святой Дианы</font></h1>При атаке у героев ближнего боя есть <b>25%</b> , а у героев дальнего боя — <b>10%</b> шанс оглушить цель на <b>1.2</b> сек. и нанести <b>240</b> дополнительного физического урона.<br><h1>Пассивное: <font color='#f15b47'>Мрак</font></h1>При получении физической атаки с вероятностью <b>100%</b> блокируется <b>120</b> урона."
+      "zh": "<h1><font color='#FFFF00'>主动：一闪</font></h1>瞬移到目标面前，并将其<font color='#2DD5E4'>击晕</font><b>1.6</b>秒，造成<b>200</b>+<b>1</b>x[英雄力量]的<font color='#FFE56E'>纯粹伤害</font>。<br><br>施法距离：<b>450</b><br><h1><font color='#F19B8F'>被动：圣嘉然之力</font></h1>攻击目标时，近战有<b>25%</b>，远程有<b>10%</b>概率将其<font color='#2DD5E4'>击晕</font><b>1.2</b>秒，并额外造成<b>240</b>点物理伤害。<br><h1><font color='#f15b47'>被动：萧瑟</font></h1>受到物理攻击时，有<b>100%</b>概率格挡<b>120</b>点伤害。",
+      "en": "<h1><font color='#FFFF00'>Active: Flash</font></h1>Teleport to a target enemy unit and <font color='#2DD5E4'>stun</font> it for <b>1.6</b> seconds and deals <b>200</b> plus <b>1</b> * your current strength as <font color='#FFE56E'>pure damage</font>.<br><br>Pierces Debuff Immunity.<br><br>Cast Range: <b>450</b><br><h1><font color='#F19B8F'>Passive: Power of Sacred Divination</font></h1>Grants melee heroes a <b>25%</b> chance on hit to <font color='#2DD5E4'>stun</font> the target for <b>1.2</b> seconds and deal <b>240</b> bonus physical damage. Bash chance for ranged heroes is <b>10%</b>.<br><h1><font color='#f15b47'>Passive: Bleak</font></h1>Grants a <b>100%</b> chance to block <b>120</b> damage from incoming attacks for both melee and ranged heroes.",
+      "ru": "<h1><font color='#FFFF00'>Активное: Вспышка</font></h1>Мгновенно перемещает вас к цели, <font color='#2DD5E4'>оглушает</font> её на <b>1.6</b> сек. и наносит <b>200</b>+<b>1</b>x[сила героя] <font color='#FFE56E'>чистого урона</font>.<br><br>Дальность применения: <b>450</b><br><h1><font color='#F19B8F'>Пассивное: Сила Святой Дианы</font></h1>При атаке у героев ближнего боя есть <b>25%</b>, а у героев дальнего боя — <b>10%</b> шанс <font color='#2DD5E4'>оглушить</font> цель на <b>1.2</b> сек. и нанести <b>240</b> дополнительного физического урона.<br><h1><font color='#f15b47'>Пассивное: Мрак</font></h1>При получении физической атаки с вероятностью <b>100%</b> блокируется <b>120</b> урона."
     },
     "ability": {
       "behavior": "target",
@@ -4646,6 +4474,20 @@
         },
         {
           "label": {
+            "zh": "力量",
+            "en": "Strength",
+            "ru": "к силе"
+          },
+          "sign": "+",
+          "levels": [
+            "20"
+          ],
+          "percent": false,
+          "aoe": false,
+          "spellAmp": false
+        },
+        {
+          "label": {
             "zh": "生命值",
             "en": "Health",
             "ru": "к здоровью"
@@ -4663,20 +4505,6 @@
             "zh": "生命恢复",
             "en": "Health Regeneration",
             "ru": "к восстановлению здоровья"
-          },
-          "sign": "+",
-          "levels": [
-            "20"
-          ],
-          "percent": false,
-          "aoe": false,
-          "spellAmp": false
-        },
-        {
-          "label": {
-            "zh": "力量",
-            "en": "Strength",
-            "ru": "к силе"
           },
           "sign": "+",
           "levels": [
@@ -6586,9 +6414,9 @@
   },
   "item_blue_fantasy": {
     "desc": {
-      "zh": "<h1><font color='#FFFF00'>主动：毁灭终曲</font></h1>施加持续<b>4.0</b>秒的<font color='#f15b47'>被动破坏，装备禁用，闪避失效</font>的负面效果。<br><br>持续驱散目标身上的增益效果，降低<b>-60%</b>移速，<b>-200</b>攻速，生命回复和治疗降低<b>-80%</b>。<br><br>目标每秒受到自身最大生命值<font color='#ffcc33'><b>4%</b></font>的纯粹伤害。<br><h1>被动：蚕食进行曲</h1>每次攻击燃烧目标 <b>100</b> 点魔法并造成等量的物理伤害。(多件物品不叠加)",
-      "en": "<h1>Active: <font color='#FFFF00'>Destruction</font></h1> Applies a debuff for <b>4.0</b> seconds on a target enemy unit. The debuff <font color='#f15b47'>Dispels, Breaks, Mutes, and negates all Evasion.</font><br><br>The debuff will also continuously dispel the target, slow their movement speed by <b>-60%</b>, attack speed by <b>-200</b>, and reduces Health Restoration and Incoming Heals by <b>-80%</b>, while dealing <font color='#FFFF00'><b>4%</b></font> of their maximum health as <font color='#FFCC66'>pure damage</font> every second.<br><h1>Passive: Feedback</h1>Each attack burns <b>100</b> mana, and deals physical damage equal to the mana burned.",
-      "ru": "<h1><font color='#FFFF00'>Активное: Финал разрушения</font></h1>Накладывает на цель отрицательный эффект на <b>4.0</b> сек.: <font color='#f15b47'>разрушение, блокировка предметов и отключение уклонения</font>.<br><br>Непрерывно развеивает положительные эффекты цели, снижает скорость передвижения на <b>-60%</b>, скорость атаки — на <b>-200</b>, а восстановление здоровья и получаемое лечение — на <b>-80%</b>.<br><br>Цель каждую секунду получает чистый урон в размере <font color='#ffcc33'><b>4%</b></font> от своего максимального здоровья.<br><h1>Пассивное: Марш поглощения</h1>Каждая атака сжигает <b>100</b> маны цели и наносит физический урон в том же размере. (Несколько предметов не складываются)"
+      "zh": "<h1><font color='#FFFF00'>主动：毁灭终曲</font></h1>施加持续<b>4.0</b>秒的<font color='#f15b47'>被动破坏，装备禁用，闪避失效</font>的负面效果。<br><br>持续驱散目标身上的增益效果，降低<b>-60%</b>移速，<b>-200</b>攻速，生命回复和治疗降低<b>-80%</b>。<br><br>目标每秒受到自身最大生命值<font color='#ffcc33'><b>4%</b></font>的<font color='#FFE56E'>纯粹伤害</font>。<br><h1><font color='#5CB8FF'>被动：蚕食进行曲</font></h1>每次攻击燃烧目标<b>100</b>点魔法并造成等量的物理伤害。",
+      "en": "<h1><font color='#FFFF00'>Active: Destruction</font></h1>Applies a debuff for <b>4.0</b> seconds on a target enemy unit. The debuff <font color='#f15b47'>Dispels, Breaks, Mutes, and negates all Evasion.</font><br><br>The debuff will also continuously dispel the target, slow their movement speed by <b>-60%</b>, attack speed by <b>-200</b>, and reduces Health Restoration and Incoming Heals by <b>-80%</b>, while dealing <font color='#ffcc33'><b>4%</b></font> of their maximum health as <font color='#FFE56E'>pure damage</font> every second.<br><h1><font color='#5CB8FF'>Passive: Feedback</font></h1>Each attack burns <b>100</b> mana, and deals physical damage equal to the mana burned.",
+      "ru": "<h1><font color='#FFFF00'>Активное: Финал разрушения</font></h1>Накладывает на цель отрицательный эффект на <b>4.0</b> сек.: <font color='#f15b47'>разрушение, блокировка предметов и отключение уклонения</font>.<br><br>Непрерывно развеивает положительные эффекты цели, снижает скорость передвижения на <b>-60%</b>, скорость атаки — на <b>-200</b>, а восстановление здоровья и получаемое лечение — на <b>-80%</b>.<br><br>Цель каждую секунду получает <font color='#FFE56E'>чистый урон</font> в размере <font color='#ffcc33'><b>4%</b></font> от своего максимального здоровья.<br><h1><font color='#5CB8FF'>Пассивное: Марш поглощения</font></h1>Каждая атака сжигает <b>100</b> маны цели и наносит физический урон в том же размере."
     },
     "ability": {
       "behavior": "target",
@@ -7392,6 +7220,173 @@
       }
     }
   },
+  "item_war_lament": {
+    "desc": {
+      "zh": "<h1><font color='#FFFF00'>主动：天堂终曲</font></h1>瞬移到目标面前，将其<font color='#2DD5E4'>眩晕</font><b>2.0</b>秒，造成<b>200</b>+<b>1.0</b>x[主属性]的<font color='#FFE56E'>纯粹伤害</font>。<br><br>目标在<b>4.0</b>秒内<font color='#f15b47'>装备禁用，被动失效，闪避失效</font>，持续驱散增益，每秒受到最大生命值<font color='#ffcc33'><b>4%</b></font>的<font color='#FFE56E'>纯粹伤害</font>。<br><br>同时<font color='#FFFFFF'>驱散</font><b>500</b>范围内所有敌人的增益，并在<b>4.0</b>秒内使其<font color='#f15b47'>缴械</font>，移动速度降低<b>60%</b>，生命回复和治疗降低<b>80%</b>。目标以外的敌人受到<b>30%</b>的伤害。<br><br>施法距离：<b>900</b><br><h1><font color='#5CB8FF'>被动：蚕食进行曲</font></h1>每次攻击燃烧目标<b>100</b>点魔法并造成等量的物理伤害。<br><h1><font color='#F19B8F'>被动：圣嘉然之力</font></h1>攻击时近战有<b>25%</b>，远程有<b>10%</b>概率将目标<font color='#2DD5E4'>击晕</font><b>1.2</b>秒，并额外造成<b>240</b>点物理伤害。<br><h1><font color='#E8A33D'>被动：还击</font></h1><b>1000</b>范围内有敌方英雄时，天堂终曲的冷却速度加快<b>150%</b>。",
+      "en": "<h1><font color='#FFFF00'>Active: Heaven's Finale</font></h1>Blinks in front of the target and <font color='#2DD5E4'>stuns</font> it for <b>2.0</b> seconds, dealing <b>200</b>+<b>1.0</b>x[Primary Attribute] <font color='#FFE56E'>pure damage</font>.<br><br>For <b>4.0</b> seconds the target's <font color='#f15b47'>items, passives and evasion are disabled</font>, its buffs are continuously dispelled, and it takes <font color='#ffcc33'><b>4%</b></font> of max health as <font color='#FFE56E'>pure damage</font> per second.<br><br>Also <font color='#FFFFFF'>dispels</font> buffs from all enemies within <b>500</b> range, and for <b>4.0</b> seconds <font color='#f15b47'>disarms</font> them, slows their movement speed by <b>60%</b>, and reduces their health regeneration and healing by <b>80%</b>. Enemies other than the target take <b>30%</b> of the damage.<br><br>Cast Range: <b>900</b><br><h1><font color='#5CB8FF'>Passive: Feedback</font></h1>Each attack burns <b>100</b> mana from the target and deals the same amount as physical damage.<br><h1><font color='#F19B8F'>Passive: Power of Sacred Divination</font></h1>Attacks have a <b>25%</b> chance for melee and <b>10%</b> for ranged to <font color='#2DD5E4'>stun</font> the target for <b>1.2</b> seconds and deal <b>240</b> bonus physical damage.<br><h1><font color='#E8A33D'>Passive: Riposte</font></h1>While an enemy hero is within <b>1000</b> range, Heaven's Finale gains <b>150%</b> cooldown acceleration.",
+      "ru": "<h1><font color='#FFFF00'>Активное: Небесный финал</font></h1>Телепортируется перед целью и <font color='#2DD5E4'>оглушает</font> её на <b>2.0</b> сек., нанося <b>200</b>+<b>1.0</b>x[основной атрибут] <font color='#FFE56E'>чистого урона</font>.<br><br>На <b>4.0</b> сек. <font color='#f15b47'>блокирует предметы цели, отключает её пассивные способности и уклонение</font>, постоянно снимает положительные эффекты, каждую секунду цель получает <font color='#FFE56E'>чистый урон</font> в размере <font color='#ffcc33'><b>4%</b></font> от максимального здоровья.<br><br>Также <font color='#FFFFFF'>снимает положительные эффекты</font> со всех врагов в радиусе <b>500</b> и на <b>4.0</b> сек. <font color='#f15b47'>обезоруживает</font> их, замедляет их скорость передвижения на <b>60%</b> и снижает им регенерацию здоровья и лечение на <b>80%</b>. Враги, кроме цели, получают <b>30%</b> этого урона.<br><br>Дальность применения: <b>900</b><br><h1><font color='#5CB8FF'>Пассивное: Марш поглощения</font></h1>Каждая атака сжигает <b>100</b> маны цели и наносит столько же физического урона.<br><h1><font color='#F19B8F'>Пассивное: Сила Святой Дианы</font></h1>При атаке с шансом <b>25%</b> (вблизи) или <b>10%</b> (издали) <font color='#2DD5E4'>оглушает</font> цель на <b>1.2</b> сек. и наносит дополнительно <b>240</b> физического урона.<br><h1><font color='#E8A33D'>Пассивное: Riposte</font></h1>Пока в радиусе <b>1000</b> есть вражеский герой, «Небесный финал» перезаряжается быстрее на <b>150%</b>."
+    },
+    "ability": {
+      "behavior": "target",
+      "targeting": "enemyUnits",
+      "damageType": null,
+      "piercesImmunity": "yes",
+      "dispellable": null,
+      "values": [
+        {
+          "label": {
+            "zh": "力量",
+            "en": "Strength",
+            "ru": "к силе"
+          },
+          "sign": "+",
+          "levels": [
+            "100"
+          ],
+          "percent": false,
+          "aoe": false,
+          "spellAmp": false
+        },
+        {
+          "label": {
+            "zh": "敏捷",
+            "en": "Agility",
+            "ru": "к ловкости"
+          },
+          "sign": "+",
+          "levels": [
+            "60"
+          ],
+          "percent": false,
+          "aoe": false,
+          "spellAmp": false
+        },
+        {
+          "label": {
+            "zh": "智力",
+            "en": "Intelligence",
+            "ru": "к интеллекту"
+          },
+          "sign": "+",
+          "levels": [
+            "30"
+          ],
+          "percent": false,
+          "aoe": false,
+          "spellAmp": false
+        },
+        {
+          "label": {
+            "zh": "攻击力",
+            "en": "Damage",
+            "ru": "к урону"
+          },
+          "sign": "+",
+          "levels": [
+            "200"
+          ],
+          "percent": false,
+          "aoe": false,
+          "spellAmp": false
+        },
+        {
+          "label": {
+            "zh": "生命值",
+            "en": "Health",
+            "ru": "к здоровью"
+          },
+          "sign": "+",
+          "levels": [
+            "800"
+          ],
+          "percent": false,
+          "aoe": false,
+          "spellAmp": false
+        },
+        {
+          "label": {
+            "zh": "护甲",
+            "en": "Armor",
+            "ru": "к броне"
+          },
+          "sign": "+",
+          "levels": [
+            "30"
+          ],
+          "percent": false,
+          "aoe": false,
+          "spellAmp": false
+        },
+        {
+          "label": {
+            "zh": "生命恢复",
+            "en": "Health Regeneration",
+            "ru": "к восстановлению здоровья"
+          },
+          "sign": "+",
+          "levels": [
+            "50"
+          ],
+          "percent": false,
+          "aoe": false,
+          "spellAmp": false
+        },
+        {
+          "label": {
+            "zh": "生命回复",
+            "en": "Health Restoration",
+            "ru": "к пополнению здоровья"
+          },
+          "sign": "+",
+          "levels": [
+            "50"
+          ],
+          "percent": true,
+          "aoe": false,
+          "spellAmp": false
+        },
+        {
+          "label": {
+            "zh": "闪避",
+            "en": "Evasion",
+            "ru": "к уклонению"
+          },
+          "sign": "+",
+          "levels": [
+            "50"
+          ],
+          "percent": true,
+          "aoe": false,
+          "spellAmp": false
+        },
+        {
+          "label": {
+            "zh": "<font color='#9EC8E3'>减速抗性</font>",
+            "en": "Slow Resistance",
+            "ru": "Сопротивление замедлению"
+          },
+          "sign": "+",
+          "levels": [
+            "50"
+          ],
+          "percent": true,
+          "aoe": false,
+          "spellAmp": false
+        }
+      ],
+      "cooldown": [
+        "25"
+      ],
+      "manaCost": [
+        "300"
+      ],
+      "lore": {
+        "zh": "以战止战，终有一殇。",
+        "en": "War to end war, and a lament at the end.",
+        "ru": "Война против войны, и в конце плач."
+      }
+    }
+  },
   "item_hawkeye_fighter": {
     "desc": {
       "zh": "<h1><font color='#FFFF00'>主动: 人形战斗机</font></h1>激活战机模式，获得高空视野和极高的机动性。持续<b>3</b>秒内，获得<b>40%</b>移速加成，变为飞行单位，无视地形移动，无视单位碰撞，无视移速上限，并施加弱驱散效果。<br><br>冷却时间：<b>15</b>秒<br><br>驱散类型：弱驱散",
@@ -7868,159 +7863,6 @@
         "zh": "暗影的冲击,毁灭一切。",
         "en": "The shadow's curse brings annihilation.",
         "ru": "Теневой удар несёт погибель всему."
-      }
-    }
-  },
-  "item_shadow_judgment": {
-    "desc": {
-      "zh": "<h1>主动：暗影审判</h1>对目标施加暗影审判，融合一闪，苍蓝幻想和变态辣的所有debuff效果。<br><br>一闪：瞬移到目标身后，眩晕<b>2.0</b>秒，造成<b>200</b>+<b>1.0</b>x[主属性]点纯粹伤害<br>苍蓝幻想：持续驱散增益，<b>4.0</b>秒禁用装备和被动，减速<b>-60%</b>，攻击速度减少<b>-200</b>，每秒造成<b>4%</b>最大生命值的纯粹伤害，降低<b>-80%</b>生命恢复<br>变态辣：沉默<b>5.0</b>秒，结束时造成期间受到伤害的<b>30%</b>作为额外魔法伤害<br><br>施法距离：<b>900</b>",
-      "en": "<h1>Active: Shadow Trial</h1>Afflicts the target with Shadow Trial, fusing all debuff effects from Flash, Blue Fantasy, and Ultra Bloodthorn.<br><br>Flash: Blinks behind the target and stuns for <b>2.0</b> seconds, dealing <b>200</b>+<b>1.0</b>x[Primary Attribute] pure damage<br>Blue Fantasy: Continuously dispels buffs, disables items and passives for <b>4.0</b> seconds, slows by <b>-60%</b>, reduces attack speed by <b>-200</b>, deals <b>4%</b> max health as pure damage per second, and reduces healing by <b>-80%</b><br>Ultra Bloodthorn: Silences for <b>5.0</b> seconds, dealing <b>30%</b> of damage taken during that time as bonus magic damage on expiry<br><br>Cast Range: <b>900</b>",
-      "ru": "<h1>Активное: Теневой суд</h1>Накладывает на цель теневой суд, объединяющий все отрицательные эффекты «Вспышки», «Лазурной фантазии» и «Ультра Bloodthorn».<br><br>Вспышка: владелец мгновенно перемещается за спину цели, оглушает её на <b>2.0</b> сек. и наносит <b>200</b> + <b>1.0</b>x[основной атрибут] чистого урона<br>Лазурная фантазия: непрерывно развеивает положительные эффекты, на <b>4.0</b> сек. блокирует предметы и пассивные способности, замедляет на <b>-60%</b>, снижает скорость атаки на <b>-200</b>, каждую секунду наносит <b>4%</b> максимального здоровья в виде чистого урона и снижает восстановление здоровья на <b>-80%</b><br>Ультра Bloodthorn: накладывает немоту на <b>5.0</b> сек., а по окончании наносит <b>30%</b> полученного за это время урона в виде дополнительного магического урона<br><br>Дальность применения: <b>900</b>"
-    },
-    "ability": {
-      "behavior": "target",
-      "targeting": "enemyUnits",
-      "damageType": null,
-      "piercesImmunity": "yes",
-      "dispellable": null,
-      "values": [
-        {
-          "label": {
-            "zh": "力量",
-            "en": "Strength",
-            "ru": "к силе"
-          },
-          "sign": "+",
-          "levels": [
-            "55"
-          ],
-          "percent": false,
-          "aoe": false,
-          "spellAmp": false
-        },
-        {
-          "label": {
-            "zh": "敏捷",
-            "en": "Agility",
-            "ru": "к ловкости"
-          },
-          "sign": "+",
-          "levels": [
-            "115"
-          ],
-          "percent": false,
-          "aoe": false,
-          "spellAmp": false
-        },
-        {
-          "label": {
-            "zh": "智力",
-            "en": "Intelligence",
-            "ru": "к интеллекту"
-          },
-          "sign": "+",
-          "levels": [
-            "85"
-          ],
-          "percent": false,
-          "aoe": false,
-          "spellAmp": false
-        },
-        {
-          "label": {
-            "zh": "攻击力",
-            "en": "Damage",
-            "ru": "к урону"
-          },
-          "sign": "+",
-          "levels": [
-            "360"
-          ],
-          "percent": false,
-          "aoe": false,
-          "spellAmp": false
-        },
-        {
-          "label": {
-            "zh": "护甲",
-            "en": "Armor",
-            "ru": "к броне"
-          },
-          "sign": "+",
-          "levels": [
-            "25"
-          ],
-          "percent": false,
-          "aoe": false,
-          "spellAmp": false
-        },
-        {
-          "label": {
-            "zh": "攻击速度",
-            "en": "Attack Speed",
-            "ru": "к скорости атаки"
-          },
-          "sign": "+",
-          "levels": [
-            "150"
-          ],
-          "percent": false,
-          "aoe": false,
-          "spellAmp": false
-        },
-        {
-          "label": {
-            "zh": "生命值",
-            "en": "Health",
-            "ru": "к здоровью"
-          },
-          "sign": "+",
-          "levels": [
-            "600"
-          ],
-          "percent": false,
-          "aoe": false,
-          "spellAmp": false
-        },
-        {
-          "label": {
-            "zh": "魔法恢复",
-            "en": "Mana Regeneration",
-            "ru": "к восстановлению маны"
-          },
-          "sign": "+",
-          "levels": [
-            "25"
-          ],
-          "percent": false,
-          "aoe": false,
-          "spellAmp": false
-        },
-        {
-          "label": {
-            "zh": "技能伤害",
-            "en": "Spell Damage",
-            "ru": "к урону от заклинаний"
-          },
-          "sign": "+",
-          "levels": [
-            "50"
-          ],
-          "percent": true,
-          "aoe": false,
-          "spellAmp": false
-        }
-      ],
-      "cooldown": [
-        "12"
-      ],
-      "manaCost": [
-        "800"
-      ],
-      "lore": {
-        "zh": "暗影的裁决，无人可逃。",
-        "en": "The shadow's judgment is absolute.",
-        "ru": "Приговор тени неотвратим."
       }
     }
   },
@@ -9062,131 +8904,6 @@
         "zh": "禁忌的力量,不可轻易触碰。",
         "en": "Forbidden power, not to be touched lightly.",
         "ru": "Запретная сила, к которой нельзя прикасаться без опаски."
-      }
-    }
-  },
-  "item_forbidden_blade": {
-    "desc": {
-      "zh": "<h1><font color='#8B008B'>主动：忌炼杀狱</font></h1>在目标区域施放忌炼杀狱,对目标区域内所有敌人施放一闪，闪电风暴和毁灭终曲。<br><br>一闪眩晕时间：<b>2.0</b>秒<br>一闪伤害：<b>200</b>+<b>0.6</b>x[你的主属性](纯粹伤害)<br>闪电风暴伤害：<b>1000</b><br>毁灭终曲持续时间：<b>4.0</b>秒<br><br>作用范围：<b>450</b>",
-      "en": "<h1><font color='#8B008B'>Active: Forbidden Prison</font></h1>Enemy units in the target area are subject to the effects of Flash, Lightning Storm, and Song of Destruction.<br><br>Flash Stun Duration: <b>2.0</b> seconds.<br>Flash Damage: <b>200</b> base damage plus <b>0.6%</b> of your primary attribute as pure damage<br>Lightning Storm Damage: <b>1000</b><br>Song of Destruction: Lasts <b>4.0</b> seconds and disables passives, evasion, and items while crippling healing, and movement/attack speed.<br><br>Radius: <b>450</b>",
-      "ru": "<h1><font color='#8B008B'>Активное: Запретная темница</font></h1>В указанной области создаётся запретная темница: все враги в ней подвергаются эффектам «Вспышки», «Грозовой бури» и «Песни разрушения».<br><br>Оглушение от «Вспышки»: <b>2.0</b> сек.<br>Урон «Вспышки»: <b>200</b> + <b>0.6</b>x[ваш основной атрибут] (чистый урон)<br>Урон «Грозовой бури»: <b>1000</b><br>Длительность «Песни разрушения»: <b>4.0</b> сек.<br><br>Радиус действия: <b>450</b>"
-    },
-    "ability": {
-      "behavior": "point",
-      "targeting": "enemyUnits",
-      "damageType": null,
-      "piercesImmunity": null,
-      "dispellable": null,
-      "values": [
-        {
-          "label": {
-            "zh": "力量",
-            "en": "Strength",
-            "ru": "к силе"
-          },
-          "sign": "+",
-          "levels": [
-            "35"
-          ],
-          "percent": false,
-          "aoe": false,
-          "spellAmp": false
-        },
-        {
-          "label": {
-            "zh": "敏捷",
-            "en": "Agility",
-            "ru": "к ловкости"
-          },
-          "sign": "+",
-          "levels": [
-            "65"
-          ],
-          "percent": false,
-          "aoe": false,
-          "spellAmp": false
-        },
-        {
-          "label": {
-            "zh": "攻击力",
-            "en": "Damage",
-            "ru": "к урону"
-          },
-          "sign": "+",
-          "levels": [
-            "180"
-          ],
-          "percent": false,
-          "aoe": false,
-          "spellAmp": false
-        },
-        {
-          "label": {
-            "zh": "护甲",
-            "en": "Armor",
-            "ru": "к броне"
-          },
-          "sign": "+",
-          "levels": [
-            "15"
-          ],
-          "percent": false,
-          "aoe": false,
-          "spellAmp": false
-        },
-        {
-          "label": {
-            "zh": "攻击速度",
-            "en": "Attack Speed",
-            "ru": "к скорости атаки"
-          },
-          "sign": "+",
-          "levels": [
-            "80"
-          ],
-          "percent": false,
-          "aoe": false,
-          "spellAmp": false
-        },
-        {
-          "label": {
-            "zh": "生命值",
-            "en": "Health",
-            "ru": "к здоровью"
-          },
-          "sign": "+",
-          "levels": [
-            "600"
-          ],
-          "percent": false,
-          "aoe": false,
-          "spellAmp": false
-        },
-        {
-          "label": {
-            "zh": "技能增强",
-            "en": "Spell Amplification",
-            "ru": "Усиление заклинаний"
-          },
-          "sign": "+",
-          "levels": [
-            "20"
-          ],
-          "percent": true,
-          "aoe": false,
-          "spellAmp": false
-        }
-      ],
-      "cooldown": [
-        "50"
-      ],
-      "manaCost": [
-        "300"
-      ],
-      "lore": {
-        "zh": "禁忌之刃,斩断一切。",
-        "en": "The forbidden blade, severing all.",
-        "ru": "Запретный клинок рассекает всё."
       }
     }
   },
