@@ -4897,7 +4897,7 @@
   },
   "item_guardian_greaves": {
     "desc": {
-      "zh": "<h1>主动：修复</h1>使周围友军回复<b>325</b>点生命和<b>200</b>点魔法，并移除施法者身上大部分的负面效果。<br><br>作用范围：<b>1200</b><br>驱散类型：弱驱散<br><br><h1>被动：卫士光环</h1>为周围友军提供<b>2.5</b>点/秒生命恢复和<b>1.5</b>点/秒魔法恢复。<br><br>作用范围：<b>1200</b><br>多个鞋类物品提供的移动速度加成不叠加。",
+      "zh": "<h1>主动：修复</h1>使周围友军<font color='#07d738'>回复</font><b>325</b>点生命和<b>200</b>点魔法，并移除施法者身上大部分的负面效果。<br><br>作用范围：<b>1200</b><br>驱散类型：弱驱散<br><br><h1>被动：卫士光环</h1>为周围友军提供<b>2.5</b>点/秒生命恢复和<b>1.5</b>点/秒魔法恢复。<br><br>作用范围：<b>1200</b><br>多个鞋类物品提供的移动速度加成不叠加。",
       "en": "<h1>Active: Mend</h1>Restores <b>325</b> health and <b>200</b> mana to nearby allies, and removes most negative effects from the caster.<br><br>Radius: <b>1200</b><br>Dispel Type: Basic Dispel<br><br><h1>Passive: Guardian Aura</h1> Grants <b>2.5</b> health regeneration and <b>1.5</b> mana regeneration to allied units.<br><br>Radius: <b>1200</b> <br>Movement speed bonuses from multiple pairs of boots do not stack.",
       "ru": "<h1>Активное: Mend</h1>Восстанавливает <b>325</b> здоровья и <b>200</b> маны всем союзникам вокруг, а также снимает с владельца большинство отрицательных эффектов.<br><br>Радиус: <b>1200</b><br>Тип развеивания: нормальное<br><br><h1>Пассивное: Guardian Aura</h1> Увеличивает союзникам восстановление здоровья на <b>2.5</b>, а восстановление маны — на <b>1.5</b>.<br><br>Радиус: <b>1200</b> <br>Бонусы к скорости передвижения от нескольких пар ботинок не складываются."
     },
@@ -6450,7 +6450,7 @@
   },
   "item_mekansm": {
     "desc": {
-      "zh": "<h1>主动：回复</h1>为<b>1200</b>范围内友方单位回复<b>250</b>点生命值。<br><br><h1>被动：梅肯斯姆光环</h1>提升<b>1200</b>范围内友方单位<b>2.5</b>点/秒生命恢复。",
+      "zh": "<h1>主动：回复</h1>为<b>1200</b>范围内友方单位<font color='#07d738'>回复</font><b>250</b>点生命值。<br><br><h1>被动：梅肯斯姆光环</h1>提升<b>1200</b>范围内友方单位<b>2.5</b>点/秒生命恢复。",
       "en": "<h1>Active: Restore</h1>Restores <b>250</b> health to allied units in a <b>1200</b> radius.<br><br><h1>Passive: Mekansm Aura</h1>Grants <b>2.5</b> health regeneration to allied units in a <b>1200</b> radius.",
       "ru": "<h1>Активное: Restore</h1> Восстанавливает <b>250</b> здоровья всем союзникам в радиусе <b>1200</b>.<br><br><h1>Пассивное: Mekansm Aura</h1> Увеличивает восстановление здоровья на <b>2.5</b> всем союзникам в радиусе <b>1200</b>."
     },
@@ -6921,7 +6921,7 @@
       "lore": {
         "zh": "较小的配饰，为了酬谢凡人不经意间流露出的善意而注入了仙灵的好运。",
         "en": "A small token imbued with the fortune of the fae in recognition of an intriguing display of mortal kindness.",
-        "ru": "Небольшой подарок, наполненный благословением фей в благодарность за любопытное проявление доброты смертных."
+        "ru": "Безделушка, наполненная благословением фей в благодарность за любопытное проявление доброты смертных."
       }
     }
   },
