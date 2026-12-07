@@ -13,6 +13,9 @@ export type ProxyErrorCode =
   | 'too_long'
   | 'too_many_reports'
   | 'daily_limit_reached'
+  | 'check_in_closed'
+  | 'check_in_done'
+  | 'check_in_full'
   | 'internal';
 
 export function validateRequestId(requestId: string): void {

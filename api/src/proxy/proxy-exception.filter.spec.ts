@@ -1,6 +1,7 @@
 import {
   ArgumentsHost,
   BadRequestException,
+  ConflictException,
   ForbiddenException,
   HttpException,
   HttpStatus,
@@ -37,6 +38,10 @@ describe('ProxyExceptionFilter', () => {
     [new HttpException('too_many_reports', HttpStatus.TOO_MANY_REQUESTS), 'too_many_reports'],
     [new HttpException('daily_limit_reached', HttpStatus.TOO_MANY_REQUESTS), 'daily_limit_reached'],
     [new HttpException('other', HttpStatus.TOO_MANY_REQUESTS), 'internal'],
+    [new ForbiddenException('check_in_closed'), 'check_in_closed'],
+    [new ConflictException('check_in_done'), 'check_in_done'],
+    [new ConflictException('check_in_full'), 'check_in_full'],
+    [new ConflictException('other'), 'internal'],
     [new Error('boom'), 'internal'],
   ])('把 %s 转成 ERR:%s，且响应状态码始终是 200', (exception, code) => {
     const { host, response } = createHost('req1');
