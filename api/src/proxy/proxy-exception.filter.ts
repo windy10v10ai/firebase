@@ -17,7 +17,21 @@ const RATE_LIMIT_ERROR_CODES: readonly ProxyErrorCode[] = [
   'daily_limit_reached',
 ];
 
+// 签到板的 403 与 409 靠 message 区分原因，游戏要据此提示未开放、今天已签或已签满
+const CHECK_IN_ERROR_CODES: readonly ProxyErrorCode[] = [
+  'check_in_closed',
+  'check_in_done',
+  'check_in_full',
+];
+
 function resolveErrorCode(exception: unknown, status: number): ProxyErrorCode {
+  if (
+    (status === HttpStatus.FORBIDDEN || status === HttpStatus.CONFLICT) &&
+    exception instanceof HttpException &&
+    CHECK_IN_ERROR_CODES.includes(exception.message as ProxyErrorCode)
+  ) {
+    return exception.message as ProxyErrorCode;
+  }
   if (status === HttpStatus.TOO_MANY_REQUESTS && exception instanceof HttpException) {
     const message = exception.message as ProxyErrorCode;
     return RATE_LIMIT_ERROR_CODES.includes(message) ? message : 'internal';
