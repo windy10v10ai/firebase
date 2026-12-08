@@ -3,7 +3,6 @@ import {
   Body,
   Controller,
   Delete,
-  ForbiddenException,
   Get,
   Param,
   ParseArrayPipe,
@@ -15,7 +14,6 @@ import {
 } from '@nestjs/common';
 import { ApiOperation, ApiQuery, ApiTags } from '@nestjs/swagger';
 
-import { CheckInBoardService } from '../check-in-board/check-in-board.service';
 import { MembersService } from '../members/members.service';
 import { UsePlayerMemberPointsDto } from '../player/dto/use-player-member-points.dto';
 import { PlayerService } from '../player/player.service';
@@ -45,7 +43,6 @@ export class PlayerInfoController {
     private readonly playerService: PlayerService,
     private readonly playerHeroAwakeningService: PlayerHeroAwakeningService,
     private readonly membersService: MembersService,
-    private readonly checkInBoardService: CheckInBoardService,
   ) {}
 
   @AllowLocal()
@@ -64,15 +61,11 @@ export class PlayerInfoController {
     @Query('include', new ParseArrayPipe({ items: String, separator: ',', optional: true }))
     include: PlayerInfoInclude[] = [],
     @CanViewPrivate() canViewPrivate: boolean,
-    @CurrentServerType() serverType: SERVER_TYPE,
   ): Promise<PlayerInfoDto> {
     if (!canViewPrivate) {
       return this.playerInfoService.findPublicPlayerInfoBySteamId(steamId, include);
     }
-    // 签到板与洗点券只给网站上的本人，游戏服务器带 key 也拿不到
-    const allowed =
-      serverType === SERVER_TYPE.WEB ? include : include.filter((item) => item !== 'checkInBoard');
-    return this.playerInfoService.findPlayerInfoBySteamId(steamId, allowed);
+    return this.playerInfoService.findPlayerInfoBySteamId(steamId, include);
   }
 
   @AllowLocal()
@@ -95,25 +88,12 @@ export class PlayerInfoController {
     return { memberPoint, player };
   }
 
+  @AllowLocal()
   @AllowWeb()
   @Post(':steamId/check-in-board')
   @ApiOperation({ summary: "Flip a card for today's check-in board reward" })
-  async checkInBoard(
-    @Param('steamId', ParseIntPipe) steamId: number,
-    @CurrentServerType() serverType: SERVER_TYPE,
-  ): Promise<PlayerInfoDto> {
-    // AllowWeb 同时放行游戏服务器的 key，签到只接受网站上的本人
-    if (serverType !== SERVER_TYPE.WEB) {
-      throw new ForbiddenException();
-    }
-    const board = await this.checkInBoardService.checkIn(steamId);
-    const info = await this.playerInfoService.findPlayerInfoBySteamId(steamId, [
-      'member',
-      'checkInBoard',
-    ]);
-    // 以本次写入的签到板为准，响应期间跨过 UTC 0 点也不会读成另一天的板
-    info.checkInBoard = board;
-    return info;
+  async checkInBoard(@Param('steamId', ParseIntPipe) steamId: number): Promise<PlayerInfoDto> {
+    return this.playerInfoService.checkInBoard(steamId);
   }
 
   @AllowWeb()

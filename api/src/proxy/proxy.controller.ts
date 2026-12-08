@@ -157,11 +157,7 @@ export class ProxyController {
   ): Promise<string> {
     validateRequestId(requestId);
     // 新玩家可能还没经过 game-start 建档，把「查无此人」当成「没有可选字段」，不算失败
-    // 签到板只给网站上的本人
-    const player = await this.findPlayerInfoOrUndefined(
-      steamId,
-      include.filter((item) => item !== 'checkInBoard'),
-    );
+    const player = await this.findPlayerInfoOrUndefined(steamId, include);
     return buildProxySuccessHtml(requestId, player ?? {});
   }
 
@@ -262,6 +258,17 @@ export class ProxyController {
     validateRequestId(requestId);
     const dto = await decodeProxyBody(UsePlayerMemberPointsDto, body);
     const player = await this.playerInfoService.useMemberPoint(dto, serverType, origin);
+    return buildProxySuccessHtml(requestId, player);
+  }
+
+  // 对应 POST /player/:steamId/check-in-board，没有请求体
+  @Get('player-check-in-board-post')
+  async playerCheckInBoardPost(
+    @Query('requestId') requestId: string,
+    @Query('steamId', ParseIntPipe) steamId: number,
+  ): Promise<string> {
+    validateRequestId(requestId);
+    const player = await this.playerInfoService.checkInBoard(steamId);
     return buildProxySuccessHtml(requestId, player);
   }
 

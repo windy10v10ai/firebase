@@ -1,5 +1,6 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 
+import { CheckInBoardService } from '../check-in-board/check-in-board.service';
 import { LocalHostService } from '../local-host/local-host.service';
 import { UsePlayerMemberPointsDto } from '../player/dto/use-player-member-points.dto';
 import { PlayerService } from '../player/player.service';
@@ -28,7 +29,17 @@ export class PlayerInfoService {
     private readonly playerService: PlayerService,
     private readonly playerDtoAssembler: PlayerDtoAssembler,
     private readonly localHostService: LocalHostService,
+    private readonly checkInBoardService: CheckInBoardService,
   ) {}
+
+  /** 签到板签到，网站路由与游戏代发路由共用；响应里的签到板以本次写入的为准 */
+  async checkInBoard(steamId: number): Promise<PlayerInfoDto> {
+    const board = await this.checkInBoardService.checkIn(steamId);
+    const info = await this.findPlayerInfoBySteamId(steamId, ['member', 'checkInBoard']);
+    // 响应期间跨过 UTC 0 点也不会读成另一天的板
+    info.checkInBoard = board;
+    return info;
+  }
 
   async findPlayerInfoBySteamId(
     steamId: number,

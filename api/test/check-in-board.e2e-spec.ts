@@ -8,7 +8,7 @@ import { Member, MemberLevel } from '../src/members/entities/members.entity';
 import { PlayerService } from '../src/player/player.service';
 
 import { createIdTokenForSteamId } from './util/util-auth';
-import { get, initTest, mockDate, post, put, restoreDate } from './util/util-http';
+import { get, getLocalApiKey, initTest, mockDate, post, put, restoreDate } from './util/util-http';
 import { addPlayerProperty, createPlayer, getPlayer } from './util/util-player';
 
 const NOW = '2026-12-04T08:00:00.000Z';
@@ -294,15 +294,97 @@ describe('6 周年签到板 (e2e)', () => {
       await request(app.getHttpServer()).post(boardUrl(710000200)).expect(401);
     });
 
-    it('游戏服务器 key 调用签到：403，不发奖', async () => {
+    it('游戏服务器 key 与本地主机 key 都能签到，同一天第二次 409 不重复发奖', async () => {
       const steamId = 710000201;
       await createPlayer(app, { steamId });
+      mockDate(NOW);
 
-      expectStatus(await post(app, boardUrl(steamId), {}), 403);
+      const first = expectStatus(await post(app, boardUrl(steamId), {}), 201);
+      expect(first.body.checkInBoard.checkedToday).toBe(true);
+      expect(first.body.checkInBoard.flips).toHaveLength(1);
+      const afterFirst = await getPlayer(app, steamId);
 
-      const player = await getPlayer(app, steamId);
-      expect(player.seasonPointTotal).toBe(0);
-      expect(await boardRepository.findById(`${steamId}_2026-12`)).toBeNull();
+      mockDate(NOW);
+      expectStatus(
+        await request(app.getHttpServer())
+          .post(boardUrl(steamId))
+          .set('x-api-key', getLocalApiKey()),
+        409,
+      );
+      const afterSecond = await getPlayer(app, steamId);
+      expect(afterSecond.seasonPointTotal).toBe(afterFirst.seasonPointTotal);
+      expect(afterSecond.memberPointTotal).toBe(afterFirst.memberPointTotal);
+      expect((await boardRepository.findById(`${steamId}_2026-12`))?.flips).toHaveLength(1);
+    });
+
+    it('代发路由能签到并带回签到板，今天已签返回 ERR:check_in_done', async () => {
+      const steamId = 710000205;
+      await createPlayer(app, { steamId });
+      const proxy = (requestId: string) =>
+        request(app.getHttpServer())
+          .get('/api/proxy/player-check-in-board-post')
+          .query({ requestId, steamId, apiKey: getLocalApiKey() });
+      const title = (html: string) => html.match(/<title>(.*)<\/title>/)?.[1] ?? '';
+      mockDate(NOW);
+
+      const first = await proxy('cib_1');
+      const separator = title(first.text).indexOf('|');
+      expect(title(first.text).slice(0, separator)).toBe('cib_1');
+      const body = JSON.parse(title(first.text).slice(separator + 1));
+      expect(body.checkInBoard.checkedToday).toBe(true);
+      expect(body.checkInBoard.flips).toHaveLength(1);
+
+      mockDate(NOW);
+      expect(title((await proxy('cib_2')).text)).toBe('cib_2|ERR:check_in_done');
+    });
+
+    it('代发路由最坏情况（签满 28 格加高级会员）：标题不超 4096 字符', async () => {
+      const steamId = 710000207;
+      await createPlayer(app, { steamId, seasonPointTotal: 99999999, memberPointTotal: 99999999 });
+      await playerService.addResetVoucher(steamId, 9);
+      await seedMember(steamId, MemberLevel.PREMIUM, day(300));
+      const flips: CheckInFlip[] = Array.from({ length: 27 }, (_, i) => {
+        const at = i + 1;
+        const prize =
+          at === 12
+            ? { type: 'resetVoucher' as const, amount: 1 }
+            : [4, 20].includes(at)
+              ? { type: 'memberDays' as const, amount: 3 }
+              : undefined;
+        return {
+          day: `2026-12-${String(at).padStart(2, '0')}`,
+          ...(prize ? { prize } : { type: 'member' as const, amount: 100 }),
+        };
+      });
+      await boardRepository.create({ id: `${steamId}_2026-12`, steamId, period: '2026-12', flips });
+      mockDate('2026-12-28T08:00:00.000Z');
+
+      const res = await request(app.getHttpServer())
+        .get('/api/proxy/player-check-in-board-post')
+        .query({ requestId: 'p_1234567890_12345', steamId, apiKey: getLocalApiKey() });
+
+      const titleLength = (res.text.match(/<title>(.*)<\/title>/)?.[1] ?? '').length;
+      // eslint-disable-next-line no-console
+      console.log(`worst-case proxy title length: ${titleLength}`);
+      expect(res.text).not.toContain('ERR:');
+      expect(JSON.parse(res.text.match(/\|(.*)<\/title>/)![1]).checkInBoard.flips).toHaveLength(28);
+      expect(titleLength).toBeLessThan(4096);
+    });
+
+    it('代发路由：未开放 ERR:check_in_closed，签满 ERR:check_in_full', async () => {
+      const steamId = 710000206;
+      await createPlayer(app, { steamId });
+      const proxy = () =>
+        request(app.getHttpServer())
+          .get('/api/proxy/player-check-in-board-post')
+          .query({ requestId: 'cib_3', steamId, apiKey: getLocalApiKey() });
+
+      mockDate('2026-11-30T23:59:59.000Z');
+      expect((await proxy()).text).toContain('ERR:check_in_closed');
+
+      await seedBoard(steamId, 28);
+      mockDate('2026-12-29T08:00:00.000Z');
+      expect((await proxy()).text).toContain('ERR:check_in_full');
     });
 
     it('A 替 B 签到：被拒绝', async () => {
@@ -320,7 +402,7 @@ describe('6 周年签到板 (e2e)', () => {
       expect(await boardRepository.findById(`${steamIdB}_2026-12`)).toBeNull();
     });
 
-    it('访客和游戏服务器都拿不到签到板与洗点券', async () => {
+    it('访客拿不到签到板与洗点券，游戏服务器 key 能读到', async () => {
       const steamId = 710000204;
       await createPlayer(app, { steamId });
       await playerService.addResetVoucher(steamId, 1);
@@ -341,10 +423,17 @@ describe('6 周年签到板 (e2e)', () => {
         await get(app, url.replace('?include=member,checkInBoard', '')),
         200,
       );
+      expect(game.body.checkInBoard).toBeUndefined();
       expect(game.body.resetVoucher).toBeUndefined();
       const gameWithInclude = expectStatus(await get(app, url), 200);
-      expect(gameWithInclude.body.checkInBoard).toBeUndefined();
-      expect(gameWithInclude.body.resetVoucher).toBeUndefined();
+      expect(gameWithInclude.body.checkInBoard.checkedToday).toBe(false);
+      expect(gameWithInclude.body.resetVoucher).toBe(1);
+
+      mockDate(NOW);
+      const proxied = await request(app.getHttpServer())
+        .get('/api/proxy/player-info')
+        .query({ requestId: 'cib_4', steamId, include: 'checkInBoard', apiKey: getLocalApiKey() });
+      expect(proxied.text).toContain('"checkInBoard"');
     });
   });
 

@@ -42,7 +42,6 @@ const customItemKv = (game) =>
 const SHOP_EXCLUDED = [
   'item_arcane_blink_2',
   'item_collector',
-  'item_rune_transmuter_random',
   'item_rune_transmuter_advanced',
   'item_exchange',
   // 只用来合成神龙赐福，玩家不单独查它
@@ -87,8 +86,7 @@ const SHOP_SERIES = [
   ['item_hurricane_pike_2', 'item_hydras_breath_2'],
   ['item_hawkeye_fighter', 'item_hawkeye_turret'],
   ['item_beast_armor', 'item_beast_shield'],
-  ['item_necronomicon_staff', 'item_shadow_impact', 'item_shadow_judgment'],
-  ['item_forbidden_staff', 'item_forbidden_blade'],
+  ['item_necronomicon_staff', 'item_shadow_impact'],
 ];
 const SHOP_CONSUMABLES = [
   'item_candy_candy',
