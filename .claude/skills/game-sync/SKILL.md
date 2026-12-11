@@ -32,7 +32,7 @@ game 仓库动过下面任意一处就跑一次，**包括看起来与文案无�
 
 **不要靠「哪些文件改了」判断要不要同步。** 描述里带 `%占位符%`，改一个 `AbilityValues` 数值、一个字的本地化都不碰，玩家看到的描述照样会变。
 
-只改网站侧这几处时，跑单步：每日任务池 `api/src/daily-task/config/tasks.ts` 或换皮表 `web/config/hero-overrides.json` 改了 → `npm run heroes`（这时 game 仓库没有改动）。
+只改网站侧这几处时，跑单步：后端英雄表 `api/src/analytics/data/hero-data.ts` 或换皮表 `web/config/hero-overrides.json` 改了 → `npm run heroes`（这时 game 仓库没有改动）。
 
 ## 步骤
 

@@ -49,6 +49,11 @@
     "zh": "兽王",
     "en": "Beastmaster"
   },
+  "npc_dota_hero_bex": {
+    "icon": "bex.f9a3a4db.png",
+    "zh": "贝格至友",
+    "en": "Bex & Bogg"
+  },
   "npc_dota_hero_bloodseeker": {
     "icon": "bloodseeker.1be1d561.png",
     "zh": "血魔",

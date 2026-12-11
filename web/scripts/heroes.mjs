@@ -13,7 +13,7 @@ import { resolveDotaVersion, resolveGameRepo } from './dota-ability.mjs';
 
 const WEB = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const REPO = path.resolve(WEB, '..');
-const TASKS_CONFIG = path.join(REPO, 'api/src/daily-task/config/tasks.ts');
+const HERO_DATA = path.join(REPO, 'api/src/analytics/data/hero-data.ts');
 const OUT_DIR = path.join(WEB, 'public/heroes');
 const MANIFEST = path.join(WEB, 'config/heroes.json');
 // game 仓库把这些内部英雄名换了皮（改了模型/名字），Dota 官方数据里查到的还是原版，
@@ -25,12 +25,14 @@ const ICON_CDN = 'https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_
 
 const hash8 = (buf) => crypto.createHash('sha256').update(buf).digest('hex').slice(0, 8);
 
-/** 英雄清单取自任务池本身，池子加英雄时这里跟着变，不另存一份名单 */
+/** 英雄清单取自后端认得的全部英雄：战绩等页面要显示每个后端收得进来的英雄，不只是有每日任务的 */
 function readHeroNames() {
-  const text = fs.readFileSync(TASKS_CONFIG, 'utf8');
-  const names = [...text.matchAll(/heroName:\s*'(npc_dota_hero_[a-z_0-9]+)'/g)].map((m) => m[1]);
-  if (names.length === 0) {
-    throw new Error(`${TASKS_CONFIG} 里没找到 heroName`);
+  const text = fs.readFileSync(HERO_DATA, 'utf8');
+  const block =
+    text.match(/heroNameToIdMap = new Map<string, number>\(\[([\s\S]*?)\]\);/)?.[1] ?? '';
+  const names = [...block.matchAll(/\['(npc_dota_hero_[a-z_0-9]+)',/g)].map((m) => m[1]);
+  if (names.length < 100) {
+    throw new Error(`${HERO_DATA} 里只找到 ${names.length} 个英雄，解析可能失效`);
   }
   return [...new Set(names)].sort();
 }
