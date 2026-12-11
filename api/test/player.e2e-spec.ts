@@ -15,9 +15,9 @@ describe('PlayerController (e2e)', () => {
 
   beforeAll(async () => {
     app = await initTest();
-    // 积分给到远高于其他用例的种子玩家，保证两人稳居榜首
-    await createPlayer(app, { steamId: testPlayerA, seasonPointTotal: 90_000_000 });
-    await createPlayer(app, { steamId: testPlayerB, seasonPointTotal: 80_000_000 });
+    // 积分高于其他套件里 99,999,999 这类顶格种子玩家，同一 worker 先跑别的套件时两人也稳居榜首
+    await createPlayer(app, { steamId: testPlayerA, seasonPointTotal: 9_000_000_000 });
+    await createPlayer(app, { steamId: testPlayerB, seasonPointTotal: 8_000_000_000 });
   });
 
   afterAll(async () => {
