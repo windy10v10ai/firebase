@@ -1748,4 +1748,18 @@ export const DAILY_TASKS: TaskDefinition[] = [
     target: 20_000,
     heroName: 'npc_dota_hero_largo',
   },
+  {
+    id: 'hero_bex_1',
+    scope: TaskScope.PERSONAL_HERO,
+    metric: TaskMetric.ASSISTS,
+    target: 30,
+    heroName: 'npc_dota_hero_bex',
+  },
+  {
+    id: 'hero_bex_2',
+    scope: TaskScope.PERSONAL_HERO,
+    metric: TaskMetric.HERO_DAMAGE,
+    target: 350_000,
+    heroName: 'npc_dota_hero_bex',
+  },
 ];
