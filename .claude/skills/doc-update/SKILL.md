@@ -31,6 +31,7 @@ description: 把对话中的纠正、新约定或文档与代码不符之处沉�
 | 全仓库每次都要用的规则 | `.claude/CLAUDE.md` |
 | 只在 `api/` `web/` `launcher/` 成立的规则 | 该目录的 `CLAUDE.md` |
 | 某类任务的流程与决策 | 对应 `SKILL.md`；只有部分分支用到的放该 skill 的 `references/` |
+| 只在某类任务里用到、又被多个目录或 skill 共用的细则 | `.claude/references/<主题>.md`，原位置留一句指针 |
 | 模块的架构与用户拍板的决定 | `docs/<模块>/`，按 design-docs 写 |
 
 拿不准进 `CLAUDE.md` 还是 `docs/<模块>/` 时，按 `.claude/CLAUDE.md`「文档目录」一节的判据。

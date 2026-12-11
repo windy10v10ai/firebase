@@ -32,8 +32,8 @@ description: 按 issue 正文（背景、目标、要求、验收）和「执行
 2. **先读**：根 `.claude/CLAUDE.md`、改动目录的 `CLAUDE.md`、执行说明「做法」指定的 skill
 3. **实现**：按「做法」做，范围外的不碰
 4. **验收**：跑执行说明「验收命令」里的命令并补测试，并逐条核对「验收」一节；`git diff --name-only origin/develop...HEAD` 只含改动范围内的文件和带着修的小改动；改了注释的，按根 `CLAUDE.md`「注释规约」自查
-5. **运行验证**（按层级做）：按执行说明起 emulator 或 API，临时脚本每项打印 `[check] PASS|FAIL <名字> actual=<值> expected=<值>`，预期值照执行说明抄，脚本放 scratchpad 不提交，`FAIL` 为 0 才算过。执行说明标了「截图判定」的，按 `web-browser-verify` 与 `web/CLAUDE.md`「PR 截图」拍图放进 PR，只交图和状态，不写「通过 / 失效」；「用户判定」的不做，列进「等你处理」的「发版前」
+5. **运行验证**（按层级做）：按执行说明起 emulator 或 API，临时脚本每项打印 `[check] PASS|FAIL <名字> actual=<值> expected=<值>`，预期值照执行说明抄，脚本放 scratchpad 不提交，`FAIL` 为 0 才算过。执行说明标了「截图判定」的，按 `web-browser-verify` 与它的 `references/screenshots.md`「PR 截图」拍图放进 PR，只交图和状态，不写「通过 / 失效」；「用户判定」的不做，列进「等你处理」的「发版前」
 6. **提交与 PR**：commit 英文单行标题；`git push -u origin HEAD`；按根 `CLAUDE.md`「PR 正文」写，`gh pr create --base develop`（有没做完的部分才加 `--draft`）。目标全部完成写 `Fixes #<id>`，有跳过写 `Part of #<id>`。正文加「等你处理」两组：「待你决定」（挡合并）、「发版前」（合并后写进 Release PR，写法见 `agent-issue.md`「写进 Release PR」），都空写「无」；按默认做的取舍、顺手改动、不严重的发现各写一句，放在「等你处理」之前
 7. **审一次**：单条模式派审查子代理（写代码的是主对话），批量模式由调度员审。对照执行说明逐条核对 PR，没问题就保持正式（原先是草稿的 `gh pr ready <编号>`，CI 过了才算完成）；审出要大改的 `gh pr ready <编号> --undo` 退回草稿，改完再转正式；有「待你决定」跳过的部分，或要用户拍板才能继续的，保持草稿并说明原因
 8. **收尾**：停在 PR 分支，`git status --porcelain` 为空；回报 PR 链接、每条验收命令的结果、运行验证每项结论、「等你处理」各条
-9. **合入 develop**（批量模式由调度员做）：没有 PR 的 issue 跳过。按 `agent-issue.md`「合入 develop」逐条核对合并条件，有一条不成立就不合并，回报原因。全部成立时等 CI 并合并，把「发版前」各条写进 Release PR 的 Checklist，按根 `CLAUDE.md`「合并后清理」删分支，回到 `develop`
+9. **合入 develop**（批量模式由调度员做）：没有 PR 的 issue 跳过。按 `agent-issue.md`「合入 develop」逐条核对合并条件，有一条不成立就不合并，回报原因。全部成立时等 CI 并合并，把「发版前」各条写进 Release PR 的 Checklist，按 `.claude/references/git-workflow.md`「合并后清理」删分支，回到 `develop`
