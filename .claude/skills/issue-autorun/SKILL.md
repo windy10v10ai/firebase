@@ -43,7 +43,7 @@ gh project item-list 3 --owner windy10v10ai --limit 200 --format json -q '.items
 按序号逐个做，前一个判定完再开下一个：
 
 1. 主 checkout 干净，`git switch develop && git pull --ff-only`
-2. 派执行者（子代理，模型按用户的全局约定，没有就用 Agent 工具；`run_in_background: true`），交接只写本条特有的内容：
+2. 派执行者（子代理，Agent 工具，`run_in_background: true`），交接只写本条特有的内容：
 
 ```markdown
 你在仓库主 checkout（当前目录）里做 issue windy10v10ai/firebase#<id>，用户不在场，从实现一直做到运行验证，中途不交回、不提问。
