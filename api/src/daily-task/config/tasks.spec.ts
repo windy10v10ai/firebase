@@ -27,10 +27,10 @@ const groupHeroTasks = (): Map<string, TaskDefinition[]> => {
 
 describe('daily task configuration', () => {
   it('keeps the reviewed personal task pool', () => {
-    expect(DAILY_TASKS).toHaveLength(249);
+    expect(DAILY_TASKS).toHaveLength(247);
     expect(GENERAL_TASKS).toHaveLength(10);
-    expect(HERO_TASKS).toHaveLength(239);
-    expect(new Set(DAILY_TASKS.map((task) => task.id)).size).toBe(249);
+    expect(HERO_TASKS).toHaveLength(237);
+    expect(new Set(DAILY_TASKS.map((task) => task.id)).size).toBe(247);
   });
 
   it('uses every metric exactly once in the general pool', () => {
@@ -82,7 +82,7 @@ describe('daily task hero pool', () => {
     const tasksByHero = groupHeroTasks();
     const taskCountDistribution = { 1: 0, 2: 0 };
 
-    expect(tasksByHero.size).toBe(128);
+    expect(tasksByHero.size).toBe(127);
 
     for (const tasks of tasksByHero.values()) {
       expect(tasks.length).toBeGreaterThanOrEqual(1);
@@ -90,7 +90,7 @@ describe('daily task hero pool', () => {
       taskCountDistribution[tasks.length as keyof typeof taskCountDistribution] += 1;
     }
 
-    expect(taskCountDistribution).toEqual({ 1: 17, 2: 111 });
+    expect(taskCountDistribution).toEqual({ 1: 17, 2: 110 });
   });
 
   it('numbers task ids after their hero without gaps', () => {
@@ -118,10 +118,10 @@ describe('daily task hero pool', () => {
 
     expect(metricCounts).toEqual({
       [TaskMetric.KILLS]: 20,
-      [TaskMetric.ASSISTS]: 20,
+      [TaskMetric.ASSISTS]: 19,
       [TaskMetric.LAST_HITS]: 0,
       [TaskMetric.TOWER_KILLS]: 14,
-      [TaskMetric.HERO_DAMAGE]: 95,
+      [TaskMetric.HERO_DAMAGE]: 94,
       [TaskMetric.HEALING]: 13,
       [TaskMetric.TOTAL_GOLD_EARNED]: 0,
       [TaskMetric.DAMAGE_TAKEN]: 23,
