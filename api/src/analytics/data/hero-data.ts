@@ -154,6 +154,7 @@ const heroNameToIdMap = new Map<string, number>([
   ['npc_dota_hero_ringmaster', 125],
   ['npc_dota_hero_kez', 126],
   ['npc_dota_hero_largo', 127],
+  ['npc_dota_hero_bex', 128],
 ]);
 
 export const HERO_NAMES: readonly string[] = [...heroNameToIdMap.keys()];
@@ -286,4 +287,5 @@ const heroNameToChineseMap = new Map<string, string>([
   ['npc_dota_hero_ringmaster', '百戏大王'],
   ['npc_dota_hero_kez', '凯'],
   ['npc_dota_hero_largo', '朗戈'],
+  ['npc_dota_hero_bex', '贝格至友'],
 ]);
