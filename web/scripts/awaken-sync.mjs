@@ -208,7 +208,7 @@ export interface AwakenHero {
   ability: AbilityDetail;
 }
 
-/** 顺序照 game 的 AWAKEN_ABILITIES，新上线的觉醒排最前 */
+/** 顺序照 game 的 AWAKEN_ABILITIES，排序规则见 game 仓库 awaken-ability skill */
 export const AWAKEN_HEROES: AwakenHero[] = [
 ${rows}
 ];

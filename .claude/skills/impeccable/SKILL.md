@@ -10,7 +10,7 @@ description: 对网站或启动器的界面做设计点评、技术检查、打�
 ## 准备
 
 1. **读本仓库的设计依据**，它们替代上游说明里的 `PRODUCT.md` / `DESIGN.md`：
-   - 产品与玩家：[docs/web/README.md](../../../docs/web/README.md)、[launcher/README.md](../../../launcher/README.md)，用语见根目录 `CLAUDE.md`「用语」
+   - 产品与玩家：[docs/web/README.md](../../../docs/web/README.md)、[launcher/README.md](../../../launcher/README.md)，用语见 [terminology.md](../../references/terminology.md)
    - 视觉规范：[docs/web/design-system.md](../../../docs/web/design-system.md)；取值的真相源是 `web/app/globals.css` 的 `@theme`
    - 写代码的约束：`web/CLAUDE.md`、`launcher/CLAUDE.md`
 
@@ -22,9 +22,9 @@ description: 对网站或启动器的界面做设计点评、技术检查、打�
 
 ## 本仓库优先
 
-- **与 `web/CLAUDE.md`、`design-system.md` 冲突时以仓库为准。**认为仓库规范本身该改，先向用户提出，拍板后先改规范再改代码，不在代码里悄悄偏离
+- **与 `web/CLAUDE.md`、`design-system.md` 冲突时以仓库为准。** 认为仓库规范本身该改，先向用户提出，拍板后先改规范再改代码，不在代码里悄悄偏离
 - **文案、断点、内边距、按钮选型照 `web/CLAUDE.md`**，界面文案中、英、俄三份一起改
-- **验证与截图**：网站走 web-browser-verify 与 `web/CLAUDE.md`「PR 截图」；启动器走 `launcher/CLAUDE.md`「PR 截图」
+- **验证与截图**：网站走 web-browser-verify 与它的 `references/screenshots.md`「PR 截图」；启动器走 `launcher/CLAUDE.md`「PR 截图」
 - **启动器是 WinForms**：说明里针对 HTML / CSS 的检查不适用，只用点评、层级、文案这些原则
 
 ## 模式
@@ -45,7 +45,7 @@ description: 对网站或启动器的界面做设计点评、技术检查、打�
 - **先看渲染结果再下结论**，问题攒一批一起改，改完再看一次，不每改一处截一次图
 - **设计稿手机和电脑两种宽度都画**，交用户前先派独立审查者把关一轮
 - **用户认可的设计以渲染出来的样子为准**：用户拿截图指认的样子就是目标，实现后对照那张图核对颜色和质感，不按稿子源码里的取值另行发挥
-- **需要插图、头图、牌背时派图片生成执行者**（路由见 `dispatch` skill）：交接写清参考图、比例尺寸、不出现文字、叠字处留暗；吉祥物以 `launcher/assets/anime-avatar.png` 为准保持同一角色；一次出几套风格并排对比，压缩后放 `web/public/`
+- **需要插图、头图、牌背时派图片生成执行者**：交接写清参考图、比例尺寸、不出现文字、叠字处留暗；吉祥物以 `launcher/assets/anime-avatar.png` 为准保持同一角色；一次出几套风格并排对比，压缩后放 `web/public/`
 
 ## 命令
 

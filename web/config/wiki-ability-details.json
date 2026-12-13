@@ -789,7 +789,7 @@
           "label": {
             "zh": "作用范围：",
             "en": "RADIUS:",
-            "ru": "RADIUS:"
+            "ru": "РАДИУС:"
           },
           "levels": [
             "1200"
@@ -3580,7 +3580,7 @@
     "desc": {
       "zh": "伐木机使极其锋利的刀刃飞旋，对敌人造成伤害并摧毁他周围的树木。如果敌方英雄受到了作用，他的主属性将在短时间内降低少许。如果该技能施放过程中砍倒了树木则会根据砍倒的数量造成额外伤害。",
       "en": "Timbersaw whirls extremely sharp edges, damaging enemies and destroying trees around him in an area. If an enemy hero is affected, it loses some of its primary attribute for a short duration. Whirling Death will deal bonus damage per tree destroyed.",
-      "ru": "Герой вращает смертельно острые лезвия, нанося врагам вокруг урон, разрушая деревья и ненадолго снижая часть основного атрибута жертв. Способность наносит дополнительный урон за каждое срубаемое дерево."
+      "ru": "Герой вращает смертельно острые лезвия, нанося врагам вокруг урон, разрушая деревья и ненадолго снижая часть основного атрибута жертв. Урон увеличивается с каждым деревом, спиленным при текущем применении."
     },
     "ability": {
       "behavior": "noTarget",
@@ -7014,7 +7014,7 @@
     "desc": {
       "zh": "射出一支绝对精准的箭矢，对第一个击中的敌人造成伤害并<font color='#2dd5e4'>眩晕</font>目标。目标距离越远，<font color='#2dd5e4'>眩晕</font>时间越长，最短1.0秒，最长可达2.3 3.2 4.1 5.0 5.9秒。根据箭矢飞行的距离还将对目标额外造成最多360点伤害。若击中的是非远古的普通单位，将直接秒杀。<br><br><h1>阿哈利姆神杖</h1>月神之箭在主神箭行进途中对敌人释放群星风暴。对击中的单位施放第二个群星风暴，造成的伤害有所降低。",
       "en": "Fires a long-range arrow with deadly precision, which stuns and damages the first enemy unit it strikes. The stun duration ranges from 1.0 to 2.3 3.2 4.1 5.0 5.9 seconds, with bonus damage up to 360 added, based on the distance the arrow travels to its target. Instantly kills the first non-ancient creep it hits.<br><br><h1>Aghanim's Scepter</h1>Causes Sacred Arrow to release a Starstorm on enemies along the travel path of the primary arrow, releasing a second Starstorm that deals less damage to the impacted unit.",
-      "ru": "Выпускает невероятно точную стрелу, оглушающую первое существо на своём пути на 1.0 сек. и наносящую ему урон. Преодолённое стрелой расстояние увеличивает и урон, который может достичь 360, и длительность оглушения, которое составит до 2.3 3.2 4.1 5.0 5.9 сек. Мгновенно убивает любого крипа, если он не древний.<br><br><h1>Aghanim's Scepter</h1>Во время полёта основной стрелы на врагов неподалёку от неё срабатывает способность Starstorm. При попадании стрела ещё раз применяет на жертву способность Starstorm, наносящую меньше урона."
+      "ru": "Выпускает невероятно точную стрелу, оглушающую первое существо на своём пути на 1.0 сек. и наносящую ему урон. Преодолённое стрелой расстояние увеличивает и урон, который может достичь 360, и длительность оглушения, которая составит до 2.3 3.2 4.1 5.0 5.9 сек. Мгновенно убивает любого крипа, если он не древний.<br><br><h1>Aghanim's Scepter</h1>Во время полёта основной стрелы на врагов неподалёку от неё срабатывает способность Starstorm. При попадании стрела ещё раз применяет на жертву способность Starstorm, наносящую меньше урона."
     },
     "ability": {
       "behavior": "point",
@@ -9545,7 +9545,7 @@
     "desc": {
       "zh": "操控冰霜包围一个敌方单位，禁止移动和攻击，并持续造成伤害。对非远古的普通单位施放将造成4倍伤害。",
       "en": "Encases an enemy unit in ice, prohibiting movement and attack, while dealing damage over time. Deals 4x damage to non-ancient creeps.",
-      "ru": "Заковывает противника в лёд, нанося ему периодический урон и запрещая двигаться и атаковать. Наносит в 4 раза больше урона всем крипам, кроме древних."
+      "ru": "Заковывает противника в лёд, нанося ему периодический урон и запрещая передвигаться или атаковать. Наносит в 4 раза больше урона всем крипам, кроме древних."
     },
     "ability": {
       "behavior": "target",
@@ -14556,7 +14556,7 @@
   "viper_poison_attack": {
     "desc": {
       "zh": "蝮蛇的毒液得到强化，使他的普通攻击附带效果，可以降低目标的移动速度和魔法抗性，并持续造成伤害。效果可以叠加，最多叠加6次。<br><br><h1>阿哈利姆魔晶</h1>提升最大叠加次数，毒性攻击可以降低护甲，并且可以作用于建筑，造成的伤害有所降低。",
-      "en": "Intensifies Viper's venom, adding an effect to his normal attack that applies a stacking movement speed slow and magic resistance deduction while dealing damage over time. Stacks up to 6 times.<br><br><h1>Aghanim's Shard</h1>Increases max stacks, and causes Poison Attack to lower armor per stack and to affect buildings for reduced damage.",
+      "en": "Intensifies Viper's venom, adding an effect to his normal attack that applies a stacking movement speed slow and magic resistance reduction while dealing damage over time. Stacks up to 6 times.<br><br><h1>Aghanim's Shard</h1>Increases max stacks, and causes Poison Attack to lower armor per stack and to affect buildings for reduced damage.",
       "ru": "Добавляет к обычной атаке героя яд, уменьшающий скорость передвижения и сопротивление магии, а также наносящий периодический урон. Эффект яда складывается до 6 раз.<br><br><h1>Aghanim's Shard</h1>Увеличивает максимум эффектов. Каждый эффект уменьшает броню жертвы. Способность действует на постройки, но наносит им меньше урона."
     },
     "ability": {

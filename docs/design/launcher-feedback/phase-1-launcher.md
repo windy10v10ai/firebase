@@ -1,6 +1,6 @@
 # 启动器反馈 阶段 1：启动器里报告问题、提出建议
 
-> 状态：已完成，随启动器 0.4.2 发布，对应 #1311。接口见 [docs/api/README.md](../../api/README.md) 的 `POST /api/feedback`，分类与仓库标签见 [feedback-review](../../../.claude/skills/feedback-review/SKILL.md) 技能。
+> 状态：已完成，随启动器 0.4.2 发布，对应 #1311。接口见 [docs/api/README.md](../../api/README.md) 的 `POST /api/feedback`，分类与仓库标签见 [feedback-review](https://github.com/windy10v10ai/game/blob/develop/.claude/skills/feedback-review/SKILL.md) 技能。
 
 排查启动器问题一直卡在拿不到玩家日志。这一阶段让玩家在启动器里点一下，就把问题或建议连同日志发给我们。
 
