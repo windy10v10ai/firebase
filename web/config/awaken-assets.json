@@ -1,5 +1,6 @@
 {
   "art": {
+    "npc_dota_hero_tidehunter": "tidehunter.4adeefe6.webp",
     "npc_dota_hero_monkey_king": "monkey_king.c1d91ac3.webp",
     "npc_dota_hero_spirit_breaker": "spirit_breaker.8e691f0e.webp",
     "npc_dota_hero_antimage": "antimage.4b96c7dc.webp",
@@ -8,7 +9,6 @@
     "npc_dota_hero_juggernaut": "juggernaut.3e6f5235.webp",
     "npc_dota_hero_abaddon": "abaddon.a4dc4053.webp",
     "npc_dota_hero_abyssal_underlord": "abyssal_underlord.bb075df0.webp",
-    "npc_dota_hero_lina": "lina.1feb5196.webp",
     "npc_dota_hero_slark": "slark.af0aa43b.webp",
     "npc_dota_hero_centaur": "centaur.e5d6c053.webp",
     "npc_dota_hero_rattletrap": "rattletrap.d675296a.webp",
@@ -36,6 +36,7 @@
     "npc_dota_hero_kunkka": "kunkka.1b3d19dc.webp",
     "npc_dota_hero_ogre_magi": "ogre_magi.2ce8bb18.webp",
     "npc_dota_hero_winter_wyvern": "winter_wyvern.2c2d678a.webp",
+    "npc_dota_hero_lina": "lina.1feb5196.webp",
     "npc_dota_hero_bristleback": "bristleback.e570ac82.webp",
     "npc_dota_hero_drow_ranger": "drow_ranger.45dc71cd.webp",
     "npc_dota_hero_nevermore": "nevermore.467910dd.webp",
@@ -47,6 +48,7 @@
     "npc_dota_hero_pudge": "pudge.f0968078.webp"
   },
   "icons": {
+    "tidehunter_anchor_smash": "tidehunter_anchor_smash.ed73b9c5.webp",
     "monkey_king_wukongs_command_ti9": "monkey_king_wukongs_command_ti9.153fc5d1.webp",
     "spirit_breaker_charge_of_darkness": "spirit_breaker_charge_of_darkness.00290727.webp",
     "antimage_blink": "antimage_blink.1e48365e.webp",
@@ -55,7 +57,6 @@
     "juggernaut_blade_fury_immortal_crimson": "juggernaut_blade_fury_immortal_crimson.65715ed0.webp",
     "abaddon_borrowed_time": "abaddon_borrowed_time.3737ee83.webp",
     "abyssal_underlord_atrophy_aura": "abyssal_underlord_atrophy_aura.e1d68787.webp",
-    "lina/lina_ti6_immortal/lina_laguna_blade": "lina_laguna_blade.3872b268.webp",
     "slark_essence_shift": "slark_essence_shift.2ac17b05.webp",
     "centaur_double_edge": "centaur_double_edge.26a131eb.webp",
     "rattletrap_overclocking": "rattletrap_overclocking.6017c7b3.webp",
@@ -83,6 +84,7 @@
     "kunkka_torrent_storm": "kunkka_torrent_storm.5ed5eae7.webp",
     "ogre_magi_multicast_lua": "ogre_magi_multicast_lua.1ab693fa.webp",
     "winter_wyvern_winters_curse": "winter_wyvern_winters_curse.9a18c140.webp",
+    "lina/lina_ti6_immortal/lina_laguna_blade": "lina_laguna_blade.3872b268.webp",
     "bristleback/bb_2022_immortal_ability_icon/bb_2022_immortal_bristleback": "bb_2022_immortal_bristleback.307200d3.webp",
     "drow_ranger_multishot_arcana": "drow_ranger_multishot_arcana.be05e297.webp",
     "nevermore_dark_lord_demon": "nevermore_dark_lord_demon.66647540.webp",
