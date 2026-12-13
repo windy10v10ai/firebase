@@ -44,7 +44,7 @@ game 仓库动过下面任意一处就跑一次，**包括看起来与文案无�
 5. **核对 diff**：新增条目的 `zh`、`en`、`ru` 都对，图标打开看一眼与游戏内一致。与本次无关的大量改动（成批改名、成批换图）先停下查原因；零星来自 Dota 官方数据的改名属正常跟进，保留并在 PR 里写明。
 6. **写变更说明**：拿产物里**改动前**那一版的来源提交（`git show HEAD:web/config/awaken.ts | head -10` 的 `AWAKEN_SOURCE.gameCommit`、`web/config/wiki-*.json` 的 `source.gameCommit`），`git -C <game> log --oneline <旧SHA>..HEAD -- <相关路径>`。git 历史用来解释「为什么变了」，产物 diff 回答「变了什么」。
 7. **校验**：`npm run lint && npm run format:check && npx tsc --noEmit && npm run test && npm run build`。
-8. **开 PR**：分支 `chore/sync-<内容>`（如 `chore/sync-game-data-2026-11-05`），正文写同步了哪些条目、game 的提交号、diff 里的额外变化及来源。一次同步一个 PR，觉醒与物品百科的产物不要各开一个。
+8. **开 PR**：分支 `chore/sync-<内容>`（如 `chore/sync-game-data-2026-11-05`），正文写同步了哪些条目、game 的提交号、diff 里的额外变化及来源。产物改了页面上看得到的内容（觉醒卡、百科条目、图标）时，按 [screenshots.md](../web-browser-verify/references/screenshots.md)「PR 截图」拍受影响页面放进正文，做完再开正式 PR。一次同步一个 PR，觉醒与物品百科的产物不要各开一个。
 
 ## 产物里的技能提示框数据
 
