@@ -16,7 +16,7 @@ export async function generateMetadata({
   params: Promise<{ steamId: string }>;
 }): Promise<Metadata> {
   const { steamId } = await params;
-  // 分享平台抓的是整页 HTML，站内跳转与预取用不上分享卡，只在整页请求时取数
+  // 分享平台靠整页 HTML 生成预览，站内跳转与预取用不上分享卡
   const skipShare = (await headers()).has(SKIP_SHARE_CARD_HEADER);
   const [pageMeta, share] = await Promise.all([
     profileTitle(),

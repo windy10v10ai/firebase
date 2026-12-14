@@ -6,7 +6,6 @@ export const SHARE_IMAGE = '/images/share.png';
 // 爬虫等不了太久，超时就当取不到，退回全站通用卡片
 const FETCH_TIMEOUT_MS = 1500;
 
-/** 由 proxy.ts 给站内跳转与预取请求加上，个人主页布局见到它就不取分享卡数据 */
 export const SKIP_SHARE_CARD_HEADER = 'x-skip-share-card';
 
 export interface ProfileShare {
