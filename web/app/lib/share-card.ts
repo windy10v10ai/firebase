@@ -1,8 +1,3 @@
-import {
-  NEXT_ROUTER_PREFETCH_HEADER,
-  RSC_HEADER,
-} from 'next/dist/client/components/app-router-headers';
-
 import type { PlayerInfo } from './player-info';
 import type { SteamProfile } from './steam-profile';
 
