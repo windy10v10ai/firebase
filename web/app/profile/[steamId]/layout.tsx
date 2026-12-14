@@ -1,7 +1,8 @@
+import { headers } from 'next/headers';
 import { getTranslations } from 'next-intl/server';
 
 import { NO_INDEX, pageTitle, SITE_NAME } from '@/app/lib/page-title';
-import { fetchProfileShare, SHARE_IMAGE } from '@/app/lib/share-card';
+import { fetchProfileShare, SHARE_IMAGE, SKIP_SHARE_CARD_HEADER } from '@/app/lib/share-card';
 
 import type { Metadata } from 'next';
 
@@ -15,7 +16,12 @@ export async function generateMetadata({
   params: Promise<{ steamId: string }>;
 }): Promise<Metadata> {
   const { steamId } = await params;
-  const [pageMeta, share] = await Promise.all([profileTitle(), fetchProfileShare(steamId)]);
+  // 分享平台靠整页 HTML 生成预览，站内跳转与预取用不上分享卡
+  const skipShare = (await headers()).has(SKIP_SHARE_CARD_HEADER);
+  const [pageMeta, share] = await Promise.all([
+    profileTitle(),
+    skipShare ? null : fetchProfileShare(steamId),
+  ]);
   const base = { ...pageMeta, ...NO_INDEX };
   if (!share) {
     return base;
