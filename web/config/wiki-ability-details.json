@@ -9086,84 +9086,6 @@
       }
     }
   },
-  "tinker_heat_seeking_missile": {
-    "desc": {
-      "zh": "发射火箭，攻击1800范围内可见的最近敌方英雄。",
-      "en": "Launches rockets at the nearest visible heroes within 1800 range.",
-      "ru": "Выпускает ракеты по ближайшим видимым вражеским героям в радиусе 1800."
-    },
-    "ability": {
-      "behavior": "noTarget",
-      "targeting": null,
-      "damageType": "magical",
-      "piercesImmunity": "no",
-      "dispellable": null,
-      "values": [
-        {
-          "label": {
-            "zh": "伤害：",
-            "en": "DAMAGE:",
-            "ru": "УРОН:"
-          },
-          "levels": [
-            "120",
-            "240",
-            "360",
-            "480",
-            "600"
-          ],
-          "percent": false,
-          "aoe": false,
-          "spellAmp": true
-        },
-        {
-          "label": {
-            "zh": "目标数：",
-            "en": "TARGETS:",
-            "ru": "КОЛ-ВО ЦЕЛЕЙ:"
-          },
-          "levels": [
-            "2",
-            "3",
-            "4",
-            "5",
-            "6"
-          ],
-          "percent": false,
-          "aoe": false,
-          "spellAmp": false
-        },
-        {
-          "label": {
-            "zh": "飞弹速度：",
-            "en": "MISSILE SPEED:",
-            "ru": "СКОРОСТЬ РАКЕТЫ:"
-          },
-          "levels": [
-            "900"
-          ],
-          "percent": false,
-          "aoe": false,
-          "spellAmp": false
-        }
-      ],
-      "cooldown": [
-        "12"
-      ],
-      "manaCost": [
-        "95",
-        "105",
-        "115",
-        "125",
-        "135"
-      ],
-      "lore": {
-        "zh": "鲍什最后救下来的玩意儿，是一个改造过的制导式火箭筒。",
-        "en": "The last contraption Boush was able to save was a retrofitted rocket launcher with a homing mechanism.",
-        "ru": "Последнее, что спас Бауш, — модифицированная самонаводящаяся ракетная установка."
-      }
-    }
-  },
   "ancient_apparition_ice_vortex": {
     "desc": {
       "zh": "创造一个寒冰能量的漩涡，对范围内敌人造成伤害和减速，并增加他们受到的魔法伤害。",
@@ -13214,10 +13136,10 @@
           },
           "levels": [
             "60",
-            "160",
-            "260",
-            "360",
-            "460"
+            "120",
+            "180",
+            "240",
+            "300"
           ],
           "percent": false,
           "aoe": false,

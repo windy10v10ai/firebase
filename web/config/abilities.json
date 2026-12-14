@@ -1247,12 +1247,6 @@
     "en": "Eureka!",
     "ru": "Эврика!"
   },
-  "tinker_heat_seeking_missile": {
-    "icon": "tinker_heat_seeking_missile.0931b5fb.webp",
-    "zh": "热导飞弹",
-    "en": "Heat-Seeking Missile",
-    "ru": "Самонаводящаяся ракета"
-  },
   "tinker_rearm_lua": {
     "icon": "tinker_rearm_lua.dde6823a.webp",
     "zh": "再装填",

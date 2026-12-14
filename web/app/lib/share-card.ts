@@ -6,6 +6,8 @@ export const SHARE_IMAGE = '/images/share.png';
 // 爬虫等不了太久，超时就当取不到，退回全站通用卡片
 const FETCH_TIMEOUT_MS = 1500;
 
+export const SKIP_SHARE_CARD_HEADER = 'x-skip-share-card';
+
 export interface ProfileShare {
   personaName: string | null;
   avatarUrl: string | null;

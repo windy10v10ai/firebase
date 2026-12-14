@@ -4,7 +4,7 @@
 
 /** 生成时 game 仓库的位置，下次同步时用它算出变更说明。必定是 develop 上的提交 */
 export const AWAKEN_SOURCE = {
-  gameCommit: '5b2c451f2743b8f3b8d6c2f0c32e5f874b5c5531',
+  gameCommit: '8ee28b5fc2acea2c9114be6d00942bccab9638cd',
   dotaVersion: '7.42a',
 } as const;
 
@@ -85,6 +85,61 @@ export interface AwakenHero {
 
 /** 顺序照 game 的 AWAKEN_ABILITIES，排序规则见 game 仓库 awaken-ability skill */
 export const AWAKEN_HEROES: AwakenHero[] = [
+  {
+    heroName: 'npc_dota_hero_tidehunter',
+    abilityName: 'tidehunter_anchor_smash_awaken',
+    freeTrial: true,
+    art: 'tidehunter.4adeefe6.webp',
+    icon: 'tidehunter_anchor_smash.ed73b9c5.webp',
+    name: { zh: '潮汐猎人', en: 'Tidehunter', ru: 'Tidehunter' },
+    title: {
+      zh: "<font color='#d000ff'>锚击 觉醒</font>",
+      en: "<font color='#d000ff'>Anchor Smash Awakened</font>",
+      ru: "<font color='#d000ff'>Anchor Smash: пробуждение</font>",
+    },
+    desc: {
+      zh: "潮汐猎人挥动他巨大的锚攻击附近的敌人，攻击时获得攻击力加成，同时降低敌人的攻击力。锚击的作用范围为潮汐猎人的攻击距离 + 225。<br><br><font color='#00CED1'>自动施法：</font>附近有敌人时自动施放锚击。<br><font color='#d000ff'>巨浪：</font>学会巨浪后，锚击对命中的敌人造成巨浪的伤害和效果。<br><font color='#d000ff'>利维坦的渔获：</font>自动吃掉自己的渔获。击杀小兵或普通野怪有<font color='#FFFFFF'><b>5%</b></font>几率获得一条鱼，远古野怪和肉山为<font color='#FFFFFF'><b>10%</b></font>。",
+      en: "Tidehunter swings his mighty anchor to attack and deal bonus damage to nearby enemies and reduce their attack damage. The radius of Anchor Smash is Tidehunter's attack range plus 225 units.<br><br><font color='#00CED1'>Autocast: </font>Anchor Smash casts automatically when enemies are nearby.<br><font color='#d000ff'>Gush: </font>Once Gush is learned, Anchor Smash applies Gush's damage and effects to enemies hit.<br><font color='#d000ff'>Leviathan's Catch: </font>Tidehunter automatically eats his own fish. Killing a lane creep or a regular neutral has a <font color='#FFFFFF'><b>5%</b></font> chance to grant a fish, and an Ancient neutral or Roshan has a <font color='#FFFFFF'><b>10%</b></font> chance.",
+      ru: "Взмах могучего якоря наносит противникам вокруг урон, равный увеличенной атаке героя, и уменьшает урон от их атак. Радиус действия равен дальности атаки владельца + 225.<br><br><font color='#00CED1'>Автоприменение: </font>Anchor Smash применяется автоматически, если рядом есть враги.<br><font color='#d000ff'>Gush: </font>Если изучена Gush, Anchor Smash наносит поражённым врагам урон и эффекты Gush.<br><font color='#d000ff'>Leviathan's Catch: </font>Tidehunter автоматически съедает своих рыбок. Шанс получить рыбку за убийство крипа на линии или обычного нейтрального крипа — <font color='#FFFFFF'><b>5%</b></font>, за древнего нейтрального крипа или Рошана — <font color='#FFFFFF'><b>10%</b></font>.",
+    },
+    ability: {
+      behavior: 'autocast',
+      targeting: null,
+      damageType: 'physical',
+      piercesImmunity: 'no',
+      dispellable: 'soft',
+      values: [
+        {
+          label: { zh: '攻击力加成：', en: 'ATTACK BONUS DAMAGE:', ru: 'ДОП. УРОН:' },
+          levels: ['50', '100', '150', '200', '250'],
+          percent: false,
+          aoe: false,
+          spellAmp: false,
+        },
+        {
+          label: { zh: '攻击力降低：', en: 'DAMAGE REDUCTION:', ru: 'СНИЖЕНИЕ УРОНА:' },
+          levels: ['-25', '-30', '-35', '-40', '-45'],
+          percent: true,
+          aoe: false,
+          spellAmp: false,
+        },
+        {
+          label: { zh: '持续时间：', en: 'DURATION:', ru: 'ДЛИТЕЛЬНОСТЬ:' },
+          levels: ['4'],
+          percent: false,
+          aoe: false,
+          spellAmp: false,
+        },
+      ],
+      cooldown: ['7.0', '6.0', '5.0', '4.0', '3.0'],
+      manaCost: ['40', '45', '50', '55', '60'],
+      lore: {
+        zh: '从舰队统帅昆卡的一艘旗舰上偷来的重锚，被利维坦用作有效的近战武器。',
+        en: "Stolen from one of Admiral Kunkka's flagships, Leviathan's heavy anchor proves useful as a melee weapon.",
+        ru: 'Увесистый якорь, украденный c адмиральского флагмана, служит Левиафану великолепным оружием.',
+      },
+    },
+  },
   {
     heroName: 'npc_dota_hero_monkey_king',
     abilityName: 'special_bonus_unique_monkey_king_upgrade',
@@ -468,35 +523,6 @@ export const AWAKEN_HEROES: AwakenHero[] = [
           spellAmp: false,
         },
       ],
-      cooldown: null,
-      manaCost: null,
-      lore: null,
-    },
-  },
-  {
-    heroName: 'npc_dota_hero_lina',
-    abilityName: 'special_bonus_unique_lina_upgrade',
-    freeTrial: true,
-    art: 'lina.1feb5196.webp',
-    icon: 'lina_laguna_blade.3872b268.webp',
-    name: { zh: '莉娜', en: 'Lina', ru: 'Lina' },
-    title: {
-      zh: "<font color='#d000ff'>神灭斩 觉醒</font>",
-      en: "<font color='#d000ff'>Laguna Blade Awakened</font>",
-      ru: "<font color='#d000ff'>Клинок Лагуны: пробуждение</font>",
-    },
-    desc: {
-      zh: "每次释放神灭斩，对目标额外造成等同本次神灭斩伤害的<font color='#FFE56E'>纯粹伤害</font>，该伤害受技能增强影响。",
-      en: "Each time Lina casts Laguna Blade, the target takes additional <font color='#FFE56E'>pure damage</font> equal to that Laguna Blade's damage, affected by Spell Amplification.",
-      ru: "Каждое применение Клинка Лагуны дополнительно наносит цели <font color='#FFE56E'>чистый урон</font>, равный урону этого Клинка Лагуны; этот урон усиливается усилением способностей.",
-    },
-    ability: {
-      behavior: 'passive',
-      targeting: null,
-      damageType: null,
-      piercesImmunity: null,
-      dispellable: null,
-      values: [],
       cooldown: null,
       manaCost: null,
       lore: null,
@@ -1547,6 +1573,35 @@ export const AWAKEN_HEROES: AwakenHero[] = [
       zh: "寒冬诅咒的主目标死亡时，诅咒转移给范围内血量最低的敌方单位，持续时间为原时长的<font color='#FFFFFF'><b>50%</b></font>。",
       en: "When the primary target of Winter's Curse dies, the curse transfers to the enemy unit with the lowest health in the radius, lasting <font color='#FFFFFF'><b>50%</b></font> of the original duration.",
       ru: "Когда основная цель Зимнего проклятия умирает, проклятие переходит к вражескому юниту с наименьшим здоровьем в радиусе, а длительность составляет <font color='#FFFFFF'><b>50%</b></font> от исходной.",
+    },
+    ability: {
+      behavior: 'passive',
+      targeting: null,
+      damageType: null,
+      piercesImmunity: null,
+      dispellable: null,
+      values: [],
+      cooldown: null,
+      manaCost: null,
+      lore: null,
+    },
+  },
+  {
+    heroName: 'npc_dota_hero_lina',
+    abilityName: 'special_bonus_unique_lina_upgrade',
+    freeTrial: false,
+    art: 'lina.1feb5196.webp',
+    icon: 'lina_laguna_blade.3872b268.webp',
+    name: { zh: '莉娜', en: 'Lina', ru: 'Lina' },
+    title: {
+      zh: "<font color='#d000ff'>神灭斩 觉醒</font>",
+      en: "<font color='#d000ff'>Laguna Blade Awakened</font>",
+      ru: "<font color='#d000ff'>Клинок Лагуны: пробуждение</font>",
+    },
+    desc: {
+      zh: "每次释放神灭斩，对目标额外造成等同本次神灭斩伤害的<font color='#FFE56E'>纯粹伤害</font>，该伤害受技能增强影响。",
+      en: "Each time Lina casts Laguna Blade, the target takes additional <font color='#FFE56E'>pure damage</font> equal to that Laguna Blade's damage, affected by Spell Amplification.",
+      ru: "Каждое применение Клинка Лагуны дополнительно наносит цели <font color='#FFE56E'>чистый урон</font>, равный урону этого Клинка Лагуны; этот урон усиливается усилением способностей.",
     },
     ability: {
       behavior: 'passive',
