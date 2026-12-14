@@ -11,10 +11,8 @@ export const SHARE_IMAGE = '/images/share.png';
 // 爬虫等不了太久，超时就当取不到，退回全站通用卡片
 const FETCH_TIMEOUT_MS = 1500;
 
-/** 分享卡只给抓整页 HTML 的爬虫用，站内跳转与预取（RSC 请求）的 og 标签用不上，不必为它取数 */
-export function isRscRequest(headerList: Pick<Headers, 'has'>): boolean {
-  return headerList.has(RSC_HEADER) || headerList.has(NEXT_ROUTER_PREFETCH_HEADER);
-}
+/** 由 proxy.ts 给站内跳转与预取请求加上，个人主页布局见到它就不取分享卡数据 */
+export const SKIP_SHARE_CARD_HEADER = 'x-skip-share-card';
 
 export interface ProfileShare {
   personaName: string | null;
