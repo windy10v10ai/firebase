@@ -1,3 +1,8 @@
+import {
+  NEXT_ROUTER_PREFETCH_HEADER,
+  RSC_HEADER,
+} from 'next/dist/client/components/app-router-headers';
+
 import type { PlayerInfo } from './player-info';
 import type { SteamProfile } from './steam-profile';
 
@@ -5,6 +10,11 @@ export const SHARE_IMAGE = '/images/share.png';
 
 // 爬虫等不了太久，超时就当取不到，退回全站通用卡片
 const FETCH_TIMEOUT_MS = 1500;
+
+/** 分享卡只给抓整页 HTML 的爬虫用，站内跳转与预取（RSC 请求）的 og 标签用不上，不必为它取数 */
+export function isRscRequest(headerList: Pick<Headers, 'has'>): boolean {
+  return headerList.has(RSC_HEADER) || headerList.has(NEXT_ROUTER_PREFETCH_HEADER);
+}
 
 export interface ProfileShare {
   personaName: string | null;

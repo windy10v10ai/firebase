@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { fetchProfileShare } from './share-card';
+import { fetchProfileShare, isRscRequest } from './share-card';
 
 const fetchMock = vi.fn();
 
@@ -86,5 +86,13 @@ describe('fetchProfileShare', () => {
   it('非数字 id 不发请求', async () => {
     await expect(fetchProfileShare('../admin')).resolves.toBeNull();
     expect(fetchMock).not.toHaveBeenCalled();
+  });
+});
+
+describe('isRscRequest', () => {
+  it('RSC 与预取请求跳过分享卡，整页请求不跳过', () => {
+    expect(isRscRequest(new Headers({ rsc: '1' }))).toBe(true);
+    expect(isRscRequest(new Headers({ 'next-router-prefetch': '1' }))).toBe(true);
+    expect(isRscRequest(new Headers({ accept: 'text/html' }))).toBe(false);
   });
 });
