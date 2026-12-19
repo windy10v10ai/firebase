@@ -2464,9 +2464,25 @@ namespace Windy10v10AI.Launcher
             base.OnFormClosing(e);
         }
 
+        static bool dotaProcessFailureLogged;
+
+        // Some PCs have corrupt performance counter data and listing processes throws; reading that as "Dota is not open"
+        // keeps the launch going instead of failing it
         static List<Process> DotaProcesses()
         {
-            return new List<Process>(Process.GetProcessesByName("dota2"));
+            try
+            {
+                return new List<Process>(Process.GetProcessesByName("dota2"));
+            }
+            catch (Exception error)
+            {
+                if (!dotaProcessFailureLogged)
+                {
+                    dotaProcessFailureLogged = true;
+                    SettlementDiagnostic("listing dota2 processes failed, treated as not running: " + error.GetType().Name + " " + error.Message);
+                }
+                return new List<Process>();
+            }
         }
 
         static void KillQuietly(Process process)
