@@ -8,11 +8,10 @@ import { PlayerService } from '../player/player.service';
 
 import {
   BOARD_SIZE,
-  CHECK_IN_BOARD_END,
   CHECK_IN_BOARD_START,
   FLIP_POOL,
   FlipCard,
-  PRIZES,
+  prizesFor,
 } from './check-in-board.config';
 import { CheckInBoardDto } from './dto/check-in-board.dto';
 import { CheckInBoard, CheckInFlip } from './entities/check-in-board.entity';
@@ -30,7 +29,7 @@ export function toDay(now: Date): string {
 }
 
 function isOpen(now: Date): boolean {
-  return now >= CHECK_IN_BOARD_START && now < CHECK_IN_BOARD_END;
+  return now >= CHECK_IN_BOARD_START;
 }
 
 /** 按权重抽一张牌，random 返回 [0, 1)。 */
@@ -55,7 +54,7 @@ export class CheckInBoardService {
     private readonly membersService: MembersService,
   ) {}
 
-  /** 签到板与大奖表，活动未开放或已结束时返回 undefined。 */
+  /** 签到板与大奖表，未到开放时间返回 undefined。 */
   async getBoard(steamId: number, now = new Date()): Promise<CheckInBoardDto | undefined> {
     if (!isOpen(now)) {
       return undefined;
@@ -85,7 +84,7 @@ export class CheckInBoardService {
     // 新账号没有玩家档案，发奖和返回玩家信息都需要它
     await this.playerService.getOrNewPlayerBySteamId(steamId);
 
-    const prize = PRIZES.find((item) => item.at === flips.length + 1);
+    const prize = prizesFor(period).find((item) => item.at === flips.length + 1);
     let flip: CheckInFlip;
     if (prize) {
       flip = { day, prize: { type: prize.type, amount: prize.amount } };
@@ -140,7 +139,7 @@ function toBoardDto(period: string, flips: CheckInFlip[], now: Date): CheckInBoa
     period,
     checkedToday: flips[flips.length - 1]?.day === toDay(now),
     flips,
-    prizes: [...PRIZES],
+    prizes: [...prizesFor(period)],
   };
 }
 

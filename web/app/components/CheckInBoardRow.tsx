@@ -6,6 +6,7 @@ import { useState } from 'react';
 
 import {
   CHECK_IN_BOARD_SIZE,
+  currentPeriod,
   emptyCheckInBoard,
   nextPrize,
   todayPrize,
@@ -15,7 +16,7 @@ import { isCheckInBoardOpen, type PlayerInfo } from '@/app/lib/player-info';
 import CheckInBoardDialog from './CheckInBoardDialog';
 import Button from './ui/button';
 import Skeleton from './ui/skeleton';
-import { usePrizeSentence } from './use-check-in-text';
+import { useCheckInSkin, usePrizeSentence } from './use-check-in-text';
 
 interface CheckInBoardRowProps {
   info: PlayerInfo | null;
@@ -27,7 +28,7 @@ interface CheckInBoardRowProps {
   onFlipped: (player: PlayerInfo) => void;
 }
 
-/** 首页与个人主页共用的签到板入口，活动期外整行不渲染 */
+/** 首页与个人主页共用的签到板入口，未到开放时间整行不渲染 */
 export default function CheckInBoardRow({
   info,
   steamId,
@@ -37,6 +38,7 @@ export default function CheckInBoardRow({
 }: CheckInBoardRowProps) {
   const t = useTranslations('checkInBoard');
   const sentence = usePrizeSentence();
+  const skin = useCheckInSkin(info?.checkInBoard?.period ?? currentPeriod());
   const [dialogOpen, setDialogOpen] = useState(false);
 
   // 本地时钟只用来决定数据到达前要不要占位，数据到了以接口为准
@@ -66,7 +68,7 @@ export default function CheckInBoardRow({
           aria-hidden="true"
         />
         <div className="flex min-w-0 flex-col gap-0.5">
-          <span className="text-heading">{t('title')}</span>
+          <span className="text-heading">{skin.title}</span>
           <p className="min-h-5 text-[13px] text-muted">
             {!board ? (
               <Skeleton>{t('total', { count: 0 })}</Skeleton>
