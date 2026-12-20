@@ -1127,7 +1127,6 @@
     "failed": "领取失败，请重试"
   },
   "checkInBoard": {
-    "subtitle": "感谢一路同行",
     "nextPrize": "还有<b>{days}</b>天，可以领取<m>{prize}</m>",
     "todayDone": "今天已签，查看签到板",
     "action": "今日签到",
@@ -1146,7 +1145,16 @@
       "resetVoucher": "洗点券",
       "resetVouchers": "洗点券×{count}"
     },
-    "title": "6周年签到活动",
+    "skin": {
+      "anniversary": {
+        "title": "6周年签到活动",
+        "subtitle": "感谢一路同行"
+      },
+      "daily": {
+        "title": "每日签到",
+        "subtitle": "每天来签到，积分天天领"
+      }
+    },
     "unconfirmed": "暂时无法确认是否签到成功，请刷新页面查看签到板。",
     "rare": "稀有",
     "total": "累计签到{count}天",

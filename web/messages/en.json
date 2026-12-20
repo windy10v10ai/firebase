@@ -1127,7 +1127,6 @@
     "failed": "Couldn't claim. Please try again."
   },
   "checkInBoard": {
-    "subtitle": "Thanks for being with us",
     "nextPrize": "{days, plural, one {<b>#</b> more day to claim <m>{prize}</m>} other {<b>#</b> more days to claim <m>{prize}</m>}}",
     "todayDone": "Checked in today. View the board",
     "action": "Check in today",
@@ -1146,7 +1145,16 @@
       "resetVoucher": "a reset voucher",
       "resetVouchers": "{count} reset vouchers"
     },
-    "title": "6th Anniversary Check-in Event",
+    "skin": {
+      "anniversary": {
+        "title": "6th Anniversary Check-in Event",
+        "subtitle": "Thanks for being with us"
+      },
+      "daily": {
+        "title": "Daily Check-in",
+        "subtitle": "Check in every day, earn points daily"
+      }
+    },
     "unconfirmed": "Couldn’t confirm whether the check-in went through. Refresh the page to see the board.",
     "rare": "Rare",
     "total": "Days checked in: {count}",

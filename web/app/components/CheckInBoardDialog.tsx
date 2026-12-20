@@ -8,7 +8,12 @@ import { useTranslations } from 'next-intl';
 import { useLayoutEffect, useRef, useState, type RefObject } from 'react';
 
 import { ApiError } from '@/app/lib/api';
-import { CHECK_IN_BOARD_SIZE, nextPrize, todayPrize } from '@/app/lib/check-in-board';
+import {
+  CHECK_IN_BOARD_SIZE,
+  currentPeriod,
+  nextPrize,
+  todayPrize,
+} from '@/app/lib/check-in-board';
 import {
   flipCheckInBoard,
   type CheckInBoard,
@@ -20,7 +25,7 @@ import { playerStateKey } from '@/app/lib/queries';
 import { GAME_ICON } from '@/config/game-icons';
 
 import BoardCell from './CheckInBoardCell';
-import { usePrizeName, usePrizeSentence } from './use-check-in-text';
+import { useCheckInSkin, usePrizeName, usePrizeSentence } from './use-check-in-text';
 
 interface CheckInBoardDialogProps {
   open: boolean;
@@ -196,7 +201,7 @@ export default function CheckInBoardDialog({
   onClose,
   onFlipped,
 }: CheckInBoardDialogProps) {
-  const t = useTranslations('checkInBoard');
+  const skin = useCheckInSkin(board?.period ?? currentPeriod());
   const ref = useRef<HTMLDialogElement>(null);
 
   useLayoutEffect(() => {
@@ -221,7 +226,7 @@ export default function CheckInBoardDialog({
           onClose();
         }
       }}
-      aria-label={t('title')}
+      aria-label={skin.title}
       className="m-0 mt-auto max-h-[calc(100dvh-3rem)] w-full max-w-none overflow-hidden rounded-t-[14px] rounded-b-none border border-b-0 border-hero-panel-border bg-hero p-0 text-content backdrop:bg-black/60 open:flex open:flex-col md:m-auto md:w-[min(30rem,calc(100vw-2rem))] md:rounded-[14px] md:border-b"
     >
       {/* 内容随关闭卸载，签到动画的状态不会带到下一次打开 */}
@@ -295,6 +300,7 @@ function BigCard({
 
 function DialogBody({ steamId, board, onClose, onFlipped }: Omit<CheckInBoardDialogProps, 'open'>) {
   const t = useTranslations('checkInBoard');
+  const skin = useCheckInSkin(board?.period ?? currentPeriod());
   const queryClient = useQueryClient();
   const rewardText = useRewardText();
   const cardRef = useRef<HTMLDivElement>(null);
@@ -407,7 +413,7 @@ function DialogBody({ steamId, board, onClose, onFlipped }: Omit<CheckInBoardDia
 
   return (
     <div className="flex min-h-0 flex-1 flex-col">
-      <div className="check-in-hero relative shrink-0">
+      <div className={`check-in-hero relative shrink-0 ${skin.heroClass}`}>
         <span
           aria-hidden="true"
           className="pointer-events-none absolute top-2 left-1/2 h-1 w-9 -translate-x-1/2 rounded-full bg-white/35 md:hidden"
@@ -422,9 +428,9 @@ function DialogBody({ steamId, board, onClose, onFlipped }: Omit<CheckInBoardDia
         </button>
         <div className="absolute right-[60px] bottom-2 flex max-w-[calc(100%-12.5rem)] flex-col items-end text-right text-balance lg:right-4 lg:bottom-3.5 lg:max-w-none">
           <h2 className="text-lg leading-tight font-black tracking-[0.04em] text-heading [text-shadow:0_2px_8px_rgba(0,0,0,0.8)] lg:text-[22px]">
-            {t('title')}
+            {skin.title}
           </h2>
-          <span className="text-xs text-member lg:text-[13px]">{t('subtitle')}</span>
+          <span className="text-xs text-member lg:text-[13px]">{skin.subtitle}</span>
         </div>
       </div>
 
