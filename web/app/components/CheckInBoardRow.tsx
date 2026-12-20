@@ -79,7 +79,7 @@ export default function CheckInBoardRow({
             ) : next ? (
               sentence.next(next.prize, next.days)
             ) : (
-              complete
+              t('total', { count })
             )}
           </p>
         </div>
