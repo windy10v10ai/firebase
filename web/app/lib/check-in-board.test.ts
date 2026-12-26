@@ -9,6 +9,8 @@ const PRIZES = [
   { at: 12, type: 'resetVoucher' as const, amount: 1 },
 ];
 
+const HOLIDAY_PRIZES = [{ at: 1, type: 'season' as const, amount: 2000 }, ...PRIZES];
+
 function boardWith(count: number): CheckInBoard {
   return {
     period: '2026-12',
@@ -34,6 +36,11 @@ describe('nextPrize', () => {
   it('大奖都拿完了：没有下一个', () => {
     expect(nextPrize(boardWith(12))).toBeNull();
   });
+
+  it('节日大奖是下一个大奖', () => {
+    const board = { ...boardWith(0), period: '2027-01', prizes: HOLIDAY_PRIZES };
+    expect(nextPrize(board)).toEqual({ days: 1, prize: HOLIDAY_PRIZES[0] });
+  });
 });
 
 describe('todayPrize', () => {
@@ -47,5 +54,10 @@ describe('todayPrize', () => {
 
   it('今天已签：null', () => {
     expect(todayPrize({ ...boardWith(4), checkedToday: true })).toBeNull();
+  });
+
+  it('今天要签的是节日大奖格：返回该大奖', () => {
+    const board = { ...boardWith(0), period: '2027-01', prizes: HOLIDAY_PRIZES };
+    expect(todayPrize(board)).toEqual(HOLIDAY_PRIZES[0]);
   });
 });

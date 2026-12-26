@@ -56,7 +56,17 @@ export default function BoardCell({
     }
     content = (
       <>
-        <PrizeIcon className="size-[18px]" aria-hidden="true" />
+        {prize.type === 'season' ? (
+          <img
+            src={GAME_ICON.battlePoint}
+            alt=""
+            width={32}
+            height={27}
+            className="h-[18px] w-auto"
+          />
+        ) : (
+          <PrizeIcon className="size-[18px]" aria-hidden="true" />
+        )}
         {today ? <span className="check-in-cell-today-label">{t('today')}</span> : null}
         {flip ? (
           <span className="check-in-cell-check">

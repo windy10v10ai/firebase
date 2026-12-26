@@ -41,9 +41,23 @@ describe('prizesFor', () => {
   });
 
   it('其他月份用常驻大奖表', () => {
-    expect(prizesFor('2027-01')).toBe(DAILY_PRIZES);
+    expect(prizesFor('2027-03')).toBe(DAILY_PRIZES);
     expect(prizesFor('2027-12')).toBe(DAILY_PRIZES);
     expect(DAILY_PRIZES).toEqual([
+      { at: 12, type: 'memberDays', amount: 1 },
+      { at: 24, type: 'resetVoucher', amount: 1 },
+    ]);
+  });
+
+  it.each([
+    ['2027-01', 1],
+    ['2027-02', 6],
+    ['2027-05', 1],
+    ['2027-06', 9],
+    ['2027-10', 1],
+  ])('%s 在常驻大奖外加第 %i 次 2000 勇士积分大奖', (period, at) => {
+    expect(prizesFor(period)).toEqual([
+      { at, type: 'season', amount: 2000 },
       { at: 12, type: 'memberDays', amount: 1 },
       { at: 24, type: 'resetVoucher', amount: 1 },
     ]);
@@ -105,7 +119,7 @@ describe('CheckInBoardService', () => {
 
     const board = await service.getBoard(1, first);
     expect(board).toMatchObject({ period: '2027-01', checkedToday: false, flips: [] });
-    expect(board?.prizes.map((prize) => prize.at)).toEqual([12, 24]);
+    expect(board?.prizes.map((prize) => prize.at)).toEqual([1, 12, 24]);
 
     const result = await service.checkIn(1, first, () => 0);
     expect(result.period).toBe('2027-01');
@@ -114,8 +128,13 @@ describe('CheckInBoardService', () => {
       id: '1_2027-01',
       steamId: 1,
       period: '2027-01',
-      flips: [{ day: '2027-01-01', type: 'season', amount: 50 }],
+      flips: [{ day: '2027-01-01', prize: { type: 'season', amount: 2000 } }],
     });
+    expect(playerService.upsertAddPoint).toHaveBeenCalledWith(
+      1,
+      { seasonPointTotal: 2000 },
+      { reason: 'check_in_board' },
+    );
   });
 
   it('12 月 31 日 23:59 UTC 仍可签', async () => {
@@ -187,6 +206,26 @@ describe('CheckInBoardService', () => {
     expect(board.flips[11]).toEqual({
       day: '2027-01-12',
       prize: { type: 'memberDays', amount: 1 },
+    });
+  });
+
+  it('2027 年 2 月第 6 次签到：只发 2000 勇士积分，不抽积分牌', async () => {
+    seed(5, '2027-02-05', '2027-02');
+    const random = jest.fn(() => 0);
+
+    const board = await service.checkIn(1, new Date('2027-02-06T08:00:00Z'), random);
+
+    expect(playerService.upsertAddPoint).toHaveBeenCalledWith(
+      1,
+      { seasonPointTotal: 2000 },
+      { reason: 'check_in_board' },
+    );
+    expect(playerService.addResetVoucher).not.toHaveBeenCalled();
+    expect(membersService.addGiftDays).not.toHaveBeenCalled();
+    expect(random).not.toHaveBeenCalled();
+    expect(board.flips[5]).toEqual({
+      day: '2027-02-06',
+      prize: { type: 'season', amount: 2000 },
     });
   });
 
