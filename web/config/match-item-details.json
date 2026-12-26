@@ -4303,7 +4303,7 @@
     },
     "ability": {
       "behavior": "target",
-      "targeting": "enemyHeroes",
+      "targeting": "enemyUnits",
       "damageType": null,
       "piercesImmunity": null,
       "dispellable": "soft",
@@ -9591,7 +9591,7 @@
     },
     "ability": {
       "behavior": "passive",
-      "targeting": "alliedHeroes",
+      "targeting": "alliedUnits",
       "damageType": null,
       "piercesImmunity": null,
       "dispellable": null,
