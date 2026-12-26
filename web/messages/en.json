@@ -188,6 +188,9 @@
       "title": "Changelog",
       "latest": "Latest",
       "entries": {
+        "v0_9_2": [
+          "Fixed some errors when starting a game"
+        ],
         "v0_9_1": [
           "Fixed rooms sometimes taking in more players than the player limit"
         ],
