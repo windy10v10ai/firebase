@@ -1539,34 +1539,17 @@
   },
   "ability_trigger_on_active": {
     "desc": {
-      "zh": "<h1><font color='#A74ABD'>主动：狂潮</font></h1>以前所未有的速度对指定地点范围内的敌人疯狂倾泻法术，包括所有可用的技能和物品。效果期间所有冷却时间缩短为1/5，移除施法前摇，持续状态不会被打断，直至蓝尽人亡，但人无法移动。<br><br>持续时间：3 4 5 6 7 秒",
-      "en": "<h1><font color='#A74ABD'>Active: Frenzy</font></h1>Unleash a barrage of spells at unprecedented speed on enemies within range at the target location, including all available abilities and items. During the effect, all cooldowns are reduced to 1/5, cast points are removed, channeling states cannot be interrupted, until mana is exhausted, but you cannot move.<br><br>Duration: 3 4 5 6 7 seconds",
-      "ru": "<h1><font color='#A74ABD'>Активно: Безумие</font></h1>С невиданной скоростью обрушивает на врагов в указанной области все доступные способности и предметы. Во время действия все откаты сокращены в 1/5, убраны задержки применения, поддерживаемые состояния нельзя прервать, пока не кончится мана, но герой не может двигаться.<br><br>Длительность: 3 4 5 6 7 сек."
+      "zh": "开启后的持续时间内，自动对周围的敌人释放技能和攻击类物品，期间冷却大幅缩短、耗蓝降低。",
+      "en": "While active, automatically casts your abilities and offensive items on nearby enemies, with greatly reduced cooldowns and mana costs.",
+      "ru": "Пока эффект активен, автоматически применяет твои способности и атакующие предметы на ближайших врагов, а откаты и затраты маны сильно снижены."
     },
     "ability": {
-      "behavior": "point",
-      "targeting": "enemyUnits",
+      "behavior": "noTarget",
+      "targeting": null,
       "damageType": null,
       "piercesImmunity": null,
       "dispellable": null,
       "values": [
-        {
-          "label": {
-            "zh": "施法间隔：",
-            "en": "Cast Interval:",
-            "ru": "Интервал применения:"
-          },
-          "levels": [
-            "0.4",
-            "0.4",
-            "0.3",
-            "0.3",
-            "0.2"
-          ],
-          "percent": false,
-          "aoe": false,
-          "spellAmp": false
-        },
         {
           "label": {
             "zh": "持续时间：",
@@ -1574,11 +1557,11 @@
             "ru": "Длительность:"
           },
           "levels": [
-            "3",
             "4",
             "5",
             "6",
-            "7"
+            "7",
+            "8"
           ],
           "percent": false,
           "aoe": false,
@@ -1586,16 +1569,29 @@
         },
         {
           "label": {
-            "zh": "冷却缩减：",
-            "en": "Cooldown Reduction:",
-            "ru": "Сокращение откатов:"
+            "zh": "施法间隔：",
+            "en": "Cast Interval:",
+            "ru": "Интервал применения:"
           },
           "levels": [
+            "0.3"
+          ],
+          "percent": false,
+          "aoe": false,
+          "spellAmp": false
+        },
+        {
+          "label": {
+            "zh": "技能冷却缩短：",
+            "en": "Ability Cooldown Reduction:",
+            "ru": "Сокращение откатов способностей:"
+          },
+          "levels": [
+            "50",
+            "55",
             "60",
-            "70",
-            "75",
-            "80",
-            "85"
+            "65",
+            "70"
           ],
           "percent": true,
           "aoe": false,
@@ -1603,44 +1599,14 @@
         },
         {
           "label": {
-            "zh": "施法前摇减免：",
-            "en": "Cast Point Reduction:",
-            "ru": "Снижение задержки применения:"
+            "zh": "耗蓝降低：",
+            "en": "Mana Cost Reduction:",
+            "ru": "Снижение затрат маны:"
           },
           "levels": [
-            "100"
+            "50"
           ],
           "percent": true,
-          "aoe": false,
-          "spellAmp": false
-        },
-        {
-          "label": {
-            "zh": "搜索范围：",
-            "en": "Search Radius:",
-            "ru": "Радиус поиска:"
-          },
-          "levels": [
-            "300",
-            "400",
-            "500",
-            "600",
-            "700"
-          ],
-          "percent": false,
-          "aoe": false,
-          "spellAmp": false
-        },
-        {
-          "label": {
-            "zh": "期间额外施法距离：",
-            "en": "Bonus Cast Range:",
-            "ru": "Дополнительная дальность применения:"
-          },
-          "levels": [
-            "1200"
-          ],
-          "percent": false,
           "aoe": false,
           "spellAmp": false
         }
@@ -1650,7 +1616,9 @@
       ],
       "manaCost": [
         "200",
+        "250",
         "300",
+        "350",
         "400"
       ],
       "lore": {
@@ -1880,7 +1848,7 @@
         }
       ],
       "cooldown": [
-        "100"
+        "90"
       ],
       "manaCost": [
         "200",
@@ -2564,10 +2532,10 @@
             "ru": "УВЕЛИЧЕНИЕ УРОНА:"
           },
           "levels": [
+            "20",
             "30",
-            "50",
-            "75",
-            "100"
+            "40",
+            "50"
           ],
           "percent": false,
           "aoe": false,
@@ -4512,7 +4480,7 @@
     },
     "ability": {
       "behavior": "target",
-      "targeting": "enemyHeroes",
+      "targeting": "enemyUnits",
       "damageType": null,
       "piercesImmunity": "yes",
       "dispellable": null,
@@ -7130,11 +7098,11 @@
             "ru": "Сопротивление магии:"
           },
           "levels": [
-            "15",
             "20",
             "25",
             "30",
-            "35"
+            "35",
+            "40"
           ],
           "percent": true,
           "aoe": false,
@@ -7936,10 +7904,10 @@
             "ru": "ДЛИТЕЛЬНОСТЬ:"
           },
           "levels": [
+            "4.5",
             "5",
             "5.5",
-            "6",
-            "6.5"
+            "6"
           ],
           "percent": false,
           "aoe": false,
@@ -8937,7 +8905,7 @@
             "ru": "РАДИУС:"
           },
           "levels": [
-            "250"
+            "200"
           ],
           "percent": false,
           "aoe": true,
@@ -8976,10 +8944,10 @@
       ],
       "cooldown": [
         "30",
-        "26",
-        "22",
-        "18",
-        "14"
+        "27",
+        "24",
+        "21",
+        "18"
       ],
       "manaCost": [
         "105",
@@ -10730,9 +10698,9 @@
   },
   "ability_trigger_learned_skills": {
     "desc": {
-      "zh": "<h1><font color='#0096FF'>被动：武痴</font></h1>普攻有概率触发一个学习过的主动技能，普通技能和终极技能独立伪随机触发。如果技能不在冷却，触发后会短暂进入冷却后返还（剑圣无敌斩单独4s返还，其他技能0.1s返还）。如果技能在冷却，触发后会重新冷却。",
-      "en": "<h1><font color='#0096FF'>Passive: Chain Reaction</font></h1>When your attacks land, there is a chance to trigger a random learned active ability. Basic abilities and ultimate abilities trigger independently with pseudo-random distribution. If the ability is not on cooldown, it will enter a brief cooldown after triggering and then restore (Juggernaut's Omnislash restores after 4s separately, other abilities restore after 0.1s). If the ability is on cooldown, it will reset the cooldown.",
-      "ru": "<h1><font color='#0096FF'>Пассивно: Цепная реакция</font></h1>При попадании атакой есть шанс применить случайную изученную активную способность. Обычные и ультимативные способности срабатывают независимо по псевдослучайному распределению. Если способность не в откате, после срабатывания она ненадолго уходит в откат, а затем восстанавливается (у «Кругового удара» Джаггернаута отдельное восстановление через 4 с, у остальных — через 0,1 с). Если способность в откате, откат начинается заново."
+      "zh": "攻击命中时，有概率免费释放一个你已学会的技能。<br><br>触发的技能不消耗魔法，不影响冷却。",
+      "en": "When your attack lands, there is a chance to cast one of your learned abilities for free.<br><br>Triggered abilities cost no mana and do not affect cooldowns.",
+      "ru": "При попадании атакой есть шанс бесплатно применить одну из изученных способностей.<br><br>Сработавшие способности не тратят ману и не влияют на откат."
     },
     "ability": {
       "behavior": "passive",
@@ -10743,9 +10711,9 @@
       "values": [
         {
           "label": {
-            "zh": "触发其中一个普通技能的概率：",
-            "en": "Probability of triggering one of the basic skills:",
-            "ru": "Шанс срабатывания одной из обычных способностей:"
+            "zh": "普通技能触发概率：",
+            "en": "Basic Ability Trigger Chance:",
+            "ru": "Шанс срабатывания обычной способности:"
           },
           "levels": [
             "6",
@@ -10760,9 +10728,9 @@
         },
         {
           "label": {
-            "zh": "触发其中一个终极技能的概率：",
-            "en": "Probability of triggering one of the ultimate skills:",
-            "ru": "Шанс срабатывания одной из ультимативных способностей:"
+            "zh": "终极技能触发概率：",
+            "en": "Ultimate Ability Trigger Chance:",
+            "ru": "Шанс срабатывания ультимативной способности:"
           },
           "levels": [
             "2",
@@ -10774,6 +10742,23 @@
           "percent": true,
           "aoe": false,
           "spellAmp": false
+        },
+        {
+          "label": {
+            "zh": "内置冷却时间：",
+            "en": "Internal Cooldown:",
+            "ru": "Внутренний откат:"
+          },
+          "levels": [
+            "0.3",
+            "0.26",
+            "0.22",
+            "0.19",
+            "0.15"
+          ],
+          "percent": false,
+          "aoe": false,
+          "spellAmp": false
         }
       ],
       "cooldown": null,
@@ -10783,9 +10768,9 @@
   },
   "ability_trigger_on_cast": {
     "desc": {
-      "zh": "<h1><font color='#FF0000'>被动：入魔</font></h1>施放技能有概率触发一个学习过的主动技能，普通技能和终极技能独立伪随机触发。与多重施法互斥。孙悟空模型无法触发。<br><br>普通技能触发概率：35 45 55 65 75%<br>终极技能触发概率：15 20 25 30 35%",
-      "en": "<h1><font color='#FF0000'>Passive: Spell Echo</font></h1>When you cast an ability, there is a chance to trigger a random learned active ability. Basic abilities and ultimate abilities trigger independently with pseudo-random distribution. Mutually exclusive with multiple cast. Monkey King model cannot trigger.<br><br>Basic Ability Trigger Chance: 35 45 55 65 75%<br>Ultimate Ability Trigger Chance: 15 20 25 30 35%",
-      "ru": "<h1><font color='#FF0000'>Пассивно: Одержимость</font></h1>При применении способности есть шанс применить случайную изученную активную способность. Обычные и ультимативные способности срабатывают независимо по псевдослучайному распределению. Несовместимо с многократным применением. Модель Обезьяньего короля не срабатывает.<br><br>Шанс срабатывания обычной способности: 35 45 55 65 75%<br>Шанс срабатывания ультимативной способности: 15 20 25 30 35%"
+      "zh": "你施放技能后，有概率免费再释放一个你已学会的技能。<br><br>触发的技能不消耗魔法，不影响冷却。",
+      "en": "After you cast an ability, there is a chance to cast another one of your learned abilities for free.<br><br>Triggered abilities cost no mana and do not affect cooldowns.",
+      "ru": "После применения способности есть шанс бесплатно применить ещё одну из изученных способностей.<br><br>Сработавшие способности не тратят ману и не влияют на откат."
     },
     "ability": {
       "behavior": "passive",
@@ -10793,7 +10778,55 @@
       "damageType": null,
       "piercesImmunity": null,
       "dispellable": null,
-      "values": [],
+      "values": [
+        {
+          "label": {
+            "zh": "普通技能触发概率：",
+            "en": "Basic Ability Trigger Chance:",
+            "ru": "Шанс срабатывания обычной способности:"
+          },
+          "levels": [
+            "30",
+            "39",
+            "48",
+            "56",
+            "65"
+          ],
+          "percent": true,
+          "aoe": false,
+          "spellAmp": false
+        },
+        {
+          "label": {
+            "zh": "终极技能触发概率：",
+            "en": "Ultimate Ability Trigger Chance:",
+            "ru": "Шанс срабатывания ультимативной способности:"
+          },
+          "levels": [
+            "12",
+            "16",
+            "20",
+            "24",
+            "28"
+          ],
+          "percent": true,
+          "aoe": false,
+          "spellAmp": false
+        },
+        {
+          "label": {
+            "zh": "内置冷却时间：",
+            "en": "Internal Cooldown:",
+            "ru": "Внутренний откат:"
+          },
+          "levels": [
+            "0.5"
+          ],
+          "percent": false,
+          "aoe": false,
+          "spellAmp": false
+        }
+      ],
       "cooldown": null,
       "manaCost": null,
       "lore": {
@@ -10805,9 +10838,9 @@
   },
   "ability_trigger_on_attacked": {
     "desc": {
-      "zh": "<h1><font color='#FFFF00'>被动：金身</font></h1>被攻击时有概率触发已学习的技能。普通技能和终极技能独立伪随机触发。",
-      "en": "<h1><font color='#FFFF00'>Passive: Golden Body</font></h1>When attacked, has a chance to trigger learned abilities. Basic abilities and ultimate abilities trigger independently with pseudo-random distribution.",
-      "ru": "<h1><font color='#FFFF00'>Пассивно: Золотое тело</font></h1>При получении атаки есть шанс применить изученные способности. Обычные и ультимативные способности срабатывают независимо по псевдослучайному распределению."
+      "zh": "受到攻击时，有概率免费释放一个你已学会的技能。<br><br>触发的技能不消耗魔法，不影响冷却。",
+      "en": "When attacked, there is a chance to cast one of your learned abilities for free.<br><br>Triggered abilities cost no mana and do not affect cooldowns.",
+      "ru": "При получении атаки есть шанс бесплатно применить одну из изученных способностей.<br><br>Сработавшие способности не тратят ману и не влияют на откат."
     },
     "ability": {
       "behavior": "passive",
@@ -11305,10 +11338,10 @@
             "ru": "ДОП. ОПЫТ ЗА УБИЙСТВО ГЕРОЯ:"
           },
           "levels": [
-            "130",
-            "260",
-            "390",
-            "520"
+            "100",
+            "200",
+            "300",
+            "400"
           ],
           "percent": false,
           "aoe": false,
@@ -11566,10 +11599,10 @@
             "ru": "ДОПОЛНИТЕЛЬНЫЙ УРОН:"
           },
           "levels": [
-            "120",
-            "240",
-            "360",
-            "480"
+            "90",
+            "180",
+            "270",
+            "360"
           ],
           "percent": false,
           "aoe": false,
@@ -12018,9 +12051,9 @@
   },
   "primal_beast_colossal2": {
     "desc": {
-      "zh": "獸拥有10%基础减速抗性，每拥有250点生命上限就获得+0.5%作用范围加成和+1%减速抗性。",
-      "en": "Primal Beast has 10% base Slow Resistance and gains 0.5% bonus Area of Effect and 1% Slow Resistance for every 250 Max Health.",
-      "ru": "Исполин имеет 10% базового сопротивления замедлению и за каждые 250 максимального здоровья получает +0.5% к радиусу действия и +1% к сопротивлению замедлению."
+      "zh": "獸拥有10%基础减速抗性，每拥有250点生命上限就获得+0.5%作用范围加成和+0.75%减速抗性。",
+      "en": "Primal Beast has 10% base Slow Resistance and gains 0.5% bonus Area of Effect and 0.75% Slow Resistance for every 250 Max Health.",
+      "ru": "Исполин имеет 10% базового сопротивления замедлению и за каждые 250 максимального здоровья получает +0.5% к радиусу действия и +0.75% к сопротивлению замедлению."
     },
     "ability": {
       "behavior": "passive",
@@ -12399,9 +12432,9 @@
   },
   "ability_trigger_on_move": {
     "desc": {
-      "zh": "<h1><font color='#FFCC66'>被动：绝影</font></h1>根据过去一定时间内的位移距离概率触发已学习的技能。腿儿倒腾的越快，触发概率越高。",
-      "en": "<h1><font color='#FFCC66'>Passive: Shadow Step</font></h1>Triggers learned abilities based on the distance moved within a certain time period. The faster you move, the higher the trigger chance.",
-      "ru": "<h1><font color='#FFCC66'>Пассивно: Тень</font></h1>Срабатывает изученные способности с шансом, зависящим от пройденного за определённое время расстояния. Чем быстрее бежишь, тем выше шанс."
+      "zh": "移动时，有概率免费释放一个你已学会的技能。跑得越快概率越高，闪烁、冲刺按最高移速计算。<br><br>触发的技能不消耗魔法，不影响冷却。",
+      "en": "While moving, there is a chance to cast one of your learned abilities for free. The faster you move, the higher the chance. Blinks and dashes count as moving at top speed.<br><br>Triggered abilities cost no mana and do not affect cooldowns.",
+      "ru": "Во время движения есть шанс бесплатно применить одну из изученных способностей. Чем быстрее бежишь, тем выше шанс. Мгновенные перемещения и рывки считаются движением с максимальной скоростью.<br><br>Сработавшие способности не тратят ману и не влияют на откат."
     },
     "ability": {
       "behavior": "passive",
@@ -12446,12 +12479,12 @@
         },
         {
           "label": {
-            "zh": "触发时间间隔：",
-            "en": "Trigger Interval:",
-            "ru": "Интервал срабатывания:"
+            "zh": "内置冷却时间：",
+            "en": "Internal Cooldown:",
+            "ru": "Внутренний откат:"
           },
           "levels": [
-            "0.2"
+            "0.4"
           ],
           "percent": false,
           "aoe": false,
@@ -12469,9 +12502,9 @@
   },
   "ability_trigger_on_spell_reflect": {
     "desc": {
-      "zh": "<h1><font color='#90EE90'>被动：幽莲</font></h1>受到指向性技能伤害时有概率反弹伤害，成功反弹时有概率触发已学习的技能。",
-      "en": "<h1><font color='#90EE90'>Passive: Lotus</font></h1>When taking damage from targeted spells, has a chance to reflect the damage. Upon successful reflection, has a chance to trigger learned abilities.",
-      "ru": "<h1><font color='#90EE90'>Пассивно: Лотос</font></h1>При получении урона от направленных способностей есть шанс отразить урон, а при успешном отражении — шанс применить изученные способности."
+      "zh": "受到敌人指向你的技能时，有概率把伤害原样反弹回去，反弹成功后还有概率免费释放一个你已学会的技能。<br><br>触发的技能不消耗魔法，不影响冷却。",
+      "en": "When an enemy targets you with an ability, there is a chance to reflect its damage back in full. After a successful reflect, there is also a chance to cast one of your learned abilities for free.<br><br>Triggered abilities cost no mana and do not affect cooldowns.",
+      "ru": "Когда враг применяет на тебя направленную способность, есть шанс полностью отразить её урон обратно. После успешного отражения есть ещё шанс бесплатно применить одну из изученных способностей.<br><br>Сработавшие способности не тратят ману и не влияют на откат."
     },
     "ability": {
       "behavior": "passive",
@@ -12525,7 +12558,7 @@
         },
         {
           "label": {
-            "zh": "反弹触发后，终级技能触发概率：",
+            "zh": "反弹触发后，终极技能触发概率：",
             "en": "Ultimate Ability Trigger Chance after reflection:",
             "ru": "Шанс срабатывания ультимативной способности после отражения:"
           },
@@ -12565,9 +12598,9 @@
   },
   "ability_charge_damage": {
     "desc": {
-      "zh": "<h1><font color='#87CEEB'>被动：凝心</font></h1>凝心静气，在技能冷却好而不释放的时候积蓄能量，增幅下次释放造成的第一次伤害。<br><br>大招在充能15 12 9 7 5秒后开始计数，小技能在充能7 6 5 4 3秒后开始计数。<br>充能达到阈值后，额外获得2倍基础增幅。<br>伤害增幅效果持续3.0秒。<br>最大增幅倍率：3 4 5 6 7倍。",
-      "en": "<h1><font color='#87CEEB'>Passive: Focus</font></h1>Focus and calm, accumulating energy when abilities are off cooldown but not cast, amplifying the first damage dealt by the next cast.<br><br>Ultimate abilities start counting after 15 12 9 7 5 seconds of charging, normal abilities after 7 6 5 4 3 seconds of charging.<br>Upon reaching the threshold, gain an additional 2x base amplification.<br>Damage amplification effect lasts 3.0 seconds.<br>Maximum amplification multiplier: 3 4 5 6 7x.",
-      "ru": "<h1><font color='#87CEEB'>Пассивно: Сосредоточенность</font></h1>Сосредоточившись, герой копит энергию, пока способности готовы, но не применены, усиливая первый урон от следующего применения.<br><br>Ультимативные способности начинают копить через 15 12 9 7 5 сек., обычные — через 7 6 5 4 3 сек.<br>Достигнув порога, герой получает дополнительно 2x базового усиления.<br>Усиление урона длится 3.0 сек.<br>Максимальный множитель усиления: 3 4 5 6 7x."
+      "zh": "凝心静气，在技能冷却好而不释放的时候积蓄能量，增幅下次释放造成的第一次伤害。<br><br>大招在充能15 12 9 7 5秒后开始计数，小技能在充能7 6 5 4 3秒后开始计数。<br>充能达到阈值后，额外获得2倍基础增幅。<br>伤害增幅效果持续3.0秒。<br>最大增幅倍率：3 4 5 6 7倍。",
+      "en": "Focus and calm, accumulating energy when abilities are off cooldown but not cast, amplifying the first damage dealt by the next cast.<br><br>Ultimate abilities start counting after 15 12 9 7 5 seconds of charging, normal abilities after 7 6 5 4 3 seconds of charging.<br>Upon reaching the threshold, gain an additional 2x base amplification.<br>Damage amplification effect lasts 3.0 seconds.<br>Maximum amplification multiplier: 3 4 5 6 7x.",
+      "ru": "Сосредоточившись, герой копит энергию, пока способности готовы, но не применены, усиливая первый урон от следующего применения.<br><br>Ультимативные способности начинают копить через 15 12 9 7 5 сек., обычные — через 7 6 5 4 3 сек.<br>Достигнув порога, герой получает дополнительно 2x базового усиления.<br>Усиление урона длится 3.0 сек.<br>Максимальный множитель усиления: 3 4 5 6 7x."
     },
     "ability": {
       "behavior": "passive",

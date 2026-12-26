@@ -4,7 +4,7 @@
 
 /** 生成时 game 仓库的位置，下次同步时用它算出变更说明。必定是 develop 上的提交 */
 export const AWAKEN_SOURCE = {
-  gameCommit: '8ee28b5fc2acea2c9114be6d00942bccab9638cd',
+  gameCommit: 'd6b760996bad05b4e0c9890c5a9f19fe5ed87db7',
   dotaVersion: '7.42a',
 } as const;
 
@@ -85,6 +85,78 @@ export interface AwakenHero {
 
 /** 顺序照 game 的 AWAKEN_ABILITIES，排序规则见 game 仓库 awaken-ability skill */
 export const AWAKEN_HEROES: AwakenHero[] = [
+  {
+    heroName: 'npc_dota_hero_huskar',
+    abilityName: 'huskar_life_break_awaken',
+    freeTrial: true,
+    art: 'huskar.8424523f.webp',
+    icon: 'huskar_life_break.8ceaf97a.webp',
+    name: { zh: '哈斯卡', en: 'Huskar', ru: 'Huskar' },
+    title: {
+      zh: "<font color='#d000ff'>牺牲 觉醒</font>",
+      en: "<font color='#d000ff'>Life Break Awakened</font>",
+      ru: "<font color='#d000ff'>Life Break: пробуждение</font>",
+    },
+    desc: {
+      zh: "哈斯卡牺牲自己的生命来摧毁敌人的生命，他跃向<font color='#FFFFFF'><b>目标地点</b></font>，对着陆区域内所有敌人造成其当前生命值一定百分比的<font color='#05CAFF'>魔法伤害</font>，并且降低移动和攻击速度。哈斯卡在跳跃过程中以及着陆后2秒内为<font color='#FFCC66'>减益免疫</font>，并且魔法抗性提升80%。<br><br>驱散类型：弱驱散<br><br><font color='#d000ff'>觉醒强化：</font>牺牲可以对地施放，作用于着陆区域内所有敌人。<br><br><h1>阿哈利姆神杖</h1>着陆时强迫区域内敌人攻击哈斯卡3秒，并提升施法距离。",
+      en: "Huskar draws upon his health to break his enemies' lives, leaping to a <font color='#FFFFFF'><b>target point</b></font> to shatter a percentage of the current health of all enemies in the area where he lands, dealing <font color='#05CAFF'>magical damage</font> and slowing both their movement and attack speed. While leaping and for 2 seconds after landing, Huskar is <font color='#FFCC66'>Debuff Immune</font> and has 80% increased magic resistance.<br><br>DISPEL TYPE: Basic Dispel<br><br><font color='#d000ff'>Awakening:</font>Life Break becomes a ground target ability, affecting all enemies in the area where Huskar lands.<br><br><h1>Aghanim's Scepter</h1>Forces enemies in the landing area to attack Huskar for 3 seconds and increases cast range.",
+      ru: "Хаскар жертвует своим здоровьем, чтобы сокрушить врагов: он прыгает в <font color='#FFFFFF'><b>указанную точку</b></font> и наносит всем врагам в области приземления <font color='#05CAFF'>магический урон</font> в процентах от их текущего здоровья, а также замедляет их передвижение и атаку. Во время прыжка и в течение 2 сек. после приземления Хаскар <font color='#FFCC66'>невосприимчив к негативным эффектам</font>, а его сопротивление магии увеличено на 80%.<br><br>Тип развеивания: простое<br><br><font color='#d000ff'>Пробуждение:</font>Life Break можно применять на землю, способность действует на всех врагов в области приземления.<br><br><h1>Aghanim's Scepter</h1>При приземлении заставляет врагов в области атаковать Хаскара в течение 3 сек. и увеличивает дальность применения.",
+    },
+    ability: {
+      behavior: 'point',
+      targeting: 'enemyUnits',
+      damageType: 'magical',
+      piercesImmunity: 'yes',
+      dispellable: 'soft',
+      values: [
+        {
+          label: { zh: '伤害：', en: 'DAMAGE:', ru: 'УРОН:' },
+          levels: ['32', '38', '44', '50'],
+          percent: true,
+          aoe: false,
+          spellAmp: false,
+        },
+        {
+          label: { zh: '自身生命消耗：', en: 'SELF HEALTH COST:', ru: 'РАСХОД СВОЕГО ЗДОРОВЬЯ:' },
+          levels: ['32', '38', '44', '50'],
+          percent: true,
+          aoe: false,
+          spellAmp: false,
+        },
+        {
+          label: { zh: '移动速度减缓：', en: 'MOVEMENT SLOW:', ru: 'ЗАМЕДЛЕНИЕ ПЕРЕДВИЖЕНИЯ:' },
+          levels: ['-60'],
+          percent: true,
+          aoe: false,
+          spellAmp: false,
+        },
+        {
+          label: { zh: '攻击速度降低：', en: 'ATTACK SPEED SLOW:', ru: 'ЗАМЕДЛЕНИЕ АТАКИ:' },
+          levels: ['90', '150', '210', '270'],
+          percent: false,
+          aoe: false,
+          spellAmp: false,
+        },
+        {
+          label: { zh: '减速持续时间：', en: 'SLOW DURATION:', ru: 'ДЛИТЕЛЬНОСТЬ ЗАМЕДЛЕНИЯ:' },
+          levels: ['3', '4', '5', '6'],
+          percent: false,
+          aoe: false,
+          spellAmp: false,
+        },
+        {
+          label: { zh: '作用范围：', en: 'RADIUS:', ru: 'РАДИУС ДЕЙСТВИЯ:' },
+          levels: ['500'],
+          percent: false,
+          aoe: false,
+          spellAmp: false,
+        },
+      ],
+      cooldown: ['14', '13', '12', '11'],
+      manaCost: null,
+      lore: null,
+    },
+  },
   {
     heroName: 'npc_dota_hero_tidehunter',
     abilityName: 'tidehunter_anchor_smash_awaken',
@@ -263,13 +335,13 @@ export const AWAKEN_HEROES: AwakenHero[] = [
       ru: "<font color='#d000ff'>Удушающий кинжал: пробуждение</font>",
     },
     desc: {
-      zh: "对敌方单位掷出一把匕首，减缓其移动速度，并造成物理伤害，数值为65 70 75 80 85+幻影刺客攻击伤害的30 45 60 75 90%，同时继承物品和技能的攻击效果。匕首弹道速度提升。<br><br><font color='#00CED1'>自动施法：</font>开启后，施法距离内有敌方英雄时，随机对其中一名自动施放；会反弹指向性技能的目标不会被选中。<br><font color='#d000ff'>觉醒强化：</font>施放窒碍短匕或幻影突袭后，获得短暂的<font color='#FFCC66'>魔法免疫</font>。",
-      en: "Throws a dagger at an enemy unit, slowing its movement speed and dealing physical damage equal to 65 70 75 80 85 plus 30 45 60 75 90% of Phantom Assassin's attack damage, and applying attack effects from items and abilities. The dagger's projectile speed is increased.<br><br><font color='#00CED1'>AUTOCAST:</font> When enabled, casts automatically at a random enemy hero within cast range. Targets that reflect targeted spells are skipped.<br><font color='#d000ff'>AWAKENED:</font> After casting Stifling Dagger or Phantom Strike, gain brief <font color='#FFCC66'>Spell Immunity</font>.",
-      ru: "Герой бросает в выбранного врага кинжал, который замедляет передвижение, наносит физический урон в размере 65 70 75 80 85 + 30 45 60 75 90% от атаки владельца, а также накладывает эффекты атаки от его предметов и способностей. Скорость полёта кинжала повышена.<br><br><font color='#00CED1'>АВТОПРИМЕНЕНИЕ:</font> При включении способность автоматически применяется к случайному вражескому герою в радиусе применения. Цели, отражающие целевые способности, пропускаются.<br><font color='#d000ff'>Бонус пробуждения:</font> После применения Удушающего кинжала или Призрачного удара герой ненадолго получает <font color='#FFCC66'>невосприимчивость к магии</font>.",
+      zh: "对敌方单位掷出一把匕首，减缓其移动速度，并造成物理伤害，数值为65 70 75 80 85+幻影刺客攻击伤害的30 40 50 60 70%，同时继承物品和技能的攻击效果。匕首弹道速度提升。<br><br><font color='#00CED1'>自动施法：</font>开启后，施法距离内有敌方英雄时，随机对其中一名自动施放；会反弹指向性技能的目标不会被选中。<br><font color='#d000ff'>觉醒强化：</font>施放窒碍短匕或幻影突袭后，获得短暂的<font color='#FFCC66'>魔法免疫</font>。",
+      en: "Throws a dagger at an enemy unit, slowing its movement speed and dealing physical damage equal to 65 70 75 80 85 plus 30 40 50 60 70% of Phantom Assassin's attack damage, and applying attack effects from items and abilities. The dagger's projectile speed is increased.<br><br><font color='#00CED1'>AUTOCAST:</font> When enabled, casts automatically at a random enemy hero within cast range. Targets that reflect targeted spells are skipped.<br><font color='#d000ff'>AWAKENED:</font> After casting Stifling Dagger or Phantom Strike, gain brief <font color='#FFCC66'>Spell Immunity</font>.",
+      ru: "Герой бросает в выбранного врага кинжал, который замедляет передвижение, наносит физический урон в размере 65 70 75 80 85 + 30 40 50 60 70% от атаки владельца, а также накладывает эффекты атаки от его предметов и способностей. Скорость полёта кинжала повышена.<br><br><font color='#00CED1'>АВТОПРИМЕНЕНИЕ:</font> При включении способность автоматически применяется к случайному вражескому герою в радиусе применения. Цели, отражающие целевые способности, пропускаются.<br><font color='#d000ff'>Бонус пробуждения:</font> После применения Удушающего кинжала или Призрачного удара герой ненадолго получает <font color='#FFCC66'>невосприимчивость к магии</font>.",
     },
     ability: {
       behavior: 'autocast',
-      targeting: 'enemyHeroes',
+      targeting: 'enemyUnits',
       damageType: 'physical',
       piercesImmunity: null,
       dispellable: 'soft',
@@ -297,7 +369,7 @@ export const AWAKEN_HEROES: AwakenHero[] = [
         },
         {
           label: { zh: '攻击伤害：', en: 'Attack Damage:', ru: 'УРОН ОТ АТАКИ:' },
-          levels: ['30', '45', '60', '75', '90'],
+          levels: ['30', '40', '50', '60', '70'],
           percent: true,
           aoe: false,
           spellAmp: false,
@@ -523,35 +595,6 @@ export const AWAKEN_HEROES: AwakenHero[] = [
           spellAmp: false,
         },
       ],
-      cooldown: null,
-      manaCost: null,
-      lore: null,
-    },
-  },
-  {
-    heroName: 'npc_dota_hero_slark',
-    abilityName: 'special_bonus_unique_slark_permanent_essence_awaken',
-    freeTrial: true,
-    art: 'slark.af0aa43b.webp',
-    icon: 'slark_essence_shift.2ac17b05.webp',
-    name: { zh: '斯拉克', en: 'Slark', ru: 'Slark' },
-    title: {
-      zh: "<font color='#d000ff'>精华侵蚀 觉醒</font>",
-      en: "<font color='#d000ff'>Essence Erosion Awakened</font>",
-      ru: "<font color='#d000ff'>Разъедание сущности: пробуждение</font>",
-    },
-    desc: {
-      zh: "斯拉克击杀敌人时，将能量转移偷取属性总量的10%永久偷走该英雄的全属性。<br>敌方英雄的基础属性最低保留<font color='#FFFFFF'><b>1</b></font>点。",
-      en: "When Slark kills an enemy hero, he permanently steals 10% of the total attributes his Essence Shift has taken from that hero.<br>An enemy hero's base attributes never fall below <font color='#FFFFFF'><b>1</b></font>.",
-      ru: "Когда Сларк убивает вражеского героя, он навсегда забирает 10% от общего количества атрибутов, похищенных у этого героя его способностью «Перенос сущности».<br>Базовые атрибуты вражеского героя не опускаются ниже <font color='#FFFFFF'><b>1</b></font>.",
-    },
-    ability: {
-      behavior: 'passive',
-      targeting: null,
-      damageType: null,
-      piercesImmunity: null,
-      dispellable: null,
-      values: [],
       cooldown: null,
       manaCost: null,
       lore: null,
@@ -1797,7 +1840,7 @@ export const AWAKEN_HEROES: AwakenHero[] = [
             en: 'Max Health Damage per Second:',
             ru: 'УРОН ОТ МАКС. ЗДОРОВЬЯ В СЕКУНДУ:',
           },
-          levels: ['0.6', '0.9', '1.2', '1.5', '1.8'],
+          levels: ['0.8', '1.0', '1.2', '1.4', '1.6'],
           percent: true,
           aoe: false,
           spellAmp: true,
@@ -1961,6 +2004,35 @@ export const AWAKEN_HEROES: AwakenHero[] = [
         en: 'No need to argue about it anymore.',
         ru: 'Теперь можно и не ссориться.',
       },
+    },
+  },
+  {
+    heroName: 'npc_dota_hero_slark',
+    abilityName: 'special_bonus_unique_slark_permanent_essence_awaken',
+    freeTrial: false,
+    art: 'slark.af0aa43b.webp',
+    icon: 'slark_essence_shift.2ac17b05.webp',
+    name: { zh: '斯拉克', en: 'Slark', ru: 'Slark' },
+    title: {
+      zh: "<font color='#d000ff'>精华侵蚀 觉醒</font>",
+      en: "<font color='#d000ff'>Essence Erosion Awakened</font>",
+      ru: "<font color='#d000ff'>Разъедание сущности: пробуждение</font>",
+    },
+    desc: {
+      zh: "斯拉克击杀敌人时，将能量转移偷取属性总量的10%永久偷走该英雄的全属性。<br>敌方英雄的基础属性最低保留<font color='#FFFFFF'><b>1</b></font>点。",
+      en: "When Slark kills an enemy hero, he permanently steals 10% of the total attributes his Essence Shift has taken from that hero.<br>An enemy hero's base attributes never fall below <font color='#FFFFFF'><b>1</b></font>.",
+      ru: "Когда Сларк убивает вражеского героя, он навсегда забирает 10% от общего количества атрибутов, похищенных у этого героя его способностью «Перенос сущности».<br>Базовые атрибуты вражеского героя не опускаются ниже <font color='#FFFFFF'><b>1</b></font>.",
+    },
+    ability: {
+      behavior: 'passive',
+      targeting: null,
+      damageType: null,
+      piercesImmunity: null,
+      dispellable: null,
+      values: [],
+      cooldown: null,
+      manaCost: null,
+      lore: null,
     },
   },
 ];

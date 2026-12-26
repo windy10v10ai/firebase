@@ -1,5 +1,6 @@
 {
   "art": {
+    "npc_dota_hero_huskar": "huskar.8424523f.webp",
     "npc_dota_hero_tidehunter": "tidehunter.4adeefe6.webp",
     "npc_dota_hero_monkey_king": "monkey_king.c1d91ac3.webp",
     "npc_dota_hero_spirit_breaker": "spirit_breaker.8e691f0e.webp",
@@ -9,7 +10,6 @@
     "npc_dota_hero_juggernaut": "juggernaut.3e6f5235.webp",
     "npc_dota_hero_abaddon": "abaddon.a4dc4053.webp",
     "npc_dota_hero_abyssal_underlord": "abyssal_underlord.bb075df0.webp",
-    "npc_dota_hero_slark": "slark.af0aa43b.webp",
     "npc_dota_hero_centaur": "centaur.e5d6c053.webp",
     "npc_dota_hero_rattletrap": "rattletrap.d675296a.webp",
     "npc_dota_hero_storm_spirit": "storm_spirit.d1a722c4.webp",
@@ -45,9 +45,11 @@
     "npc_dota_hero_necrolyte": "necrolyte.422957a5.webp",
     "npc_dota_hero_axe": "axe.ea864fd4.webp",
     "npc_dota_hero_sniper": "sniper.c3187c93.webp",
-    "npc_dota_hero_pudge": "pudge.f0968078.webp"
+    "npc_dota_hero_pudge": "pudge.f0968078.webp",
+    "npc_dota_hero_slark": "slark.af0aa43b.webp"
   },
   "icons": {
+    "huskar_life_break": "huskar_life_break.8ceaf97a.webp",
     "tidehunter_anchor_smash": "tidehunter_anchor_smash.ed73b9c5.webp",
     "monkey_king_wukongs_command_ti9": "monkey_king_wukongs_command_ti9.153fc5d1.webp",
     "spirit_breaker_charge_of_darkness": "spirit_breaker_charge_of_darkness.00290727.webp",
@@ -57,7 +59,6 @@
     "juggernaut_blade_fury_immortal_crimson": "juggernaut_blade_fury_immortal_crimson.65715ed0.webp",
     "abaddon_borrowed_time": "abaddon_borrowed_time.3737ee83.webp",
     "abyssal_underlord_atrophy_aura": "abyssal_underlord_atrophy_aura.e1d68787.webp",
-    "slark_essence_shift": "slark_essence_shift.2ac17b05.webp",
     "centaur_double_edge": "centaur_double_edge.26a131eb.webp",
     "rattletrap_overclocking": "rattletrap_overclocking.6017c7b3.webp",
     "storm_spirit_ball_lightning": "storm_spirit_ball_lightning.e60832b8.webp",
@@ -93,6 +94,7 @@
     "necrolyte/apostle_of_decay_icons/necrolyte_heartstopper_aura": "necrolyte_heartstopper_aura.3189edc7.webp",
     "axe_auto_culling_blade": "axe_auto_culling_blade.3bdb87a4.webp",
     "sniper_assassinate_muh_keen_gun": "sniper_assassinate_muh_keen_gun.76b04c16.webp",
-    "pudge_meat_hook": "pudge_meat_hook.0d1374a5.webp"
+    "pudge_meat_hook": "pudge_meat_hook.0d1374a5.webp",
+    "slark_essence_shift": "slark_essence_shift.2ac17b05.webp"
   }
 }

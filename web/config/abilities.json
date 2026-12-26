@@ -13,9 +13,9 @@
   },
   "ability_charge_damage": {
     "icon": "ability_charge_damage.c522ed06.webp",
-    "zh": "蝴蝶效应 · 青凝",
+    "zh": "蝴蝶效应：青凝",
     "en": "Butterfly Effect: Cyan",
-    "ru": "Эффект бабочки · Бирюза"
+    "ru": "Эффект бабочки: Бирюза"
   },
   "ability_fate_roulette": {
     "icon": "ability_fate_roulette.d0fd5920.webp",
@@ -25,39 +25,39 @@
   },
   "ability_trigger_learned_skills": {
     "icon": "ability_trigger_learned_skills.6d6de129.webp",
-    "zh": "蝴蝶效应 · 蓝武",
+    "zh": "蝴蝶效应：蓝武",
     "en": "Butterfly Effect: Blue",
-    "ru": "Эффект бабочки · Лазурь"
+    "ru": "Эффект бабочки: Лазурь"
   },
   "ability_trigger_on_active": {
     "icon": "ability_trigger_on_active.c22032fb.webp",
-    "zh": "蝴蝶效应 · 紫啸",
+    "zh": "蝴蝶效应：紫啸",
     "en": "Butterfly Effect: Purple",
-    "ru": "Эффект бабочки · Пурпур"
+    "ru": "Эффект бабочки: Пурпур"
   },
   "ability_trigger_on_attacked": {
     "icon": "ability_trigger_on_attacked.4c68fe23.webp",
-    "zh": "蝴蝶效应 · 金身",
+    "zh": "蝴蝶效应：金身",
     "en": "Butterfly Effect: Gold",
-    "ru": "Эффект бабочки · Золото"
+    "ru": "Эффект бабочки: Золото"
   },
   "ability_trigger_on_cast": {
     "icon": "ability_trigger_on_cast.a737420c.webp",
-    "zh": "蝴蝶效应 · 红魔",
+    "zh": "蝴蝶效应：红魔",
     "en": "Butterfly Effect: Red",
-    "ru": "Эффект бабочки · Багрянец"
+    "ru": "Эффект бабочки: Багрянец"
   },
   "ability_trigger_on_move": {
     "icon": "ability_trigger_on_move.d2e088dd.webp",
-    "zh": "蝴蝶效应 · 橙影",
+    "zh": "蝴蝶效应：橙影",
     "en": "Butterfly Effect: Orange",
-    "ru": "Эффект бабочки · Янтарь"
+    "ru": "Эффект бабочки: Янтарь"
   },
   "ability_trigger_on_spell_reflect": {
     "icon": "ability_trigger_on_spell_reflect.10166470.webp",
-    "zh": "蝴蝶效应 · 绿莲",
+    "zh": "蝴蝶效应：绿莲",
     "en": "Butterfly Effect: Green",
-    "ru": "Эффект бабочки · Лотос"
+    "ru": "Эффект бабочки: Лотос"
   },
   "abyssal_underlord_atrophy_aura": {
     "icon": "abyssal_underlord_atrophy_aura.49c297e1.webp",

@@ -118,7 +118,7 @@
 属性的取法：
 
 - **技能**：`AbilityBehavior` 只取一个显示，优先级为 切换 > 持续施法 > 自动施放 > 光环 > 被动 > 单位或点目标（同时有 `UNIT_TARGET` 与 `POINT`）> 单位目标 > 点目标 > 无目标
-- **影响**：`AbilityUnitTargetTeam` 定敌方、友方或双方；`AbilityUnitTargetType` 只含 `HERO` 不含 `BASIC` 时写「英雄」，否则写「单位」；没写类型时只写「敌方」「友方」
+- **影响**：`AbilityUnitTargetTeam` 定敌方、友方或双方；`AbilityUnitTargetType` 含 `HERO`、不含 `BASIC` 与 `CREEP` 时写「英雄」，否则写「单位」；没写类型时只写「敌方」「友方」
 - **无视减益免疫**：`SPELL_IMMUNITY_*_YES` 为是、`*_NO` 为否，`ALLIES_YES_ENEMIES_NO` 单独一种
 - **能否驱散**：`SPELL_DISPELLABLE_YES_STRONG` 仅强驱散、`YES` 是、`NO` 无法驱散
 
