@@ -1,9 +1,22 @@
 import { useTranslations } from 'next-intl';
 
+import { ANNIVERSARY_PERIOD } from '@/app/lib/check-in-board';
+
 import type { CheckInPrize } from '@/app/lib/player-info';
 import type { ReactNode } from 'react';
 
 export type PrizeLike = Pick<CheckInPrize, 'type' | 'amount'>;
+
+/** 签到板的外观：周年庆月份用周年庆头图与文案，其他月份用普通版 */
+export function useCheckInSkin(period: string) {
+  const t = useTranslations('checkInBoard.skin');
+  const skin = period === ANNIVERSARY_PERIOD ? 'anniversary' : 'daily';
+  return {
+    title: t(`${skin}.title`),
+    subtitle: t(`${skin}.subtitle`),
+    heroClass: skin === 'daily' ? 'check-in-hero-daily' : '',
+  };
+}
 
 /** 大奖在界面上的叫法：会员天数、洗点券 */
 export function usePrizeName() {

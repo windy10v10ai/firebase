@@ -5,6 +5,8 @@ import { useTranslations } from 'next-intl';
 
 import AcceleratorHint from '@/app/components/AcceleratorHint';
 import SteamLoginButton from '@/app/components/SteamLoginButton';
+import { useCheckInSkin } from '@/app/components/use-check-in-text';
+import { currentPeriod } from '@/app/lib/check-in-board';
 import { isCheckInBoardOpen } from '@/app/lib/player-info';
 
 import LevelTile from './LevelTile';
@@ -24,6 +26,7 @@ export default function LoginBanner() {
   const tSample = useTranslations('home.sample');
   const tSummary = useTranslations('home.summary');
   const tCheckIn = useTranslations('checkInBoard');
+  const skin = useCheckInSkin(currentPeriod());
 
   return (
     <section className="hero-panel card-pad">
@@ -53,7 +56,7 @@ export default function LoginBanner() {
         <div className="flex flex-col gap-0.5 rounded-xl border border-hero-panel-border bg-hero-sample px-3.5 py-3 text-sm">
           <p className="flex items-center gap-2.5 font-bold text-heading">
             <PartyPopper className="size-[18px] shrink-0 text-member-strong" aria-hidden="true" />
-            {tCheckIn('title')}
+            {skin.title}
           </p>
           <p className="text-content">{tCheckIn('loginHint')}</p>
         </div>

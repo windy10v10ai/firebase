@@ -1,5 +1,6 @@
 import { ConflictException, ForbiddenException } from '@nestjs/common';
 
+import { ANNIVERSARY_PRIZES, DAILY_PRIZES, prizesFor } from './check-in-board.config';
 import { CheckInBoardService, pickFlipCard, toDay, toPeriod } from './check-in-board.service';
 import { CheckInBoard, CheckInFlip } from './entities/check-in-board.entity';
 
@@ -33,6 +34,22 @@ describe('日期与月份', () => {
   });
 });
 
+describe('prizesFor', () => {
+  it('2026-12 用周年庆大奖表', () => {
+    expect(prizesFor('2026-12')).toBe(ANNIVERSARY_PRIZES);
+    expect(prizesFor('2026-12').map((prize) => prize.at)).toEqual([4, 12, 20, 28]);
+  });
+
+  it('其他月份用常驻大奖表', () => {
+    expect(prizesFor('2027-01')).toBe(DAILY_PRIZES);
+    expect(prizesFor('2027-12')).toBe(DAILY_PRIZES);
+    expect(DAILY_PRIZES).toEqual([
+      { at: 12, type: 'memberDays', amount: 1 },
+      { at: 24, type: 'resetVoucher', amount: 1 },
+    ]);
+  });
+});
+
 describe('CheckInBoardService', () => {
   const now = new Date('2026-12-04T08:00:00Z');
   let stored: CheckInBoard | null;
@@ -46,18 +63,18 @@ describe('CheckInBoardService', () => {
   let service: CheckInBoardService;
 
   const flipOf = (day: string): CheckInFlip => ({ day, type: 'season', amount: 50 });
-  const seed = (count: number, lastDay: string) => {
+  const seed = (count: number, lastDay: string, period = '2026-12') => {
     const flips = Array.from({ length: count - 1 }, (_, i) =>
-      flipOf(`2026-12-${String(i + 1).padStart(2, '0')}`),
+      flipOf(`${period}-${String(i + 1).padStart(2, '0')}`),
     );
     flips.push(flipOf(lastDay));
-    stored = { id: '1_2026-12', steamId: 1, period: '2026-12', flips };
+    stored = { id: `1_${period}`, steamId: 1, period, flips };
   };
 
   beforeEach(() => {
     stored = null;
     repository = {
-      findById: jest.fn(async () => stored),
+      findById: jest.fn(async (id: string) => (stored?.id === id ? stored : null)),
       create: jest.fn(),
       update: jest.fn(),
     };
@@ -82,11 +99,23 @@ describe('CheckInBoardService', () => {
     await expect(service.getBoard(1, new Date('2026-11-30T23:59:59Z'))).resolves.toBeUndefined();
   });
 
-  it('结束后：403，看不到签到板', async () => {
-    const end = new Date('2027-01-01T00:00:00Z');
-    await expect(service.checkIn(1, end)).rejects.toThrow(ForbiddenException);
-    expect(repository.create).not.toHaveBeenCalled();
-    await expect(service.getBoard(1, end)).resolves.toBeUndefined();
+  it('2027 年 1 月起仍开放：建新月份的板，12 月的板不带过来', async () => {
+    seed(28, '2026-12-30');
+    const first = new Date('2027-01-01T00:00:00Z');
+
+    const board = await service.getBoard(1, first);
+    expect(board).toMatchObject({ period: '2027-01', checkedToday: false, flips: [] });
+    expect(board?.prizes.map((prize) => prize.at)).toEqual([12, 24]);
+
+    const result = await service.checkIn(1, first, () => 0);
+    expect(result.period).toBe('2027-01');
+    expect(repository.findById).toHaveBeenCalledWith('1_2027-01');
+    expect(repository.create).toHaveBeenCalledWith({
+      id: '1_2027-01',
+      steamId: 1,
+      period: '2027-01',
+      flips: [{ day: '2027-01-01', type: 'season', amount: 50 }],
+    });
   });
 
   it('12 月 31 日 23:59 UTC 仍可签', async () => {
@@ -145,6 +174,39 @@ describe('CheckInBoardService', () => {
     expect(playerService.addResetVoucher).toHaveBeenCalledWith(1, 1);
     expect(playerService.upsertAddPoint).not.toHaveBeenCalled();
     expect(membersService.addGiftDays).not.toHaveBeenCalled();
+  });
+
+  it('1 月第 12 次签到：只发 1 天会员', async () => {
+    seed(11, '2027-01-11', '2027-01');
+
+    const board = await service.checkIn(1, new Date('2027-01-12T08:00:00Z'), () => 0);
+
+    expect(membersService.addGiftDays).toHaveBeenCalledWith(1, 1, { reason: 'check_in_board' });
+    expect(playerService.upsertAddPoint).not.toHaveBeenCalled();
+    expect(playerService.addResetVoucher).not.toHaveBeenCalled();
+    expect(board.flips[11]).toEqual({
+      day: '2027-01-12',
+      prize: { type: 'memberDays', amount: 1 },
+    });
+  });
+
+  it('1 月第 24 次签到：只发 1 张洗点券', async () => {
+    seed(23, '2027-01-23', '2027-01');
+
+    await service.checkIn(1, new Date('2027-01-24T08:00:00Z'), () => 0);
+
+    expect(playerService.addResetVoucher).toHaveBeenCalledWith(1, 1);
+    expect(playerService.upsertAddPoint).not.toHaveBeenCalled();
+    expect(membersService.addGiftDays).not.toHaveBeenCalled();
+  });
+
+  it('1 月的第 4 次签到不是大奖格，照常抽积分牌', async () => {
+    seed(3, '2027-01-03', '2027-01');
+
+    await service.checkIn(1, new Date('2027-01-04T08:00:00Z'), () => 0);
+
+    expect(membersService.addGiftDays).not.toHaveBeenCalled();
+    expect(playerService.upsertAddPoint).toHaveBeenCalled();
   });
 
   it('今天已签：409，不重复发奖', async () => {

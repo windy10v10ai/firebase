@@ -1008,12 +1008,17 @@ header[data-transparent] .header-divider {
   }
 
   .check-in-hero {
+    --check-in-hero-image: url(/images/check-in/header.webp);
     height: 96px;
     background:
       linear-gradient(90deg, transparent 38%, rgba(0, 0, 0, 0.5) 70%, rgba(0, 0, 0, 0.75)),
       linear-gradient(180deg, transparent 50%, var(--color-hero) 100%),
-      url(/images/check-in/header.webp) -64px 22% / auto 200% no-repeat,
+      var(--check-in-hero-image) -64px 22% / auto 200% no-repeat,
       var(--color-hero);
+  }
+
+  .check-in-hero-daily {
+    --check-in-hero-image: url(/images/check-in/header-daily.webp);
   }
 
   .check-in-cards {
