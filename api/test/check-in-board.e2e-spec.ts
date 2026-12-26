@@ -88,13 +88,13 @@ describe('6 周年签到板 (e2e)', () => {
   const info = (steamId: number, time = NOW) => web('get', infoUrl(steamId), steamId, time);
 
   // 逐天签到要靠真实时间走一个月，只能直接写签到板
-  async function seedBoard(steamId: number, count: number) {
+  async function seedBoard(steamId: number, count: number, period = '2026-12') {
     const flips: CheckInFlip[] = Array.from({ length: count }, (_, i) => ({
-      day: `2026-12-${String(i + 1).padStart(2, '0')}`,
+      day: `${period}-${String(i + 1).padStart(2, '0')}`,
       type: 'season',
       amount: 50,
     }));
-    await boardRepository.create({ id: `${steamId}_2026-12`, steamId, period: '2026-12', flips });
+    await boardRepository.create({ id: `${steamId}_${period}`, steamId, period, flips });
   }
 
   // 已过期或指定到期日的会员无法靠接口造出，只能直接写
@@ -145,10 +145,11 @@ describe('6 周年签到板 (e2e)', () => {
       expect(next.body.checkInBoard.flips).toHaveLength(2);
     });
 
-    it('12 月 31 日 23:59 UTC 仍可签；1 月 1 日换新月份的板，大奖表换成常驻版', async () => {
+    it('12 月 31 日 23:59 UTC 仍可签；1 月 1 日换新月份的板，带元旦节日大奖', async () => {
       const steamId = 710000003;
       await createPlayer(app, { steamId });
       expectStatus(await checkIn(steamId, '2026-12-31T23:59:00.000Z'), 201);
+      const beforePlayer = await getPlayer(app, steamId);
 
       const newMonth = '2027-01-01T00:00:00.000Z';
       const before = expectStatus(await info(steamId, newMonth), 200);
@@ -158,12 +159,44 @@ describe('6 周年签到板 (e2e)', () => {
         flips: [],
       });
       expect(before.body.checkInBoard.prizes.map((prize: { at: number }) => prize.at)).toEqual([
-        12, 24,
+        1, 12, 24,
       ]);
 
       const response = expectStatus(await checkIn(steamId, newMonth), 201);
       expect(response.body.checkInBoard.period).toBe('2027-01');
-      expect(response.body.checkInBoard.flips).toHaveLength(1);
+      expect(response.body.checkInBoard.flips).toEqual([
+        { day: '2027-01-01', prize: { type: 'season', amount: 2000 } },
+      ]);
+      const afterPlayer = await getPlayer(app, steamId);
+      expect(afterPlayer.seasonPointTotal).toBe(beforePlayer.seasonPointTotal + 2000);
+      expect(afterPlayer.memberPointTotal).toBe(beforePlayer.memberPointTotal);
+    });
+
+    it('节日月份的大奖表各加一个 2000 勇士积分大奖，普通月份仍为常驻表', async () => {
+      const steamId = 710000008;
+      await createPlayer(app, { steamId });
+      const holidayMonths: [string, number][] = [
+        ['2027-01-10T08:00:00.000Z', 1],
+        ['2027-02-10T08:00:00.000Z', 6],
+        ['2027-05-10T08:00:00.000Z', 1],
+        ['2027-06-10T08:00:00.000Z', 9],
+        ['2027-10-10T08:00:00.000Z', 1],
+      ];
+
+      for (const [time, at] of holidayMonths) {
+        const response = expectStatus(await info(steamId, time), 200);
+        expect(response.body.checkInBoard.prizes).toEqual([
+          { at, type: 'season', amount: 2000 },
+          { at: 12, type: 'memberDays', amount: 1 },
+          { at: 24, type: 'resetVoucher', amount: 1 },
+        ]);
+      }
+
+      const normal = expectStatus(await info(steamId, '2027-03-10T08:00:00.000Z'), 200);
+      expect(normal.body.checkInBoard.prizes).toEqual([
+        { at: 12, type: 'memberDays', amount: 1 },
+        { at: 24, type: 'resetVoucher', amount: 1 },
+      ]);
     });
 
     it('写入后跨过 UTC 0 点：响应仍是刚写入的签到板，不是「今天未签」', async () => {
@@ -296,6 +329,27 @@ describe('6 周年签到板 (e2e)', () => {
       const player = await getPlayer(app, steamId);
       expect(player.seasonPointTotal).toBe(0);
       expect(player.memberPointTotal).toBe(0);
+    });
+  });
+
+  describe('节日大奖', () => {
+    it('2027-02 第 6 次签到：只发 2000 勇士积分，记录里只有大奖', async () => {
+      const steamId = 710000180;
+      await createPlayer(app, { steamId });
+      await seedBoard(steamId, 5, '2027-02');
+
+      const response = expectStatus(await checkIn(steamId, '2027-02-06T08:00:00.000Z'), 201);
+
+      const flips = response.body.checkInBoard.flips;
+      expect(flips).toHaveLength(6);
+      expect(flips[5]).toEqual({
+        day: '2027-02-06',
+        prize: { type: 'season', amount: 2000 },
+      });
+      const player = await getPlayer(app, steamId);
+      expect(player.seasonPointTotal).toBe(2000);
+      expect(player.memberPointTotal).toBe(0);
+      expect(player.resetVoucher ?? 0).toBe(0);
     });
   });
 

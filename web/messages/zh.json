@@ -1146,7 +1146,8 @@
     "prize": {
       "memberDays": "{days}天会员",
       "resetVoucher": "洗点券",
-      "resetVouchers": "洗点券×{count}"
+      "resetVouchers": "洗点券×{count}",
+      "season": "{amount}勇士积分"
     },
     "skin": {
       "anniversary": {
@@ -1163,7 +1164,8 @@
     "total": "累计签到{count}天",
     "prizeShort": {
       "memberDays": "{days}天会员",
-      "resetVoucher": "洗点券"
+      "resetVoucher": "洗点券",
+      "season": "{amount}积分"
     },
     "tapToday": "点今天的格子签到",
     "todayCell": "今天签到",
