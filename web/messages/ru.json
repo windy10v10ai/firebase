@@ -1147,7 +1147,7 @@
       "memberDays": "{days, plural, one {# день} few {# дня} many {# дней} other {# дня}} подписки",
       "resetVoucher": "купон на сброс атрибутов",
       "resetVouchers": "купоны на сброс атрибутов ×{count}",
-      "season": "{amount} боевых очков"
+      "battle": "{amount} боевых очков"
     },
     "skin": {
       "anniversary": {
@@ -1165,7 +1165,7 @@
     "prizeShort": {
       "memberDays": "{days, plural, one {# день} few {# дня} many {# дней} other {# дня}}",
       "resetVoucher": "Купон",
-      "season": "{amount} очков"
+      "battle": "{amount} очков"
     },
     "tapToday": "Нажмите на сегодняшнюю клетку, чтобы отметиться",
     "todayCell": "Отметиться сегодня",

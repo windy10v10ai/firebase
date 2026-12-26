@@ -18,7 +18,7 @@ export function useCheckInSkin(period: string) {
   };
 }
 
-/** 大奖在界面上的叫法：会员天数、洗点券、勇士积分 */
+/** 大奖在界面上的叫法 */
 export function usePrizeName() {
   const t = useTranslations('checkInBoard.prize');
   return (prize: PrizeLike): string => {
@@ -26,13 +26,13 @@ export function usePrizeName() {
       return t('memberDays', { days: prize.amount });
     }
     if (prize.type === 'season') {
-      return t('season', { amount: prize.amount });
+      return t('battle', { amount: prize.amount });
     }
     return prize.amount > 1 ? t('resetVouchers', { count: prize.amount }) : t('resetVoucher');
   };
 }
 
-/** 签到板大奖格下方贴签上的短名，格子窄，英俄文只写天数、券名或简写积分 */
+/** 签到板大奖格下方贴签上的短名，格子窄，放不下全名 */
 export function usePrizeShortName() {
   const t = useTranslations('checkInBoard.prizeShort');
   return (prize: PrizeLike): string => {
@@ -40,7 +40,7 @@ export function usePrizeShortName() {
       return t('memberDays', { days: prize.amount });
     }
     if (prize.type === 'season') {
-      return t('season', { amount: prize.amount });
+      return t('battle', { amount: prize.amount });
     }
     return t('resetVoucher');
   };

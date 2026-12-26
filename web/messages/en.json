@@ -1147,7 +1147,7 @@
       "memberDays": "{days, plural, one {# day} other {# days}} of membership",
       "resetVoucher": "a reset voucher",
       "resetVouchers": "{count} reset vouchers",
-      "season": "{amount} Battle Points"
+      "battle": "{amount} Battle Points"
     },
     "skin": {
       "anniversary": {
@@ -1165,7 +1165,7 @@
     "prizeShort": {
       "memberDays": "{days, plural, one {# day} other {# days}}",
       "resetVoucher": "Voucher",
-      "season": "{amount} BP"
+      "battle": "{amount} BP"
     },
     "tapToday": "Tap today's square to check in",
     "todayCell": "Check in today",
