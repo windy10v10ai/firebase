@@ -8396,7 +8396,7 @@
     },
     "ability": {
       "behavior": "target",
-      "targeting": "enemyHeroes",
+      "targeting": "enemyUnits",
       "damageType": null,
       "piercesImmunity": null,
       "dispellable": null,

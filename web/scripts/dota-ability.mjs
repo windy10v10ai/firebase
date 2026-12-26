@@ -224,7 +224,7 @@ function behaviorOf(raw) {
 
 function targetingOf(team, type) {
   if (!team) return null;
-  const heroesOnly = !!type && type.includes('HERO') && !type.includes('BASIC');
+  const heroesOnly = !!type && type.includes('HERO') && !/BASIC|CREEP/.test(type);
   if (team.includes('ENEMY')) return type ? (heroesOnly ? 'enemyHeroes' : 'enemyUnits') : 'enemy';
   if (team.includes('FRIENDLY'))
     return type ? (heroesOnly ? 'alliedHeroes' : 'alliedUnits') : 'allies';
