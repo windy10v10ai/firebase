@@ -4,7 +4,7 @@
 
 /** 生成时 game 仓库的位置，下次同步时用它算出变更说明。必定是 develop 上的提交 */
 export const AWAKEN_SOURCE = {
-  gameCommit: 'd6b760996bad05b4e0c9890c5a9f19fe5ed87db7',
+  gameCommit: '9c2ac192b682a6e6b6f2b49f327c9a05727e1738',
   dotaVersion: '7.42a',
 } as const;
 
@@ -86,6 +86,50 @@ export interface AwakenHero {
 /** 顺序照 game 的 AWAKEN_ABILITIES，排序规则见 game 仓库 awaken-ability skill */
 export const AWAKEN_HEROES: AwakenHero[] = [
   {
+    heroName: 'npc_dota_hero_medusa',
+    abilityName: 'medusa_split_shot_awaken',
+    freeTrial: true,
+    art: 'medusa.50f5a0c3.webp',
+    icon: 'medusa_split_shot.3ddfcaec.webp',
+    name: { zh: '美杜莎', en: 'Medusa', ru: 'Medusa' },
+    title: {
+      zh: "<font color='#d000ff'>分裂箭 觉醒</font>",
+      en: "<font color='#d000ff'>Split Shot Awakened</font>",
+      ru: "<font color='#d000ff'>Split Shot: пробуждение</font>",
+    },
+    desc: {
+      zh: "美杜莎施展魔法将她的箭分裂成若干支箭矢。分裂箭造成的伤害为正常攻击力的一定百分比。<br><br><font color='#d000ff'>觉醒强化：</font>分裂箭始终生效。<br>开启后改射魔法箭，造成等量<font color='#05CAFF'>魔法伤害</font>，每支箭命中回复<font color='#FFFFFF'><b>0.2%</b></font>最大魔法值。<br><br><h1>阿哈利姆神杖</h1>使分裂箭的次级攻击也能继承攻击特效，并且目标数量提升。<br><br><font color='#d000ff'>觉醒强化：</font>学会石化凝视后，主箭每8秒可将命中的敌方英雄<font color='#2DD5E4'>石化</font>一次，时长与石化凝视的石化效果相同。",
+      en: "Medusa magically splits her shot into several arrows. These arrows deal a lower percent of her normal damage.<br><br><font color='#d000ff'>Awakening:</font> Split Shot is always active.<br>Toggle on to fire magic arrows that deal the same amount as <font color='#05CAFF'>magical damage</font>. Each arrow that hits restores <font color='#FFFFFF'><b>0.2%</b></font> of max mana.<br><br><h1>Aghanim's Scepter</h1>Allows on-hit effects to apply to the secondary attacks from Split Shot. Increases arrow count.<br><br><font color='#d000ff'>Awakening:</font> Once Stone Gaze is learned, the main arrow <font color='#2DD5E4'>petrifies</font> the enemy hero it hits for the same time as Stone Gaze's petrify, at most once every 8 seconds.",
+      ru: "Герой магически расщепляет свои стрелы, атакуя несколько целей, но при этом нанося меньше урона.<br><br><font color='#d000ff'>Пробуждение:</font> Split Shot действует всегда.<br>Включите, чтобы выпускать магические стрелы, наносящие столько же <font color='#05CAFF'>магического урона</font>. Каждое попадание стрелы восстанавливает <font color='#FFFFFF'><b>0.2%</b></font> максимальной маны.<br><br><h1>Aghanim's Scepter</h1>Увеличивает число дополнительных целей. На них также накладываются эффекты атаки.<br><br><font color='#d000ff'>Пробуждение:</font> после изучения Stone Gaze основная стрела обращает вражеского героя в <font color='#2DD5E4'>камень</font> на тот же срок, что и окаменение от Stone Gaze, не чаще раза в 8 сек.",
+    },
+    ability: {
+      behavior: 'toggle',
+      targeting: null,
+      damageType: null,
+      piercesImmunity: 'yes',
+      dispellable: 'no',
+      values: [
+        {
+          label: { zh: '攻击力百分比：', en: 'ATTACK DAMAGE:', ru: 'УРОН ОТ АТАКИ:' },
+          levels: ['50', '60', '70', '80', '90'],
+          percent: true,
+          aoe: false,
+          spellAmp: false,
+        },
+        {
+          label: { zh: '额外目标数：', en: 'EXTRA TARGETS:', ru: 'ДОПОЛНИТЕЛЬНЫЕ ЦЕЛИ:' },
+          levels: ['4'],
+          percent: false,
+          aoe: false,
+          spellAmp: false,
+        },
+      ],
+      cooldown: null,
+      manaCost: null,
+      lore: null,
+    },
+  },
+  {
     heroName: 'npc_dota_hero_huskar',
     abilityName: 'huskar_life_break_awaken',
     freeTrial: true,
@@ -99,8 +143,8 @@ export const AWAKEN_HEROES: AwakenHero[] = [
     },
     desc: {
       zh: "哈斯卡牺牲自己的生命来摧毁敌人的生命，他跃向<font color='#FFFFFF'><b>目标地点</b></font>，对着陆区域内所有敌人造成其当前生命值一定百分比的<font color='#05CAFF'>魔法伤害</font>，并且降低移动和攻击速度。哈斯卡在跳跃过程中以及着陆后2秒内为<font color='#FFCC66'>减益免疫</font>，并且魔法抗性提升80%。<br><br>驱散类型：弱驱散<br><br><font color='#d000ff'>觉醒强化：</font>牺牲可以对地施放，作用于着陆区域内所有敌人。<br><br><h1>阿哈利姆神杖</h1>着陆时强迫区域内敌人攻击哈斯卡3秒，并提升施法距离。",
-      en: "Huskar draws upon his health to break his enemies' lives, leaping to a <font color='#FFFFFF'><b>target point</b></font> to shatter a percentage of the current health of all enemies in the area where he lands, dealing <font color='#05CAFF'>magical damage</font> and slowing both their movement and attack speed. While leaping and for 2 seconds after landing, Huskar is <font color='#FFCC66'>Debuff Immune</font> and has 80% increased magic resistance.<br><br>DISPEL TYPE: Basic Dispel<br><br><font color='#d000ff'>Awakening:</font>Life Break becomes a ground target ability, affecting all enemies in the area where Huskar lands.<br><br><h1>Aghanim's Scepter</h1>Forces enemies in the landing area to attack Huskar for 3 seconds and increases cast range.",
-      ru: "Хаскар жертвует своим здоровьем, чтобы сокрушить врагов: он прыгает в <font color='#FFFFFF'><b>указанную точку</b></font> и наносит всем врагам в области приземления <font color='#05CAFF'>магический урон</font> в процентах от их текущего здоровья, а также замедляет их передвижение и атаку. Во время прыжка и в течение 2 сек. после приземления Хаскар <font color='#FFCC66'>невосприимчив к негативным эффектам</font>, а его сопротивление магии увеличено на 80%.<br><br>Тип развеивания: простое<br><br><font color='#d000ff'>Пробуждение:</font>Life Break можно применять на землю, способность действует на всех врагов в области приземления.<br><br><h1>Aghanim's Scepter</h1>При приземлении заставляет врагов в области атаковать Хаскара в течение 3 сек. и увеличивает дальность применения.",
+      en: "Huskar draws upon his health to break his enemies' lives, leaping to a <font color='#FFFFFF'><b>target point</b></font> to shatter a percentage of the current health of all enemies in the area where he lands, dealing <font color='#05CAFF'>magical damage</font> and slowing both their movement and attack speed. While leaping and for 2 seconds after landing, Huskar is <font color='#FFCC66'>Debuff Immune</font> and has 80% increased magic resistance.<br><br>DISPEL TYPE: Basic Dispel<br><br><font color='#d000ff'>Awakening:</font> Life Break becomes a ground target ability, affecting all enemies in the area where Huskar lands.<br><br><h1>Aghanim's Scepter</h1>Forces enemies in the landing area to attack Huskar for 3 seconds and increases cast range.",
+      ru: "Хаскар жертвует своим здоровьем, чтобы сокрушить врагов: он прыгает в <font color='#FFFFFF'><b>указанную точку</b></font> и наносит всем врагам в области приземления <font color='#05CAFF'>магический урон</font> в процентах от их текущего здоровья, а также замедляет их передвижение и атаку. Во время прыжка и в течение 2 сек. после приземления Хаскар <font color='#FFCC66'>невосприимчив к негативным эффектам</font>, а его сопротивление магии увеличено на 80%.<br><br>Тип развеивания: простое<br><br><font color='#d000ff'>Пробуждение:</font> Life Break можно применять на землю, способность действует на всех врагов в области приземления.<br><br><h1>Aghanim's Scepter</h1>При приземлении заставляет врагов в области атаковать Хаскара в течение 3 сек. и увеличивает дальность применения.",
     },
     ability: {
       behavior: 'point',
@@ -148,7 +192,7 @@ export const AWAKEN_HEROES: AwakenHero[] = [
           label: { zh: '作用范围：', en: 'RADIUS:', ru: 'РАДИУС ДЕЙСТВИЯ:' },
           levels: ['500'],
           percent: false,
-          aoe: false,
+          aoe: true,
           spellAmp: false,
         },
       ],
@@ -542,65 +586,6 @@ export const AWAKEN_HEROES: AwakenHero[] = [
     },
   },
   {
-    heroName: 'npc_dota_hero_abyssal_underlord',
-    abilityName: 'special_bonus_unique_underlord_demons_reach_awaken',
-    freeTrial: true,
-    art: 'abyssal_underlord.bb075df0.webp',
-    icon: 'abyssal_underlord_atrophy_aura.e1d68787.webp',
-    name: { zh: '孽主', en: 'Underlord', ru: 'Underlord' },
-    title: {
-      zh: "<font color='#d000ff'>恶魔之势 觉醒</font>",
-      en: "<font color='#d000ff'>Demon's Reach Awakened</font>",
-      ru: "<font color='#d000ff'>Демонический размах: пробуждение</font>",
-    },
-    desc: {
-      zh: '孽主在拥有衰退光环的攻击力加成时，攻击具有分裂效果。分裂距离随当前加成攻击力提高。',
-      en: "Underlord's attacks cleave while he has bonus damage from Atrophy Aura. Cleave distance increases with each point of bonus damage.",
-      ru: 'Атаки Владыки бездны наносят прорубающий урон, пока он получает дополнительный урон от Ауры атрофии. Дальность прорубания увеличивается с каждой единицей дополнительного урона.',
-    },
-    ability: {
-      behavior: 'passive',
-      targeting: null,
-      damageType: 'physical',
-      piercesImmunity: null,
-      dispellable: null,
-      values: [
-        {
-          label: { zh: '分裂伤害：', en: 'CLEAVE DAMAGE:', ru: 'УРОН ОТ ПРОРУБАНИЯ:' },
-          levels: ['100'],
-          percent: true,
-          aoe: false,
-          spellAmp: false,
-        },
-        {
-          label: {
-            zh: '分裂距离（基础）：',
-            en: 'CLEAVE DISTANCE (BASE):',
-            ru: 'ДАЛЬНОСТЬ ПРОРУБАНИЯ (БАЗОВАЯ):',
-          },
-          levels: ['100'],
-          percent: false,
-          aoe: false,
-          spellAmp: false,
-        },
-        {
-          label: {
-            zh: '分裂距离（每点叠加攻击力）：',
-            en: 'CLEAVE DISTANCE (PER STACK):',
-            ru: 'ДАЛЬНОСТЬ ПРОРУБАНИЯ (ЗА ЕДИНИЦУ УРОНА):',
-          },
-          levels: ['5'],
-          percent: false,
-          aoe: false,
-          spellAmp: false,
-        },
-      ],
-      cooldown: null,
-      manaCost: null,
-      lore: null,
-    },
-  },
-  {
     heroName: 'npc_dota_hero_centaur',
     abilityName: 'special_bonus_unique_centaur_upgrade',
     freeTrial: true,
@@ -915,6 +900,65 @@ export const AWAKEN_HEROES: AwakenHero[] = [
           },
           levels: ['50'],
           percent: true,
+          aoe: false,
+          spellAmp: false,
+        },
+      ],
+      cooldown: null,
+      manaCost: null,
+      lore: null,
+    },
+  },
+  {
+    heroName: 'npc_dota_hero_abyssal_underlord',
+    abilityName: 'special_bonus_unique_underlord_demons_reach_awaken',
+    freeTrial: false,
+    art: 'abyssal_underlord.bb075df0.webp',
+    icon: 'abyssal_underlord_atrophy_aura.e1d68787.webp',
+    name: { zh: '孽主', en: 'Underlord', ru: 'Underlord' },
+    title: {
+      zh: "<font color='#d000ff'>恶魔之势 觉醒</font>",
+      en: "<font color='#d000ff'>Demon's Reach Awakened</font>",
+      ru: "<font color='#d000ff'>Демонический размах: пробуждение</font>",
+    },
+    desc: {
+      zh: '孽主在拥有衰退光环的攻击力加成时，攻击具有分裂效果。分裂距离随当前加成攻击力提高。',
+      en: "Underlord's attacks cleave while he has bonus damage from Atrophy Aura. Cleave distance increases with each point of bonus damage.",
+      ru: 'Атаки Владыки бездны наносят прорубающий урон, пока он получает дополнительный урон от Ауры атрофии. Дальность прорубания увеличивается с каждой единицей дополнительного урона.',
+    },
+    ability: {
+      behavior: 'passive',
+      targeting: null,
+      damageType: 'physical',
+      piercesImmunity: null,
+      dispellable: null,
+      values: [
+        {
+          label: { zh: '分裂伤害：', en: 'CLEAVE DAMAGE:', ru: 'УРОН ОТ ПРОРУБАНИЯ:' },
+          levels: ['100'],
+          percent: true,
+          aoe: false,
+          spellAmp: false,
+        },
+        {
+          label: {
+            zh: '分裂距离（基础）：',
+            en: 'CLEAVE DISTANCE (BASE):',
+            ru: 'ДАЛЬНОСТЬ ПРОРУБАНИЯ (БАЗОВАЯ):',
+          },
+          levels: ['100'],
+          percent: false,
+          aoe: false,
+          spellAmp: false,
+        },
+        {
+          label: {
+            zh: '分裂距离（每点叠加攻击力）：',
+            en: 'CLEAVE DISTANCE (PER STACK):',
+            ru: 'ДАЛЬНОСТЬ ПРОРУБАНИЯ (ЗА ЕДИНИЦУ УРОНА):',
+          },
+          levels: ['5'],
+          percent: false,
           aoe: false,
           spellAmp: false,
         },

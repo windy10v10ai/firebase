@@ -1,5 +1,6 @@
 {
   "art": {
+    "npc_dota_hero_medusa": "medusa.50f5a0c3.webp",
     "npc_dota_hero_huskar": "huskar.8424523f.webp",
     "npc_dota_hero_tidehunter": "tidehunter.4adeefe6.webp",
     "npc_dota_hero_monkey_king": "monkey_king.c1d91ac3.webp",
@@ -9,7 +10,6 @@
     "npc_dota_hero_morphling": "morphling.8de7549f.webp",
     "npc_dota_hero_juggernaut": "juggernaut.3e6f5235.webp",
     "npc_dota_hero_abaddon": "abaddon.a4dc4053.webp",
-    "npc_dota_hero_abyssal_underlord": "abyssal_underlord.bb075df0.webp",
     "npc_dota_hero_centaur": "centaur.e5d6c053.webp",
     "npc_dota_hero_rattletrap": "rattletrap.d675296a.webp",
     "npc_dota_hero_storm_spirit": "storm_spirit.d1a722c4.webp",
@@ -18,6 +18,7 @@
     "npc_dota_hero_nyx_assassin": "nyx_assassin.29612b0f.webp",
     "npc_dota_hero_beastmaster": "beastmaster.32266deb.webp",
     "npc_dota_hero_earthshaker": "earthshaker.60372c69.webp",
+    "npc_dota_hero_abyssal_underlord": "abyssal_underlord.bb075df0.webp",
     "npc_dota_hero_skywrath_mage": "skywrath_mage.8939e556.webp",
     "npc_dota_hero_dazzle": "dazzle.d383509a.webp",
     "npc_dota_hero_elder_titan": "elder_titan.f5a6cfb8.webp",
@@ -49,6 +50,7 @@
     "npc_dota_hero_slark": "slark.af0aa43b.webp"
   },
   "icons": {
+    "medusa_split_shot": "medusa_split_shot.3ddfcaec.webp",
     "huskar_life_break": "huskar_life_break.8ceaf97a.webp",
     "tidehunter_anchor_smash": "tidehunter_anchor_smash.ed73b9c5.webp",
     "monkey_king_wukongs_command_ti9": "monkey_king_wukongs_command_ti9.153fc5d1.webp",
@@ -58,7 +60,6 @@
     "morphling_replicate": "morphling_replicate.7442be5a.webp",
     "juggernaut_blade_fury_immortal_crimson": "juggernaut_blade_fury_immortal_crimson.65715ed0.webp",
     "abaddon_borrowed_time": "abaddon_borrowed_time.3737ee83.webp",
-    "abyssal_underlord_atrophy_aura": "abyssal_underlord_atrophy_aura.e1d68787.webp",
     "centaur_double_edge": "centaur_double_edge.26a131eb.webp",
     "rattletrap_overclocking": "rattletrap_overclocking.6017c7b3.webp",
     "storm_spirit_ball_lightning": "storm_spirit_ball_lightning.e60832b8.webp",
@@ -67,6 +68,7 @@
     "nyx_assassin_burrow": "nyx_assassin_burrow.a289b3f2.webp",
     "beastmaster_wild_axes": "beastmaster_wild_axes.b094b423.webp",
     "earthshaker_aftershock": "earthshaker_aftershock.5751a199.webp",
+    "abyssal_underlord_atrophy_aura": "abyssal_underlord_atrophy_aura.e1d68787.webp",
     "skywrath_mage_staff_of_the_scion": "skywrath_mage_staff_of_the_scion.9b402db7.webp",
     "dazzle_shallow_grave": "dazzle_shallow_grave.53481b32.webp",
     "elder_titan_ancestral_spirit": "elder_titan_ancestral_spirit.2b177a64.webp",
