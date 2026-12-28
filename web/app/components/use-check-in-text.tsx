@@ -18,22 +18,32 @@ export function useCheckInSkin(period: string) {
   };
 }
 
-/** 大奖在界面上的叫法：会员天数、洗点券 */
+/** 大奖在界面上的叫法 */
 export function usePrizeName() {
   const t = useTranslations('checkInBoard.prize');
   return (prize: PrizeLike): string => {
     if (prize.type === 'memberDays') {
       return t('memberDays', { days: prize.amount });
     }
+    if (prize.type === 'season') {
+      return t('battle', { amount: prize.amount });
+    }
     return prize.amount > 1 ? t('resetVouchers', { count: prize.amount }) : t('resetVoucher');
   };
 }
 
-/** 签到板大奖格下方贴签上的短名，格子窄，英俄文只写天数或券名 */
+/** 签到板大奖格下方贴签上的短名，格子窄，放不下全名 */
 export function usePrizeShortName() {
   const t = useTranslations('checkInBoard.prizeShort');
-  return (prize: PrizeLike): string =>
-    prize.type === 'memberDays' ? t('memberDays', { days: prize.amount }) : t('resetVoucher');
+  return (prize: PrizeLike): string => {
+    if (prize.type === 'memberDays') {
+      return t('memberDays', { days: prize.amount });
+    }
+    if (prize.type === 'season') {
+      return t('battle', { amount: prize.amount });
+    }
+    return t('resetVoucher');
+  };
 }
 
 /** 带大奖名的两句话 */

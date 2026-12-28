@@ -50,6 +50,17 @@ const CORNERS = [
 ];
 
 function PrizeIcon({ prize, className }: { prize: Pick<CheckInPrize, 'type'>; className: string }) {
+  if (prize.type === 'season') {
+    return (
+      <img
+        src={GAME_ICON.battlePoint}
+        alt=""
+        width={32}
+        height={27}
+        className="relative h-8 w-auto"
+      />
+    );
+  }
   const Icon = prize.type === 'memberDays' ? Crown : Ticket;
   return <Icon className={className} aria-hidden="true" />;
 }

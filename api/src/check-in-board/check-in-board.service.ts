@@ -122,6 +122,12 @@ export class CheckInBoardService {
       await this.membersService.addGiftDays(steamId, flip.prize.amount, source);
     } else if (flip.prize?.type === 'resetVoucher') {
       await this.playerService.addResetVoucher(steamId, flip.prize.amount);
+    } else if (flip.prize?.type === 'season') {
+      await this.playerService.upsertAddPoint(
+        steamId,
+        { seasonPointTotal: flip.prize.amount },
+        source,
+      );
     } else if (flip.type && flip.amount) {
       await this.playerService.upsertAddPoint(
         steamId,

@@ -3,7 +3,7 @@ import { ApiProperty } from '@nestjs/swagger';
 import { CheckInFlipType, CheckInPrizeType } from '../check-in-board.config';
 
 export class CheckInPrizeDto {
-  @ApiProperty({ enum: ['memberDays', 'resetVoucher'] })
+  @ApiProperty({ enum: ['memberDays', 'resetVoucher', 'season'] })
   type: CheckInPrizeType;
   @ApiProperty()
   amount: number;

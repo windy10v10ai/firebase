@@ -46,7 +46,7 @@ export interface CheckInFlip {
   prize?: { type: CheckInPrizeType; amount: number };
 }
 
-export type CheckInPrizeType = 'memberDays' | 'resetVoucher';
+export type CheckInPrizeType = 'memberDays' | 'resetVoucher' | 'season';
 
 export interface CheckInPrize {
   at: number;
