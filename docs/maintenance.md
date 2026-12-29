@@ -124,4 +124,4 @@ Import `api/swagger-spec.yaml` to postman with variable `baseUrl` : `https://asi
 
 Start ngrok: `ngrok http 5000`
 
-Replace ALIPAY_XXX in [.env.local](../api/.env.local).
+Set the `ALIPAY_*` values in `api/.secret.local`. It is git-ignored and overrides [.env.local](../api/.env.local).

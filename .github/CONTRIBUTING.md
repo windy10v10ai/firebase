@@ -1,6 +1,6 @@
 English | [简体中文](CONTRIBUTING_ZH.md)
 
-# Contributing to Windy10v10ai Cloud
+# Contributing to windy10v10ai-firebase
 
 Thanks for taking the time to contribute!
 
@@ -14,7 +14,7 @@ You don't need to know anything about the code, and you don't need a GitHub acco
 
 ## Contributors: use GitHub when you plan to implement it
 
-GitHub issues and pull requests are for code changes, made by the person who will write the code:
+GitHub issues and pull requests are for changes you plan to make yourself, including code, documentation and translations:
 
 - **Small changes**: open a pull request directly without opening an issue.
 - **Larger changes**: opening an [issue](https://github.com/windy10v10ai/firebase/issues/new/choose) first to share your idea is recommended so you do not waste effort, though it is not required. Some core features are handled by the maintainer, so an issue is also the place to ask if you are not sure about a change.
@@ -28,6 +28,42 @@ GitHub issues and pull requests are for code changes, made by the person who wil
 | Add backend tests | Add a year-boundary test case to `api/src/util/date.spec.ts` | Run `npm test` in `api/` |
 | Update website copy | Translation files in `web/messages/` | Run `npm test` in `web/` |
 
+## Submitting a pull request
+
+1. Search the existing [issues](https://github.com/windy10v10ai/firebase/issues) and [pull requests](https://github.com/windy10v10ai/firebase/pulls) to see whether someone is already working on it.
+2. [Fork this project](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request-from-a-fork) and create a branch from the latest `develop`. Project members can create a branch in this repository instead. See the [README](../README.md#get-started) for setup.
+3. Make your change and run the [checks](#checks-before-pushing) for the part you changed.
+4. Open a pull request to `develop` and fill in the template.
+
+### Branch names
+
+- When working on an issue: `feature/{issue number}-{short-summary}`
+- Without an issue: `feature/{short-summary}`, `fix/{short-summary}`, `docs/{short-summary}`, `chore/{short-summary}`
+
+### Checks before pushing
+
+You only need the ones matching your changes. CI runs the same checks.
+
+- Repository root (when changing `.claude/skills/` or skill scripts): `npm run skills:check`
+- `api/` (when changing `api/`, `firestore.rules`, or `firestore.indexes.json`): `npm run lint`, `npm run test`, `npm run test:e2e`
+- `web/` (when changing `web/`): `npm run lint`, `npm run format:check`, `npm run font:heading:check`, `npx tsc --noEmit`, `npm run test`, `npm run build`
+- `launcher/` (when changing `launcher/`): `dotnet format whitespace launcher --folder --verify-no-changes` from the repository root, plus `launcher\build.cmd` and `launcher\test.cmd` on Windows. CI also builds and tests the Mac version (see [launcher/macos/README.md](../launcher/macos/README.md))
+
+### What to include
+
+- What you changed and why.
+- `Fixes #{issue number}` if the pull request fully resolves an issue, or `Part of #{issue number}` if it covers only part of it.
+- A screenshot for changes to the website or launcher interface.
+- What you tested and what you did not. Unchecked items are fine, unverified claims are not.
+
+### Never commit secrets
+
+Do not commit service account files (`serviceAccount*.json`), `.env` files with real keys, API keys, tokens, passwords, Firebase admin credentials or player data, and do not paste them into issues or pull requests. If you find a security problem, contact the maintainer privately on Discord instead of opening a public issue.
+
+## Communication
+
+- Join [Discord](https://discord.com/invite/MfawtDpxks)
+
 ## Thank You for Contributing
 
 For meaningful contributions to the project, the maintainer may gift a Windy10v10AI membership as a thank-you. Not every pull request qualifies, and whether to gift one and for how long is up to the maintainer.
@@ -35,43 +71,6 @@ For meaningful contributions to the project, the maintainer may gift a Windy10v1
 If you would like to be considered, you can leave your Dota 2 Friend ID (your 32-bit Steam ID, which you can copy from the membership page in your in-game profile) in your pull request.
 
 If you prefer not to post it publicly, you can message the maintainer privately on [Discord](https://discord.com/invite/MfawtDpxks).
-
-## Before you open a pull request
-
-1. Search the [existing issues](https://github.com/windy10v10ai/firebase/issues) first.
-2. Small changes can go straight to a pull request. For larger changes, opening an issue first is recommended.
-3. Explain what you changed and why in the pull request.
-
-## Communication
-
-- Join [Discord](https://discord.com/invite/MfawtDpxks)
-
-## Contributing Code
-
-Fork this project and [submit a pull request](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request-from-a-fork). Contributors who were invited as project members can create a branch in this repository instead.
-
-Branch from the latest `develop`. Branch name rule:
-
-- When working on an issue: `feature/{issue number}-{short-summary}`
-- Without an issue: `feature/{short-summary}`, `fix/{short-summary}`, `docs/{short-summary}`, `chore/{short-summary}`
-
-See the [README](../README.md) for setup and running the local emulators.
-
-### Pull Requests
-
-- Create the pull request from your branch to `develop` and fill in the template.
-- If there is a related issue, link it with `Fixes #{issue number}`.
-- For changes to the website, attach a screenshot.
-- Say what you tested and what you did not. Unchecked items are fine, unverified claims are not.
-- Run the checks for the part you changed before pushing (you only need to run the ones matching your changes). CI runs the same checks:
-  - Repository root (when changing `.claude/skills/` or skill scripts): `npm run skills:check`
-  - `api/` (when changing `api/`, `firestore.rules`, or `firestore.indexes.json`): `npm run lint`, `npm run test`, `npm run test:e2e`
-  - `web/` (when changing `web/`): `npm run lint`, `npm run format:check`, `npm run font:heading:check`, `npx tsc --noEmit`, `npm run test`, `npm run build`
-  - `launcher/` (when changing `launcher/`): `dotnet format whitespace launcher --folder --verify-no-changes` from the repository root, plus `launcher\build.cmd` and `launcher\test.cmd` on Windows. CI also builds and tests the Mac version (see [launcher/macos/README.md](../launcher/macos/README.md))
-
-### Never commit secrets
-
-Do not commit service account files (`serviceAccount*.json`), `.env` files, API keys, tokens, passwords, Firebase admin credentials or player data, and do not paste them into issues or pull requests. If you find a security problem, contact the maintainer privately on Discord instead of opening a public issue.
 
 ## License of Contributions
 

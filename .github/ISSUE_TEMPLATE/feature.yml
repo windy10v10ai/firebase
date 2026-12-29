@@ -11,6 +11,7 @@ body:
         较大的改动建议先在这里说明方案，免得白做。小改动可以直接提 PR。部分核心功能由维护者负责，不确定能不能改时也可以在这里问。
         For larger changes, sharing your plan here first is recommended. Small changes can go straight to a pull request. Some core features are handled by the maintainer, so ask here if you are not sure.
         请先搜索[已有的 Issue](https://github.com/windy10v10ai/firebase/issues)。
+        Please search [existing issues](https://github.com/windy10v10ai/firebase/issues) first.
   - type: textarea
     id: problem
     attributes:
@@ -28,7 +29,7 @@ body:
     id: scope
     attributes:
       label: 改动范围 / Scope of the change
-      description: 涉及哪些文件或模块；明确不做什么 / The files or modules involved, and what you will not change
+      description: 涉及哪些文件或模块，以及明确不做什么 / The files or modules involved, and what you will not change
     validations:
       required: true
   - type: textarea

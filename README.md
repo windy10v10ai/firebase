@@ -28,22 +28,18 @@ For detailed module architecture, see [API Architecture](docs/api/README.md) and
 
 ## Which Repository to Edit
 
-| What you want to change | Repository | Tech stack |
-|---|---|---|
-| Abilities, items, bot AI, in-game UI, in-game localization | [game](https://github.com/windy10v10ai/game) | TypeScript, React, KV |
-| Website pages, website translations | `web/` in this repository | Next.js |
-| Points, membership, daily tasks, leaderboard endpoints | `api/` in this repository | NestJS, Firestore |
-| Launcher, multiplayer rooms | `launcher/` in this repository | C# (Mac also has a native UI) |
-| Anime edition | [anime](https://github.com/windy10v10ai/anime) | Same as `game`, separate Workshop map |
+Abilities, items, bot AI, in-game UI and in-game text live in [game](https://github.com/windy10v10ai/game). The anime edition lives in [anime](https://github.com/windy10v10ai/anime). Everything else is in this repository, in the directories listed above.
 
 ### Changes spanning both repositories
 
 - **Match settlement fields**: defined separately in both repositories and aligned manually; deploy the backend first.
 - **New backend endpoints called from in-game**: add a proxy route in addition to the endpoint itself.
-- **New or updated abilities, items, or awakenings**: run `npm run game:sync` in `web/` to update the website wiki, with both repositories checked out in the same parent folder. It also needs the extracted vanilla Dota 2 files in the game repository, so the maintainer usually runs it after the game change is merged.
+- **New or updated abilities, items, or awakenings**: run `npm run game:sync` in `web/` to update the website wiki, with both repositories checked out in the same parent folder and the game folder named `game` or `windy10v10ai`. It also needs the extracted vanilla Dota 2 files in the game repository, so the maintainer usually runs it after the game change is merged.
 - **Game logs and room status read by the launcher**: both repositories agree on the format.
 
 ## Get Started
+
+You only need the steps for the part you are changing: [website](#website-only), [API](#api-with-local-emulators) or [launcher](#launcher).
 
 ### Fork and clone
 
@@ -56,7 +52,7 @@ cd firebase
 
 ### Prerequisites
 
-- **Node.js**: version pinned in [`.nvmrc`](.nvmrc) (`24.21.0`). Installing via [nvm](https://github.com/nvm-sh/nvm?tab=readme-ov-file#installing-and-updating) is recommended.
+- **Node.js**: version pinned in [`.nvmrc`](.nvmrc). We recommend installing it with [nvm](https://github.com/nvm-sh/nvm?tab=readme-ov-file#installing-and-updating) (Linux / macOS) or [nvm-windows](https://github.com/coreybutler/nvm-windows/releases) (Windows).
 - **Java**: Java 25 (matching [`.github/workflows/ci.yml`](.github/workflows/ci.yml)) — only required to run the Firebase emulators or API e2e tests.
 - **Firebase CLI**: `npm install -g firebase-tools` — only required for the Firebase emulators or API e2e tests.
 
@@ -83,7 +79,7 @@ npm install
 npm run dev
 ```
 
-Open `http://localhost:3000/` (for example `http://localhost:3000/launch`). Pages that require login or player data also need the local API (port 3001) and Auth emulator (port 9099).
+Open `http://localhost:3000/` (for example `http://localhost:3000/launch`). For pages that require login or player data, also start the emulators and API as described [below](#api-with-local-emulators).
 
 ### API with local emulators
 
@@ -138,22 +134,20 @@ launcher\test.cmd
 
 ### Tests and REPL
 
+Run each command on its own from the repository root. Stop any running Firebase emulators before the API e2e tests.
+
 ```bash
 # API REPL
-cd api
-npm run start -- --entryFile repl
+npm --prefix api run start -- --entryFile repl
 
 # API unit tests (no emulator needed)
-cd api
-npm run test
+npm --prefix api test
 
-# API e2e tests (stop any running Firebase emulator on port 8080 first)
-cd api
-npm run test:e2e
+# API e2e tests (start their own emulators)
+npm --prefix api run test:e2e
 
 # Web unit tests
-cd web
-npm run test
+npm --prefix web test
 ```
 
 ### Port already in use

@@ -28,22 +28,18 @@
 
 ## 想改什么去哪个仓库
 
-| 想改什么 | 仓库 | 技术 |
-|---|---|---|
-| 技能、物品、电脑 AI、游戏内界面、游戏文案 | [game](https://github.com/windy10v10ai/game) | TypeScript、React、KV |
-| 官网页面、官网翻译 | 本仓库 `web/` | Next.js |
-| 积分、会员、每日任务、排行榜的接口 | 本仓库 `api/` | NestJS、Firestore |
-| 启动器、联机房间 | 本仓库 `launcher/` | C#，Mac 版另有原生界面 |
-| 二次元版 | [anime](https://github.com/windy10v10ai/anime) | 同 game，独立工坊地图 |
+技能、物品、电脑 AI、游戏内界面和文案在 [game](https://github.com/windy10v10ai/game)，二次元版在 [anime](https://github.com/windy10v10ai/anime)。其余都在本仓库，按上面的目录查找。
 
 ### 这几类改动要两个仓库一起改
 
 - 对局结算上报的字段：两边各有一份定义，靠人工对齐，后端先上线。
 - 游戏内新增的后端接口：除了接口本身，还要加一条代发路由。
-- 新增或改动技能、物品、觉醒：官网百科要在 `web/` 里跑 `npm run game:sync` 同步，两个仓库要放在同一个文件夹下。它还需要 game 仓库里解压好的 Dota 2 原版文件，所以通常由维护者在 game 的改动合并后运行。
+- 新增或改动技能、物品、觉醒：官网百科要在 `web/` 里跑 `npm run game:sync` 同步，两个仓库要放在同一个文件夹下，game 仓库的文件夹名为 `game` 或 `windy10v10ai`。它还需要 game 仓库里解压好的 Dota 2 原版文件，所以通常由维护者在 game 的改动合并后运行。
 - 启动器读取的游戏日志和房间状态：两边约定了格式。
 
 ## 搭建开发环境
+
+只需要完成要改的那部分：[官网](#只改官网页面)、[API](#改-api本地模拟器)或[启动器](#启动器)。
 
 ### 获取代码
 
@@ -56,7 +52,7 @@ cd firebase
 
 ### 环境要求
 
-- **Node.js**：版本见 [`.nvmrc`](../.nvmrc)（`24.21.0`），推荐用 [nvm](https://github.com/nvm-sh/nvm?tab=readme-ov-file#installing-and-updating) 安装。
+- **Node.js**：版本见 [`.nvmrc`](../.nvmrc)，推荐用 [nvm](https://github.com/nvm-sh/nvm?tab=readme-ov-file#installing-and-updating)（Linux / macOS）或 [nvm-windows](https://github.com/coreybutler/nvm-windows/releases)（Windows）安装。
 - **Java**：Java 25（与 [`.github/workflows/ci.yml`](../.github/workflows/ci.yml) 一致），仅运行 Firebase 模拟器或 API e2e 测试时需要。
 - **Firebase CLI**：`npm install -g firebase-tools`，仅运行 Firebase 模拟器或 API e2e 测试时需要。
 
@@ -83,7 +79,7 @@ npm install
 npm run dev
 ```
 
-打开 `http://localhost:3000/`（例如 `http://localhost:3000/launch`）。需要登录或玩家数据的页面还要同时启动 API（端口 3001）和 Auth 模拟器（端口 9099）。
+打开 `http://localhost:3000/`（例如 `http://localhost:3000/launch`）。需要登录或玩家数据的页面，还要按[下面的步骤](#改-api本地模拟器)启动模拟器和 API。
 
 ### 改 API（本地模拟器）
 
@@ -138,22 +134,20 @@ launcher\test.cmd
 
 ### 测试与 REPL
 
+以下命令都在仓库根目录单独运行。运行 API e2e 测试前，先停掉正在运行的 Firebase 模拟器。
+
 ```bash
 # API REPL
-cd api
-npm run start -- --entryFile repl
+npm --prefix api run start -- --entryFile repl
 
 # API 单元测试（无需模拟器）
-cd api
-npm run test
+npm --prefix api test
 
-# API e2e 测试（运行前先停掉占着 8080 端口的模拟器）
-cd api
-npm run test:e2e
+# API e2e 测试（会自己启动模拟器）
+npm --prefix api run test:e2e
 
 # 官网单元测试
-cd web
-npm run test
+npm --prefix web test
 ```
 
 ### 端口被占用
@@ -189,7 +183,7 @@ net start winnat
 
 ## 参与贡献
 
-贡献规则、适合第一次做的改动和提交前检查见[参与指南](../.github/CONTRIBUTING_ZH.md)。
+贡献规则、适合第一次做的改动和提交前检查见[贡献指南](../.github/CONTRIBUTING_ZH.md)。
 
 ## 许可证
 

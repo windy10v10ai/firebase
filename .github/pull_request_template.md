@@ -1,8 +1,6 @@
 ## 概要
 
-<!-- 这个 PR 做什么。有对应 Issue 就单独一行写 Fixes #编号；只做了一部分写 Part of #编号；小修复没有 Issue 可以不写。 -->
-
-Fixes #
+<!-- 这个 PR 做什么。完整解决某个 Issue 时另起一行写 Fixes #编号，只做了一部分写 Part of #编号，没有对应的 Issue 就不写。 -->
 
 ## 改动说明
 
@@ -10,7 +8,7 @@ Fixes #
 
 ## 界面变化
 
-<!-- 改了网站页面就放改动后的截图；没改页面删掉本段。 -->
+<!-- 改了网站页面或启动器界面，就放改动后的截图。没改界面就删掉本段。 -->
 
 ## 测试清单
 
@@ -18,4 +16,5 @@ Fixes #
 
 - [ ] `api/`：`npm run lint`、`npm run test`、`npm run test:e2e`
 - [ ] `web/`：`npm run lint`、`npm run format:check`、`npm run font:heading:check`、`npx tsc --noEmit`、`npm run test`、`npm run build`
-- [ ] 没有提交密钥、Token、`.env`、服务账号文件或玩家数据
+- [ ] `launcher/`：`dotnet format whitespace launcher --folder --verify-no-changes`、`launcher\build.cmd`、`launcher\test.cmd`
+- [ ] 没有提交密钥、Token、服务账号文件或玩家数据
