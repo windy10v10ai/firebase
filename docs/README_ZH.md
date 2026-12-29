@@ -110,7 +110,7 @@ npm run start
 
 打开 `http://localhost:3001/api-doc` 确认接口已启动。如果要同时跑官网并连接本地 API，再开一个终端进入 `web/` 运行 `npm run dev`（`web/.env.development` 已默认指向 `http://localhost:3001`）。
 
-也可以在仓库根目录执行 `npm run start`，一次启动模拟器、API 和官网。它会读取 `firestore-backup/` 里的数据，所以要先建一个同名的空文件夹，就会以空数据库启动。维护者可以改为[下载备份](maintenance.md#download-db-data)。
+也可以在仓库根目录执行 `npm run start`，一次启动模拟器、API 和官网。它会读取 `firestore-backup/` 里的数据，所以要先建一个同名的空文件夹，就会以空数据库启动。
 
 ## 启动器
 
@@ -185,7 +185,7 @@ net start winnat
 
 ## 维护与部署（仅维护者）
 
-gcloud 设置、下载生产备份、部署、Firebase App Hosting 配置、密钥管理、IAM、Firestore 备份、更新依赖、Admin API、Postman 和支付宝沙盒见 [docs/maintenance.md](maintenance.md)（英文，仅维护者）。
+见 [docs/maintenance.md](maintenance.md)（英文），本地开发用不到。
 
 ## 参与贡献
 

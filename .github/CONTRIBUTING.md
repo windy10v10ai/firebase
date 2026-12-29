@@ -17,12 +17,8 @@ You don't need to know anything about the code, and you don't need a GitHub acco
 GitHub issues and pull requests are for code changes, made by the person who will write the code:
 
 - **Small changes**: open a pull request directly without opening an issue.
-- **Larger changes**: opening an [issue](https://github.com/windy10v10ai/firebase/issues/new/choose) first to share your idea is recommended so you do not waste effort, though it is not required.
+- **Larger changes**: opening an [issue](https://github.com/windy10v10ai/firebase/issues/new/choose) first to share your idea is recommended so you do not waste effort, though it is not required. Some core features are handled by the maintainer, so an issue is also the place to ask if you are not sure about a change.
 - **Only an idea, or you are not going to write it**: use the [feedback page](https://windy10v10ai.com/feedback) instead. The maintainer reads it and decides.
-
-## Player data and payments
-
-Changes involving payments, membership, points, player data, or data migration are usually made by the maintainer. External pull requests in these areas are reviewed strictly and may not be merged, so please open an issue to ask before you start.
 
 ## Good First Pull Requests
 
@@ -43,7 +39,7 @@ If you prefer not to post it publicly, you can message the maintainer privately 
 ## Before you open a pull request
 
 1. Search the [existing issues](https://github.com/windy10v10ai/firebase/issues) first.
-2. Small changes can go straight to a pull request. For larger changes, opening an issue first is recommended. For changes involving player data or payments, open an issue to ask before starting.
+2. Small changes can go straight to a pull request. For larger changes, opening an issue first is recommended.
 3. Explain what you changed and why in the pull request.
 
 ## Communication

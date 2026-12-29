@@ -110,7 +110,7 @@ npm run start
 
 Open `http://localhost:3001/api-doc` to verify the API is running. To run the website against the local API at the same time, start `cd web` and `npm run dev` in a third terminal (`web/.env.development` already points to `http://localhost:3001`).
 
-You can also run `npm run start` at the repository root to start the emulators, API and Web together. It loads data from `firestore-backup/`, so create an empty folder with that name first to start with an empty database. Maintainers can [download a backup](docs/maintenance.md#download-db-data) instead.
+You can also run `npm run start` at the repository root to start the emulators, API and Web together. It loads data from `firestore-backup/`, so create an empty folder with that name first to start with an empty database.
 
 ## Launcher
 
@@ -185,7 +185,7 @@ Task instructions for AI coding agents live in [`.claude/skills`](.claude/skills
 
 ## Maintenance (Maintainers Only)
 
-GCP setup, downloading production Firestore backups, deployment, Firebase App Hosting configuration, Secret Manager, IAM, Firestore backups, dependency updates, Admin API, Postman, and Alipay sandbox instructions live in [docs/maintenance.md](docs/maintenance.md).
+See [docs/maintenance.md](docs/maintenance.md). You do not need it for local development.
 
 ## Contributing
 

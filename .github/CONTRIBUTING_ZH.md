@@ -17,12 +17,8 @@
 GitHub 的 Issue 和 PR 用于代码改动，由要写代码的人来提：
 
 - **小改动**：直接提 PR，不用开 Issue。
-- **较大的改动**：建议先开 [Issue](https://github.com/windy10v10ai/firebase/issues/new/choose) 说一下想法，免得白做，但不是必须。
+- **较大的改动**：建议先开 [Issue](https://github.com/windy10v10ai/firebase/issues/new/choose) 说一下想法，免得白做，但不是必须。部分核心功能由维护者负责，不确定能不能改时，也可以在 Issue 里问。
 - **只是想法，或者不打算自己写**：请用[反馈页面](https://windy10v10ai.com/feedback)，维护者会看并决定。
-
-## 玩家数据和支付
-
-涉及付款、会员、积分、玩家数据和数据迁移的改动，通常由维护者自己改。外部 PR 会严格审核，也可能不合并，动手前请先开 Issue 问一下。
 
 ## 第一个 PR 可以做什么
 
@@ -43,7 +39,7 @@ GitHub 的 Issue 和 PR 用于代码改动，由要写代码的人来提：
 ## 提交 PR 之前
 
 1. 先搜索[已有的 Issue](https://github.com/windy10v10ai/firebase/issues)。
-2. 小改动直接提 PR。较大的改动建议先开 Issue 讨论，涉及玩家数据或支付的改动动手前请先开 Issue 问一下。
+2. 小改动直接提 PR。较大的改动建议先开 Issue 讨论。
 3. 在 PR 里说明改了什么、为什么改。
 
 ## 沟通
