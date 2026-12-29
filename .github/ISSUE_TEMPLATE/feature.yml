@@ -8,7 +8,8 @@ body:
         **如果你是玩家，只是有想法或建议，请到[反馈页面](https://windy10v10ai.com/feedback)，不需要懂代码。** 这里只给打算自己写代码实现的人。
         If you are a player with an idea or suggestion, please use the [feedback page](https://windy10v10ai.com/feedback). This form is for people who will write the code themselves.
 
-        功能类改动原则上由维护者自己实现，**请先在这里说明方案，等维护者同意后再动手**。没有事先达成一致就提交的功能 PR 可能会被关闭。
+        较大的改动建议先在这里说明方案，免得白做。小改动可以直接提 PR。部分核心功能由维护者负责，不确定能不能改时也可以在这里问。
+        For larger changes, sharing your plan here first is recommended. Small changes can go straight to a pull request. Some core features are handled by the maintainer, so ask here if you are not sure.
         请先搜索[已有的 Issue](https://github.com/windy10v10ai/firebase/issues)。
   - type: textarea
     id: problem
@@ -30,22 +31,6 @@ body:
       description: 涉及哪些文件或模块；明确不做什么 / The files or modules involved, and what you will not change
     validations:
       required: true
-  - type: dropdown
-    id: sensitive
-    attributes:
-      label: 是否涉及敏感区域 / Does it touch a sensitive area
-      description: 付款、会员和积分、玩家数据迁移、Firestore 安全规则、启动器发布 / Payments, membership and points, player data migration, Firestore rules, launcher release
-      options:
-        - 不涉及 / No
-        - 涉及（已在下面说明）/ Yes (explained below)
-      default: 0
-    validations:
-      required: true
-  - type: textarea
-    id: sensitive-detail
-    attributes:
-      label: 敏感区域的影响和风险 / Impact and risk of the sensitive area
-      description: 上一项选「涉及」时必填；不涉及可留空 / Required if you chose "Yes" above; leave empty otherwise
   - type: textarea
     id: alternatives
     attributes:
@@ -55,7 +40,7 @@ body:
     attributes:
       label: 提交前确认 / Before you submit
       options:
-        - label: 我打算自己实现，并会等维护者同意后再动手 / I will implement it myself and wait for the maintainer to agree first
+        - label: 我打算自己实现 / I will implement it myself
           required: true
         - label: 我搜索过已有的 Issue，没有重复 / I searched existing issues and found no duplicate
           required: true
