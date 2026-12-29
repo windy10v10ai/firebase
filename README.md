@@ -43,7 +43,7 @@ For detailed module architecture, see [API Architecture](docs/api/README.md) and
 - **New or updated abilities, items, or awakenings**: run `npm run game:sync` in `web/` to update the website wiki, with both repositories checked out in the same parent folder. It also needs the extracted vanilla Dota 2 files in the game repository, so the maintainer usually runs it after the game change is merged.
 - **Game logs and room status read by the launcher**: both repositories agree on the format.
 
-## Quick Start
+## Get Started
 
 ### Fork and clone
 
