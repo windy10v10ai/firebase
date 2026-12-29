@@ -191,10 +191,10 @@ gcloud 设置、下载生产备份、部署、Firebase App Hosting 配置、密�
 
 贡献规则、适合第一次做的改动和提交前检查见[参与指南](../.github/CONTRIBUTING_ZH.md)。
 
-## 项目活动
-
-![](https://api.moedog.org/count/@windybirth.readme)
-
 ## 许可证
 
 本项目采用 **GNU GPL v3** 协议（见 [`LICENSE`](../LICENSE)），并附带 Steam/创意工坊分发例外，相关说明及此前 MIT 版本的处理见 [`LICENSE.EXCEPTIONS.md`](../LICENSE.EXCEPTIONS.md)。
+
+<br>
+
+![](https://api.moedog.org/count/@windybirth.readme)

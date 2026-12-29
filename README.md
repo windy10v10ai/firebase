@@ -191,10 +191,10 @@ GCP setup, downloading production Firestore backups, deployment, Firebase App Ho
 
 See [CONTRIBUTING.md](.github/CONTRIBUTING.md) for guidelines, good first pull requests, and required checks.
 
-## Activity
-
-![](https://api.moedog.org/count/@windybirth.readme)
-
 ## License
 
 Licensed under the **GNU GPL v3** ([`LICENSE`](LICENSE)), with a Steam/Workshop distribution exception and notes on prior MIT releases in [`LICENSE.EXCEPTIONS.md`](LICENSE.EXCEPTIONS.md).
+
+<br>
+
+![](https://api.moedog.org/count/@windybirth.readme)
