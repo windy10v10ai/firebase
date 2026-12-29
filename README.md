@@ -5,245 +5,196 @@ English | [简体中文](docs/README_ZH.md)
 [![Build Status](https://github.com/windy10v10ai/firebase/actions/workflows/ci.yml/badge.svg)](https://github.com/windy10v10ai/firebase/actions/workflows/ci.yml)
 [![Deploy Firebase](https://github.com/windy10v10ai/firebase/actions/workflows/deploy_firebase.yml/badge.svg?branch=main)](https://github.com/windy10v10ai/firebase/actions/workflows/deploy_firebase.yml)
 [![License: GPL v3](https://img.shields.io/badge/license-GPLv3-blue.svg)](LICENSE)
-<br>
-[![GitHub issues](https://img.shields.io/github/issues/windy10v10ai/firebase.svg)](https://github.com/windy10v10ai/firebase/issues)
-[![GitHub pull requests](https://img.shields.io/github/issues-pr/windy10v10ai/firebase.svg)](https://github.com/windy10v10ai/firebase/pulls)
 [![GitHub contributors](https://img.shields.io/github/contributors/windy10v10ai/firebase.svg)](https://github.com/windy10v10ai/firebase/graphs/contributors)
 [![GitHub stars](https://img.shields.io/github/stars/windy10v10ai/firebase.svg)](https://github.com/windy10v10ai/firebase/stargazers)
-[![GitHub forks](https://img.shields.io/github/forks/windy10v10ai/firebase.svg)](https://github.com/windy10v10ai/firebase/network)
 
-Backend for [Windy 10v10ai](https://github.com/windy10v10ai/game) with Firebase
+Backend API (`api/`), official website (`web/`), dedicated-server launcher (`launcher/`), and BigQuery table definitions (`bigquery/`) for [Windy10v10AI](https://github.com/windy10v10ai/game), a 10v10 co-op vs. AI Dota 2 custom game. Visit the official website at [windy10v10ai.com](https://windy10v10ai.com).
 
-# License
+## Architecture
 
-Licensed under the **GNU GPL v3** ([`LICENSE`](LICENSE)), with a Steam/Workshop
-distribution exception and notes on prior MIT releases in
-[`LICENSE.EXCEPTIONS.md`](LICENSE.EXCEPTIONS.md).
+![Windy10v10AI Architecture](https://raw.githubusercontent.com/windy10v10ai/game/develop/docs/images/architecture-en.svg)
 
-- [License](#license)
-- [Built With](#built-with)
-- [Get Start](#get-start)
-  - [Installation](#installation)
-  - [Agent skills](#agent-skills)
-  - [Running the app](#running-the-app)
-  - [Local end points](#local-end-points)
-- [Maintenance](#maintenance)
-  - [Deploy](#deploy)
-  - [Backup Firestore](#backup-firestore)
-  - [Update dependencies](#update-dependencies)
-- [Admin API](#admin-api)
-  - [Need](#need)
-  - [CLI](#cli)
-  - [Postman](#postman)
+For detailed module architecture, see [API Architecture](docs/api/README.md) and [Web Architecture](docs/web/README.md).
 
-# Built With
+## Repository Layout
 
-- Firebase
-  - Hosting
-  - Functions
-  - Firestore Database
-- NextJS
+| Directory | What it contains | Tech stack | Details |
+|---|---|---|---|
+| `api/` | Backend API deployed as Firebase Cloud Functions (player data, points, membership, daily tasks, leaderboards, launcher rooms) | NestJS, TypeScript, Firebase Cloud Functions, Firestore, Firebase Hosting | [docs/api/README.md](docs/api/README.md), [api/CLAUDE.md](api/CLAUDE.md) |
+| `web/` | Official website ([windy10v10ai.com](https://windy10v10ai.com)) for profiles, properties, awakening, wiki, membership, and launcher downloads | Next.js, React, Tailwind CSS, Firebase App Hosting | [docs/web/README.md](docs/web/README.md), [web/CLAUDE.md](web/CLAUDE.md) |
+| `launcher/` | Local dedicated-server launcher and multiplayer rooms for Windows and Mac | C# WinForms (Windows), AppKit with shared C# core (Mac) | [launcher/README.md](launcher/README.md), [launcher/macos/README.md](launcher/macos/README.md) |
+| `bigquery/` | BigQuery dataset, table, view, and query definitions for match analytics | SQL, `bq` CLI scripts | [bigquery/create-tables.sh](bigquery/create-tables.sh) |
+| `docs/` | Architecture docs, design specs, and maintainer runbooks | Markdown | [docs/api/README.md](docs/api/README.md), [docs/web/README.md](docs/web/README.md), [docs/maintenance.md](docs/maintenance.md) |
 
-# Get Start
+## Which Repository to Edit
 
-## Installation
+| What you want to change | Repository | Tech stack |
+|---|---|---|
+| Abilities, items, bot AI, in-game UI, in-game localization | [game](https://github.com/windy10v10ai/game) | TypeScript, React, KV |
+| Website pages, website translations | `web/` in this repository | Next.js |
+| Points, membership, daily tasks, leaderboard endpoints | `api/` in this repository | NestJS, Firestore |
+| Launcher, multiplayer rooms | `launcher/` in this repository | C# (Mac also has a native UI) |
+| Anime edition | [anime](https://github.com/windy10v10ai/anime) | Same as `game`, separate Workshop map |
 
-### Need
+### Changes spanning both repositories
 
-- Java
-- Node v24
-  - Recommend install node use [nvm](https://github.com/nvm-sh/nvm?tab=readme-ov-file#installing-and-updating)
+- **Match settlement fields**: defined separately in both repositories and aligned manually; deploy the backend first.
+- **New backend endpoints called from in-game**: add a proxy route in addition to the endpoint itself.
+- **New or updated abilities, items, or awakenings**: run `npm run game:sync` in `web/` to update the website wiki, with both repositories checked out in the same parent folder.
+- **Game logs and room status read by the launcher**: both repositories agree on the format.
+
+## Quick Start
+
+### Prerequisites
+
+- **Node.js**: version pinned in [`.nvmrc`](.nvmrc) (`24.21.0`). Installing via [nvm](https://github.com/nvm-sh/nvm?tab=readme-ov-file#installing-and-updating) is recommended.
+- **Java**: Java 25 (matching [`.github/workflows/ci.yml`](.github/workflows/ci.yml)) — only required to run the Firebase emulators or API e2e tests.
+- **Firebase CLI**: `npm install -g firebase-tools` — only required for the Firebase emulators or API e2e tests.
 
 ```bash
-# set/update node version (Linux / macOS, nvm-sh reads .nvmrc)
+# Linux / macOS (nvm-sh reads .nvmrc)
 nvm install
 nvm use
 nvm alias default $(cat .nvmrc)
 ```
 
 ```powershell
-# set/update node version (Windows, nvm-windows needs explicit version)
+# Windows (nvm-windows needs an explicit version)
 nvm install $(Get-Content .nvmrc)
 nvm use $(Get-Content .nvmrc)
 ```
 
-```bash
-# firebase setting
-npm install -g firebase-tools
-firebase login
-firebase use windy10v10ai
+### Fork and clone
 
-# setup package
+Fork this repository on GitHub, then clone your fork:
+
+```bash
+git clone https://github.com/<your-username>/firebase.git
+cd firebase
+```
+
+### Website only
+
+If you are only editing website pages or copy, you do not need Java, the Firebase emulators, or the backend API to preview static pages (such as `/launch` or `/wiki/abilities`):
+
+```bash
+cd web
+npm install
+npm run dev
+```
+
+Open `http://localhost:3000/` (for example `http://localhost:3000/launch`). Pages that require login or player data also need the local API (port 3001) and Auth emulator (port 9099).
+
+### API with local emulators
+
+Start with the local Firebase emulators and an empty database. No Firebase project access or production backup is required.
+
+Install dependencies from the repository root (`postinstall` installs dependencies for both `api/` and `web/`):
+
+```bash
 npm install
 ```
 
-### Agent skills
-
-Task instructions for AI agents live in [`.claude/skills`](.claude/skills). Claude Code reads them directly; Codex and DSH read project skills from `.agents/skills`, so run `npm run skills:link` once per checkout to create that link (a junction on Windows, a symlink elsewhere — it is not committed). `npm run skills:check` validates skill frontmatter.
-
-### Set GCP
+Then start the emulators and API in separate terminals:
 
 ```bash
-# Setup gcloud authentication (need to do first time)
-gcloud auth login
-gcloud config set project windy10v10ai
+# Terminal 1: start Firestore and Auth emulators with an empty database
+firebase emulators:start --only firestore,auth --project windy10v10ai
 ```
 
-## Running the app
-
-### Download DB data
-
 ```bash
-# download data from storage
-rm -rf firestore-backup
-mkdir firestore-backup
-gcloud storage cp -r "gs://windy10v10ai.appspot.com/firestore-backup/20260823/*" firestore-backup
-```
-
-### Start Firebase Emulator & API & Web
-
-```bash
+# Terminal 2: start the NestJS API (connects to local emulators on 8080 and 9099)
+cd api
 npm run start
 ```
 
-### API only
+Open `http://localhost:3001/api-doc` to verify the API is running. To run the website against the local API at the same time, start `cd web` and `npm run dev` in a third terminal (`web/.env.development` already points to `http://localhost:3001`).
+
+You can also run `npm run start` at the repository root to start the Firebase emulators (`functions,hosting,firestore,auth`), API (`start:debug`), and Web together.
+
+## Launcher
+
+The launcher runs a local dedicated Dota 2 server and handles friend rooms for Windows and Mac. See [launcher/README.md](launcher/README.md) (and [launcher/macos/README.md](launcher/macos/README.md) for Mac) for architecture and setup details. On Windows, build and test from the repository root with:
+
+```bat
+launcher\build.cmd
+launcher\test.cmd
+```
+
+## Local Endpoints
+
+| Service | Address |
+|---|---|
+| Next.js Web | `http://localhost:3000/` |
+| NestJS API (local dev/debug) | `http://localhost:3001/api/` |
+| OpenAPI Document (Swagger) | `http://localhost:3001/api-doc` |
+| Firebase Emulator UI | `http://localhost:4000/` |
+| Firestore Emulator | `localhost:8080` |
+| Firebase Auth Emulator | `localhost:9099` |
+| Firebase Hosting Emulator (full emulators) | `http://localhost:5000/api/` |
+| Functions Emulator (not used directly) | `http://localhost:5001/windy10v10ai/asia-northeast1/client/api/` |
+
+## Testing and Troubleshooting
+
+### Tests and REPL
 
 ```bash
-# REPL
-(cd api && npm run start -- --entryFile repl)
+# API REPL
+cd api
+npm run start -- --entryFile repl
 
-# unit tests
-(cd api && npm run test)
+# API unit tests (no emulator needed)
+cd api
+npm run test
 
-# e2e tests (need stop firebase emulator)
-(cd api && npm run test:e2e)
+# API e2e tests (stop any running Firebase emulator on port 8080 first)
+cd api
+npm run test:e2e
+
+# Web unit tests
+cd web
+npm run test
 ```
 
-**_Tips: If debug or e2e test not working with address already used error, kill nodejs process by `pkill -f node`, or try to restart winnat_**
+### Port already in use
 
+If debugging or e2e tests fail because a port (such as `8080`, `3001`, or `3000`) is already in use, find the PID listening on that port and stop only that process:
+
+```powershell
+# Windows (PowerShell)
+Get-NetTCPConnection -LocalPort 8080 -State Listen | Select-Object OwningProcess
+Stop-Process -Id <PID>
 ```
+
+```bash
+# macOS / Linux
+lsof -i :8080
+kill <PID>
+```
+
+On Windows, if a port remains unavailable even when no process is listening on it, try restarting `winnat` from an elevated terminal:
+
+```bat
 net stop winnat
 net start winnat
 ```
 
-## Local end points
+## Agent Skills
 
-- Firebase Hosting: http://localhost:5000/api/
-- Function (Not used): http://localhost:5001/windy10v10ai/asia-northeast1/client/api/
-- Firebase Emulator: http://localhost:4000/
-- Debug end points: http://localhost:3001/api/
-- OpenAPI Document (Swagger): http://localhost:3001/api-doc
-- Nextjs Web: http://localhost:3000/
+Task instructions for AI coding agents live in [`.claude/skills`](.claude/skills). Claude Code reads them directly. Tools that read `.agents/skills` (such as Codex) can run `npm run skills:link` once per checkout to create the local link (not committed). Run `npm run skills:check` to validate skill frontmatter.
 
-## Alipay sandbox
+## Maintenance (Maintainers Only)
 
-Start ngrok: `ngrok http 5000`
+GCP setup, downloading production Firestore backups, deployment, Firebase App Hosting configuration, Secret Manager, IAM, Firestore backups, dependency updates, Admin API, Postman, and Alipay sandbox instructions live in [docs/maintenance.md](docs/maintenance.md).
 
-Replace ALIPAY_XXX in [.env.local](api/.env.local).
+## Contributing
 
-## API Architecture
+See [CONTRIBUTING.md](.github/CONTRIBUTING.md) for guidelines, good first pull requests, and required checks.
 
-Entry domains, outbound dependencies, routing and auth: see [API Architecture](docs/api/README.md).
-
-# Maintenance
-
-## Deploy
-
-### Deploy with Github Action
-
-Github Action will deploy `functions`, `hosting` and `firestore` automatically when push to main branch.
-
-A push is skipped entirely when every changed file sits in a path that cannot affect the Firebase deploy — `web/**`, `docs/**`, `.claude/**`, `.cursor/**`, `.vscode/**` and any `*.md`. The list lives in `paths-ignore` of [deploy_firebase.yml](.github/workflows/deploy_firebase.yml).
-
-### Deploy with Firebase App Hosting
-
-The Next.js site under `web/` is built and rolled out by App Hosting itself, not by any workflow in this repository. Backend `prod` tracks `main`, `dev` tracks `develop`, and both use `web` as their root directory.
-
-The current App Hosting backends have no versioned runtime selected (`Not Specified`). App Hosting therefore uses the versionless `nodejs` runtime, and the Node.js buildpack selects Node 24 from `web/package.json`'s `engines.node` on the next rollout. No console change is needed for this upgrade while both backends remain `Not Specified`. After merging into `develop`, check the `dev` build log for Node 24 and verify the rollout before promoting to `main`; then check the `prod` rollout. If a backend is later pinned to a versioned runtime, set it to `nodejs24` before deploying code that requires Node 24. `Not Specified` disables automatic base image updates (ABIU).
-
-Both skip a push whose changes all fall outside the site. **The path list is not stored in this repository** — it belongs to the backend's rollout policy, so change it in Firebase console → App Hosting → the backend → deployment settings → ignored paths:
-
-```
-api/**,.github/**,docs/**,.claude/**,.cursor/**,.vscode/**,**.md
-```
-
-Instance limits do live here: [web/apphosting.yaml](web/apphosting.yaml), overridden for `dev` by `web/apphosting.dev.yaml`.
-
-### Deploy Manually
-
-- Deploy all
-
-```
-firebase deploy
-```
-
-- Deploy part
-
-```bash
-# Deploy specific function
-firebase deploy --only functions:client
-firebase deploy --only functions:admin
-firebase deploy --only functions:scheduledOrderCheck
-# Deploy all function
-firebase deploy --only functions
-
-# Deploy hosting only
-firebase deploy --only hosting
-# Deploy function and hosting
-firebase deploy --only functions,hosting
-```
-
-## Set secret environment variables
-
-1. Create env in [secret manager](https://console.cloud.google.com/security/secret-manager?project=windy10v10ai)
-2. Set function run with secrets in [index.ts](api/index.ts)
-3. Use secrets as `process.env.SECRET_NAME` in code
-
-## Allow/Disable unauthenticated HTTP function invocation
-
-https://cloud.google.com/functions/docs/securing/managing-access-iam#allowing_unauthenticated_http_function_invocation
-
-## Backup Firestore
-
-https://console.cloud.google.com/firestore/databases/-default-/import-export?project=windy10v10ai
-
-## Update dependencies
-
-- Update package.json
-
-```bash
-# install tool
-`npm install -g npm-check-updates`
-
-# cd to dir
-cd api
-# update package.json
-ncu -u
-# update package-lock.json
-npm update
-```
-
-## Use Admin API
-
-## Need
-
-- gcloud cli
-
-## CLI
-
-```
-curl -H "Authorization: bearer $(gcloud auth print-identity-token)" https://asia-northeast1-windy10v10ai.cloudfunctions.net/admin/api
-```
-
-## Postman
-
-```bash
-## Get token
-echo $(gcloud auth print-identity-token)
-```
-
-Import `api/swagger-spec.yaml` to postman with variable `baseUrl` : `https://asia-northeast1-windy10v10ai.cloudfunctions.net/admin`
-
-<br>
+## Activity
 
 ![](https://api.moedog.org/count/@windybirth.readme)
+
+## License
+
+Licensed under the **GNU GPL v3** ([`LICENSE`](LICENSE)), with a Steam/Workshop distribution exception and notes on prior MIT releases in [`LICENSE.EXCEPTIONS.md`](LICENSE.EXCEPTIONS.md).

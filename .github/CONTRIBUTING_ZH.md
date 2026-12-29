@@ -2,7 +2,9 @@
 
 # 参与开发 Windy10v10ai Cloud
 
-感谢您参与开发！
+感谢你参与开发！
+
+技能、物品、电脑 AI、游戏内界面在 [windy10v10ai/game](https://github.com/windy10v10ai/game)，请看那边的[参与指南](https://github.com/windy10v10ai/game/blob/develop/.github/CONTRIBUTING_ZH.md)。
 
 ## 玩家：请使用反馈页面
 
@@ -14,28 +16,40 @@
 
 GitHub 的 Issue 和 PR 用于代码改动，由要写代码的人来提：
 
-- **小修复**：错别字、文档、翻译、明显的小 BUG，可以直接提交 PR。
-- **打算自己实现的 BUG 修复和新功能**：请先开 [Issue](https://github.com/windy10v10ai/firebase/issues/new/choose)，说明遇到的问题和你打算怎么改代码，等维护者同意后再动手。功能类改动原则上由维护者自己实现，没有事先达成一致就提交的功能 PR 可能会被关闭，免得你白做。
+- **小改动**：直接提 PR，不用开 Issue。
+- **较大的改动**：建议先开 [Issue](https://github.com/windy10v10ai/firebase/issues/new/choose) 说一下想法，免得白做，但不是必须。
 - **只是想法，或者不打算自己写**：请用[反馈页面](https://windy10v10ai.com/feedback)，维护者会看并决定。
 
-## 这些改动一律先开 Issue
+## 玩家数据和支付
 
-下面这些区域，哪怕改动很小，也要先开 Issue 并得到维护者同意再动手，因为出错会直接影响真实玩家或真实的钱：
+涉及付款、会员、积分、玩家数据和数据迁移的改动，通常由维护者自己改。外部 PR 会严格审核，也可能不合并，动手前请先开 Issue 问一下。
 
-- 付款、会员和积分（Stripe、支付宝等）
-- 玩家数据和数据迁移
-- Firestore 安全规则（`firestore.rules`）和认证
-- 启动器的发布与更新流程
+## 第一个 PR 可以做什么
+
+| 改动 | 从哪开始 | 检查 |
+|---|---|---|
+| 补说明 | 本仓库的 README 和 `docs/` | 预览并点一遍链接 |
+| 加后端测试 | `api/src/util/date.spec.ts` 补跨年用例 | `api/` 里 `npm test` |
+| 改官网文案 | `web/messages/` | `web/` 里 `npm test` |
+
+## 感谢你的贡献
+
+对项目有一定贡献的朋友，维护者可能会送上 10v10 会员表示感谢。不是每个 PR 都有，送不送、送多少由维护者决定。
+
+愿意的话，可以在 PR 里留下你的 Dota2 好友 ID（也就是 32 位 Steam ID），在游戏内个人资料的会员订阅页可以复制。
+
+不想公开的话，也可以在 [QQ 群](https://qm.qq.com/q/BPUhaLiec2)或 [Discord](https://discord.com/invite/MfawtDpxks) 私下告诉维护者。
 
 ## 提交 PR 之前
 
 1. 先搜索[已有的 Issue](https://github.com/windy10v10ai/firebase/issues)。
-2. 打算自己实现的 BUG 修复或功能：开一个 Issue，等维护者同意后再动手。
-3. 小修复不需要 Issue，在 PR 里说明改了什么、为什么改。
+2. 小改动直接提 PR。较大的改动建议先开 Issue 讨论，涉及玩家数据或支付的改动动手前请先开 Issue 问一下。
+3. 在 PR 里说明改了什么、为什么改。
 
 ## 沟通
 
 - 加入 [Discord](https://discord.com/invite/MfawtDpxks)
+- 加入 [QQ 群](https://qm.qq.com/q/BPUhaLiec2)
 
 ## 提交代码
 
@@ -43,20 +57,22 @@ Fork 这个项目，然后[提交 PR](https://docs.github.com/zh/pull-requests/c
 
 从最新的 `develop` 切分支。分支命名规则：
 
-- 为某个 Issue 开发：`feature/{issue 编号}-{简短英文描述}`
-- 没有 Issue 的小修复：`fix/{简短英文描述}`、`docs/{简短英文描述}`、`chore/{简短英文描述}`
+- 有对应 Issue 时：`feature/{issue 编号}-{简短英文描述}`
+- 没有 Issue 时：`feature/{简短英文描述}`、`fix/{简短英文描述}`、`docs/{简短英文描述}`、`chore/{简短英文描述}`
 
-环境搭建和本地模拟器的用法见 [README](../README.md)。
+环境搭建和本地模拟器的用法见 [README](../docs/README_ZH.md)。
 
 ### Pull Requests
 
 - 创建 PR，从你的分支到 `develop` 分支，并按模板填写。
-- 用 `Fixes #{issue 编号}` 关联 Issue。
+- 有对应 Issue 时，用 `Fixes #{issue 编号}` 关联。
 - 改了网站页面，请附截图。
 - 写明测试了什么、没测什么。没勾选的项没关系，没验证却声称通过不行。
-- 推送前运行你改动部分对应的检查，CI 跑的是同一批：
-  - `api/`：`npm run lint`、`npm run test`
-  - `web/`：`npm run lint`、`npm run format:check`、`npx tsc --noEmit`、`npm run test`、`npm run build`
+- 推送前运行你改动部分对应的检查（只跑改到的那部分），CI 跑的是同一批：
+  - 根目录（改到 `.claude/skills/` 或技能脚本时）：`npm run skills:check`
+  - `api/`（改到 `api/`、`firestore.rules` 或 `firestore.indexes.json` 时）：`npm run lint`、`npm run test`、`npm run test:e2e`
+  - `web/`（改到 `web/` 时）：`npm run lint`、`npm run format:check`、`npm run font:heading:check`、`npx tsc --noEmit`、`npm run test`、`npm run build`
+  - `launcher/`（改到 `launcher/` 时）：Windows 上运行 `launcher\build.cmd` 和 `launcher\test.cmd`（Mac 版见 [launcher/macos/README.md](../launcher/macos/README.md)）
 
 ### 不要提交密钥
 
