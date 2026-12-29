@@ -72,7 +72,7 @@ Fork 这个项目，然后[提交 PR](https://docs.github.com/zh/pull-requests/c
   - 根目录（改到 `.claude/skills/` 或技能脚本时）：`npm run skills:check`
   - `api/`（改到 `api/`、`firestore.rules` 或 `firestore.indexes.json` 时）：`npm run lint`、`npm run test`、`npm run test:e2e`
   - `web/`（改到 `web/` 时）：`npm run lint`、`npm run format:check`、`npm run font:heading:check`、`npx tsc --noEmit`、`npm run test`、`npm run build`
-  - `launcher/`（改到 `launcher/` 时）：Windows 上运行 `launcher\build.cmd` 和 `launcher\test.cmd`（Mac 版见 [launcher/macos/README.md](../launcher/macos/README.md)）
+  - `launcher/`（改到 `launcher/` 时）：在根目录运行 `dotnet format whitespace launcher --folder --verify-no-changes`，Windows 上再运行 `launcher\build.cmd` 和 `launcher\test.cmd`。CI 还会构建和测试 Mac 版（见 [launcher/macos/README.md](../launcher/macos/README.md)）
 
 ### 不要提交密钥
 

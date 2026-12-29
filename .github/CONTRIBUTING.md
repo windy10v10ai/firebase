@@ -71,7 +71,7 @@ See the [README](../README.md) for setup and running the local emulators.
   - Repository root (when changing `.claude/skills/` or skill scripts): `npm run skills:check`
   - `api/` (when changing `api/`, `firestore.rules`, or `firestore.indexes.json`): `npm run lint`, `npm run test`, `npm run test:e2e`
   - `web/` (when changing `web/`): `npm run lint`, `npm run format:check`, `npm run font:heading:check`, `npx tsc --noEmit`, `npm run test`, `npm run build`
-  - `launcher/` (when changing `launcher/`): `launcher\build.cmd` and `launcher\test.cmd` on Windows (see [launcher/macos/README.md](../launcher/macos/README.md) for Mac)
+  - `launcher/` (when changing `launcher/`): `dotnet format whitespace launcher --folder --verify-no-changes` from the repository root, plus `launcher\build.cmd` and `launcher\test.cmd` on Windows. CI also builds and tests the Mac version (see [launcher/macos/README.md](../launcher/macos/README.md))
 
 ### Never commit secrets
 

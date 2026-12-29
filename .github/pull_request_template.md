@@ -17,6 +17,6 @@ Fixes #
 
 <!-- 只勾实际执行过的项，没执行的写「不适用」并说明原因。写明验证覆盖了什么、没覆盖什么。 -->
 
-- [ ] `api/`：`npm run lint`、`npm run test`
-- [ ] `web/`：`npm run lint`、`npm run format:check`、`npx tsc --noEmit`、`npm run test`、`npm run build`
+- [ ] `api/`：`npm run lint`、`npm run test`、`npm run test:e2e`
+- [ ] `web/`：`npm run lint`、`npm run format:check`、`npm run font:heading:check`、`npx tsc --noEmit`、`npm run test`、`npm run build`
 - [ ] 没有提交密钥、Token、`.env`、服务账号文件或玩家数据

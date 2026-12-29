@@ -40,10 +40,19 @@
 
 - 对局结算上报的字段：两边各有一份定义，靠人工对齐，后端先上线。
 - 游戏内新增的后端接口：除了接口本身，还要加一条代发路由。
-- 新增或改动技能、物品、觉醒：官网百科要在 `web/` 里跑 `npm run game:sync` 同步，两个仓库要放在同一个文件夹下。
+- 新增或改动技能、物品、觉醒：官网百科要在 `web/` 里跑 `npm run game:sync` 同步，两个仓库要放在同一个文件夹下。它还需要 game 仓库里解压好的 Dota 2 原版文件，所以通常由维护者在 game 的改动合并后运行。
 - 启动器读取的游戏日志和房间状态：两边约定了格式。
 
 ## 快速开始
+
+### 获取代码
+
+先在 GitHub 上 Fork 本仓库，再克隆到本地：
+
+```bash
+git clone https://github.com/<your-username>/firebase.git
+cd firebase
+```
 
 ### 环境要求
 
@@ -62,15 +71,6 @@ nvm alias default $(cat .nvmrc)
 # Windows（nvm-windows 需要显式传入版本号）
 nvm install $(Get-Content .nvmrc)
 nvm use $(Get-Content .nvmrc)
-```
-
-### 获取代码
-
-先在 GitHub 上 Fork 本仓库，再克隆到本地：
-
-```bash
-git clone https://github.com/<your-username>/firebase.git
-cd firebase
 ```
 
 ### 只改官网页面
@@ -110,7 +110,7 @@ npm run start
 
 打开 `http://localhost:3001/api-doc` 确认接口已启动。如果要同时跑官网并连接本地 API，再开一个终端进入 `web/` 运行 `npm run dev`（`web/.env.development` 已默认指向 `http://localhost:3001`）。
 
-也可以在仓库根目录执行 `npm run start`，一次启动 Firebase 模拟器（`functions,hosting,firestore,auth`）、API（`start:debug`）和官网。
+维护者下载过 `firestore-backup/` 后（见[维护文档](maintenance.md#download-db-data)），可以在仓库根目录执行 `npm run start`，一次启动模拟器、API 和官网。没有这个目录时，按上面分终端启动。
 
 ## 启动器
 

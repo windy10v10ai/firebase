@@ -40,10 +40,19 @@ For detailed module architecture, see [API Architecture](docs/api/README.md) and
 
 - **Match settlement fields**: defined separately in both repositories and aligned manually; deploy the backend first.
 - **New backend endpoints called from in-game**: add a proxy route in addition to the endpoint itself.
-- **New or updated abilities, items, or awakenings**: run `npm run game:sync` in `web/` to update the website wiki, with both repositories checked out in the same parent folder.
+- **New or updated abilities, items, or awakenings**: run `npm run game:sync` in `web/` to update the website wiki, with both repositories checked out in the same parent folder. It also needs the extracted vanilla Dota 2 files in the game repository, so the maintainer usually runs it after the game change is merged.
 - **Game logs and room status read by the launcher**: both repositories agree on the format.
 
 ## Quick Start
+
+### Fork and clone
+
+Fork this repository on GitHub, then clone your fork:
+
+```bash
+git clone https://github.com/<your-username>/firebase.git
+cd firebase
+```
 
 ### Prerequisites
 
@@ -62,15 +71,6 @@ nvm alias default $(cat .nvmrc)
 # Windows (nvm-windows needs an explicit version)
 nvm install $(Get-Content .nvmrc)
 nvm use $(Get-Content .nvmrc)
-```
-
-### Fork and clone
-
-Fork this repository on GitHub, then clone your fork:
-
-```bash
-git clone https://github.com/<your-username>/firebase.git
-cd firebase
 ```
 
 ### Website only
@@ -110,7 +110,7 @@ npm run start
 
 Open `http://localhost:3001/api-doc` to verify the API is running. To run the website against the local API at the same time, start `cd web` and `npm run dev` in a third terminal (`web/.env.development` already points to `http://localhost:3001`).
 
-You can also run `npm run start` at the repository root to start the Firebase emulators (`functions,hosting,firestore,auth`), API (`start:debug`), and Web together.
+Maintainers who have downloaded `firestore-backup/` (see [docs/maintenance.md](docs/maintenance.md#download-db-data)) can run `npm run start` at the repository root to start the emulators, API and Web together. Without that directory, use the separate terminals above.
 
 ## Launcher
 
