@@ -72,7 +72,7 @@
 
 ### 本地开发
 
-三个服务一起启：根目录 `npm run start`（emulator 没有 `firestore-backup/` 数据目录时仍会以空 DB 启动）。
+三个服务一起启：根目录 `npm run start`（`firestore-backup/` 目录必须存在，没有备份时建一个空目录，会以空 DB 启动）。
 
 | 服务 | 端口 | 单独启动 |
 |---|---|---|

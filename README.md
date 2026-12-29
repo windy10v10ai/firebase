@@ -110,7 +110,7 @@ npm run start
 
 Open `http://localhost:3001/api-doc` to verify the API is running. To run the website against the local API at the same time, start `cd web` and `npm run dev` in a third terminal (`web/.env.development` already points to `http://localhost:3001`).
 
-Maintainers who have downloaded `firestore-backup/` (see [docs/maintenance.md](docs/maintenance.md#download-db-data)) can run `npm run start` at the repository root to start the emulators, API and Web together. Without that directory, use the separate terminals above.
+You can also run `npm run start` at the repository root to start the emulators, API and Web together. It loads data from `firestore-backup/`, so create an empty folder with that name first to start with an empty database. Maintainers can [download a backup](docs/maintenance.md#download-db-data) instead.
 
 ## Launcher
 

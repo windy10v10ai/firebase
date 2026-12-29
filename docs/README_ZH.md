@@ -110,7 +110,7 @@ npm run start
 
 打开 `http://localhost:3001/api-doc` 确认接口已启动。如果要同时跑官网并连接本地 API，再开一个终端进入 `web/` 运行 `npm run dev`（`web/.env.development` 已默认指向 `http://localhost:3001`）。
 
-维护者下载过 `firestore-backup/` 后（见[维护文档](maintenance.md#download-db-data)），可以在仓库根目录执行 `npm run start`，一次启动模拟器、API 和官网。没有这个目录时，按上面分终端启动。
+也可以在仓库根目录执行 `npm run start`，一次启动模拟器、API 和官网。它会读取 `firestore-backup/` 里的数据，所以要先建一个同名的空文件夹，就会以空数据库启动。维护者可以改为[下载备份](maintenance.md#download-db-data)。
 
 ## 启动器
 
