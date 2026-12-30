@@ -482,10 +482,7 @@
             "ru": "МНОЖИТЕЛЬ СКОРОСТИ АТАКИ:"
           },
           "levels": [
-            "1.4",
-            "1.5",
-            "1.6",
-            "1.7"
+            "1.4"
           ],
           "percent": false,
           "aoe": false,
@@ -527,10 +524,10 @@
             "ru": "ДЛИТЕЛЬНОСТЬ:"
           },
           "levels": [
-            "3.1",
-            "3.4",
-            "3.7",
-            "4.0"
+            "3",
+            "3.25",
+            "3.5",
+            "3.75"
           ],
           "percent": false,
           "aoe": false,
@@ -1938,7 +1935,10 @@
         }
       ],
       "cooldown": [
-        "90"
+        "90",
+        "80",
+        "70",
+        "60"
       ],
       "manaCost": [
         "250",
@@ -3845,10 +3845,7 @@
         }
       ],
       "cooldown": [
-        "50",
-        "42",
-        "34",
-        "26"
+        "30"
       ],
       "manaCost": [
         "60",
@@ -4828,8 +4825,8 @@
             "ru": "Время перезарядки:"
           },
           "levels": [
-            "3.5",
-            "2.5",
+            "3.0",
+            "2.25",
             "1.5"
           ],
           "percent": false,
@@ -4842,8 +4839,8 @@
       ],
       "manaCost": [
         "200",
-        "350",
-        "500"
+        "250",
+        "300"
       ],
       "lore": {
         "zh": "这儿换块新电池，那儿塞几枚火箭弹，鲍什不断改进现有的技术。",
@@ -5044,6 +5041,71 @@
       }
     }
   },
+  "chen_hand_of_god": {
+    "desc": {
+      "zh": "<font color='#07d738'>治疗</font>地图上的所有友军英雄以及陈控制的所有单位。一开始先施加高额治疗，在之后8秒内持续进行小额治疗。<br><br><h1>阿哈利姆神杖</h1>上帝之手的冷却时间降低至50 40 30 20秒，并且变为持续施法型技能，持续最多=6秒。初始治疗会在持续施法起始时发生，持续施法期间其他附近友方单位变为<font color='#d76907'>减益免疫</font>状态，拥有60%魔法抗性，而且持续治疗的威力提升200%。",
+      "en": "Heals all allied heroes on the map as well as all units under Chen's control. A large heal is applied at first and a slow heal over time is applied for 8 seconds afterwards.<br><br><h1>Aghanim's Scepter</h1>Decreases the cooldown of Hand of God to 50 40 30 20s and it becomes a channelled spell that lasts for up to =6 seconds. The initial heal happens at the start of the channel, and while channeling other nearby allied units become debuff immune with 60% magic resistance and the power of the heal over time is increased by 200%.",
+      "ru": "Лечит всех союзных героев и подконтрольных крипов, где бы они не находились. Сперва применяется сильное лечение, а затем 8 сек. действует периодическое.<br><br><h1>Aghanim's Scepter</h1>Уменьшает перезарядку до 50 40 30 20 сек. и делает способность прерываемой. После начального лечения её можно применять ещё =6 сек., чтобы дать союзникам неподалёку невосприимчивость к эффектам, +60% к сопротивлению магии и усиленное на 200% периодическое лечение. Эти эффекты не действуют на самого героя."
+    },
+    "ability": {
+      "behavior": "noTarget",
+      "targeting": null,
+      "damageType": null,
+      "piercesImmunity": "yes",
+      "dispellable": "soft",
+      "values": [
+        {
+          "label": {
+            "zh": "初始<font color='#07d738'>治疗</font>：",
+            "en": "INITIAL HEAL:",
+            "ru": "НАЧАЛЬНОЕ ЛЕЧЕНИЕ:"
+          },
+          "levels": [
+            "300",
+            "500",
+            "700",
+            "900"
+          ],
+          "percent": false,
+          "aoe": false,
+          "spellAmp": false
+        },
+        {
+          "label": {
+            "zh": "每秒<font color='#07d738'>治疗</font>量：",
+            "en": "HEAL PER SECOND:",
+            "ru": "ЛЕЧЕНИЕ В СЕКУНДУ:"
+          },
+          "levels": [
+            "40",
+            "60",
+            "80",
+            "100"
+          ],
+          "percent": false,
+          "aoe": false,
+          "spellAmp": false
+        }
+      ],
+      "cooldown": [
+        "90",
+        "80",
+        "70",
+        "60"
+      ],
+      "manaCost": [
+        "200",
+        "300",
+        "400",
+        "500"
+      ],
+      "lore": {
+        "zh": "陈利用他的奴隶与他之间的精神连接，给拥有其狂热的盟军带来康复和幸福。",
+        "en": "Using the mental link with his thralls, Chen calls down restoration and well-being to those who share his fanaticism.",
+        "ru": "Используя ментальную связь со своими рабами, рыцарь веры поддерживает здоровье и хорошее самочувствие всех, кто разделяет его фанатизм."
+      }
+    }
+  },
   "lion_impale": {
     "desc": {
       "zh": "岩石尖刺在地上沿一条直线穿刺而出。敌方单位被抛向空中，落地时被<font color='#2dd5e4'>眩晕</font>并受到伤害。",
@@ -5064,11 +5126,11 @@
             "ru": "УРОН:"
           },
           "levels": [
-            "120",
-            "200",
-            "280",
-            "360",
-            "440"
+            "210",
+            "340",
+            "470",
+            "600",
+            "730"
           ],
           "percent": false,
           "aoe": false,
@@ -5357,6 +5419,84 @@
         "zh": "通过操控她的灵能面纱，拉娜娅让自然法则为她所用。",
         "en": "Manipulating her psionic veil, Lanaya bends nature's law to her will.",
         "ru": "Используя свою псионическую вуаль, Ланайя подчиняет законы природы своей воле."
+      }
+    }
+  },
+  "tinker_defense_matrix": {
+    "desc": {
+      "zh": "以友方单位为目标，施加一个全伤害的护盾，并提供<font color='#b99012'>状态抗性</font>。",
+      "en": "Targets an allied unit, applying an all damage barrier to them that also provides Status Resistance.",
+      "ru": "Создаёт вокруг союзного существа барьер, который поглощает урон всех типов и даёт сопротивление эффектам."
+    },
+    "ability": {
+      "behavior": "target",
+      "targeting": "alliedUnits",
+      "damageType": null,
+      "piercesImmunity": "no",
+      "dispellable": "soft",
+      "values": [
+        {
+          "label": {
+            "zh": "伤害护盾：",
+            "en": "DAMAGE BARRIER:",
+            "ru": "ЗДОРОВЬЕ БАРЬЕРА:"
+          },
+          "levels": [
+            "160",
+            "320",
+            "480",
+            "640",
+            "800"
+          ],
+          "percent": false,
+          "aoe": false,
+          "spellAmp": false
+        },
+        {
+          "label": {
+            "zh": "<font color='#b99012'>状态抗性</font>：",
+            "en": "STATUS RESISTANCE:",
+            "ru": "СОПРОТИВЛЕНИЕ ЭФФЕКТАМ:"
+          },
+          "levels": [
+            "30",
+            "40",
+            "50",
+            "60",
+            "70"
+          ],
+          "percent": true,
+          "aoe": false,
+          "spellAmp": false
+        },
+        {
+          "label": {
+            "zh": "持续时间：",
+            "en": "DURATION:",
+            "ru": "ДЛИТЕЛЬНОСТЬ:"
+          },
+          "levels": [
+            "30"
+          ],
+          "percent": false,
+          "aoe": false,
+          "spellAmp": false
+        }
+      ],
+      "cooldown": [
+        "20"
+      ],
+      "manaCost": [
+        "90",
+        "105",
+        "120",
+        "135",
+        "150"
+      ],
+      "lore": {
+        "zh": "不受道德或伦理界限限制的天才往往会吸引一两个对手。",
+        "en": "A gifted mind unconstrained by moral or ethical boundaries tends to attract an adversary or two.",
+        "ru": "Выдающийся ум, не стеснённый моральными или этическими принципами, неизбежно привлекает недоброжелателей."
       }
     }
   },
@@ -6835,10 +6975,10 @@
           },
           "levels": [
             "120",
-            "150",
+            "140",
+            "160",
             "180",
-            "210",
-            "240"
+            "200"
           ],
           "percent": true,
           "aoe": false,
@@ -10485,9 +10625,9 @@
   },
   "dark_seer_normal_punch2": {
     "desc": {
-      "zh": "被动技能。使黑暗贤者下次攻击可以打出目标的复制体,造成伤害和眩晕。",
-      "en": "Passively causes your next attack to damage and stun the target, while knocking an illusion out of them.",
-      "ru": "Пассивно: следующая атака наносит урон и оглушает цель, а также выбивает из неё иллюзию."
+      "zh": "被动技能。攻击时附带额外的<font color='#05CAFF'>魔法伤害</font>，并使目标<font color='#2DD5E4'>眩晕</font>。",
+      "en": "Passively causes your next attack to deal bonus <font color='#05CAFF'>magical damage</font> and <font color='#2DD5E4'>stun</font> the target.",
+      "ru": "Пассивно: следующая атака наносит дополнительный <font color='#05CAFF'>магический урон</font> и <font color='#2DD5E4'>оглушает</font> цель."
     },
     "ability": {
       "behavior": "passive",
@@ -10496,19 +10636,6 @@
       "piercesImmunity": null,
       "dispellable": null,
       "values": [
-        {
-          "label": {
-            "zh": "幻象持续时间：",
-            "en": "ILLUSION DURATION:",
-            "ru": "Длительность иллюзии:"
-          },
-          "levels": [
-            "3"
-          ],
-          "percent": false,
-          "aoe": false,
-          "spellAmp": false
-        },
         {
           "label": {
             "zh": "眩晕时间：",
@@ -11599,10 +11726,10 @@
             "ru": "ДОПОЛНИТЕЛЬНЫЙ УРОН:"
           },
           "levels": [
-            "90",
+            "60",
+            "120",
             "180",
-            "270",
-            "360"
+            "240"
           ],
           "percent": false,
           "aoe": false,
@@ -13138,7 +13265,7 @@
             "ru": "ЧИСЛО АТАК ДЛЯ УСИЛЕНИЯ:"
           },
           "levels": [
-            "3"
+            "4"
           ],
           "percent": false,
           "aoe": false,

@@ -5421,9 +5421,9 @@
   },
   "item_holy_locket": {
     "desc": {
-      "zh": "<h1>主动：充能</h1>使友方单位目标受到的治疗增强提升<b>15%</b>，持续<b>4.0</b>秒，并且立刻根据能量点数回复相应的生命和魔法，每点能量恢复<b>17</b>点生命和<b>15</b>点魔法。<br><br>每<b>10</b>秒自动获得一点能量，每当附近<b>1200</b>范围内有可见敌人施放技能也会获得一点。<br><br><h1>被动：神圣福佑</h1>自身提供的治疗效果提升<b>10%</b>。",
-      "en": "<h1>Active: Energy Charge</h1>Target an allied unit to increase their incoming Heal Amplification by <b>15%</b> for <b>4.0</b>s and instantly restore <b>17</b> health and <b>15</b> mana per charge stored. <br><br>Automatically gains a charge every <b>10</b> seconds and whenever a visible enemy within <b>1200</b> range uses an ability.<br><br><h1>Passive: Holy Blessing</h1>Amplifies heals you provide by <b>10%</b>.",
-      "ru": "<h1>Активное: Energy Charge</h1>Применяет на союзника эффект, который на <b>4.0</b> сек. увеличивает получаемое им лечение на <b>15%</b> и мгновенно восстанавливает ему <b>17</b> здоровья и <b>15</b> маны за каждый заряд.<br><br>Получает один заряд каждые <b>10</b> сек. и каждый раз, когда видимый враг в радиусе <b>1200</b> использует способность.<br><br><h1>Пассивное: Holy Blessing</h1>Все лечащие заклинания владельца восстанавливают на <b>10%</b> больше здоровья."
+      "zh": "<h1>主动：充能</h1>使友方单位目标受到的治疗增强提升<b>15%</b>，持续<b>4.0</b>秒，并且立刻根据能量点数回复相应的生命和魔法，每点能量恢复<b>30</b>点生命和<b>25</b>点魔法。<br><br>每<b>10</b>秒自动获得一点能量，每当附近<b>1200</b>范围内有可见敌人施放技能也会获得一点。<br><br><h1>被动：神圣福佑</h1>自身提供的治疗效果提升<b>20%</b>。",
+      "en": "<h1>Active: Energy Charge</h1>Target an allied unit to increase their incoming Heal Amplification by <b>15%</b> for <b>4.0</b>s and instantly restore <b>30</b> health and <b>25</b> mana per charge stored. <br><br>Automatically gains a charge every <b>10</b> seconds and whenever a visible enemy within <b>1200</b> range uses an ability.<br><br><h1>Passive: Holy Blessing</h1>Amplifies heals you provide by <b>20%</b>.",
+      "ru": "<h1>Активное: Energy Charge</h1>Применяет на союзника эффект, который на <b>4.0</b> сек. увеличивает получаемое им лечение на <b>15%</b> и мгновенно восстанавливает ему <b>30</b> здоровья и <b>25</b> маны за каждый заряд.<br><br>Получает один заряд каждые <b>10</b> сек. и каждый раз, когда видимый враг в радиусе <b>1200</b> использует способность.<br><br><h1>Пассивное: Holy Blessing</h1>Все лечащие заклинания владельца восстанавливают на <b>20%</b> больше здоровья."
     },
     "ability": {
       "behavior": "target",

@@ -1,6 +1,6 @@
 {
   "source": {
-    "gameCommit": "9c2ac192b682a6e6b6f2b49f327c9a05727e1738",
+    "gameCommit": "fcebec707e11b6219b2ac0c2f950b03304d9d334",
     "dotaVersion": "7.42a"
   },
   "abilities": [
@@ -295,6 +295,11 @@
       "tier": 2
     },
     {
+      "name": "chen_hand_of_god",
+      "group": "active",
+      "tier": 2
+    },
+    {
       "name": "lion_impale",
       "group": "active",
       "tier": 2
@@ -311,6 +316,11 @@
     },
     {
       "name": "templar_assassin_refraction",
+      "group": "active",
+      "tier": 2
+    },
+    {
+      "name": "tinker_defense_matrix",
       "group": "active",
       "tier": 2
     },

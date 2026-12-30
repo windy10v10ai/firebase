@@ -1,6 +1,6 @@
 {
   "source": {
-    "gameCommit": "9c2ac192b682a6e6b6f2b49f327c9a05727e1738",
+    "gameCommit": "fcebec707e11b6219b2ac0c2f950b03304d9d334",
     "dotaVersion": "7.42a"
   },
   "priceTiers": [
@@ -79,10 +79,6 @@
       "tier": 4
     },
     {
-      "name": "item_treasure_bottle",
-      "tier": 4
-    },
-    {
       "name": "item_treasure_cheese",
       "tier": 4
     },
@@ -108,6 +104,10 @@
     },
     {
       "name": "item_treasure_slot_machine",
+      "tier": 2
+    },
+    {
+      "name": "item_treasure_bottle",
       "tier": 2
     },
     {

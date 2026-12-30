@@ -4,7 +4,7 @@
 
 /** 生成时 game 仓库的位置，下次同步时用它算出变更说明。必定是 develop 上的提交 */
 export const AWAKEN_SOURCE = {
-  gameCommit: '9c2ac192b682a6e6b6f2b49f327c9a05727e1738',
+  gameCommit: 'fcebec707e11b6219b2ac0c2f950b03304d9d334',
   dotaVersion: '7.42a',
 } as const;
 
@@ -142,12 +142,12 @@ export const AWAKEN_HEROES: AwakenHero[] = [
       ru: "<font color='#d000ff'>Life Break: пробуждение</font>",
     },
     desc: {
-      zh: "哈斯卡牺牲自己的生命来摧毁敌人的生命，他跃向<font color='#FFFFFF'><b>目标地点</b></font>，对着陆区域内所有敌人造成其当前生命值一定百分比的<font color='#05CAFF'>魔法伤害</font>，并且降低移动和攻击速度。哈斯卡在跳跃过程中以及着陆后2秒内为<font color='#FFCC66'>减益免疫</font>，并且魔法抗性提升80%。<br><br>驱散类型：弱驱散<br><br><font color='#d000ff'>觉醒强化：</font>牺牲可以对地施放，作用于着陆区域内所有敌人。<br><br><h1>阿哈利姆神杖</h1>着陆时强迫区域内敌人攻击哈斯卡3秒，并提升施法距离。",
-      en: "Huskar draws upon his health to break his enemies' lives, leaping to a <font color='#FFFFFF'><b>target point</b></font> to shatter a percentage of the current health of all enemies in the area where he lands, dealing <font color='#05CAFF'>magical damage</font> and slowing both their movement and attack speed. While leaping and for 2 seconds after landing, Huskar is <font color='#FFCC66'>Debuff Immune</font> and has 80% increased magic resistance.<br><br>DISPEL TYPE: Basic Dispel<br><br><font color='#d000ff'>Awakening:</font> Life Break becomes a ground target ability, affecting all enemies in the area where Huskar lands.<br><br><h1>Aghanim's Scepter</h1>Forces enemies in the landing area to attack Huskar for 3 seconds and increases cast range.",
-      ru: "Хаскар жертвует своим здоровьем, чтобы сокрушить врагов: он прыгает в <font color='#FFFFFF'><b>указанную точку</b></font> и наносит всем врагам в области приземления <font color='#05CAFF'>магический урон</font> в процентах от их текущего здоровья, а также замедляет их передвижение и атаку. Во время прыжка и в течение 2 сек. после приземления Хаскар <font color='#FFCC66'>невосприимчив к негативным эффектам</font>, а его сопротивление магии увеличено на 80%.<br><br>Тип развеивания: простое<br><br><font color='#d000ff'>Пробуждение:</font> Life Break можно применять на землю, способность действует на всех врагов в области приземления.<br><br><h1>Aghanim's Scepter</h1>При приземлении заставляет врагов в области атаковать Хаскара в течение 3 сек. и увеличивает дальность применения.",
+      zh: "哈斯卡牺牲自己的生命来摧毁敌人的生命，他跃向<font color='#FFFFFF'><b>敌人或目标地点</b></font>，对着陆区域内所有敌人造成其当前生命值一定百分比的<font color='#05CAFF'>魔法伤害</font>，并且降低移动和攻击速度。哈斯卡在跳跃过程中以及着陆后2秒内为<font color='#FFCC66'>减益免疫</font>，并且魔法抗性提升80%。<br><br>驱散类型：弱驱散<br><br><font color='#d000ff'>觉醒强化：</font>牺牲可以对地施放，作用于着陆区域内所有敌人。<br>点中敌人，或点击的地方附近有敌方英雄时，会追着他跳过去。<br><br><h1>阿哈利姆神杖</h1>着陆时强迫区域内敌人攻击哈斯卡3秒，并提升施法距离。",
+      en: "Huskar draws upon his health to break his enemies' lives, leaping to an <font color='#FFFFFF'><b>enemy or target point</b></font> to shatter a percentage of the current health of all enemies in the area where he lands, dealing <font color='#05CAFF'>magical damage</font> and slowing both their movement and attack speed. While leaping and for 2 seconds after landing, Huskar is <font color='#FFCC66'>Debuff Immune</font> and has 80% increased magic resistance.<br><br>DISPEL TYPE: Basic Dispel<br><br><font color='#d000ff'>Awakening:</font> Life Break can target the ground, affecting all enemies in the area where Huskar lands.<br>When cast on an enemy, or on the ground near an enemy hero, Huskar chases them as he leaps.<br><br><h1>Aghanim's Scepter</h1>Forces enemies in the landing area to attack Huskar for 3 seconds and increases cast range.",
+      ru: "Хаскар жертвует своим здоровьем, чтобы сокрушить врагов: он прыгает <font color='#FFFFFF'><b>к врагу или в указанную точку</b></font> и наносит всем врагам в области приземления <font color='#05CAFF'>магический урон</font> в процентах от их текущего здоровья, а также замедляет их передвижение и атаку. Во время прыжка и в течение 2 сек. после приземления Хаскар <font color='#FFCC66'>невосприимчив к негативным эффектам</font>, а его сопротивление магии увеличено на 80%.<br><br>Тип развеивания: простое<br><br><font color='#d000ff'>Пробуждение:</font> Life Break можно применять на землю, способность действует на всех врагов в области приземления.<br>При применении на врага или на землю рядом с вражеским героем Хаскар преследует его в прыжке.<br><br><h1>Aghanim's Scepter</h1>При приземлении заставляет врагов в области атаковать Хаскара в течение 3 сек. и увеличивает дальность применения.",
     },
     ability: {
-      behavior: 'point',
+      behavior: 'unitOrPoint',
       targeting: 'enemyUnits',
       damageType: 'magical',
       piercesImmunity: 'yes',
