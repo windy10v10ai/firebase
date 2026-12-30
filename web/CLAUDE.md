@@ -96,7 +96,7 @@ Next.js 前端，部署在 Firebase App Hosting（windy10v10ai.com）。全仓�
 - **横排导航加项前先确认放得下**：768 最多四项，让位的项在 `config/nav.ts` 标 `desktopOnly`；新增语言要量 1024 已登录这一档，放不下六项就在 `i18n/locales.ts` 给它标 `compactNav`
 - **俄文译法先查 game 仓库的 `game/resource/addon_russian.txt`**，游戏里已有的说法照搬，勇士积分、勇士等级、会员积分、会员等级四个词也一样（Боевые очки、Боевой уровень、Очки подписки、Уровень подписки），句中随语法变格
 - **俄文里带数量的句子用 ICU plural 写全 `one` / `few` / `many` / `other`**，英文原文没有 plural 也一样；传入的参数必须是数字，不能是 `toLocaleString()` 之后的字符串
-- **浏览器验证与 PR 截图三种语言都过**，不只是改了文案才过：缺 key 不会让页面崩，只在 console 的 `MISSING_MESSAGE` 里看得到；俄语文案最长，布局改动最容易在俄语上撑破
+- **浏览器验证与 PR 截图要过哪些语言**见 [语言范围](../.claude/skills/web-browser-verify/references/screenshots.md)：默认中文，关键画面拍三语，俄语最长、最容易撑破；改了文案用脚本比对缺 key（缺 key 不会让页面崩，只在 console 的 `MISSING_MESSAGE` 里看得到）
 
 ## 断点
 
@@ -168,7 +168,7 @@ Next.js 前端，部署在 Firebase App Hosting（windy10v10ai.com）。全仓�
 
 - 工具：用 Playwright 驱动无头 Chrome，做法见 [web-browser-verify](../.claude/skills/web-browser-verify/SKILL.md)，不依赖运行环境是否为 Claude Desktop
 - 操作真实页面：点按钮、填表单、提交，再从 network 面板确认请求方法、状态码、响应体，并确认 console 没有报错
-- 布局有改动时按四档宽度、三种语言逐页验证，不要只看桌面宽度；档位与 PR 截图的做法见 [验证宽度与 PR 截图](../.claude/skills/web-browser-verify/references/screenshots.md)
+- 布局有改动时按四档宽度逐页验证，关键画面三种语言都看，不要只看桌面宽度；档位与 PR 截图的做法见 [验证宽度与 PR 截图](../.claude/skills/web-browser-verify/references/screenshots.md)
 - 被验证的服务由本分支启动。端口被占用时先确认归属（可能是其他会话的旧代码），不要直接接着用，也不要直接 kill
 - 把做了什么操作、看到什么请求与响应写进 PR 正文的测试清单
 
