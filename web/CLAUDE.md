@@ -96,7 +96,7 @@ Next.js 前端，部署在 Firebase App Hosting（windy10v10ai.com）。全仓�
 - **横排导航加项前先确认放得下**：768 最多四项，让位的项在 `config/nav.ts` 标 `desktopOnly`；新增语言要量 1024 已登录这一档，放不下六项就在 `i18n/locales.ts` 给它标 `compactNav`
 - **俄文译法先查 game 仓库的 `game/resource/addon_russian.txt`**，游戏里已有的说法照搬，勇士积分、勇士等级、会员积分、会员等级四个词也一样（Боевые очки、Боевой уровень、Очки подписки、Уровень подписки），句中随语法变格
 - **俄文里带数量的句子用 ICU plural 写全 `one` / `few` / `many` / `other`**，英文原文没有 plural 也一样；传入的参数必须是数字，不能是 `toLocaleString()` 之后的字符串
-- **浏览器验证与 PR 截图三种语言都过**，不只是改了文案才过：缺 key 不会让页面崩，只在 console 的 `MISSING_MESSAGE` 里看得到；俄语文案最长，布局改动最容易在俄语上撑破
+- **浏览器验证与 PR 截图要过哪些语言**见 [语言范围](../.claude/skills/web-browser-verify/references/screenshots.md)：布局和固定宽高的文字三种都过，俄语最长、最容易撑破；会自动换行的说明文字只过中文，并用脚本比对缺 key（缺 key 不会让页面崩，只在 console 的 `MISSING_MESSAGE` 里看得到）
 
 ## 断点
 
