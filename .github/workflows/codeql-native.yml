@@ -6,11 +6,13 @@ on:
     branches: [develop]
     paths:
       - 'launcher/**'
+      - '!launcher/**/*.md'
       - '.github/workflows/codeql-native.yml'
   pull_request:
     branches: [develop]
     paths:
       - 'launcher/**'
+      - '!launcher/**/*.md'
       - '.github/workflows/codeql-native.yml'
   schedule:
     - cron: '23 18 * * 1'
