@@ -311,6 +311,12 @@
     "en": "Chaos Strike",
     "ru": "Chaos Strike"
   },
+  "chen_hand_of_god": {
+    "icon": "chen_hand_of_god.c4a5f17b.webp",
+    "zh": "上帝之手",
+    "en": "Hand of God",
+    "ru": "Hand of God"
+  },
   "clinkz_burning_barrage2": {
     "icon": "clinkz_burning_barrage2.5861f7e0.webp",
     "zh": "炽烈火雨",
@@ -1240,6 +1246,12 @@
     "zh": "毁灭",
     "en": "Ravage",
     "ru": "Ravage"
+  },
+  "tinker_defense_matrix": {
+    "icon": "tinker_defense_matrix.80034bbb.webp",
+    "zh": "防御矩阵",
+    "en": "Defense Matrix",
+    "ru": "Defense Matrix"
   },
   "tinker_eureka2": {
     "icon": "tinker_eureka2.38b3478b.webp",
