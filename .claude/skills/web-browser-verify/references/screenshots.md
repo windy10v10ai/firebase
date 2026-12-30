@@ -25,7 +25,7 @@
 | 其余画面：小处文字改动、只换图标或数据、布局没变的页面 | 只过中文 |
 | 从 game 同步的觉醒、物品、技能、百科数据 | 只过中文，挑有代表性的几条（新增的、说明最长的），不逐条拍。缺译由同步自检与核对 diff 时看 `zh`、`en`、`ru` 拦住 |
 
-改了界面文案时，英、俄有没有缺 key 不靠截图看， 用脚本比对三份 `web/messages/*.json`，输出三个空数组才算过：
+改了界面文案时，英、俄有没有缺 key 不靠截图看，用脚本比对三份 `web/messages/*.json`，输出三个空数组才算过：
 
 ```bash
 cd web && node -e "const k=(o,p='')=>Object.entries(o).flatMap(([a,v])=>v&&typeof v==='object'?k(v,p+a+'.'):[p+a]);const m=['zh','en','ru'].map(l=>k(require('./messages/'+l+'.json')));const all=new Set(m.flat());console.log(m.map(x=>[...all].filter(a=>!x.includes(a))))"
