@@ -49,7 +49,7 @@
 
 ## PR 截图
 
-改了玩家能看到的窗口或文案时，PR 放改动后的截图，默认不拍改动前。按钮、标签、标题、固定大小的控件和布局改动，中、英、俄各一张；只改会自动换行变高的说明文字时只拍中文。
+改了玩家能看到的窗口或文案时，PR 放改动后的截图，默认不拍改动前。默认只拍中文，按钮、标签、标题这类宽度固定且文案变长的位置，或布局大改的窗口，再加英、俄各一张，逐张定，不用整个 PR 都拍三种。
 
 - **Windows 本机验证，Mac 按需取图**：Windows 由 AI 在本机操作、截图并审图；Mac 使用独立的「Launcher Mac UI previews」工作流选择场景和语言。常规 PR CI 保留构建和离线测试。方法与 Windows 必测清单见 [界面验证](../docs/launcher/ui-verification.md)。
 - 在 Windows 本机拍图用反射加载 `dist/Windy10v10AI.exe` 的最小测试程序，窗口放屏幕外出图，不碰 `dota2` 进程，拍完逐张审图再进 PR。做法与图片存放见 [.claude/references/launcher-screenshots.md](../.claude/references/launcher-screenshots.md)
