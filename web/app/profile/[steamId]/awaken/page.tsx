@@ -20,7 +20,6 @@ import {
   AWAKEN_SEASON_POINT_COST,
   awakenHero,
   ensureRandomCandidates,
-  pickRandomCandidates,
 } from '@/app/lib/awaken';
 import { applyPlayerWrite, playerAwakeningQuery } from '@/app/lib/queries';
 import { AWAKEN_HEROES, type AwakenHero } from '@/config/awaken';
@@ -49,7 +48,6 @@ const FAILURE_KEY: Record<number, string> = {
 };
 
 const HERO_BY_NAME = new Map(AWAKEN_HEROES.map((hero) => [hero.heroName, hero]));
-const ALL_HERO_NAMES = AWAKEN_HEROES.map((hero) => hero.heroName);
 // 随机卡拼贴的三张立绘固定挑选：压暗成灰后仍好看，最新上线的几个不一定适合当卡面
 const RANDOM_PREVIEW = [
   'npc_dota_hero_skywrath_mage',
@@ -88,16 +86,16 @@ export default function AwakenRoute() {
   const awakenedNames = useMemo(() => query.data?.awakenedHeroes ?? [], [query.data]);
 
   const handleRandom = useCallback(async () => {
-    const picked = pickRandomCandidates(ALL_HERO_NAMES, awakenedNames);
-    if (picked.length < AWAKEN_RANDOM_CANDIDATE_COUNT) {
+    const unawakened = AWAKEN_HEROES.filter((hero) => !awakenedNames.includes(hero.heroName));
+    if (unawakened.length < AWAKEN_RANDOM_CANDIDATE_COUNT) {
       return;
     }
     setFailed(null);
     setCandidates([]);
     setCandidatesOpen(true);
     try {
-      const response = await ensureRandomCandidates(steamId, picked);
-      // 必须用接口返回的候选：账号里已有未认领的候选时接口忽略上传值、原样返回旧的那份
+      const response = await ensureRandomCandidates(steamId);
+      // 账号里已有未认领的候选时，接口返回的是那一份而不是新抽的
       setCandidates(response.candidates.map((name) => HERO_BY_NAME.get(name)).filter((h) => !!h));
     } catch {
       setCandidatesOpen(false);
