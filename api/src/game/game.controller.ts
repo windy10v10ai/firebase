@@ -2,7 +2,7 @@ import { Body, Controller, Get, ParseArrayPipe, ParseIntPipe, Post, Query } from
 import { ApiBody, ApiTags } from '@nestjs/swagger';
 
 import { GameEndDto } from '../analytics/dto/game-end-dto';
-import { GameEndRoute, createGameEndRecordContext } from '../bigquery/game-end-rows';
+import { createGameEndRecordContext } from '../bigquery/game-end-rows';
 import { LocalHostService } from '../local-host/local-host.service';
 import { PlayerInfoInclude } from '../player-info/assemblers/player-dto.assembler';
 import { AllowLauncher } from '../util/auth/allow-launcher.decorator';
@@ -68,16 +68,6 @@ export class GameController {
     return this.gameService.getOK();
   }
 
-  @ApiBody({ type: GameEndDto })
-  @Post('end')
-  async end(
-    @Body() gameEnd: GameEndDto,
-    @CurrentServerType() serverType: SERVER_TYPE,
-    @CurrentClientOrigin() origin: ClientOrigin,
-  ): Promise<string> {
-    return this.settle(gameEnd, serverType, origin, 'official');
-  }
-
   @AllowLocal()
   @AllowLauncher()
   @ApiBody({ type: GameEndDto })
@@ -87,16 +77,7 @@ export class GameController {
     @CurrentServerType() serverType: SERVER_TYPE,
     @CurrentClientOrigin() origin: ClientOrigin,
   ): Promise<string> {
-    return this.settle(gameEnd, serverType, origin, 'local');
-  }
-
-  private async settle(
-    gameEnd: GameEndDto,
-    serverType: SERVER_TYPE,
-    origin: ClientOrigin,
-    route: GameEndRoute,
-  ): Promise<string> {
-    const context = createGameEndRecordContext(serverType, route);
+    const context = createGameEndRecordContext(serverType, 'local');
     const settlement = await timeStep('recordGameEnd', () =>
       this.localHostService.recordGameEnd(gameEnd, context.gameId, origin, context),
     );

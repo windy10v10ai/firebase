@@ -530,16 +530,6 @@ describe('POST /api/game/end/local 启动器来源 (e2e)', () => {
   it('启动器 key 不能调本地结算以外的接口', async () => {
     const steamId = 105620062;
     await createPlayer(app, { steamId });
-    const payload = createGameEndLocalPayload({
-      matchId: '9100000063',
-      players: [{ steamId }],
-    });
-
-    await request(app.getHttpServer())
-      .post('/api/game/end')
-      .set('x-api-key', launcherApiKey)
-      .send(payload)
-      .expect(401);
     await request(app.getHttpServer())
       .get(`/api/player/${steamId}/info`)
       .set('x-api-key', launcherApiKey)
