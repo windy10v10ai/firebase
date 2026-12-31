@@ -40,6 +40,13 @@ NestJS 后端 API，同时是 Firebase Functions 的源代码。全仓库通用�
 
 新增代理路由、给访客开放只读路由（`@AllowViewOthers()`）、调用方带不了请求头（`@AllowQueryKey()`）、接入分段计时（`timeStep`）、新建子模块、改 `api/index.ts` 的函数定义前，读 [.claude/references/api-recipes.md](../.claude/references/api-recipes.md)。
 
+## 接口入参
+
+- **请求体用类声明，每个字段写 class-validator 规则**。TypeScript 类型运行时不拦截，数值要写范围。[body-validation.spec.ts](src/body-validation.spec.ts) 会检查完全没写规则的请求体
+- **玩家 ID 只用路径里经守卫核对过的 `steamId`**，不从请求体取。把请求体传给 service 时逐个写字段，不用 `...dto` 展开
+- **价格、抽选结果、资格由后端决定**，不采用浏览器上传的结果
+- **第三方登录与支付的回调，核对的和使用的必须是同一份内容**：先按规定的参数解析一次，再用解析结果去核对和读取
+
 ## 命名与文件名
 
 通用命名规则见根目录 [CLAUDE.md](../.claude/CLAUDE.md) 的「命名规范」。本目录额外遵守：

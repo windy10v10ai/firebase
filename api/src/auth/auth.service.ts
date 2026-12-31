@@ -10,6 +10,7 @@ import {
   isAllowedReturnTo,
   isValidResponse,
   parseAccountId,
+  parseOpenIdParams,
 } from './steam-openid';
 
 export interface SteamVerifyResult {
@@ -20,8 +21,10 @@ export interface SteamVerifyResult {
 @Injectable()
 export class AuthService {
   async verifySteamCallback(openidParams: string): Promise<SteamVerifyResult> {
-    const params = new URLSearchParams(openidParams);
-
+    const params = parseOpenIdParams(openidParams);
+    if (!params) {
+      throw this.reject('openid 参数不符合要求');
+    }
     if (params.get('openid.mode') !== 'id_res') {
       throw this.reject('openid.mode 不是 id_res');
     }
