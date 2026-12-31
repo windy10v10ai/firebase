@@ -26,8 +26,7 @@ export function awakenHero(steamId: string, heroName: string, useMemberPoint: bo
 
 /**
  * 候选由后端抽选。
- * 幂等：账号里已有未认领的候选时原样返回那一份，
- * 所以界面必须展示返回值——游戏里摇好没认领的名单就是这样回到网站的。
+ * 幂等：账号里已有未认领的候选时原样返回那一份，所以界面必须展示返回值。
  */
 export function ensureRandomCandidates(steamId: string) {
   return apiFetch<{ candidates: string[] }>(`/api/player/${steamId}/hero-awakening/random`, {
