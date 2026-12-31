@@ -59,8 +59,14 @@
     "en": "Upgraded Aether Lens",
     "ru": "Aether Lens 2"
   },
+  "item_aether_lens_copy": {
+    "icon": "aether_lens_copy.3b18225e.webp",
+    "zh": "珍藏·以太透镜",
+    "en": "Treasured Aether Lens",
+    "ru": "Драгоценный Aether Lens"
+  },
   "item_aghanim_bundle": {
-    "icon": "aghanim_bundle.6bef0876.webp",
+    "icon": "aghanim_bundle.4ed4aaee.webp",
     "zh": "珍藏·阿哈利姆的馈赠",
     "en": "Treasured Aghanim's Gift",
     "ru": "Драгоценный Aghanim's Gift"
@@ -204,7 +210,7 @@
     "ru": "Belt of Strength"
   },
   "item_berserkers_sabatons_copy": {
-    "icon": "berserkers_sabatons_copy.6b2dbfb2.webp",
+    "icon": "berserkers_sabatons_copy.b6aa7acf.webp",
     "zh": "珍藏·护足",
     "en": "Treasured Sabatons",
     "ru": "Драгоценные сабатоны"
@@ -216,7 +222,7 @@
     "ru": "Battle Fury"
   },
   "item_bfury_copy": {
-    "icon": "bfury_copy.764a2500.webp",
+    "icon": "bfury_copy.d925095e.webp",
     "zh": "珍藏·狂战斧",
     "en": "Treasured Battle Fury",
     "ru": "Драгоценный Battle Fury"
@@ -252,7 +258,7 @@
     "ru": "Blade Mail 2"
   },
   "item_blade_mail_copy": {
-    "icon": "blade_mail_copy.caee31fe.webp",
+    "icon": "blade_mail_copy.f971a1f5.webp",
     "zh": "珍藏·刃甲",
     "en": "Treasured Blade Mail",
     "ru": "Драгоценная Blade Mail"
@@ -600,7 +606,7 @@
     "ru": "Артефакт: Тысяча ударов"
   },
   "item_dagon_ultra_copy": {
-    "icon": "dagon_ultra_copy.54adfae1.webp",
+    "icon": "dagon_ultra_copy.2b403ddb.webp",
     "zh": "珍藏·一瞬千击",
     "en": "Treasured Thousand Strikes",
     "ru": "Драгоценный Тысяча ударов"
@@ -786,7 +792,7 @@
     "ru": "Echo Sabre 2"
   },
   "item_echo_sabre_2_copy": {
-    "icon": "echo_sabre_2_copy.456fcdd5.webp",
+    "icon": "echo_sabre_2_copy.ffc3d061.webp",
     "zh": "珍藏·音速战刃",
     "en": "Treasured Echo Sabre",
     "ru": "Драгоценный Echo Sabre"
@@ -1247,6 +1253,12 @@
     "en": "Artifact Guardian Greaves",
     "ru": "Артефакт: Guardian Greaves"
   },
+  "item_guardian_greaves_copy": {
+    "icon": "guardian_greaves_copy.915093e1.webp",
+    "zh": "珍藏·卫士胫甲",
+    "en": "Treasured Guardian Greaves",
+    "ru": "Драгоценные Guardian Greaves"
+  },
   "item_gungir": {
     "icon": "gungir.1be0538b.webp",
     "zh": "缚灵索",
@@ -1284,7 +1296,7 @@
     "ru": "Hand of Midas"
   },
   "item_hand_of_midas_copy": {
-    "icon": "hand_of_midas_copy.c6cfcfa5.webp",
+    "icon": "hand_of_midas_copy.b85b5efd.webp",
     "zh": "珍藏·迈达斯之手",
     "en": "Treasured Hand of Midas",
     "ru": "Драгоценная Hand of Midas"
@@ -1302,7 +1314,7 @@
     "ru": "Harpoon"
   },
   "item_haste_moon_bundle": {
-    "icon": "haste_moon_bundle.7f38aa1c.webp",
+    "icon": "haste_moon_bundle.907c8959.webp",
     "zh": "珍藏·快男的馈赠",
     "en": "Treasured Speedster's Gift",
     "ru": "Драгоценный Speedster's Gift"
@@ -1338,7 +1350,7 @@
     "ru": "Heart of Tarrasque"
   },
   "item_heart_copy": {
-    "icon": "heart_copy.6a93badc.webp",
+    "icon": "heart_copy.6dcfeeea.webp",
     "zh": "珍藏·不朽之心",
     "en": "Treasured Undying Heart",
     "ru": "Драгоценное сердце бессмертия"
@@ -1404,7 +1416,7 @@
     "ru": "Артефакт: Дыхание тысячелетней гидры"
   },
   "item_hydras_breath_copy": {
-    "icon": "hydras_breath_copy.4d8f1fd6.webp",
+    "icon": "hydras_breath_copy.b7ac28c1.webp",
     "zh": "珍藏·怪蛇之息",
     "en": "Treasured Hydra's Breath",
     "ru": "Драгоценный Hydra's Breath"
@@ -1938,7 +1950,7 @@
     "ru": "Святое пламя"
   },
   "item_radiance_copy": {
-    "icon": "radiance_copy.808aeb82.webp",
+    "icon": "radiance_copy.2982a411.webp",
     "zh": "珍藏·辉耀",
     "en": "Treasured Radiance",
     "ru": "Драгоценный Radiance"
@@ -2358,7 +2370,7 @@
     "ru": "Starforge"
   },
   "item_starforge_copy": {
-    "icon": "starforge_copy.5abb20b9.webp",
+    "icon": "starforge_copy.8c8bab87.webp",
     "zh": "珍藏·锻星炉",
     "en": "Treasured Starforge",
     "ru": "Драгоценная Звёздная кузница"
@@ -2484,7 +2496,7 @@
     "ru": "Boots of Travel"
   },
   "item_treasure_attribute_fragment": {
-    "icon": "treasure_attribute_fragment.2052a614.webp",
+    "icon": "treasure_attribute_fragment.5c9df429.webp",
     "zh": "属性书碎片",
     "en": "Attribute Tome Fragment",
     "ru": "Фрагмент тома характеристик"
@@ -2496,37 +2508,37 @@
     "ru": "Том характеристик"
   },
   "item_treasure_bottle": {
-    "icon": "treasure_bottle.d433572f.webp",
+    "icon": "treasure_bottle.ba275e36.webp",
     "zh": "神·魔瓶",
     "en": "Divine Bottle",
     "ru": "Божественная бутылка"
   },
   "item_treasure_cheese": {
-    "icon": "treasure_cheese.ce97ac5b.webp",
+    "icon": "treasure_cheese.f6b99ebb.webp",
     "zh": "神·奶酪",
     "en": "Divine Cheese",
     "ru": "Божественный сыр"
   },
   "item_treasure_clarity": {
-    "icon": "treasure_clarity.12910688.webp",
+    "icon": "treasure_clarity.3dd50cda.webp",
     "zh": "神·净化药水",
     "en": "Divine Clarity",
     "ru": "Божественное зелье ясности"
   },
   "item_treasure_inventory_fragment": {
-    "icon": "treasure_inventory_fragment.ee74ac63.webp",
+    "icon": "treasure_inventory_fragment.c763b188.webp",
     "zh": "扩容之书碎片",
     "en": "Tome of Expansion Fragment",
     "ru": "Фрагмент тома расширения"
   },
   "item_treasure_mango": {
-    "icon": "treasure_mango.1c18943b.webp",
+    "icon": "treasure_mango.5896357f.webp",
     "zh": "神·魔法芒果",
     "en": "Divine Enchanted Mango",
     "ru": "Божественное зачарованное манго"
   },
   "item_treasure_passive_fragment": {
-    "icon": "treasure_passive_fragment.567c193c.webp",
+    "icon": "treasure_passive_fragment.533bd0d9.webp",
     "zh": "被动技能书碎片",
     "en": "Passive Skill Tome Fragment",
     "ru": "Фрагмент тома пассивного навыка"
@@ -2538,13 +2550,13 @@
     "ru": "Том пассивного навыка"
   },
   "item_treasure_raindrop": {
-    "icon": "treasure_raindrop.cc43e600.webp",
+    "icon": "treasure_raindrop.5c187cd4.webp",
     "zh": "神·凝魂之露",
     "en": "Divine Infused Raindrops",
     "ru": "Божественные зачарованные капли"
   },
   "item_treasure_salve": {
-    "icon": "treasure_salve.6b50ecc7.webp",
+    "icon": "treasure_salve.6d6172e0.webp",
     "zh": "神·治疗药膏",
     "en": "Divine Healing Salve",
     "ru": "Божественная лечебная мазь"

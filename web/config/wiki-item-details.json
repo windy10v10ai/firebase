@@ -370,9 +370,9 @@
   },
   "item_treasure_cheese": {
     "desc": {
-      "zh": "<h1>使用：干酪</h1>立即恢复<b>20000</b>点生命和<b>10000</b>点魔法。<br><br>可以使用5次，也可交给队友。",
-      "en": "<h1>Use: Fondue</h1>Instantly restores <b>20000</b> health and <b>10000</b> mana.<br><br>Can be used 5 times and given to teammates.",
-      "ru": "<h1>Применение: Фондю</h1>Мгновенно восстанавливает <b>20000</b> здоровья и <b>10000</b> маны.<br><br>Можно использовать 5 раз и передавать союзникам."
+      "zh": "<h1>使用：干酪</h1>立即恢复<b>20000</b>点生命和<b>10000</b>点魔法。<br><br>可以使用5次，也可交给队友。<br><h1><font color='#818CFF'>被动：滋养</font></h1>每吃一口，最大生命值<font color='#FFFFFF'><b>永久</b></font>提高<b>300</b>点，最大魔法值<font color='#FFFFFF'><b>永久</b></font>提高<b>150</b>点，可以叠加。",
+      "en": "<h1>Use: Fondue</h1>Instantly restores <b>20000</b> health and <b>10000</b> mana.<br><br>Can be used 5 times and given to teammates.<br><h1><font color='#818CFF'>Passive: Nourish</font></h1>Each bite <font color='#FFFFFF'><b>permanently</b></font> increases maximum health by <b>300</b> and maximum mana by <b>150</b>. Stacks.",
+      "ru": "<h1>Применение: Фондю</h1>Мгновенно восстанавливает <b>20000</b> здоровья и <b>10000</b> маны.<br><br>Можно использовать 5 раз и передавать союзникам.<br><h1><font color='#818CFF'>Пассивно: Насыщение</font></h1>Каждый кусочек <font color='#FFFFFF'><b>навсегда</b></font> увеличивает максимум здоровья на <b>300</b> и максимум маны на <b>150</b>. Складывается."
     },
     "ability": {
       "behavior": "noTarget",
@@ -502,9 +502,9 @@
   },
   "item_treasure_bottle": {
     "desc": {
-      "zh": "<h1>使用：恢复</h1>每次使用消耗一口，在<b>3.5</b>秒内共恢复<b>700</b>点生命和<b>525</b>点魔法，期间每秒额外恢复<b>5%</b>最大生命值和<b>6%</b>最大魔法值。受到伤害不会打断恢复。<br><br>靠近友方泉水时补满至<b>5</b>口。<br><br>按住Ctrl键可以对友方英雄使用。<br><br><h1>被动：储存神符</h1>右键点击神符可将其存入魔瓶，超过<b>120</b>秒后自动激活。",
-      "en": "<h1>Use: Regenerate</h1>Consumes a charge to restore <b>700</b> health and <b>525</b> mana over <b>3.5</b> seconds. Also restores <b>5%</b> of max health and <b>6%</b> of max mana per second. Taking damage does not interrupt regeneration.<br><br>Refills to <b>5</b> charges at the allied fountain.<br><br>Hold Ctrl to use on an allied hero.<br><br><h1>Passive: Store Rune</h1>Right-click a rune to store it. Stored runes activate automatically after <b>120</b> seconds.",
-      "ru": "<h1>Применение: Восстановление</h1>Расходует заряд и за <b>3.5</b> сек. восстанавливает <b>700</b> здоровья и <b>525</b> маны. Каждую секунду дополнительно восстанавливает <b>5%</b> от максимального здоровья и <b>6%</b> от максимальной маны. Получение урона не прерывает восстановление.<br><br>У союзного фонтана пополняется до <b>5</b> зарядов.<br><br>Удерживайте Ctrl, чтобы применить на союзного героя.<br><br><h1>Пассивно: Хранение руны</h1>Нажмите на руну правой кнопкой мыши, чтобы сохранить её. Хранящаяся руна активируется автоматически через <b>120</b> сек."
+      "zh": "<h1>使用：恢复</h1>每次使用消耗一口，在<b>3.5</b>秒内共恢复<b>700</b>点生命和<b>525</b>点魔法，期间每秒额外恢复<b>5%</b>最大生命值和<b>6%</b>最大魔法值。受到伤害不会打断恢复。<br><br>靠近友方泉水时补满至<b>5</b>口。<br><br>按住Ctrl键可以对友方英雄使用。<br><br><h1>被动：储存神符</h1>右键点击神符可将其存入魔瓶，超过<b>120</b>秒后自动激活。<br><h1><font color='#818CFF'>被动：吸收神符</font></h1>携带时每激活一枚强化神符，<font color='#FFFFFF'><b>永久</b></font>获得<b>3</b>点全属性，可以叠加。",
+      "en": "<h1>Use: Regenerate</h1>Consumes a charge to restore <b>700</b> health and <b>525</b> mana over <b>3.5</b> seconds. Also restores <b>5%</b> of max health and <b>6%</b> of max mana per second. Taking damage does not interrupt regeneration.<br><br>Refills to <b>5</b> charges at the allied fountain.<br><br>Hold Ctrl to use on an allied hero.<br><br><h1>Passive: Store Rune</h1>Right-click a rune to store it. Stored runes activate automatically after <b>120</b> seconds.<br><h1><font color='#818CFF'>Passive: Absorb Rune</font></h1>While carried, each power rune you activate <font color='#FFFFFF'><b>permanently</b></font> grants <b>3</b> to all attributes. Stacks.",
+      "ru": "<h1>Применение: Восстановление</h1>Расходует заряд и за <b>3.5</b> сек. восстанавливает <b>700</b> здоровья и <b>525</b> маны. Каждую секунду дополнительно восстанавливает <b>5%</b> от максимального здоровья и <b>6%</b> от максимальной маны. Получение урона не прерывает восстановление.<br><br>У союзного фонтана пополняется до <b>5</b> зарядов.<br><br>Удерживайте Ctrl, чтобы применить на союзного героя.<br><br><h1>Пассивно: Хранение руны</h1>Нажмите на руну правой кнопкой мыши, чтобы сохранить её. Хранящаяся руна активируется автоматически через <b>120</b> сек.<br><h1><font color='#818CFF'>Пассивно: Поглощение руны</font></h1>Пока бутылка с вами, каждая активированная руна усиления <font color='#FFFFFF'><b>навсегда</b></font> даёт <b>3</b> ко всем атрибутам. Складывается."
     },
     "ability": {
       "behavior": "noTarget",
@@ -1286,11 +1286,149 @@
       }
     }
   },
+  "item_aether_lens_copy": {
+    "desc": {
+      "zh": "<h1>被动：以太焦点</h1>提升指向性技能和物品的施法距离。<br><br><h1>被动：古董</h1>只能从宝箱中获得。因为年代久远，属性和效果发生了一些奇特的变化，并且可以做到跨级合成。",
+      "en": "<h1>Passive: Aethereal Focus</h1> Increases targeted spell and item cast range.<br><br><h1>Passive: Antique</h1>Can only be obtained from treasure chests. Over time, its stats and effects have changed in unusual ways, and it can be used to skip upgrade tiers when combining.",
+      "ru": "<h1>Пассивное: Эфирный фокус</h1>Увеличивает дальность применения направленных способностей и предметов.<br><br><h1>Пассивное: Антиквариат</h1>Можно получить только из сундуков с сокровищами. От времени его характеристики и эффекты необычно изменились, и при сборке оно позволяет пропускать ступени улучшения."
+    },
+    "ability": {
+      "behavior": "passive",
+      "targeting": null,
+      "damageType": null,
+      "piercesImmunity": null,
+      "dispellable": null,
+      "values": [
+        {
+          "label": {
+            "zh": "魔法值",
+            "en": "Mana",
+            "ru": "к мане"
+          },
+          "sign": "+",
+          "levels": [
+            "350"
+          ],
+          "percent": false,
+          "aoe": false,
+          "spellAmp": false
+        },
+        {
+          "label": {
+            "zh": "魔法恢复",
+            "en": "Mana Regeneration",
+            "ru": "к восстановлению маны"
+          },
+          "sign": "+",
+          "levels": [
+            "3"
+          ],
+          "percent": false,
+          "aoe": false,
+          "spellAmp": false
+        },
+        {
+          "label": {
+            "zh": "施法距离",
+            "en": "Cast Range",
+            "ru": "к дальности заклинаний"
+          },
+          "sign": "+",
+          "levels": [
+            "225"
+          ],
+          "percent": false,
+          "aoe": false,
+          "spellAmp": false
+        }
+      ],
+      "cooldown": null,
+      "manaCost": null,
+      "lore": null
+    }
+  },
+  "item_guardian_greaves_copy": {
+    "desc": {
+      "zh": "<h1>主动：修复</h1>使周围友军回复<b>325</b>点生命和<b>200</b>点魔法，并移除施法者身上大部分的负面效果。<br><br>作用范围：<b>1200</b><br>驱散类型：弱驱散<br><br><h1>被动：卫士光环</h1> 为周围友军提供<b>2.5</b>点/秒生命恢复和<b>1.5</b>点/秒魔法恢复。<br><br>作用范围：<b>1200</b><br>多个鞋类物品提供的移动速度加成不叠加。<br><br><h1>被动：古董</h1>只能从宝箱中获得。因为年代久远，属性和效果发生了一些奇特的变化。",
+      "en": "<h1>Active: Mend</h1>Restores <b>325</b> health and <b>200</b> mana to nearby allies, and removes most negative effects from the caster.<br><br>Radius: <b>1200</b><br>Dispel Type: Basic Dispel<br><br><h1>Passive: Guardian Aura</h1> Grants <b>2.5</b> health regeneration and <b>1.5</b> mana regeneration to allied units.<br><br>Radius: <b>1200</b> <br>Movement speed bonuses from multiple pairs of boots do not stack.<br><br><h1>Passive: Antique</h1>Can only be obtained from treasure chests. Over time, its stats and effects have changed in unusual ways.",
+      "ru": "<h1>Активное: Mend</h1>Восстанавливает союзникам вокруг <b>325</b> здоровья и <b>200</b> маны, а также снимает с владельца большинство отрицательных эффектов.<br><br>Радиус: <b>1200</b><br>Тип развеивания: обычное<br><br><h1>Пассивное: Guardian Aura</h1> Даёт союзникам вокруг <b>2.5</b> восстановления здоровья и <b>1.5</b> восстановления маны в секунду.<br><br>Радиус: <b>1200</b><br>Бонусы к скорости передвижения от нескольких пар ботинок не складываются.<br><br><h1>Пассивное: Антиквариат</h1>Можно получить только из сундуков с сокровищами. От времени его характеристики и эффекты необычно изменились."
+    },
+    "ability": {
+      "behavior": "noTarget",
+      "targeting": null,
+      "damageType": null,
+      "piercesImmunity": null,
+      "dispellable": null,
+      "values": [
+        {
+          "label": {
+            "zh": "移动速度",
+            "en": "Movement Speed",
+            "ru": "к скорости передвижения"
+          },
+          "sign": "+",
+          "levels": [
+            "55"
+          ],
+          "percent": false,
+          "aoe": false,
+          "spellAmp": false
+        },
+        {
+          "label": {
+            "zh": "护甲",
+            "en": "Armor",
+            "ru": "к броне"
+          },
+          "sign": "+",
+          "levels": [
+            "5"
+          ],
+          "percent": false,
+          "aoe": false,
+          "spellAmp": false
+        },
+        {
+          "label": {
+            "zh": "魔法值",
+            "en": "Mana",
+            "ru": "к мане"
+          },
+          "sign": "+",
+          "levels": [
+            "150"
+          ],
+          "percent": false,
+          "aoe": false,
+          "spellAmp": false
+        },
+        {
+          "label": {
+            "zh": "魔法恢复",
+            "en": "Mana Regeneration",
+            "ru": "к восстановлению маны"
+          },
+          "sign": "+",
+          "levels": [
+            "1.0"
+          ],
+          "percent": false,
+          "aoe": false,
+          "spellAmp": false
+        }
+      ],
+      "cooldown": [
+        "45"
+      ],
+      "manaCost": null,
+      "lore": null
+    }
+  },
   "item_treasure_salve": {
     "desc": {
-      "zh": "<h1>使用：药膏</h1>目标每秒恢复<b>200</b>点生命，持续<b>30</b>秒。<br><br>受到伤害后仍会持续，免疫驱散。",
-      "en": "<h1>Use: Salve</h1>The target restores <b>200</b> health per second for <b>30</b> seconds.<br><br>The effect persists through damage and is immune to dispels.",
-      "ru": "<h1>Применение: Лечение</h1>Цель восстанавливает <b>200</b> здоровья в секунду в течение <b>30</b> сек.<br><br>Эффект сохраняется при получении урона и защищён от развеивания."
+      "zh": "<h1>使用：药膏</h1>目标每秒恢复<b>200</b>点生命，持续<b>30</b>秒。<br><br>受到伤害后仍会持续，免疫驱散。<br><h1><font color='#818CFF'>被动：滋养</font></h1>每喝一次，最大生命值<font color='#FFFFFF'><b>永久</b></font>提高<b>100</b>点，可以叠加。",
+      "en": "<h1>Use: Salve</h1>The target restores <b>200</b> health per second for <b>30</b> seconds.<br><br>The effect persists through damage and is immune to dispels.<br><h1><font color='#818CFF'>Passive: Nourish</font></h1>Each drink <font color='#FFFFFF'><b>permanently</b></font> increases maximum health by <b>100</b>. Stacks.",
+      "ru": "<h1>Применение: Лечение</h1>Цель восстанавливает <b>200</b> здоровья в секунду в течение <b>30</b> сек.<br><br>Эффект сохраняется при получении урона и защищён от развеивания.<br><h1><font color='#818CFF'>Пассивно: Насыщение</font></h1>Каждое применение <font color='#FFFFFF'><b>навсегда</b></font> увеличивает максимум здоровья на <b>100</b>. Складывается."
     },
     "ability": {
       "behavior": "target",
@@ -1306,9 +1444,9 @@
   },
   "item_treasure_clarity": {
     "desc": {
-      "zh": "<h1>使用：回魔</h1>目标每秒恢复<b>150</b>点魔法，持续<b>30</b>秒。<br><br>受到伤害后仍会持续。",
-      "en": "<h1>Use: Replenish</h1>The target restores <b>150</b> mana per second for <b>30</b> seconds.<br><br>The effect persists through damage.",
-      "ru": "<h1>Применение: Восстановление маны</h1>Цель восстанавливает <b>150</b> маны в секунду в течение <b>30</b> сек.<br><br>Эффект сохраняется при получении урона."
+      "zh": "<h1>使用：回魔</h1>目标每秒恢复<b>150</b>点魔法，持续<b>30</b>秒。<br><br>受到伤害后仍会持续。<br><h1><font color='#818CFF'>被动：滋养</font></h1>每喝一次，最大魔法值<font color='#FFFFFF'><b>永久</b></font>提高<b>80</b>点，可以叠加。",
+      "en": "<h1>Use: Replenish</h1>The target restores <b>150</b> mana per second for <b>30</b> seconds.<br><br>The effect persists through damage.<br><h1><font color='#818CFF'>Passive: Nourish</font></h1>Each drink <font color='#FFFFFF'><b>permanently</b></font> increases maximum mana by <b>80</b>. Stacks.",
+      "ru": "<h1>Применение: Восстановление маны</h1>Цель восстанавливает <b>150</b> маны в секунду в течение <b>30</b> сек.<br><br>Эффект сохраняется при получении урона.<br><h1><font color='#818CFF'>Пассивно: Насыщение</font></h1>Каждое применение <font color='#FFFFFF'><b>навсегда</b></font> увеличивает максимум маны на <b>80</b>. Складывается."
     },
     "ability": {
       "behavior": "target",
@@ -1324,9 +1462,9 @@
   },
   "item_treasure_mango": {
     "desc": {
-      "zh": "<h1>使用：吞食芒果</h1>立即恢复<b>80000</b>点魔法。",
-      "en": "<h1>Use: Eat Mango</h1>Instantly restores <b>80000</b> mana.",
-      "ru": "<h1>Применение: Съесть манго</h1>Мгновенно восстанавливает <b>80000</b> маны."
+      "zh": "<h1>使用：吞食芒果</h1>立即恢复<b>80000</b>点魔法。<br><h1><font color='#818CFF'>被动：滋养</font></h1>每吃一个，每秒魔法恢复<font color='#FFFFFF'><b>永久</b></font>提高<b>1</b>点，可以叠加。",
+      "en": "<h1>Use: Eat Mango</h1>Instantly restores <b>80000</b> mana.<br><h1><font color='#818CFF'>Passive: Nourish</font></h1>Each mango eaten <font color='#FFFFFF'><b>permanently</b></font> increases mana regeneration by <b>1</b> per second. Stacks.",
+      "ru": "<h1>Применение: Съесть манго</h1>Мгновенно восстанавливает <b>80000</b> маны.<br><h1><font color='#818CFF'>Пассивно: Насыщение</font></h1>Каждое съеденное манго <font color='#FFFFFF'><b>навсегда</b></font> увеличивает восстановление маны на <b>1</b> в секунду. Складывается."
     },
     "ability": {
       "behavior": "noTarget",
@@ -1337,9 +1475,9 @@
       "values": [
         {
           "label": {
-            "zh": "生命恢复",
-            "en": "Health Regeneration",
-            "ru": "к восстановлению здоровья"
+            "zh": "生命恢复（每个芒果）",
+            "en": "Health Regeneration (per mango)",
+            "ru": "к восстановлению здоровья (за каждое манго)"
           },
           "sign": "+",
           "levels": [
