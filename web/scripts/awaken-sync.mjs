@@ -4,11 +4,12 @@ import { fileURLToPath } from 'node:url';
 
 import * as prettier from 'prettier';
 
+import { writeApiAwakenHeroes } from './awaken-api-heroes.mjs';
 import { loadAwakenSource } from './awaken-source.mjs';
 import { gameHead } from './dota-ability.mjs';
 
 /**
- * 从 game 仓库重新生成 web/config/awaken.ts。
+ * 从 game 仓库重新生成 web/config/awaken.ts 与 API 的可觉醒英雄名单。
  *
  * 全量重生成，不做增量检测：输入全部读一遍只要几十毫秒，而「哪些改动会影响产物」
  * 枚举不全就是静默错误——改一个 AbilityValues 数值不碰任何本地化文件，
@@ -250,10 +251,11 @@ async function main() {
   });
   const changed = !fs.existsSync(OUT) || fs.readFileSync(OUT, 'utf8') !== next;
   fs.writeFileSync(OUT, next);
+  const apiChanged = await writeApiAwakenHeroes(source.heroes.map((h) => h.heroName));
 
   console.log(
     `${source.heroes.length} 个英雄，Dota ${source.version}，` +
-      `game develop@${head.commit.slice(0, 9)} → ${changed ? '产物有变化' : '产物无变化'}`,
+      `game develop@${head.commit.slice(0, 9)} → ${changed || apiChanged ? '产物有变化' : '产物无变化'}`,
   );
 }
 

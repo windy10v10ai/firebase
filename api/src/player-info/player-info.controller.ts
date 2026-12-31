@@ -18,7 +18,6 @@ import { MembersService } from '../members/members.service';
 import { UsePlayerMemberPointsDto } from '../player/dto/use-player-member-points.dto';
 import { PlayerService } from '../player/player.service';
 import { AwakenHeroDto } from '../player-hero-awakening/dto/awaken-hero.dto';
-import { EnsureRandomCandidatesDto } from '../player-hero-awakening/dto/ensure-random-candidates.dto';
 import { PlayerHeroAwakeningService } from '../player-hero-awakening/player-hero-awakening.service';
 import { UpgradePlayerPropertyDto } from '../player-property/dto/upgrade-player-property.dto';
 import { PlayerPropertyService } from '../player-property/player-property.service';
@@ -162,12 +161,8 @@ export class PlayerInfoController {
   @ApiOperation({ summary: 'Ensure random hero awakening candidates exist (idempotent, free)' })
   async ensureRandomHeroAwakeningCandidates(
     @Param('steamId', ParseIntPipe) steamId: number,
-    @Body() dto: EnsureRandomCandidatesDto,
   ): Promise<{ candidates: string[] }> {
-    const candidates = await this.playerHeroAwakeningService.ensureRandomCandidates(
-      steamId,
-      dto.candidates,
-    );
+    const candidates = await this.playerHeroAwakeningService.ensureRandomCandidates(steamId);
     return { candidates };
   }
 }

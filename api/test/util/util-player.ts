@@ -89,12 +89,8 @@ export async function awakenHero(
   return put(app, `/api/player/${steamId}/hero-awakening`, { heroName, useMemberPoint });
 }
 
-export async function ensureRandomHeroAwakeningCandidates(
-  app: INestApplication,
-  steamId: number,
-  candidates: string[],
-) {
-  return put(app, `/api/player/${steamId}/hero-awakening/random`, { candidates });
+export async function ensureRandomHeroAwakeningCandidates(app: INestApplication, steamId: number) {
+  return put(app, `/api/player/${steamId}/hero-awakening/random`, {});
 }
 
 export async function getPlayerDto(app: INestApplication, steamId: number): Promise<PlayerInfoDto> {
