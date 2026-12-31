@@ -1,3 +1,5 @@
+import { randomInt } from 'node:crypto';
+
 import { BadRequestException, Injectable } from '@nestjs/common';
 import { FieldValue } from 'firebase-admin/firestore';
 import { logger } from 'firebase-functions';
@@ -9,6 +11,7 @@ import { GetHeroId } from '../analytics/data/hero-data';
 import { PlayerService } from '../player/player.service';
 import { SERVER_TYPE } from '../util/secret/secret.service';
 
+import { AWAKEN_HERO_NAMES } from './data/awaken-heroes';
 import { PlayerHeroAwakening } from './entities/player-hero-awakening.entity';
 import { HeroAwakeningItem } from './types/hero-awakening-item.types';
 
@@ -18,6 +21,7 @@ const HERO_AWAKENING_MEMBER_POINT_COST = 4000;
 const HERO_AWAKENING_MEMBER_POINT_COST_RANDOM = 2000;
 const HERO_AWAKENING_REASON = 'hero_awakening';
 const HERO_AWAKENING_REASON_RANDOM = 'hero_awakening_random';
+const RANDOM_CANDIDATE_COUNT = 3;
 
 @Injectable()
 export class PlayerHeroAwakeningService {
@@ -82,7 +86,7 @@ export class PlayerHeroAwakeningService {
     return isRandomHit ? HERO_AWAKENING_SEASON_POINT_COST_RANDOM : HERO_AWAKENING_SEASON_POINT_COST;
   }
 
-  async ensureRandomCandidates(steamId: number, candidates: string[]): Promise<string[]> {
+  async ensureRandomCandidates(steamId: number): Promise<string[]> {
     const player = await this.playerService.findBySteamId(steamId);
     if (!player) {
       throw new BadRequestException();
@@ -94,10 +98,15 @@ export class PlayerHeroAwakeningService {
       return doc.randomCandidates.candidates;
     }
 
-    candidates.forEach((heroName) => GetHeroId(heroName));
-    if (candidates.some((heroName) => doc.awakenings.some((a) => a.heroName === heroName))) {
+    const awakened = new Set(doc.awakenings.map((a) => a.heroName));
+    const pool = AWAKEN_HERO_NAMES.filter((heroName) => !awakened.has(heroName));
+    if (pool.length < RANDOM_CANDIDATE_COUNT) {
       throw new BadRequestException();
     }
+    const candidates = Array.from(
+      { length: RANDOM_CANDIDATE_COUNT },
+      () => pool.splice(randomInt(pool.length), 1)[0],
+    );
 
     doc.randomCandidates = { candidates, createdAt: new Date() };
     await this.playerHeroAwakeningRepository.update(doc);
