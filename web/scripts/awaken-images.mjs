@@ -200,9 +200,11 @@ async function main() {
     }
 
     const keptIcon = previous.icons[hero.texture];
-    // 有导出原图时每次重算：导出图换过就要顶掉清单里的旧图，内容没变的算出来还是同一个名字
-    const hasExported = fs.existsSync(path.join(EXPORTED_ICON_DIR, `${hero.texture}.png`));
-    if (!hasExported && keptIcon && fs.existsSync(path.join(OUT_DIR, keptIcon))) {
+    // 本地有原图的每次重算：原图换过就要顶掉清单里的旧图，内容没变的算出来还是同一个名字
+    const hasLocalSource =
+      FROM_GAME_REPO.has(hero.texture) ||
+      fs.existsSync(path.join(EXPORTED_ICON_DIR, `${hero.texture}.png`));
+    if (!hasLocalSource && keptIcon && fs.existsSync(path.join(OUT_DIR, keptIcon))) {
       manifest.icons[hero.texture] = keptIcon;
     } else {
       const buf = await buildIcon(sharp, hero.texture, game);
@@ -213,7 +215,7 @@ async function main() {
         const name = `${base}.${hash8(buf)}.webp`;
         fs.writeFileSync(path.join(OUT_DIR, name), buf);
         manifest.icons[hero.texture] = name;
-        built++;
+        if (name !== keptIcon) built++;
       }
     }
   }

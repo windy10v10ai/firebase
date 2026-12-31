@@ -203,10 +203,11 @@ async function buildManifest({
     const baseClass = kv.get(name)?.BaseClass;
     const cdnBase = baseClass && !/lua|datadriven/.test(baseClass) ? unprefix(baseClass) : null;
     const kept = previous[name]?.icon;
-    // 导出图是人工挑过的，放进来就要替换旧图
-    const hasExported =
-      exportedIconDir && fs.existsSync(path.join(exportedIconDir, `${texture}.png`));
-    let icon = !hasExported && kept && fs.existsSync(path.join(outDir, kept)) ? kept : null;
+    // 本地有原图的每次重算，原图换了才跟得上；只有 CDN 图复用已有产物，省去逐个下载
+    const hasLocalSource = [exportedIconDir, gameIconDir].some(
+      (dir) => dir && fs.existsSync(path.join(dir, `${texture}.png`)),
+    );
+    let icon = !hasLocalSource && kept && fs.existsSync(path.join(outDir, kept)) ? kept : null;
 
     if (icon) {
       count.kept++;

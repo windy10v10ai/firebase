@@ -126,31 +126,31 @@
     "ru": "Armlet of Mordiggian"
   },
   "item_armlet_artifact": {
-    "icon": "armlet_artifact.7a29be6f.webp",
+    "icon": "armlet_artifact.2d50c7dd.webp",
     "zh": "神器·光暗护足",
     "en": "Artifact Sabatons of Light and Dark",
     "ru": "Артефакт: сабатоны света и тьмы"
   },
   "item_armlet_dark": {
-    "icon": "armlet_dark.0a2af53d.webp",
+    "icon": "armlet_dark.2ecd8a20.webp",
     "zh": "暗影·护足",
     "en": "Dark Berserker's Sabatons",
     "ru": "Тёмные сабатоны"
   },
   "item_armlet_light": {
-    "icon": "armlet_light.ea04bb8b.webp",
+    "icon": "armlet_light.ee1542de.webp",
     "zh": "圣光·护足",
     "en": "Light Berserker's Sabatons",
     "ru": "Светлые сабатоны"
   },
   "item_armlet_plus": {
-    "icon": "armlet_plus.b6c8a664.webp",
+    "icon": "armlet_plus.7310b9f8.webp",
     "zh": "小鸡护足 Plus",
     "en": "Berserker's Sabatons Plus",
     "ru": "Куриные сабатоны Plus"
   },
   "item_armlet_pro_max": {
-    "icon": "armlet_pro_max.e62d9a35.webp",
+    "icon": "armlet_pro_max.e22c324d.webp",
     "zh": "小鸡护足 Pro Max",
     "en": "Berserker's Sabatons Pro Max",
     "ru": "Куриные сабатоны Pro Max"
