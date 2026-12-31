@@ -35,7 +35,6 @@ export class FeedbackController {
     @CurrentViewerUid() uid: string | undefined,
     @CurrentClientOrigin() origin: ClientOrigin,
   ): Promise<void> {
-    // 游戏服务器的 key 也能通过 guard，只有带登录态的网页请求才有 uid
     if (!uid) {
       throw new UnauthorizedException();
     }

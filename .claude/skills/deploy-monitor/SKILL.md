@@ -69,7 +69,7 @@ gcloud logging read "$F AND severity>=ERROR AND timestamp>=\"<T0>\"" --project w
 
 - 新版本出现 5xx 或 ERROR 日志，且同一条消息在 T0 前 24 小时里没有出现过（拿消息原文按 `timestamp<"<T0>"` 再查一次）
 - 第 2 步列出的重点接口在部署后 4xx 比例明显高于部署前，或请求全部失败
-- 主干接口（`game/start`、`game/end`、`launcher/rooms/*`、`proxy/*`）部署后几乎没有请求，而部署前同样时长有上百条
+- 主干接口（`game/start`、`game/end/local`、`launcher/rooms/*`、`proxy/*`）部署后几乎没有请求，而部署前同样时长有上百条
 
 没有严重故障时简短告诉用户「前 15 分钟正常」和关键数字，然后后台等到 T0+65 分钟。
 

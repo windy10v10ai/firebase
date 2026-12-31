@@ -6,11 +6,11 @@ describe('SecretService', () => {
   beforeEach(() => {
     process.env = {
       ...originalEnv,
-      [SECRET.SERVER_APIKEY]: 'windy-key',
       [SECRET.LOCAL_APIKEY_A]: 'local-key-a',
       [SECRET.LOCAL_APIKEY_B]: 'local-key-b',
       [SECRET.LAUNCHER_APIKEY]: 'launcher-key',
     };
+    delete process.env.SERVER_APIKEY;
   });
 
   afterEach(() => {
@@ -18,10 +18,11 @@ describe('SecretService', () => {
   });
 
   describe('getServerTypeByApiKey', () => {
-    it('should return WINDY for the windy server key', () => {
+    it('should return UNKNOWN for the retired server key even if still configured', () => {
+      process.env.SERVER_APIKEY = 'retired-server-key';
       const service = new SecretService();
 
-      expect(service.getServerTypeByApiKey('windy-key')).toBe(SERVER_TYPE.WINDY);
+      expect(service.getServerTypeByApiKey('retired-server-key')).toBe(SERVER_TYPE.UNKNOWN);
     });
 
     it.each(['local-key-a', 'local-key-b'])('should return LOCAL for local key slot %s', (key) => {

@@ -3,7 +3,7 @@ import { randomUUID } from 'crypto';
 import { GameEndDto, GameEndPlayerDto, getDotaTimeMsec } from '../analytics/dto/game-end-dto';
 import { SERVER_TYPE } from '../util/secret/secret.service';
 
-export type GameEndRoute = 'official' | 'local' | 'proxy';
+export type GameEndRoute = 'local' | 'proxy';
 
 export interface GameEndRecordContext {
   gameId: string;

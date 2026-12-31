@@ -30,7 +30,7 @@ NestJS 后端 API，同时是 Firebase Functions 的源代码。全仓库通用�
 - **管理接口只能进 `AppModule`，不能进 `ClientAppModule`**（[app.module.ts](src/app.module.ts)）：公开的 `client` 函数只装后者，`app.module.spec.ts` 守着这条。新的业务模块放进 `ClientAppModule` 的 imports
 - **E2E 每个 jest worker 用一个独立的 Firestore project**（[setup-worker-project.ts](test/util/setup-worker-project.ts) 按 `JEST_WORKER_ID` 设 `E2E_FIRESTORE_PROJECT_ID`，[app.module.ts](src/app.module.ts) 读它）：并行的套件共用一个模拟器实例，不隔离的话全库级写操作（`POST /api/admin/player-property/reset` 就是一个）会删掉别的套件正在用的文档，套件之间撞 steamId 也会互相覆盖，症状是单跑必过、跑全量时随机挂。Auth 不跟着隔离，模拟器只按启动时的 project 签发 ID Token
 - **网站要调的接口必须显式挂 `@AllowWeb()`**（[auth.guard.ts](src/util/auth/auth.guard.ts)），否则网站带 `Authorization: Bearer` 的请求一律 401。架构见 [docs/web/README.md](../docs/web/README.md)「鉴权设计」
-- **`@AllowWeb()` 不等于「只有网站能调」**：不挂任何装饰器时，任何有效的官方服务器 key 都能调，它只是额外放行网页来源，`@AllowLocal()` 同理额外放行本地主机 key。要按来源区分行为或统计，用 `@CurrentServerType()` 取 guard 算出来的来源，不要靠路由挂了什么装饰器去推
+- **不挂装饰器的接口谁都调不了**，一律 401。每个装饰器放行一种来源，可以叠加：`@AllowLocal()` 是本地主机 key，`@AllowLauncher()` 是启动器 key，`@AllowWeb()` 是网页登录。同一条路由可能放行多种来源，要按来源区分行为或统计，用 `@CurrentServerType()` 取 guard 算出来的来源，不要靠路由挂了什么装饰器去推
 - **裸 `/api` 在线上到不了**：Hosting rewrite 是 `^/api/.*`，不匹配，实测 404。要探活用公开端点 `GET /api/hello`
 - **functions emulator 会伪造 CORS 头**：它给所有请求套了一层 `cors({ origin: true })`，预检由它直接答、任何 `Origin` 都放行。经 `localhost:5000` 的链路只能验通路，验不了白名单——白名单以 e2e（直连 Nest）和线上为准
 - 改了 CORS、鉴权、响应格式这类会影响网站页面行为的东西，最终验证要在浏览器里实际操作页面，做法见 [web/CLAUDE.md](../web/CLAUDE.md) 的「浏览器验证」

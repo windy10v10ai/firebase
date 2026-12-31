@@ -11,7 +11,7 @@ export class GameStart {
   players!: PlayerInfoDto[];
   @ApiProperty()
   pointInfo!: PointInfoDto[];
-  @ApiPropertyOptional({ description: 'GA4 configuration (only for official servers)' })
+  @ApiPropertyOptional({ description: 'GA4 configuration' })
   ga4Config?: GA4ConfigDto;
   @ApiPropertyOptional({ type: [DailyTaskSnapshotDto] })
   dailyTasks?: DailyTaskSnapshotDto[];

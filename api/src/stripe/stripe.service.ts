@@ -51,7 +51,7 @@ export class StripeService {
     viewerUid: string | undefined,
     dto: CreateStripeOrderDto = {},
   ): Promise<CreateStripeOrderResponseDto> {
-    // 订单归属只认网站登录身份，游戏服务器的 key 调不了
+    // 订单归属只认网站登录身份
     if (!viewerUid) {
       throw new UnauthorizedException();
     }

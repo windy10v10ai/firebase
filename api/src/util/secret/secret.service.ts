@@ -2,7 +2,6 @@ import { Injectable, InternalServerErrorException } from '@nestjs/common';
 import { logger } from 'firebase-functions';
 
 export enum SERVER_TYPE {
-  WINDY = 'WINDY',
   LOCAL = 'LOCAL',
   LAUNCHER = 'LAUNCHER',
   WEB = 'WEB',
@@ -12,7 +11,6 @@ export enum SERVER_TYPE {
 export enum SECRET {
   AFDIAN_WEBHOOK_TOKEN = 'AFDIAN_WEBHOOK_TOKEN',
   AFDIAN_API_TOKEN = 'AFDIAN_API_TOKEN',
-  SERVER_APIKEY = 'SERVER_APIKEY',
   LOCAL_APIKEY_A = 'LOCAL_APIKEY_A',
   LOCAL_APIKEY_B = 'LOCAL_APIKEY_B',
   LAUNCHER_APIKEY = 'LAUNCHER_APIKEY',
@@ -39,10 +37,6 @@ export class SecretService {
   }
 
   getServerTypeByApiKey(apiKey: string): SERVER_TYPE {
-    const windyKey = this.getSecretValue(SECRET.SERVER_APIKEY);
-    if (apiKey === windyKey) {
-      return SERVER_TYPE.WINDY;
-    }
     // 两个槽位同时有效，换 key 时未更新的玩家不受影响
     const localKeys = [
       this.getSecretValue(SECRET.LOCAL_APIKEY_A),

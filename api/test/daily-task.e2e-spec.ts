@@ -8,7 +8,7 @@ import { get, initTest, mockDate, post, restoreDate } from './util/util-http';
 import { createPlayer, getPlayer } from './util/util-player';
 
 const GAME_START_URL = '/api/game/start/';
-const GAME_END_URL = '/api/game/end';
+const GAME_END_URL = '/api/game/end/local';
 const REFRESH_URL = '/api/daily-task/refresh';
 
 function gameEndPlayer(
