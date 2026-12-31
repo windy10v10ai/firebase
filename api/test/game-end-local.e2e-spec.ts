@@ -9,7 +9,6 @@ import {
   get,
   getLauncherApiKey,
   getLocalApiKey,
-  getServerApiKey,
   initTest,
   mockDate,
   restoreDate,
@@ -83,13 +82,6 @@ function postAsLocalHost(app: INestApplication, body: object): request.Test {
     .set('x-api-key', localApiKey);
 }
 
-function postAsOfficialHost(app: INestApplication, body: object): request.Test {
-  return request(app.getHttpServer())
-    .post(gameEndLocalUrl)
-    .send(body)
-    .set('x-api-key', getServerApiKey());
-}
-
 describe('POST /api/game/end/local (e2e)', () => {
   let app: INestApplication;
 
@@ -105,7 +97,7 @@ describe('POST /api/game/end/local (e2e)', () => {
     await app.close();
   });
 
-  it('官方结算与本地结算共享账户冷却，拒绝后不重复加分或写战绩', async () => {
+  it('启动器与本地主机结算共享账户冷却，拒绝后不重复加分或写战绩', async () => {
     const steamId = 105620031;
     mockDate('2026-08-16T01:00:00.000Z');
     await createPlayer(app, { steamId, matchCount: 20 });
@@ -115,8 +107,8 @@ describe('POST /api/game/end/local (e2e)', () => {
       players: [{ steamId, battlePoints: 200 }],
     });
     await request(app.getHttpServer())
-      .post('/api/game/end')
-      .set('x-api-key', getServerApiKey())
+      .post(gameEndLocalUrl)
+      .set('x-api-key', getLauncherApiKey())
       .send(payload)
       .expect(201);
 
@@ -140,8 +132,8 @@ describe('POST /api/game/end/local (e2e)', () => {
       .expect(200);
     expect(proxyResult.text).toContain('"recorded":false');
     await request(app.getHttpServer())
-      .post('/api/game/end')
-      .set('x-api-key', getServerApiKey())
+      .post(gameEndLocalUrl)
+      .set('x-api-key', getLauncherApiKey())
       .send({ ...payload, matchId: '9100000035' })
       .expect(201);
     player = await getPlayer(app, steamId);
@@ -219,24 +211,6 @@ describe('POST /api/game/end/local (e2e)', () => {
     const player = await getPlayer(app, steamId);
     expect(player.seasonPointTotal).toBe(200);
     expect(player.matchCount).toBe(21);
-  });
-
-  it('官方 key 也能走本地结算：拿到的是更严格的那套，没有损失', async () => {
-    const steamId = 105620002;
-    mockDate('2026-08-16T01:00:00.000Z');
-    await createPlayer(app, { steamId, matchCount: 20 });
-
-    const result = await postAsOfficialHost(
-      app,
-      createGameEndLocalPayload({
-        matchId: '9100000002',
-        players: [{ steamId, battlePoints: 200 }],
-      }),
-    );
-
-    expect(result.status).toBe(201);
-    const player = await getPlayer(app, steamId);
-    expect(player.seasonPointTotal).toBe(200);
   });
 
   it('玩家不存在：拒绝，不自动建号', async () => {
@@ -371,8 +345,8 @@ describe('POST /api/game/end/local (e2e)', () => {
         await postAsLocalHost(app, payload).expect(201);
       } else {
         await request(app.getHttpServer())
-          .post('/api/game/end')
-          .set('x-api-key', getServerApiKey())
+          .post(gameEndLocalUrl)
+          .set('x-api-key', getLauncherApiKey())
           .send(payload)
           .expect(201);
       }
@@ -553,19 +527,9 @@ describe('POST /api/game/end/local 启动器来源 (e2e)', () => {
     expect(player.matchCount).toBe(21);
   });
 
-  it('启动器 key 不能调官方结算与其他接口', async () => {
+  it('启动器 key 不能调本地结算以外的接口', async () => {
     const steamId = 105620062;
     await createPlayer(app, { steamId });
-    const payload = createGameEndLocalPayload({
-      matchId: '9100000063',
-      players: [{ steamId }],
-    });
-
-    await request(app.getHttpServer())
-      .post('/api/game/end')
-      .set('x-api-key', launcherApiKey)
-      .send(payload)
-      .expect(401);
     await request(app.getHttpServer())
       .get(`/api/player/${steamId}/info`)
       .set('x-api-key', launcherApiKey)

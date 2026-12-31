@@ -20,11 +20,11 @@
 
 手写文档的数据形状不经任何校验：字段名拼错、缺字段、类型不符都不会报错，测试通过也不能说明被测代码正确。走 API 时形状由生产代码产生，entity 变更后无需同步修改构造逻辑，并且顺带覆盖了上游链路。
 
-本地凭据在 `api/.env.local` 里，官方服务器的 key 是 `Invalid_NotOnDedicatedServer`。造一个「已下单但没激活的会员」需要两步，都有现成接口：
+本地凭据在 `api/.env.local` 里，本地主机的 key 是 `local-apikey-a`。造一个「已下单但没激活的会员」需要两步，都有现成接口：
 
 ```bash
 # 建玩家（结算、激活等接口都要求玩家已存在）
-curl -H "x-api-key: Invalid_NotOnDedicatedServer" "http://localhost:3001/api/game/start?steamIds=<id>&matchId=1&version=test"
+curl -H "x-api-key: local-apikey-a" "http://localhost:3001/api/game/start?steamIds=<id>&matchId=1&version=test"
 # 造一张未激活订单：webhook 的 remark 不放 Dota2 ID，订单会存下来但激活失败
 curl -X POST "http://localhost:3001/api/afdian/webhook?token=afdian-webhook" -H "Content-Type: application/json" -d '{...}'
 ```
@@ -42,4 +42,5 @@ curl -X POST "http://localhost:3001/api/afdian/webhook?token=afdian-webhook" -H 
 - **有 Firestore 持久化副作用的 bug 必须先写 e2e 复现（验证 bug 确实发生），再修复，再验证测试通过**
 - E2E 用 `test/` 目录下的 `*.e2e-spec.ts`，通过 HTTP 请求验证完整行为（包括持久化后重新读取）
 - 各测试用例使用独立 steamId（不同用例间不共享），避免状态污染
+- **用接口真实的调用身份发请求**：游戏调的用本地主机 key，网站调的用网页登录（`createIdTokenForSteamId`）。不为了让测试通过而给接口放宽来源
 - 工具函数放 `test/util/` 下复用

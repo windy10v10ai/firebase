@@ -161,6 +161,27 @@ describe('本地 key 放行名单 (e2e)', () => {
     });
   });
 
+  it.each([
+    ['get', '/api/game/start?steamIds=1&matchId=1'],
+    ['get', `/api/player/${STEAM_ID}/setting`],
+    ['post', '/api/game/end/local'],
+    ['get', `/api/player/${STEAM_ID}/info`],
+    ['put', `/api/player/${STEAM_ID}/property`],
+    ['post', '/api/player/member-points/use'],
+  ] as const)('已停用的 key 调 %s %s 返回 401', async (method, url) => {
+    await request(app.getHttpServer())
+      [method](url)
+      .set('x-api-key', 'Invalid_NotOnDedicatedServer')
+      .expect(401);
+  });
+
+  it('不挂装饰器的接口用本地 key 也返回 401', async () => {
+    await request(app.getHttpServer())
+      .get(`/api/player/${STEAM_ID}/setting`)
+      .set('x-api-key', localKey)
+      .expect(401);
+  });
+
   it('未知 key 打开局接口返回 401', async () => {
     const res = await request(app.getHttpServer())
       .get('/api/game/start')

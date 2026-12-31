@@ -3,10 +3,10 @@ import request from 'supertest';
 
 import { createIdTokenForSteamId } from './util/util-auth';
 import { getTestFirestore } from './util/util-firestore';
-import { get, initTest, mockDate, post, restoreDate } from './util/util-http';
+import { get, initTest, mockDate, post, restoreDate, webGet } from './util/util-http';
 import { createPlayer } from './util/util-player';
 
-const gameEndUrl = '/api/game/end';
+const gameEndUrl = '/api/game/end/local';
 const recentUrl = (steamId: number) => `/api/player/${steamId}/stats/recent`;
 const radarUrl = (steamId: number) => `/api/player/${steamId}/stats/radar`;
 
@@ -140,14 +140,16 @@ describe('PlayerStatsRecent (e2e)', () => {
     mockDate('2026-08-16T01:10:00.000Z');
     await post(app, gameEndUrl, createGameEndPayload(steamId, 'e2e-recent-newest')).expect(201);
 
-    const all = await get(app, recentUrl(steamId)).expect(200);
+    const all = await webGet(app, steamId, recentUrl(steamId));
+    expect(all.status).toBe(200);
     expect(all.body.matches.map((match: { matchId: string }) => match.matchId)).toEqual([
       'e2e-recent-newest',
       'e2e-recent-new',
       'e2e-recent-old',
     ]);
 
-    const limited = await get(app, recentUrl(steamId), { limit: 1 }).expect(200);
+    const limited = await webGet(app, steamId, recentUrl(steamId), { limit: 1 });
+    expect(limited.status).toBe(200);
     expect(limited.body.matches).toHaveLength(1);
     expect(limited.body.matches[0].matchId).toBe('e2e-recent-newest');
   });
@@ -155,8 +157,9 @@ describe('PlayerStatsRecent (e2e)', () => {
   it('没打过的玩家返回空数组而不是 404', async () => {
     const steamId = 200001203;
 
-    const response = await get(app, recentUrl(steamId)).expect(200);
+    const response = await webGet(app, steamId, recentUrl(steamId));
 
+    expect(response.status).toBe(200);
     expect(response.body.matches).toEqual([]);
   });
 

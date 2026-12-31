@@ -2,7 +2,7 @@ import { INestApplication } from '@nestjs/common';
 
 import { MemberLevel } from '../src/members/entities/members.entity';
 
-import { del, get, initTest, mockDate, post, put, restoreDate } from './util/util-http';
+import { get, initTest, mockDate, post, restoreDate, webDel, webPut } from './util/util-http';
 import { addMember } from './util/util-member';
 import { addPlayerProperty, awakenHero, createPlayer, getPlayerDto } from './util/util-player';
 
@@ -218,7 +218,7 @@ describe('PlayerInfoController (e2e)', () => {
       });
 
       // 添加属性
-      const result = await put(app, upgradePlayerPropertyUrl(steamId), {
+      const result = await webPut(app, steamId, upgradePlayerPropertyUrl(steamId), {
         name: 'property_cooldown_percentage',
         level: 2,
       });
@@ -248,13 +248,13 @@ describe('PlayerInfoController (e2e)', () => {
       });
 
       // 添加第一个属性
-      await put(app, upgradePlayerPropertyUrl(steamId), {
+      await webPut(app, steamId, upgradePlayerPropertyUrl(steamId), {
         name: 'property_cooldown_percentage',
         level: 1,
       });
 
       // 添加第二个属性
-      const result = await put(app, upgradePlayerPropertyUrl(steamId), {
+      const result = await webPut(app, steamId, upgradePlayerPropertyUrl(steamId), {
         name: 'property_attackspeed_bonus_constant',
         level: 2,
       });
@@ -273,13 +273,13 @@ describe('PlayerInfoController (e2e)', () => {
       });
 
       // 第一次添加属性
-      await put(app, upgradePlayerPropertyUrl(steamId), {
+      await webPut(app, steamId, upgradePlayerPropertyUrl(steamId), {
         name: 'property_cooldown_percentage',
         level: 2,
       });
 
       // 第二次升级同一属性
-      const result = await put(app, upgradePlayerPropertyUrl(steamId), {
+      const result = await webPut(app, steamId, upgradePlayerPropertyUrl(steamId), {
         name: 'property_cooldown_percentage',
         level: 3,
       });
@@ -366,7 +366,7 @@ describe('PlayerInfoController (e2e)', () => {
     ])('%s', async (_, { steamId, seasonPointTotal, memberPointTotal, level, expected }) => {
       await createPlayer(app, { steamId, seasonPointTotal, memberPointTotal });
 
-      const result = await put(app, upgradePlayerPropertyUrl(steamId), {
+      const result = await webPut(app, steamId, upgradePlayerPropertyUrl(steamId), {
         name: 'property_cooldown_percentage',
         level,
       });
@@ -396,7 +396,7 @@ describe('PlayerInfoController (e2e)', () => {
       });
 
       // 第一次添加属性 level = 1
-      const firstResult = await put(app, upgradePlayerPropertyUrl(steamId), {
+      const firstResult = await webPut(app, steamId, upgradePlayerPropertyUrl(steamId), {
         name: 'property_cooldown_percentage',
         level: 1,
       });
@@ -407,7 +407,7 @@ describe('PlayerInfoController (e2e)', () => {
       expect(firstPlayerDto.useableLevel).toEqual(2); // 3 - 1 = 2
 
       // 第二次添加同一属性到 level = 3，刚好用尽剩余点数
-      const secondResult = await put(app, upgradePlayerPropertyUrl(steamId), {
+      const secondResult = await webPut(app, steamId, upgradePlayerPropertyUrl(steamId), {
         name: 'property_cooldown_percentage',
         level: 3, // 从 level 1 升级到 level 3，增加 2 点，刚好用尽
       });
@@ -448,7 +448,7 @@ describe('PlayerInfoController (e2e)', () => {
 
       // 执行前置操作（如果有）
       for (const prop of setupProperties) {
-        const firstResult = await put(app, upgradePlayerPropertyUrl(steamId), {
+        const firstResult = await webPut(app, steamId, upgradePlayerPropertyUrl(steamId), {
           name: prop.name,
           level: prop.level,
         });
@@ -459,7 +459,7 @@ describe('PlayerInfoController (e2e)', () => {
       }
 
       // 尝试添加应该报错的属性
-      const result = await put(app, upgradePlayerPropertyUrl(steamId), {
+      const result = await webPut(app, steamId, upgradePlayerPropertyUrl(steamId), {
         name: errorProperty.name,
         level: errorProperty.level,
       });
@@ -479,7 +479,7 @@ describe('PlayerInfoController (e2e)', () => {
         memberPointTotal: 0,
       });
 
-      const result = await put(app, upgradePlayerPropertyUrl(steamId), {
+      const result = await webPut(app, steamId, upgradePlayerPropertyUrl(steamId), {
         steamId: otherSteamId,
         name: 'property_cooldown_percentage',
         level: 1,
@@ -495,7 +495,7 @@ describe('PlayerInfoController (e2e)', () => {
     });
 
     it.each([0, -1, 1.5, 9, '2', null])('等级 %p 不是 1 到 8 的整数，返回 400', async (level) => {
-      const result = await put(app, upgradePlayerPropertyUrl(200000631), {
+      const result = await webPut(app, 200000631, upgradePlayerPropertyUrl(200000631), {
         name: 'property_cooldown_percentage',
         level,
       });
@@ -602,7 +602,7 @@ describe('PlayerInfoController (e2e)', () => {
 
         await addPlayerProperty(app, steamId, 'property_cooldown_percentage', 1);
 
-        const result = await del(app, `${getPlayerInfoUrl}/${steamId}/property`, {
+        const result = await webDel(app, steamId, `${getPlayerInfoUrl}/${steamId}/property`, {
           useMemberPoint,
         });
         expect(result.status).toEqual(200);
@@ -625,7 +625,7 @@ describe('PlayerInfoController (e2e)', () => {
         { steamId: 200000421, useMemberPoint: false },
         { steamId: 200000422, useMemberPoint: true },
       ])('不存在的玩家应返回400', async ({ steamId, useMemberPoint }) => {
-        const result = await del(app, `${getPlayerInfoUrl}/${steamId}/property`, {
+        const result = await webDel(app, steamId, `${getPlayerInfoUrl}/${steamId}/property`, {
           useMemberPoint,
         });
         expect(result.status).toEqual(400);
@@ -686,7 +686,7 @@ describe('PlayerInfoController (e2e)', () => {
 
         await addPlayerProperty(app, steamId, 'property_cooldown_percentage', 1);
 
-        const result = await del(app, `${getPlayerInfoUrl}/${steamId}/property`, {
+        const result = await webDel(app, steamId, `${getPlayerInfoUrl}/${steamId}/property`, {
           useMemberPoint,
         });
         expect(result.status).toEqual(400);

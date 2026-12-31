@@ -39,7 +39,6 @@ const isLocal = process.env.FUNCTIONS_EMULATOR === 'true';
 const commonSecrets = isLocal
   ? [defineSecret(SECRET.AFDIAN_API_TOKEN)]
   : [
-      defineSecret(SECRET.SERVER_APIKEY),
       defineSecret(SECRET.LOCAL_APIKEY_A),
       defineSecret(SECRET.LOCAL_APIKEY_B),
       defineSecret(SECRET.LAUNCHER_APIKEY),
