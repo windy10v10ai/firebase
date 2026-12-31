@@ -5,7 +5,7 @@ description: 把 game 仓库的觉醒、物品、抽选技能、百科与英雄�
 
 # 同步 game 数据到网站
 
-网站上觉醒页、物品与技能的名字和图标（战绩、百科、每日任务共用）、百科名单与提示框、英雄头像，全部由脚本从 game 仓库生成，**不手工维护**。
+网站上觉醒页、物品与技能的名字和图标（战绩、百科、每日任务共用）、百科名单与提示框、英雄头像，以及 API 抽选觉醒候选用的可觉醒英雄名单，全部由脚本从 game 仓库生成，**不手工维护**。
 
 ## 日常一条命令
 
@@ -39,18 +39,19 @@ game 仓库动过下面任意一处就跑一次，**包括看起来与文案无�
 1. **准备 game 数据源**。默认用最新 `develop`。脚本找与本仓库并列的 `../windy10v10ai` 或 `../game`，其他位置用 `AWAKEN_GAME_REPO` 指绝对路径。并列的 game checkout 在别的分支或有未提交改动时，**不要切它的分支**，另开 worktree：`git -C ../windy10v10ai fetch origin develop && git -C ../windy10v10ai worktree add --detach ../windy10v10ai-develop-sync origin/develop`，跑脚本时加 `AWAKEN_GAME_REPO=<该 worktree 的绝对路径>`，用完 `git worktree remove`。`docs/reference/` 若未被 git 跟踪（常见），把对应 Dota 版本目录只读复制进副本。**同步前先核对 reference 新不新**：比较 `<dota>/game/dota/steam.inf` 与 `pak01_dir.vpk` 的日期和 `docs/reference/<版本>/` 的解包日期，vpk 更新过就先按 game 仓库 `dota-patch-sync` 技能的「参考快照」重新解包（Source2Viewer-CLI），Valve 发版后常再补简中、俄文翻译，快照旧了新物品会回落成英文。
    `items`、`wiki:sync`、`awaken:sync` 都要求 HEAD 在 `origin/develop` 上（觉醒只判断祖先关系）：feature 分支上的改动还可能被推翻或改写，据此生成的产物没法追溯。**用户明确指定未合并分支时**，在独立副本检出该提交，`items` 与 `wiki:sync` 追加 `-- --game-commit=<完整 SHA>`（必须匹配副本 HEAD），在 PR 写明来源与游戏发布依赖，不要动正在测试的原 game checkout。
 2. **跑 `npm run game:sync`**。
+   `awaken:sync` 同时生成 `api/src/player-hero-awakening/data/awaken-heroes.ts`，增删觉醒英雄时放同一个 PR。
 3. **自检不过就停下**，把失败项原样报给用户，**不要猜着改产物**——自检拦住的多半是 game 侧漏同步（比如加了觉醒英雄但忘了同步 `AwakenTab.tsx`），要回 game 仓库修。
 4. **产物没变化就到此为止**，不开 PR。
 5. **核对 diff**：新增条目的 `zh`、`en`、`ru` 都对，图标打开看一眼与游戏内一致。与本次无关的大量改动（成批改名、成批换图）先停下查原因；零星来自 Dota 官方数据的改名属正常跟进，保留并在 PR 里写明。
 6. **写变更说明**：拿产物里**改动前**那一版的来源提交（`git show HEAD:web/config/awaken.ts | head -10` 的 `AWAKEN_SOURCE.gameCommit`、`web/config/wiki-*.json` 的 `source.gameCommit`），`git -C <game> log --oneline <旧SHA>..HEAD -- <相关路径>`。git 历史用来解释「为什么变了」，产物 diff 回答「变了什么」。
-7. **校验**：`npm run lint && npm run format:check && npx tsc --noEmit && npm run test && npm run build`。
+7. **校验**：`npm run lint && npm run format:check && npx tsc --noEmit && npm run test && npm run build`。可觉醒英雄名单有变化时再跑 api 的校验。
 8. **开 PR**：分支 `chore/sync-<内容>`（如 `chore/sync-game-data-2026-11-05`），正文写同步了哪些条目、game 的提交号、diff 里的额外变化及来源。产物改了页面上看得到的内容（觉醒卡、百科条目、图标）时，按 [screenshots.md](../web-browser-verify/references/screenshots.md)「PR 截图」拍受影响页面放进正文（只拍中文，挑有代表性的几条），做完再开正式 PR。一次同步一个 PR，觉醒与物品百科的产物不要各开一个。
 9. **合入 `develop`**：下面每条都成立就直接合并（命令见根 `CLAUDE.md`「合并方式」），不等用户，有一条不成立就保持开着并写明原因。
    - 来源是 game 最新的 `develop`，不是用户指定的未合并分支
    - 自检、第 7 步校验和必过的 CI 全过
    - 每处 diff 都能对应到 game 的提交或 Dota 官方更新
    - 主对话看过截图，没有缺字、溢出
-   - 没有手改产物、放宽自检，也没有改网站代码（只带本 skill 或文档的小改动可以）
+   - 没有手改产物、放宽自检，也没有改网站或 API 代码（只带本 skill 或文档的小改动可以）
 
 ## 产物里的技能提示框数据
 
@@ -99,7 +100,7 @@ CDN 和 game 仓库都没有的图（多是饰品、野怪图标）只能从 Dot
 
 ## 不要做的事
 
-- **不要手改产物**（`config/awaken.ts`、`awaken-assets.json`、`items.json`、`abilities.json`、`wiki-*.json`、`match-*.json`、`heroes.json`）。它们是产物，下次同步会被覆盖。
+- **不要手改产物**（`config/awaken.ts`、`awaken-heroes.ts`、`awaken-assets.json`、`items.json`、`abilities.json`、`wiki-*.json`、`match-*.json`、`heroes.json`）。它们是产物，下次同步会被覆盖。
 - **不要为了让自检通过而放宽自检**。自检是这条链路唯一的安全网。
 - **不要把 `sharp` 写进 `package.json`**。只有取图用得到，装进依赖会让每次部署都多背几十 MB。
 - **不要动 `web/public/dota/`、`public/items/`、`public/abilities/`、`public/heroes/` 里的文件名**。名字里的 hash 是缓存策略的基础，手改会让旧图永远刷不掉。
