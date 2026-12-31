@@ -1,6 +1,6 @@
 {
   "source": {
-    "gameCommit": "87bc43b631623f936587ae2b2816cef810182588",
+    "gameCommit": "bbf75a35c3b4ef01744abd1bfd701f9f18fe9d60",
     "dotaVersion": "7.42a"
   },
   "priceTiers": [
@@ -249,18 +249,6 @@
       "tier": 2
     },
     {
-      "name": "item_armlet_plus",
-      "section": "equipment",
-      "price": 5125,
-      "tier": 3
-    },
-    {
-      "name": "item_armlet_pro_max",
-      "section": "equipment",
-      "price": 6200,
-      "tier": 3
-    },
-    {
       "name": "item_blade_mail_2",
       "section": "equipment",
       "price": 5800,
@@ -286,6 +274,12 @@
     },
     {
       "name": "item_radiance_2",
+      "section": "equipment",
+      "price": 6000,
+      "tier": 3
+    },
+    {
+      "name": "item_berserkers_sabatons",
       "section": "equipment",
       "price": 6000,
       "tier": 3
@@ -527,19 +521,19 @@
     {
       "name": "item_armlet_light",
       "section": "equipment",
-      "price": 12200,
+      "price": 12000,
       "tier": 4
     },
     {
       "name": "item_armlet_dark",
       "section": "equipment",
-      "price": 12200,
+      "price": 12000,
       "tier": 4
     },
     {
       "name": "item_armlet_artifact",
       "section": "equipment",
-      "price": 18200,
+      "price": 18000,
       "tier": 4
     },
     {
@@ -731,7 +725,7 @@
     {
       "name": "item_swift_glove",
       "section": "equipment",
-      "price": 47000,
+      "price": 46800,
       "tier": 5
     },
     {
