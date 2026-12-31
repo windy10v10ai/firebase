@@ -26,6 +26,9 @@ describe('PlayerHeroAwakeningService', () => {
         ),
       create: jest.fn().mockImplementation((doc) => Promise.resolve(doc)),
       update: jest.fn().mockImplementation((doc) => Promise.resolve(doc)),
+      runTransaction: jest.fn(<T>(work: (transaction: unknown) => Promise<T>): Promise<T> =>
+        work(playerHeroAwakeningRepository),
+      ),
     };
     const analyticsService = {
       playerUsePoint: jest.fn().mockResolvedValue(undefined),
@@ -273,7 +276,7 @@ describe('PlayerHeroAwakeningService', () => {
       AWAKEN_HERO_NAMES.slice(remaining).map((heroName) => ({ heroName }));
 
     it('无进行中候选集时，抽 3 个不重复的可觉醒英雄并保存', async () => {
-      const { service, playerHeroAwakeningRepository } = createService({});
+      const { service, playerService, playerHeroAwakeningRepository } = createService({});
 
       const result = await service.ensureRandomCandidates(steamId);
 
@@ -282,6 +285,25 @@ describe('PlayerHeroAwakeningService', () => {
       const savedDoc = playerHeroAwakeningRepository.update.mock.calls[0][0];
       expect(savedDoc.randomCandidates.candidates).toEqual(result);
       expect(savedDoc.randomCandidates.createdAt).toBeInstanceOf(Date);
+      expect(playerHeroAwakeningRepository.findById).toHaveBeenCalledTimes(1);
+      expect(playerService.findBySteamId).toHaveBeenCalledTimes(1);
+      expect(playerHeroAwakeningRepository.update).toHaveBeenCalledTimes(1);
+      expect(playerHeroAwakeningRepository.create).not.toHaveBeenCalled();
+    });
+
+    it('觉醒文档不存在时一次写完', async () => {
+      const { service, playerHeroAwakeningRepository } = createService({});
+      playerHeroAwakeningRepository.findById.mockResolvedValue(null);
+
+      const result = await service.ensureRandomCandidates(steamId);
+
+      expect(playerHeroAwakeningRepository.create).toHaveBeenCalledTimes(1);
+      expect(playerHeroAwakeningRepository.create.mock.calls[0][0]).toMatchObject({
+        steamId,
+        awakenings: [],
+        randomCandidates: { candidates: result },
+      });
+      expect(playerHeroAwakeningRepository.update).not.toHaveBeenCalled();
     });
 
     it('不抽已觉醒的英雄', async () => {
@@ -299,16 +321,17 @@ describe('PlayerHeroAwakeningService', () => {
       expect(playerHeroAwakeningRepository.update).not.toHaveBeenCalled();
     });
 
-    it('已有未消费候选集时，原样返回旧值', async () => {
+    it('已有未消费候选集时，原样返回旧值，只读觉醒文档', async () => {
       const existingCandidates = ['npc_dota_hero_axe', 'npc_dota_hero_bane', 'npc_dota_hero_lina'];
-      const { service, playerHeroAwakeningRepository } = createServiceWithRandomCandidates(
-        {},
-        existingCandidates,
-      );
+      const { service, playerService, playerHeroAwakeningRepository } =
+        createServiceWithRandomCandidates({}, existingCandidates);
 
       const result = await service.ensureRandomCandidates(steamId);
 
       expect(result).toEqual(existingCandidates);
+      expect(playerHeroAwakeningRepository.findById).toHaveBeenCalledTimes(1);
+      expect(playerService.findBySteamId).not.toHaveBeenCalled();
+      expect(playerHeroAwakeningRepository.create).not.toHaveBeenCalled();
       expect(playerHeroAwakeningRepository.update).not.toHaveBeenCalled();
     });
 

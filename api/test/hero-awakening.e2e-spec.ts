@@ -34,6 +34,21 @@ describe('HeroAwakeningController (e2e)', () => {
       expect(second.body).toEqual(first.body);
     });
 
+    it('并发的首次请求返回同一份已保存的候选', async () => {
+      const testPlayer = 300500003;
+      await createPlayer(app, { steamId: testPlayer, seasonPointTotal: 100000 });
+
+      const responses = await Promise.all(
+        Array.from({ length: 5 }, () => ensureRandomHeroAwakeningCandidates(app, testPlayer)),
+      );
+      const saved = await ensureRandomHeroAwakeningCandidates(app, testPlayer);
+
+      for (const response of responses) {
+        expect(response.status).toEqual(200);
+        expect(response.body).toEqual(saved.body);
+      }
+    });
+
     it('上传的内容被忽略', async () => {
       const testPlayer = 300500002;
       await createPlayer(app, { steamId: testPlayer, seasonPointTotal: 100000 });

@@ -87,30 +87,40 @@ export class PlayerHeroAwakeningService {
   }
 
   async ensureRandomCandidates(steamId: number): Promise<string[]> {
-    const player = await this.playerService.findBySteamId(steamId);
-    if (!player) {
-      throw new BadRequestException();
-    }
+    const id = steamId.toString();
+    // 并发的首次请求必须拿到同一份已保存的候选，否则认领时按全价扣费
+    return this.playerHeroAwakeningRepository.runTransaction(async (transaction) => {
+      const doc = await transaction.findById(id);
+      if (doc?.randomCandidates) {
+        return doc.randomCandidates.candidates;
+      }
 
-    const doc = await this.findOrCreateDoc(steamId);
+      const player = await this.playerService.findBySteamId(steamId);
+      if (!player) {
+        throw new BadRequestException();
+      }
 
-    if (doc.randomCandidates) {
-      return doc.randomCandidates.candidates;
-    }
+      const candidates = this.drawCandidates(doc?.awakenings ?? []);
+      const randomCandidates = { candidates, createdAt: new Date() };
+      if (doc) {
+        await transaction.update({ ...doc, randomCandidates });
+      } else {
+        await transaction.create({ id, steamId, awakenings: [], randomCandidates });
+      }
+      return candidates;
+    });
+  }
 
-    const awakened = new Set(doc.awakenings.map((a) => a.heroName));
+  private drawCandidates(awakenings: HeroAwakeningItem[]): string[] {
+    const awakened = new Set(awakenings.map((a) => a.heroName));
     const pool = AWAKEN_HERO_NAMES.filter((heroName) => !awakened.has(heroName));
     if (pool.length < RANDOM_CANDIDATE_COUNT) {
       throw new BadRequestException();
     }
-    const candidates = Array.from(
+    return Array.from(
       { length: RANDOM_CANDIDATE_COUNT },
       () => pool.splice(randomInt(pool.length), 1)[0],
     );
-
-    doc.randomCandidates = { candidates, createdAt: new Date() };
-    await this.playerHeroAwakeningRepository.update(doc);
-    return candidates;
   }
 
   async findBySteamId(steamId: number): Promise<HeroAwakeningItem[]> {
