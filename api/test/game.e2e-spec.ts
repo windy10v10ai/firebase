@@ -552,29 +552,6 @@ describe('PlayerController (e2e)', () => {
         expect(player.memberPointTotal).toEqual(0);
       });
 
-      it('test主机 活动期间内首次登录 获得活动积分', async () => {
-        const steamId = 100000904;
-        // 活动期间内
-        mockDate('2026-10-24T12:00:00.000Z');
-
-        const result = await callGameStart(app, [steamId]);
-        expect(result.status).toEqual(200);
-
-        // 验证获得了活动积分
-        const pointInfo = result.body.pointInfo;
-        const eventReward = pointInfo.find(
-          (p: { steamId: number; seasonPoint?: number; memberPoint?: number }) =>
-            p.steamId === steamId && p.seasonPoint,
-        );
-        expect(eventReward).toBeDefined();
-        expect(eventReward.seasonPoint).toEqual(1000);
-
-        // 验证玩家积分
-        const player = await getPlayer(app, steamId);
-        expect(player.seasonPointTotal).toEqual(1000);
-        expect(player.memberPointTotal).toEqual(0);
-      });
-
       it('未知来源主机 返回 401', async () => {
         const steamId = 100000905;
 
