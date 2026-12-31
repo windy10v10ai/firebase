@@ -468,6 +468,42 @@ describe('PlayerInfoController (e2e)', () => {
     });
   });
 
+  describe('PUT /api/player/:steamId/property 参数校验', () => {
+    it('只作用于路径里的玩家，忽略请求体里的其他字段', async () => {
+      const steamId = 200000631;
+      const otherSteamId = 200000632;
+      await createPlayer(app, { steamId, seasonPointTotal: 500, memberPointTotal: 0 });
+      await createPlayer(app, {
+        steamId: otherSteamId,
+        seasonPointTotal: 500,
+        memberPointTotal: 0,
+      });
+
+      const result = await put(app, upgradePlayerPropertyUrl(steamId), {
+        steamId: otherSteamId,
+        name: 'property_cooldown_percentage',
+        level: 1,
+      });
+
+      expect(result.status).toEqual(200);
+      expect(result.body.properties).toEqual([{ name: 'property_cooldown_percentage', level: 1 }]);
+      const other = await get(app, `${getPlayerInfoUrl}/${otherSteamId}/info`, {
+        include: 'property',
+      });
+      expect(other.status).toEqual(200);
+      expect(other.body.properties).toEqual([]);
+    });
+
+    it.each([0, -1, 1.5, 9, '2', null])('等级 %p 不是 1 到 8 的整数，返回 400', async (level) => {
+      const result = await put(app, upgradePlayerPropertyUrl(200000631), {
+        name: 'property_cooldown_percentage',
+        level,
+      });
+
+      expect(result.status).toEqual(400);
+    });
+  });
+
   describe('DELETE /api/player/:steamId/property 重置玩家属性', () => {
     describe('可以重置', () => {
       it.each([

@@ -3,7 +3,42 @@ import { toAccountId } from '../util/steam-id';
 const STEAM_OPENID_ENDPOINT = 'https://steamcommunity.com/openid/login';
 const CLAIMED_ID_PATTERN = /^https:\/\/steamcommunity\.com\/openid\/id\/(\d{17})$/;
 
+const OPENID_PARAMS = [
+  'openid.ns',
+  'openid.mode',
+  'openid.op_endpoint',
+  'openid.claimed_id',
+  'openid.identity',
+  'openid.return_to',
+  'openid.response_nonce',
+  'openid.assoc_handle',
+  'openid.signed',
+  'openid.sig',
+];
+/** 登录结果依据的字段，必须在签名范围内 */
+const REQUIRED_SIGNED_FIELDS = ['claimed_id', 'return_to'];
+
 export { STEAM_OPENID_ENDPOINT };
+
+/**
+ * 从查询串里取出 OpenID 规定的参数，每个只允许出现一次，不合要求返回 undefined。
+ * 核对与读取都用这一份，保证 Steam 确认的内容就是登录依据的内容。
+ */
+export function parseOpenIdParams(query: string): URLSearchParams | undefined {
+  const source = new URLSearchParams(query);
+  const params = new URLSearchParams();
+  for (const key of OPENID_PARAMS) {
+    const values = source.getAll(key);
+    if (values.length > 1) {
+      return undefined;
+    }
+    if (values.length === 1) {
+      params.set(key, values[0]);
+    }
+  }
+  const signed = params.get('openid.signed')?.split(',') ?? [];
+  return REQUIRED_SIGNED_FIELDS.every((field) => signed.includes(field)) ? params : undefined;
+}
 
 /** 回调地址是否指向自家网站 */
 export function isAllowedReturnTo(returnTo: string | null, allowedOrigins: string[]): boolean {

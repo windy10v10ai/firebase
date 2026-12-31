@@ -68,6 +68,14 @@ describe('Auth Steam verify (e2e)', () => {
     expect(steam).not.toHaveBeenCalled();
   });
 
+  it('参数不符合要求，返回 401 且不向 Steam 发请求', async () => {
+    const steam = stubSteam('is_valid:true\n');
+
+    await verify(app, `${callbackParams()}&openid.sig=x`).expect(401);
+
+    expect(steam).not.toHaveBeenCalled();
+  });
+
   afterAll(async () => {
     await app.close();
   });
