@@ -1,6 +1,6 @@
 {
   "source": {
-    "gameCommit": "9c2ac192b682a6e6b6f2b49f327c9a05727e1738",
+    "gameCommit": "87bc43b631623f936587ae2b2816cef810182588",
     "dotaVersion": "7.42a"
   },
   "priceTiers": [
@@ -79,10 +79,6 @@
       "tier": 4
     },
     {
-      "name": "item_treasure_bottle",
-      "tier": 4
-    },
-    {
       "name": "item_treasure_cheese",
       "tier": 4
     },
@@ -108,6 +104,10 @@
     },
     {
       "name": "item_treasure_slot_machine",
+      "tier": 2
+    },
+    {
+      "name": "item_treasure_bottle",
       "tier": 2
     },
     {
@@ -160,6 +160,14 @@
     },
     {
       "name": "item_dagon_ultra_copy",
+      "tier": 1
+    },
+    {
+      "name": "item_aether_lens_copy",
+      "tier": 1
+    },
+    {
+      "name": "item_guardian_greaves_copy",
       "tier": 1
     },
     {

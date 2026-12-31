@@ -15,7 +15,7 @@ description: web/ 改动涉及页面行为时，用 Playwright 驱动无头 Chro
 
 1. 生产构建起服务：`cd web && npm run build && npm start`（不要用 dev server，左下角开发指示器会入镜）。**要登录态的页面是例外**，见下面「验证要登录的页面」
 2. 在 `web/.browser-verify/`（已被 `.gitignore` 排除，跑完不用清理）下写一次性驱动脚本，`require('../scripts/browser-verify')` 引入公共部分
-3. 按 [screenshots.md](references/screenshots.md) 的「验证宽度」逐档过，档位以那一节为准；每档中、英、俄三种语言都过，见第 8 步
+3. 按 [screenshots.md](references/screenshots.md) 的「验证宽度」逐档过，档位以那一节为准；每档要过的语言见同文件「语言范围」，切换方法见第 8 步
 4. 真实交互用 `page.click()` / `page.fill()`，不要 `eval el.value = ...`——React 受控输入的 `onChange` 不会被后者触发
 5. 每档用 `page.screenshot()` 存到 `web/.browser-verify/screenshots/`，后续贴 PR 时按 [screenshots.md](references/screenshots.md) 的「PR 截图」操作
 6. 每档检查 `withPage` 返回的 console 错误数组，非空就是回归。`MISSING_MESSAGE` 要当回归看——i18n key 缺失不会让页面崩，只会渲染成空白或 key 本身，肉眼扫截图看不出来，只有 console 里有

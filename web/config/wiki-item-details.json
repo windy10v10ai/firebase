@@ -368,31 +368,11 @@
       "lore": null
     }
   },
-  "item_treasure_bottle": {
-    "desc": {
-      "zh": "<h1>使用：恢复</h1>每次使用消耗一口，在<b>3.5</b>秒内共恢复<b>700</b>点生命和<b>525</b>点魔法，期间每秒额外恢复<b>5%</b>最大生命值和<b>6%</b>最大魔法值。受到伤害不会打断恢复。<br><br>靠近友方泉水时补满至<b>5</b>口。<br><br>按住Ctrl键可以对友方英雄使用。<br><br><h1>被动：储存神符</h1>右键点击神符可将其存入魔瓶，超过<b>120</b>秒后自动激活。",
-      "en": "<h1>Use: Regenerate</h1>Consumes a charge to restore <b>700</b> health and <b>525</b> mana over <b>3.5</b> seconds. Also restores <b>5%</b> of max health and <b>6%</b> of max mana per second. Taking damage does not interrupt regeneration.<br><br>Refills to <b>5</b> charges at the allied fountain.<br><br>Hold Ctrl to use on an allied hero.<br><br><h1>Passive: Store Rune</h1>Right-click a rune to store it. Stored runes activate automatically after <b>120</b> seconds.",
-      "ru": "<h1>Применение: Восстановление</h1>Расходует заряд и за <b>3.5</b> сек. восстанавливает <b>700</b> здоровья и <b>525</b> маны. Каждую секунду дополнительно восстанавливает <b>5%</b> от максимального здоровья и <b>6%</b> от максимальной маны. Получение урона не прерывает восстановление.<br><br>У союзного фонтана пополняется до <b>5</b> зарядов.<br><br>Удерживайте Ctrl, чтобы применить на союзного героя.<br><br><h1>Пассивно: Хранение руны</h1>Нажмите на руну правой кнопкой мыши, чтобы сохранить её. Хранящаяся руна активируется автоматически через <b>120</b> сек."
-    },
-    "ability": {
-      "behavior": "noTarget",
-      "targeting": "alliedHeroes",
-      "damageType": null,
-      "piercesImmunity": null,
-      "dispellable": null,
-      "values": [],
-      "cooldown": [
-        "0.5"
-      ],
-      "manaCost": null,
-      "lore": null
-    }
-  },
   "item_treasure_cheese": {
     "desc": {
-      "zh": "<h1>使用：干酪</h1>立即恢复<b>20000</b>点生命和<b>10000</b>点魔法。<br><br>可以使用5次，也可交给队友。",
-      "en": "<h1>Use: Fondue</h1>Instantly restores <b>20000</b> health and <b>10000</b> mana.<br><br>Can be used 5 times and given to teammates.",
-      "ru": "<h1>Применение: Фондю</h1>Мгновенно восстанавливает <b>20000</b> здоровья и <b>10000</b> маны.<br><br>Можно использовать 5 раз и передавать союзникам."
+      "zh": "<h1>使用：干酪</h1>立即恢复<b>20000</b>点生命和<b>10000</b>点魔法。<br><br>可以使用5次，也可交给队友。<br><h1><font color='#818CFF'>被动：滋养</font></h1>每吃一口，最大生命值<font color='#FFFFFF'><b>永久</b></font>提高<b>300</b>点，最大魔法值<font color='#FFFFFF'><b>永久</b></font>提高<b>150</b>点，可以叠加。",
+      "en": "<h1>Use: Fondue</h1>Instantly restores <b>20000</b> health and <b>10000</b> mana.<br><br>Can be used 5 times and given to teammates.<br><h1><font color='#818CFF'>Passive: Nourish</font></h1>Each bite <font color='#FFFFFF'><b>permanently</b></font> increases maximum health by <b>300</b> and maximum mana by <b>150</b>. Stacks.",
+      "ru": "<h1>Применение: Фондю</h1>Мгновенно восстанавливает <b>20000</b> здоровья и <b>10000</b> маны.<br><br>Можно использовать 5 раз и передавать союзникам.<br><h1><font color='#818CFF'>Пассивно: Насыщение</font></h1>Каждый кусочек <font color='#FFFFFF'><b>навсегда</b></font> увеличивает максимум здоровья на <b>300</b> и максимум маны на <b>150</b>. Складывается."
     },
     "ability": {
       "behavior": "noTarget",
@@ -515,6 +495,26 @@
       "values": [],
       "cooldown": [
         "90"
+      ],
+      "manaCost": null,
+      "lore": null
+    }
+  },
+  "item_treasure_bottle": {
+    "desc": {
+      "zh": "<h1>使用：恢复</h1>每次使用消耗一口，在<b>3.5</b>秒内共恢复<b>700</b>点生命和<b>525</b>点魔法，期间每秒额外恢复<b>5%</b>最大生命值和<b>6%</b>最大魔法值。受到伤害不会打断恢复。<br><br>靠近友方泉水时补满至<b>5</b>口。<br><br>按住Ctrl键可以对友方英雄使用。<br><br><h1>被动：储存神符</h1>右键点击神符可将其存入魔瓶，超过<b>120</b>秒后自动激活。<br><h1><font color='#818CFF'>被动：吸收神符</font></h1>携带时每激活一枚强化神符，<font color='#FFFFFF'><b>永久</b></font>获得<b>3</b>点全属性，可以叠加。",
+      "en": "<h1>Use: Regenerate</h1>Consumes a charge to restore <b>700</b> health and <b>525</b> mana over <b>3.5</b> seconds. Also restores <b>5%</b> of max health and <b>6%</b> of max mana per second. Taking damage does not interrupt regeneration.<br><br>Refills to <b>5</b> charges at the allied fountain.<br><br>Hold Ctrl to use on an allied hero.<br><br><h1>Passive: Store Rune</h1>Right-click a rune to store it. Stored runes activate automatically after <b>120</b> seconds.<br><h1><font color='#818CFF'>Passive: Absorb Rune</font></h1>While carried, each power rune you activate <font color='#FFFFFF'><b>permanently</b></font> grants <b>3</b> to all attributes. Stacks.",
+      "ru": "<h1>Применение: Восстановление</h1>Расходует заряд и за <b>3.5</b> сек. восстанавливает <b>700</b> здоровья и <b>525</b> маны. Каждую секунду дополнительно восстанавливает <b>5%</b> от максимального здоровья и <b>6%</b> от максимальной маны. Получение урона не прерывает восстановление.<br><br>У союзного фонтана пополняется до <b>5</b> зарядов.<br><br>Удерживайте Ctrl, чтобы применить на союзного героя.<br><br><h1>Пассивно: Хранение руны</h1>Нажмите на руну правой кнопкой мыши, чтобы сохранить её. Хранящаяся руна активируется автоматически через <b>120</b> сек.<br><h1><font color='#818CFF'>Пассивно: Поглощение руны</font></h1>Пока бутылка с вами, каждая активированная руна усиления <font color='#FFFFFF'><b>навсегда</b></font> даёт <b>3</b> ко всем атрибутам. Складывается."
+    },
+    "ability": {
+      "behavior": "noTarget",
+      "targeting": "alliedHeroes",
+      "damageType": null,
+      "piercesImmunity": null,
+      "dispellable": null,
+      "values": [],
+      "cooldown": [
+        "0.5"
       ],
       "manaCost": null,
       "lore": null
@@ -1286,11 +1286,149 @@
       }
     }
   },
+  "item_aether_lens_copy": {
+    "desc": {
+      "zh": "<h1>被动：以太焦点</h1>提升指向性技能和物品的施法距离。<br><br><h1>被动：古董</h1>只能从宝箱中获得。因为年代久远，属性和效果发生了一些奇特的变化，并且可以做到跨级合成。",
+      "en": "<h1>Passive: Aethereal Focus</h1> Increases targeted spell and item cast range.<br><br><h1>Passive: Antique</h1>Can only be obtained from treasure chests. Over time, its stats and effects have changed in unusual ways, and it can be used to skip upgrade tiers when combining.",
+      "ru": "<h1>Пассивное: Эфирный фокус</h1>Увеличивает дальность применения направленных способностей и предметов.<br><br><h1>Пассивное: Антиквариат</h1>Можно получить только из сундуков с сокровищами. От времени его характеристики и эффекты необычно изменились, и при сборке оно позволяет пропускать ступени улучшения."
+    },
+    "ability": {
+      "behavior": "passive",
+      "targeting": null,
+      "damageType": null,
+      "piercesImmunity": null,
+      "dispellable": null,
+      "values": [
+        {
+          "label": {
+            "zh": "魔法值",
+            "en": "Mana",
+            "ru": "к мане"
+          },
+          "sign": "+",
+          "levels": [
+            "350"
+          ],
+          "percent": false,
+          "aoe": false,
+          "spellAmp": false
+        },
+        {
+          "label": {
+            "zh": "魔法恢复",
+            "en": "Mana Regeneration",
+            "ru": "к восстановлению маны"
+          },
+          "sign": "+",
+          "levels": [
+            "3"
+          ],
+          "percent": false,
+          "aoe": false,
+          "spellAmp": false
+        },
+        {
+          "label": {
+            "zh": "施法距离",
+            "en": "Cast Range",
+            "ru": "к дальности заклинаний"
+          },
+          "sign": "+",
+          "levels": [
+            "225"
+          ],
+          "percent": false,
+          "aoe": false,
+          "spellAmp": false
+        }
+      ],
+      "cooldown": null,
+      "manaCost": null,
+      "lore": null
+    }
+  },
+  "item_guardian_greaves_copy": {
+    "desc": {
+      "zh": "<h1>主动：修复</h1>使周围友军回复<b>325</b>点生命和<b>200</b>点魔法，并移除施法者身上大部分的负面效果。<br><br>作用范围：<b>1200</b><br>驱散类型：弱驱散<br><br><h1>被动：卫士光环</h1> 为周围友军提供<b>2.5</b>点/秒生命恢复和<b>1.5</b>点/秒魔法恢复。<br><br>作用范围：<b>1200</b><br>多个鞋类物品提供的移动速度加成不叠加。<br><br><h1>被动：古董</h1>只能从宝箱中获得。因为年代久远，属性和效果发生了一些奇特的变化。",
+      "en": "<h1>Active: Mend</h1>Restores <b>325</b> health and <b>200</b> mana to nearby allies, and removes most negative effects from the caster.<br><br>Radius: <b>1200</b><br>Dispel Type: Basic Dispel<br><br><h1>Passive: Guardian Aura</h1> Grants <b>2.5</b> health regeneration and <b>1.5</b> mana regeneration to allied units.<br><br>Radius: <b>1200</b> <br>Movement speed bonuses from multiple pairs of boots do not stack.<br><br><h1>Passive: Antique</h1>Can only be obtained from treasure chests. Over time, its stats and effects have changed in unusual ways.",
+      "ru": "<h1>Активное: Mend</h1>Восстанавливает союзникам вокруг <b>325</b> здоровья и <b>200</b> маны, а также снимает с владельца большинство отрицательных эффектов.<br><br>Радиус: <b>1200</b><br>Тип развеивания: обычное<br><br><h1>Пассивное: Guardian Aura</h1> Даёт союзникам вокруг <b>2.5</b> восстановления здоровья и <b>1.5</b> восстановления маны в секунду.<br><br>Радиус: <b>1200</b><br>Бонусы к скорости передвижения от нескольких пар ботинок не складываются.<br><br><h1>Пассивное: Антиквариат</h1>Можно получить только из сундуков с сокровищами. От времени его характеристики и эффекты необычно изменились."
+    },
+    "ability": {
+      "behavior": "noTarget",
+      "targeting": null,
+      "damageType": null,
+      "piercesImmunity": null,
+      "dispellable": null,
+      "values": [
+        {
+          "label": {
+            "zh": "移动速度",
+            "en": "Movement Speed",
+            "ru": "к скорости передвижения"
+          },
+          "sign": "+",
+          "levels": [
+            "55"
+          ],
+          "percent": false,
+          "aoe": false,
+          "spellAmp": false
+        },
+        {
+          "label": {
+            "zh": "护甲",
+            "en": "Armor",
+            "ru": "к броне"
+          },
+          "sign": "+",
+          "levels": [
+            "5"
+          ],
+          "percent": false,
+          "aoe": false,
+          "spellAmp": false
+        },
+        {
+          "label": {
+            "zh": "魔法值",
+            "en": "Mana",
+            "ru": "к мане"
+          },
+          "sign": "+",
+          "levels": [
+            "150"
+          ],
+          "percent": false,
+          "aoe": false,
+          "spellAmp": false
+        },
+        {
+          "label": {
+            "zh": "魔法恢复",
+            "en": "Mana Regeneration",
+            "ru": "к восстановлению маны"
+          },
+          "sign": "+",
+          "levels": [
+            "1.0"
+          ],
+          "percent": false,
+          "aoe": false,
+          "spellAmp": false
+        }
+      ],
+      "cooldown": [
+        "45"
+      ],
+      "manaCost": null,
+      "lore": null
+    }
+  },
   "item_treasure_salve": {
     "desc": {
-      "zh": "<h1>使用：药膏</h1>目标每秒恢复<b>200</b>点生命，持续<b>30</b>秒。<br><br>受到伤害后仍会持续，免疫驱散。",
-      "en": "<h1>Use: Salve</h1>The target restores <b>200</b> health per second for <b>30</b> seconds.<br><br>The effect persists through damage and is immune to dispels.",
-      "ru": "<h1>Применение: Лечение</h1>Цель восстанавливает <b>200</b> здоровья в секунду в течение <b>30</b> сек.<br><br>Эффект сохраняется при получении урона и защищён от развеивания."
+      "zh": "<h1>使用：药膏</h1>目标每秒恢复<b>200</b>点生命，持续<b>30</b>秒。<br><br>受到伤害后仍会持续，免疫驱散。<br><h1><font color='#818CFF'>被动：滋养</font></h1>每喝一次，最大生命值<font color='#FFFFFF'><b>永久</b></font>提高<b>100</b>点，可以叠加。",
+      "en": "<h1>Use: Salve</h1>The target restores <b>200</b> health per second for <b>30</b> seconds.<br><br>The effect persists through damage and is immune to dispels.<br><h1><font color='#818CFF'>Passive: Nourish</font></h1>Each drink <font color='#FFFFFF'><b>permanently</b></font> increases maximum health by <b>100</b>. Stacks.",
+      "ru": "<h1>Применение: Лечение</h1>Цель восстанавливает <b>200</b> здоровья в секунду в течение <b>30</b> сек.<br><br>Эффект сохраняется при получении урона и защищён от развеивания.<br><h1><font color='#818CFF'>Пассивно: Насыщение</font></h1>Каждое применение <font color='#FFFFFF'><b>навсегда</b></font> увеличивает максимум здоровья на <b>100</b>. Складывается."
     },
     "ability": {
       "behavior": "target",
@@ -1306,9 +1444,9 @@
   },
   "item_treasure_clarity": {
     "desc": {
-      "zh": "<h1>使用：回魔</h1>目标每秒恢复<b>150</b>点魔法，持续<b>30</b>秒。<br><br>受到伤害后仍会持续。",
-      "en": "<h1>Use: Replenish</h1>The target restores <b>150</b> mana per second for <b>30</b> seconds.<br><br>The effect persists through damage.",
-      "ru": "<h1>Применение: Восстановление маны</h1>Цель восстанавливает <b>150</b> маны в секунду в течение <b>30</b> сек.<br><br>Эффект сохраняется при получении урона."
+      "zh": "<h1>使用：回魔</h1>目标每秒恢复<b>150</b>点魔法，持续<b>30</b>秒。<br><br>受到伤害后仍会持续。<br><h1><font color='#818CFF'>被动：滋养</font></h1>每喝一次，最大魔法值<font color='#FFFFFF'><b>永久</b></font>提高<b>80</b>点，可以叠加。",
+      "en": "<h1>Use: Replenish</h1>The target restores <b>150</b> mana per second for <b>30</b> seconds.<br><br>The effect persists through damage.<br><h1><font color='#818CFF'>Passive: Nourish</font></h1>Each drink <font color='#FFFFFF'><b>permanently</b></font> increases maximum mana by <b>80</b>. Stacks.",
+      "ru": "<h1>Применение: Восстановление маны</h1>Цель восстанавливает <b>150</b> маны в секунду в течение <b>30</b> сек.<br><br>Эффект сохраняется при получении урона.<br><h1><font color='#818CFF'>Пассивно: Насыщение</font></h1>Каждое применение <font color='#FFFFFF'><b>навсегда</b></font> увеличивает максимум маны на <b>80</b>. Складывается."
     },
     "ability": {
       "behavior": "target",
@@ -1324,9 +1462,9 @@
   },
   "item_treasure_mango": {
     "desc": {
-      "zh": "<h1>使用：吞食芒果</h1>立即恢复<b>80000</b>点魔法。",
-      "en": "<h1>Use: Eat Mango</h1>Instantly restores <b>80000</b> mana.",
-      "ru": "<h1>Применение: Съесть манго</h1>Мгновенно восстанавливает <b>80000</b> маны."
+      "zh": "<h1>使用：吞食芒果</h1>立即恢复<b>80000</b>点魔法。<br><h1><font color='#818CFF'>被动：滋养</font></h1>每吃一个，每秒魔法恢复<font color='#FFFFFF'><b>永久</b></font>提高<b>1</b>点，可以叠加。",
+      "en": "<h1>Use: Eat Mango</h1>Instantly restores <b>80000</b> mana.<br><h1><font color='#818CFF'>Passive: Nourish</font></h1>Each mango eaten <font color='#FFFFFF'><b>permanently</b></font> increases mana regeneration by <b>1</b> per second. Stacks.",
+      "ru": "<h1>Применение: Съесть манго</h1>Мгновенно восстанавливает <b>80000</b> маны.<br><h1><font color='#818CFF'>Пассивно: Насыщение</font></h1>Каждое съеденное манго <font color='#FFFFFF'><b>навсегда</b></font> увеличивает восстановление маны на <b>1</b> в секунду. Складывается."
     },
     "ability": {
       "behavior": "noTarget",
@@ -1337,13 +1475,13 @@
       "values": [
         {
           "label": {
-            "zh": "生命恢复",
-            "en": "Health Regeneration",
-            "ru": "к восстановлению здоровья"
+            "zh": "生命恢复（每个芒果）",
+            "en": "Health Regeneration (per mango)",
+            "ru": "к восстановлению здоровья (за каждое манго)"
           },
           "sign": "+",
           "levels": [
-            "37.6"
+            "10"
           ],
           "percent": false,
           "aoe": false,
@@ -3046,7 +3184,7 @@
           },
           "sign": "+",
           "levels": [
-            "36"
+            "30"
           ],
           "percent": false,
           "aoe": false,
@@ -3853,9 +3991,9 @@
   },
   "item_wasp_callous": {
     "desc": {
-      "zh": "<h1>主动：冷酷</h1><b>4</b>秒内闪避概率为<b>75%</b>，移动速度提升<b>20%</b>。<br><h1>被动：致命一击</h1>每次攻击有<b>30%</b>概率造成<b>180%</b>伤害。",
-      "en": "<h1>Active: Hastened Judgment</h1>Evasion is increased to <b>75%</b> and Movement Speed is increased by <b>20%</b> for <b>4</b> seconds.<br><h1>Passive: Critical Strike</h1>Grants each attack a <b>30%</b> chance to deal <b>180%</b> damage.",
-      "ru": "<h1>Активное: Бесчувствие</h1>На <b>4</b> сек. уклонение повышается до <b>75%</b>, а скорость передвижения — на <b>20%</b>.<br><h1>Пассивное: Критический удар</h1>Каждая атака с вероятностью <b>30%</b> наносит <b>180%</b> урона."
+      "zh": "<h1>主动：冷酷</h1><b>4</b>秒内闪避概率为<b>75%</b>，移动速度提升<b>20%</b>。<br><h1>被动：致命一击</h1>每次攻击有<b>30%</b>概率造成<b>200%</b>伤害。",
+      "en": "<h1>Active: Hastened Judgment</h1>Evasion is increased to <b>75%</b> and Movement Speed is increased by <b>20%</b> for <b>4</b> seconds.<br><h1>Passive: Critical Strike</h1>Grants each attack a <b>30%</b> chance to deal <b>200%</b> damage.",
+      "ru": "<h1>Активное: Бесчувствие</h1>На <b>4</b> сек. уклонение повышается до <b>75%</b>, а скорость передвижения — на <b>20%</b>.<br><h1>Пассивное: Критический удар</h1>Каждая атака с вероятностью <b>30%</b> наносит <b>200%</b> урона."
     },
     "ability": {
       "behavior": "noTarget",
@@ -3940,7 +4078,7 @@
             "ru": "Урон критического удара:"
           },
           "levels": [
-            "180"
+            "200"
           ],
           "percent": true,
           "aoe": false,
@@ -3962,9 +4100,9 @@
   },
   "item_wasp_despotic": {
     "desc": {
-      "zh": "<h1>主动：暴虐</h1><b>4</b>秒内致命一击概率为<b>75%</b>，致命一击伤害为<b>200%</b>。<br><h1>被动：致命一击</h1>每次攻击有<b>30%</b>概率造成<b>250%</b>伤害。",
-      "en": "<h1>Active: Critical Ruling</h1>Critical Chance increases to <b>75%</b> for <b>4</b> seconds, but Critical Damage decreases to <b>200%</b>.<br><h1>Passive: Critical Strike</h1>Grants each attack a <b>30%</b> chance to deal <b>250%</b> damage.",
-      "ru": "<h1>Активное: Деспотия</h1>На <b>4</b> сек. шанс критического удара повышается до <b>75%</b>, а урон критического удара — до <b>200%</b>.<br><h1>Пассивное: Критический удар</h1>Каждая атака с вероятностью <b>30%</b> наносит <b>250%</b> урона."
+      "zh": "<h1>主动：暴虐</h1><b>4</b>秒内致命一击概率为<b>75%</b>，致命一击伤害为<b>200%</b>。<br><h1>被动：致命一击</h1>每次攻击有<b>30%</b>概率造成<b>260%</b>伤害。",
+      "en": "<h1>Active: Critical Ruling</h1>Critical Chance increases to <b>75%</b> for <b>4</b> seconds, but Critical Damage decreases to <b>200%</b>.<br><h1>Passive: Critical Strike</h1>Grants each attack a <b>30%</b> chance to deal <b>260%</b> damage.",
+      "ru": "<h1>Активное: Деспотия</h1>На <b>4</b> сек. шанс критического удара повышается до <b>75%</b>, а урон критического удара — до <b>200%</b>.<br><h1>Пассивное: Критический удар</h1>Каждая атака с вероятностью <b>30%</b> наносит <b>260%</b> урона."
     },
     "ability": {
       "behavior": "noTarget",
@@ -3981,7 +4119,7 @@
           },
           "sign": "+",
           "levels": [
-            "120"
+            "100"
           ],
           "percent": false,
           "aoe": false,
@@ -4021,7 +4159,7 @@
             "ru": "Урон критического удара:"
           },
           "levels": [
-            "250"
+            "260"
           ],
           "percent": true,
           "aoe": false,
@@ -4743,7 +4881,7 @@
           },
           "sign": "+",
           "levels": [
-            "60"
+            "40"
           ],
           "percent": false,
           "aoe": false,
@@ -4878,7 +5016,7 @@
           },
           "sign": "+",
           "levels": [
-            "60"
+            "40"
           ],
           "percent": false,
           "aoe": false,
@@ -4999,7 +5137,7 @@
           },
           "sign": "+",
           "levels": [
-            "60"
+            "40"
           ],
           "percent": false,
           "aoe": false,
@@ -5087,9 +5225,9 @@
   },
   "item_black_king_bar_2": {
     "desc": {
-      "zh": "<h1>主动：天神下凡</h1>获得减益免疫状态。提供<b>100%</b>魔法抗性加成，并且免疫纯粹和反弹伤害。持续时间内敌方技能的负面效果不会生效。<br><br>持续时间：<b>12 11 10 9</b><br>驱散类型：弱驱散",
-      "en": "<h1>Active: Upgraded Avatar</h1> Applies a basic dispel. Grants <b>100%</b> Magic resistance and immunity to pure and reflected damage. For the duration of the effect, any negative effect from enemy spells has no effect. <br><br>Duration: <b>12 11 10 9</b> <br>Dispel Type: Basic Dispel",
-      "ru": "<h1>Активное: Avatar</h1> Даёт невосприимчивость к эффектам и +<b>100%</b> к сопротивлению магии, а также невосприимчивость к чистому и отражённому урону. Пока эффект действует, отрицательные эффекты вражеских способностей на вас не действуют.<br><br>Длительность: <b>12 11 10 9</b><br>Тип развеивания: обычное"
+      "zh": "<h1>主动：天神下凡</h1>获得减益免疫状态。提供<b>100%</b>魔法抗性加成，并且免疫纯粹和反弹伤害。持续时间内敌方技能的负面效果不会生效。<br><br>持续时间：<b>11 10 9 8</b><br>驱散类型：弱驱散",
+      "en": "<h1>Active: Upgraded Avatar</h1> Applies a basic dispel. Grants <b>100%</b> Magic resistance and immunity to pure and reflected damage. For the duration of the effect, any negative effect from enemy spells has no effect. <br><br>Duration: <b>11 10 9 8</b> <br>Dispel Type: Basic Dispel",
+      "ru": "<h1>Активное: Avatar</h1> Даёт невосприимчивость к эффектам и +<b>100%</b> к сопротивлению магии, а также невосприимчивость к чистому и отражённому урону. Пока эффект действует, отрицательные эффекты вражеских способностей на вас не действуют.<br><br>Длительность: <b>11 10 9 8</b><br>Тип развеивания: обычное"
     },
     "ability": {
       "behavior": "noTarget",
@@ -6225,9 +6363,9 @@
   },
   "item_infernal_desolator": {
     "desc": {
-      "zh": "<h1>被动：绝对腐蚀</h1>物理攻击将降低目标<b>-25</b>点护甲，持续<b>7.0</b>秒。<br><h1>被动：灵魂窃取</h1>黯灭在装备后每次有英雄死于毁蚀效果下就会+<b>5</b>点攻击力，最多获得<b>120</b>点。",
-      "en": "<h1>Passive: Ultra Corruption</h1> Your attacks reduce the target's armor by <b>-25</b> for <b>7.0</b> seconds.<br><h1>Passive: Soul Stealer</h1> Desolator gains +<b>5</b> damage every time an enemy hero dies while affected by Corruption, to a maximum of <b>120</b>.",
-      "ru": "<h1>Пассивное: Абсолютная коррупция</h1>Физические атаки уменьшают броню цели на <b>-25</b> на <b>7.0</b> сек.<br><h1>Пассивное: Soul Stealer</h1>Надетый Desolator получает +<b>5</b> урона от атак каждый раз, когда герой умирает под действием эффекта Corruption, максимум <b>120</b>."
+      "zh": "<h1>被动：绝对腐蚀</h1>物理攻击将降低目标<b>-20</b>点护甲，持续<b>7.0</b>秒。<br><h1>被动：灵魂窃取</h1>黯灭在装备后每次有英雄死于毁蚀效果下就会+<b>5</b>点攻击力，最多获得<b>120</b>点。",
+      "en": "<h1>Passive: Ultra Corruption</h1> Your attacks reduce the target's armor by <b>-20</b> for <b>7.0</b> seconds.<br><h1>Passive: Soul Stealer</h1> Desolator gains +<b>5</b> damage every time an enemy hero dies while affected by Corruption, to a maximum of <b>120</b>.",
+      "ru": "<h1>Пассивное: Абсолютная коррупция</h1>Физические атаки уменьшают броню цели на <b>-20</b> на <b>7.0</b> сек.<br><h1>Пассивное: Soul Stealer</h1>Надетый Desolator получает +<b>5</b> урона от атак каждый раз, когда герой умирает под действием эффекта Corruption, максимум <b>120</b>."
     },
     "ability": {
       "behavior": "passive",
@@ -6244,7 +6382,7 @@
           },
           "sign": "+",
           "levels": [
-            "260"
+            "240"
           ],
           "percent": false,
           "aoe": false,
@@ -6802,9 +6940,9 @@
   },
   "item_wasp_golden": {
     "desc": {
-      "zh": "<h1>主动：大核荣耀</h1><b>4</b>秒内致命一击概率为<b>75%</b>，致命一击伤害为<b>300%</b>，闪避概率为<b>75%</b>，移动速度提升<b>30%</b>。<br><h1>被动：致命一击</h1>每次攻击有<b>30%</b>概率造成<b>300%</b>伤害。",
-      "en": "<h1>Active: Overwhelming Tyranny</h1>Critical Chance increases to <b>75%</b>, Evasion increases to <b>75%</b>, and grants <b>30%</b> Movement Speed, but Critical Damage decreases to <b>300%</b>. Lasts for <b>4</b> seconds.<br><h1>Passive: Critical Strike</h1>Grants each attack a <b>30%</b> chance to deal <b>300%</b> damage.",
-      "ru": "<h1>Активное: Слава ядра</h1>На <b>4</b> сек. шанс критического удара повышается до <b>75%</b>, урон критического удара — до <b>300%</b>, уклонение — до <b>75%</b>, а скорость передвижения — на <b>30%</b>.<br><h1>Пассивное: Критический удар</h1>Каждая атака с вероятностью <b>30%</b> наносит <b>300%</b> урона."
+      "zh": "<h1>主动：大核荣耀</h1><b>4</b>秒内致命一击概率为<b>70%</b>，致命一击伤害为<b>300%</b>，闪避概率为<b>75%</b>，移动速度提升<b>30%</b>。<br><h1>被动：致命一击</h1>每次攻击有<b>30%</b>概率造成<b>300%</b>伤害。",
+      "en": "<h1>Active: Overwhelming Tyranny</h1>Critical Chance increases to <b>70%</b>, Evasion increases to <b>75%</b>, and grants <b>30%</b> Movement Speed, but Critical Damage decreases to <b>300%</b>. Lasts for <b>4</b> seconds.<br><h1>Passive: Critical Strike</h1>Grants each attack a <b>30%</b> chance to deal <b>300%</b> damage.",
+      "ru": "<h1>Активное: Слава ядра</h1>На <b>4</b> сек. шанс критического удара повышается до <b>70%</b>, урон критического удара — до <b>300%</b>, уклонение — до <b>75%</b>, а скорость передвижения — на <b>30%</b>.<br><h1>Пассивное: Критический удар</h1>Каждая атака с вероятностью <b>30%</b> наносит <b>300%</b> урона."
     },
     "ability": {
       "behavior": "noTarget",
@@ -6821,7 +6959,7 @@
           },
           "sign": "+",
           "levels": [
-            "200"
+            "180"
           ],
           "percent": false,
           "aoe": false,
@@ -7005,7 +7143,7 @@
           },
           "sign": "+",
           "levels": [
-            "400"
+            "350"
           ],
           "percent": false,
           "aoe": false,
@@ -7484,9 +7622,9 @@
   },
   "item_hawkeye_turret": {
     "desc": {
-      "zh": "<h1><font color='#FFFF00'>主动：人形炮台（仅限远程）</font></h1>化身炮台，变为飞行单位，获得高空视野。持续<b>6</b>秒，禁锢无法移动，获得额外攻击距离<b>600</b>，视野范围为攻击距离 + <b>300</b>。<br><br><font color='#FF6B6B'>近战英雄使用没有效果。</font><br><h1>被动：霰弹（仅限远程）</h1>对攻击目标周围<b>400</b>范围内的敌人造成<b>80%</b>溅射伤害。<br/>霰弹特效无法叠加，拥有<b>0.05</b>秒内置冷却。<br><h1>被动：绝对腐蚀</h1>物理攻击将降低目标<b>-45</b>点护甲，持续<b>7.0</b>秒。<br><br>每次有英雄死于毁蚀效果下就会+<b>10</b>点攻击力，最多获得<b>200</b>点。",
-      "en": "<h1><font color='#FFFF00'>Active: Humanoid Turret (Ranged Only)</font></h1>Transform into a flying turret, gaining high ground vision. Lasts <b>6</b> seconds, rooted and unable to move, gains bonus attack range of <b>600</b>, vision range equals attack range + <b>300</b>.<br><br><font color='#FF6B6B'>Has no effect when used by melee heroes.</font><br><h1>Passive: Buckshot (Ranged Only)</h1>Your attacks deal <b>80%</b> splash damage to enemies in a <b>400</b> radius around the attack target.<br/>Buckshot does not stack with itself, and has a <b>0.05</b> second internal cooldown.<br><h1>Passive: Absolute Corruption</h1>Physical attacks reduce the target's armor by <b>-45</b> for <b>7.0</b> seconds.<br><br>Gains +<b>10</b> damage every time an enemy hero dies while affected by Corruption, to a maximum of <b>200</b>.",
-      "ru": "<h1><font color='#FFFF00'>Активное: Человеческая турель (только для дальнего боя)</font></h1>Владелец превращается в турель, становится летающим существом и получает обзор с высоты. Длится <b>6</b> сек.: владелец обездвижен и не может передвигаться, получает +<b>600</b> к дальности атаки, а радиус обзора равен дальности атаки + <b>300</b>.<br><br><font color='#FF6B6B'>Не действует при использовании героем ближнего боя.</font><br><h1>Пассивное: Картечь (только для дальнего боя)</h1>Атаки наносят <b>80%</b> урона по области врагам в радиусе <b>400</b> вокруг цели атаки.<br/>Эффект картечи не складывается сам с собой и имеет внутреннюю перезарядку <b>0.05</b> сек.<br><h1>Пассивное: Абсолютное разложение</h1>Физические атаки снижают броню цели на <b>-45</b> на <b>7.0</b> сек.<br><br>Каждый раз, когда герой погибает под действием «Разложения», владелец получает +<b>10</b> к урону от атак, максимум +<b>200</b>."
+      "zh": "<h1><font color='#FFFF00'>主动：人形炮台（仅限远程）</font></h1>化身炮台，变为飞行单位，获得高空视野。持续<b>6</b>秒，禁锢无法移动，获得额外攻击距离<b>600</b>，视野范围为攻击距离 + <b>300</b>。<br><br><font color='#FF6B6B'>近战英雄使用没有效果。</font><br><h1>被动：霰弹（仅限远程）</h1>对攻击目标周围<b>400</b>范围内的敌人造成<b>80%</b>溅射伤害。<br/>霰弹特效无法叠加，拥有<b>0.05</b>秒内置冷却。<br><h1>被动：绝对腐蚀</h1>物理攻击将降低目标<b>-40</b>点护甲，持续<b>7.0</b>秒。<br><br>每次有英雄死于毁蚀效果下就会+<b>10</b>点攻击力，最多获得<b>200</b>点。",
+      "en": "<h1><font color='#FFFF00'>Active: Humanoid Turret (Ranged Only)</font></h1>Transform into a flying turret, gaining high ground vision. Lasts <b>6</b> seconds, rooted and unable to move, gains bonus attack range of <b>600</b>, vision range equals attack range + <b>300</b>.<br><br><font color='#FF6B6B'>Has no effect when used by melee heroes.</font><br><h1>Passive: Buckshot (Ranged Only)</h1>Your attacks deal <b>80%</b> splash damage to enemies in a <b>400</b> radius around the attack target.<br/>Buckshot does not stack with itself, and has a <b>0.05</b> second internal cooldown.<br><h1>Passive: Absolute Corruption</h1>Physical attacks reduce the target's armor by <b>-40</b> for <b>7.0</b> seconds.<br><br>Gains +<b>10</b> damage every time an enemy hero dies while affected by Corruption, to a maximum of <b>200</b>.",
+      "ru": "<h1><font color='#FFFF00'>Активное: Человеческая турель (только для дальнего боя)</font></h1>Владелец превращается в турель, становится летающим существом и получает обзор с высоты. Длится <b>6</b> сек.: владелец обездвижен и не может передвигаться, получает +<b>600</b> к дальности атаки, а радиус обзора равен дальности атаки + <b>300</b>.<br><br><font color='#FF6B6B'>Не действует при использовании героем ближнего боя.</font><br><h1>Пассивное: Картечь (только для дальнего боя)</h1>Атаки наносят <b>80%</b> урона по области врагам в радиусе <b>400</b> вокруг цели атаки.<br/>Эффект картечи не складывается сам с собой и имеет внутреннюю перезарядку <b>0.05</b> сек.<br><h1>Пассивное: Абсолютное разложение</h1>Физические атаки снижают броню цели на <b>-40</b> на <b>7.0</b> сек.<br><br>Каждый раз, когда герой погибает под действием «Разложения», владелец получает +<b>10</b> к урону от атак, максимум +<b>200</b>."
     },
     "ability": {
       "behavior": "noTarget",
@@ -7887,7 +8025,7 @@
           },
           "sign": "+",
           "levels": [
-            "160"
+            "130"
           ],
           "percent": false,
           "aoe": false,
@@ -7985,7 +8123,7 @@
           },
           "sign": "+",
           "levels": [
-            "100"
+            "50"
           ],
           "percent": false,
           "aoe": false,
@@ -8175,7 +8313,7 @@
           },
           "sign": "+",
           "levels": [
-            "80"
+            "60"
           ],
           "percent": false,
           "aoe": false,
@@ -8189,7 +8327,7 @@
           },
           "sign": "+",
           "levels": [
-            "1400"
+            "1000"
           ],
           "percent": false,
           "aoe": false,
@@ -8231,7 +8369,7 @@
           },
           "sign": "+",
           "levels": [
-            "40"
+            "30"
           ],
           "percent": false,
           "aoe": false,
@@ -8390,9 +8528,9 @@
   },
   "item_swift_glove": {
     "desc": {
-      "zh": "<h1><font color='#FFFF00'>主动：灭世响指</font></h1>立刻湮灭目标单位，获得 <b>600</b> 金钱和 <b>2</b> 倍经验值。<br>周围 <b>1800</b> 范围内的友军获得 <b>120</b> 金钱和 <b>0.5</b> 倍经验值。<br><br>可以对远古单位使用，但无法对肉山使用。<br><br><font color='#FFFF00'>对敌方英雄释放时有<b>50%</b>概率直接将其湮灭。</font><br><br><h1>被动：极速</h1>减少<b>20%</b>基础攻击间隔。<br><br><h1>被动：强化连环闪电</h1>攻击有<b>35%</b>几率释放一道强化连环闪电，在<b>900</b>范围内<b>12</b>个目标之间跳跃，每次造成<b>500</b>点魔法伤害。触发闪电时无视闪避，并且吃技能增强。<br>强化闪电有<b>20%</b>几率造成<b>1.5</b>倍伤害，<b>3%</b>几率造成<b>2</b>倍伤害，<b>1%</b>几率造成<b>3</b>倍伤害。内置冷却为<b>0.2</b>秒，倍率触发对应冷却时间为<b>0.3</b>秒，<b>0.5</b>秒，<b>1</b>秒。",
-      "en": "<h1><font color='#FFFF00'>Active: The Snap</font></h1>Kills the target unit for <b>600</b> gold and <b>2</b>x experience.<br>Allies within <b>1800</b> gain <b>120</b> gold and <b>0.5</b>x experience.<br><br>Can be used on Ancient Creeps, but cannot be used on Roshan.<br><br><font color='#FFFF00'>When cast on an enemy hero, has a <b>50%</b> chance to instantly kill it.</font><br><br><h1>Passive: Rapid Strikes</h1>Reduces Base Attack Time by <b>20%</b>.<br><br><h1>Passive: Empowered Chain Lightning</h1>Grants a <b>35%</b> chance on attack to release an empowered bolt of electricity that leaps between <b>12</b> targets within a <b>900</b> radius, dealing <b>500</b> magical damage to each. Lightning proc pierces evasion and benefits from spell amplification.<br>Empowered lightning has a <b>20%</b> chance to deal <b>1.5</b>x damage, <b>3%</b> chance to deal <b>2</b>x damage, and <b>1%</b> chance to deal <b>3</b>x damage. Internal cooldown is <b>0.2</b>s, and the matching cooldowns for empowered strikes are <b>0.3</b>s, <b>0.5</b>s, and <b>1</b>s.",
-      "ru": "<h1><font color='#FFFF00'>Активное: Щелчок уничтожения</font></h1>Мгновенно уничтожает указанное существо, давая <b>600</b> золота и <b>2</b>x опыта.<br>Союзники в радиусе <b>1800</b> получают <b>120</b> золота и <b>0.5</b>x опыта.<br><br>Можно применять на древних существ, но нельзя на Рошана.<br><br><font color='#FFFF00'>При применении на вражеского героя с вероятностью <b>50%</b> уничтожает его мгновенно.</font><br><br><h1>Пассивное: Скорость</h1>Снижает базовый интервал атаки на <b>20%</b>.<br><br><h1>Пассивное: Усиленная цепная молния</h1>Атаки с вероятностью <b>35%</b> выпускают усиленную цепную молнию, которая перескакивает между <b>12</b> целями в радиусе <b>900</b>, нанося каждой <b>500</b> магического урона. Срабатывание молнии игнорирует уклонение и получает бонус от усиления заклинаний.<br>Усиленная молния с вероятностью <b>20%</b> наносит <b>1.5</b>x урона, с вероятностью <b>3%</b> — <b>2</b>x урона, с вероятностью <b>1%</b> — <b>3</b>x урона. Внутренняя перезарядка составляет <b>0.2</b> сек., а соответствующие перезарядки усиленных ударов — <b>0.3</b> сек., <b>0.5</b> сек. и <b>1</b> сек."
+      "zh": "<h1><font color='#FFFF00'>主动：灭世响指</font></h1>立刻湮灭目标单位，获得 <b>600</b> 金钱和 <b>2</b> 倍经验值。<br>周围 <b>1800</b> 范围内的友军获得 <b>120</b> 金钱和 <b>0.5</b> 倍经验值。<br><br>可以对远古单位使用，但无法对肉山使用。<br><br><font color='#FFFF00'>对敌方英雄释放时有<b>50%</b>概率直接将其湮灭。</font><br><br><h1>被动：极速</h1>减少<b>20%</b>基础攻击间隔。<br><br><h1>被动：强化连环闪电</h1>攻击有<b>30%</b>几率释放一道强化连环闪电，在<b>900</b>范围内<b>12</b>个目标之间跳跃，每次造成<b>500</b>点魔法伤害。触发闪电时无视闪避，并且吃技能增强。<br>强化闪电有<b>20%</b>几率造成<b>1.5</b>倍伤害，<b>3%</b>几率造成<b>2</b>倍伤害，<b>1%</b>几率造成<b>3</b>倍伤害。内置冷却为<b>0.2</b>秒，倍率触发对应冷却时间为<b>0.3</b>秒，<b>0.5</b>秒，<b>1</b>秒。",
+      "en": "<h1><font color='#FFFF00'>Active: The Snap</font></h1>Kills the target unit for <b>600</b> gold and <b>2</b>x experience.<br>Allies within <b>1800</b> gain <b>120</b> gold and <b>0.5</b>x experience.<br><br>Can be used on Ancient Creeps, but cannot be used on Roshan.<br><br><font color='#FFFF00'>When cast on an enemy hero, has a <b>50%</b> chance to instantly kill it.</font><br><br><h1>Passive: Rapid Strikes</h1>Reduces Base Attack Time by <b>20%</b>.<br><br><h1>Passive: Empowered Chain Lightning</h1>Grants a <b>30%</b> chance on attack to release an empowered bolt of electricity that leaps between <b>12</b> targets within a <b>900</b> radius, dealing <b>500</b> magical damage to each. Lightning proc pierces evasion and benefits from spell amplification.<br>Empowered lightning has a <b>20%</b> chance to deal <b>1.5</b>x damage, <b>3%</b> chance to deal <b>2</b>x damage, and <b>1%</b> chance to deal <b>3</b>x damage. Internal cooldown is <b>0.2</b>s, and the matching cooldowns for empowered strikes are <b>0.3</b>s, <b>0.5</b>s, and <b>1</b>s.",
+      "ru": "<h1><font color='#FFFF00'>Активное: Щелчок уничтожения</font></h1>Мгновенно уничтожает указанное существо, давая <b>600</b> золота и <b>2</b>x опыта.<br>Союзники в радиусе <b>1800</b> получают <b>120</b> золота и <b>0.5</b>x опыта.<br><br>Можно применять на древних существ, но нельзя на Рошана.<br><br><font color='#FFFF00'>При применении на вражеского героя с вероятностью <b>50%</b> уничтожает его мгновенно.</font><br><br><h1>Пассивное: Скорость</h1>Снижает базовый интервал атаки на <b>20%</b>.<br><br><h1>Пассивное: Усиленная цепная молния</h1>Атаки с вероятностью <b>30%</b> выпускают усиленную цепную молнию, которая перескакивает между <b>12</b> целями в радиусе <b>900</b>, нанося каждой <b>500</b> магического урона. Срабатывание молнии игнорирует уклонение и получает бонус от усиления заклинаний.<br>Усиленная молния с вероятностью <b>20%</b> наносит <b>1.5</b>x урона, с вероятностью <b>3%</b> — <b>2</b>x урона, с вероятностью <b>1%</b> — <b>3</b>x урона. Внутренняя перезарядка составляет <b>0.2</b> сек., а соответствующие перезарядки усиленных ударов — <b>0.3</b> сек., <b>0.5</b> сек. и <b>1</b> сек."
     },
     "ability": {
       "behavior": "target",
@@ -8409,7 +8547,7 @@
           },
           "sign": "+",
           "levels": [
-            "200"
+            "150"
           ],
           "percent": false,
           "aoe": false,
@@ -8469,9 +8607,9 @@
   },
   "item_magic_sword": {
     "desc": {
-      "zh": "<h1>主动：<font color='#A74ABD'>一念成佛</font></h1>持续 <b>4</b> 秒内，你造成的物理伤害的 <b>30%</b> 会转化为额外纯粹伤害。<br><h1>被动：斩断世界线</h1>普通攻击时对目标周围最远 <b>1000</b> 距离的锥形区域内敌人造成 <b>100%</b> 物理伤害。对非英雄单位造成 <b>100%</b> 物理伤害。（仅近战有效）<br><h1>被动：魔渊腐蚀</h1>攻击时对目标施加腐蚀效果，持续 <b>4.0</b> 秒：<br>- 护甲降低 <b>-45</b><br>- 攻击速度降低 <b>-150</b><br>- 移动速度降低 <b>-60%</b><br>- 生命回复和治疗效果降低 <b>-60%</b>",
-      "en": "<h1>Active: <font color='#a74abd'>Enlighten</font></h1>For <b>4</b> seconds, <b>30%</b> of your physical damage is converted to additional pure damage.<br><h1>Passive: World Splitter</h1>Deals <b>100%</b> of attack damage as physical damage in a cone up to <b>1000</b> around the target. Deals <b>100%</b> against non-hero units. (Melee Only)<br><h1>Passive: Demonic Corruption</h1>Attacks apply corruption for <b>4.0</b> seconds:<br>- Armor reduced by <b>-45</b><br>- Attack speed reduced by <b>-150</b><br>- Movement speed slowed by <b>-60%</b><br>- Health regeneration and healing reduced by <b>-60%</b>",
-      "ru": "<h1>Активное: <font color='#A74ABD'>Просветление</font></h1>На <b>4</b> сек. <b>30%</b> наносимого вами физического урона превращается в дополнительный чистый урон.<br><h1>Пассивное: Раскол мира</h1>Обычные атаки наносят <b>100%</b> физического урона врагам в конусе вокруг цели на расстоянии до <b>1000</b>. По не-героям наносится <b>100%</b> физического урона. (Только для ближнего боя)<br><h1>Пассивное: Демоническое разложение</h1>Атаки накладывают на цель эффект разложения на <b>4.0</b> сек.:<br>- броня снижена на <b>-45</b><br>- скорость атаки снижена на <b>-150</b><br>- скорость передвижения снижена на <b>-60%</b><br>- восстановление здоровья и лечение снижены на <b>-60%</b>"
+      "zh": "<h1>主动：<font color='#A74ABD'>一念成佛</font></h1>持续 <b>4</b> 秒内，你造成的物理伤害的 <b>30%</b> 会转化为额外纯粹伤害。<br><h1>被动：斩断世界线</h1>普通攻击时对目标周围最远 <b>1000</b> 距离的锥形区域内敌人造成 <b>100%</b> 物理伤害。对非英雄单位造成 <b>100%</b> 物理伤害。（仅近战有效）<br><h1>被动：魔渊腐蚀</h1>攻击时对目标施加腐蚀效果，持续 <b>4.0</b> 秒：<br>- 护甲降低 <b>-40</b><br>- 攻击速度降低 <b>-150</b><br>- 移动速度降低 <b>-60%</b><br>- 生命回复和治疗效果降低 <b>-60%</b>",
+      "en": "<h1>Active: <font color='#a74abd'>Enlighten</font></h1>For <b>4</b> seconds, <b>30%</b> of your physical damage is converted to additional pure damage.<br><h1>Passive: World Splitter</h1>Deals <b>100%</b> of attack damage as physical damage in a cone up to <b>1000</b> around the target. Deals <b>100%</b> against non-hero units. (Melee Only)<br><h1>Passive: Demonic Corruption</h1>Attacks apply corruption for <b>4.0</b> seconds:<br>- Armor reduced by <b>-40</b><br>- Attack speed reduced by <b>-150</b><br>- Movement speed slowed by <b>-60%</b><br>- Health regeneration and healing reduced by <b>-60%</b>",
+      "ru": "<h1>Активное: <font color='#A74ABD'>Просветление</font></h1>На <b>4</b> сек. <b>30%</b> наносимого вами физического урона превращается в дополнительный чистый урон.<br><h1>Пассивное: Раскол мира</h1>Обычные атаки наносят <b>100%</b> физического урона врагам в конусе вокруг цели на расстоянии до <b>1000</b>. По не-героям наносится <b>100%</b> физического урона. (Только для ближнего боя)<br><h1>Пассивное: Демоническое разложение</h1>Атаки накладывают на цель эффект разложения на <b>4.0</b> сек.:<br>- броня снижена на <b>-40</b><br>- скорость атаки снижена на <b>-150</b><br>- скорость передвижения снижена на <b>-60%</b><br>- восстановление здоровья и лечение снижены на <b>-60%</b>"
     },
     "ability": {
       "behavior": "noTarget",
@@ -8488,7 +8626,7 @@
           },
           "sign": "+",
           "levels": [
-            "460"
+            "400"
           ],
           "percent": false,
           "aoe": false,
@@ -8552,9 +8690,9 @@
   },
   "item_time_gem": {
     "desc": {
-      "zh": "<h1><font color='#FFFF00'>主动：时间重置</font></h1>重置所有物品和技能的冷却时间。<br><br>冷却时间：<b>100.0</b>秒<br><h1>被动：时间加速</h1>降低所有技能和物品<b>45%</b>的冷却时间。",
-      "en": "<h1><font color='#FFFF00'>Active: Time Manipulation</font></h1>Reset the cooldowns of all items and abilities.<br><br>Cooldown: <b>100.0</b> seconds<br><h1>Passive: Time Acceleration</h1>Reduces the cooldowns of all abilities and items by <b>45%</b>.",
-      "ru": "<h1><font color='#FFFF00'>Активное: Сброс времени</font></h1>Сбрасывает перезарядку всех предметов и способностей.<br><br>Перезарядка: <b>100.0</b> сек.<br><h1>Пассивное: Ускорение времени</h1>Снижает перезарядку всех способностей и предметов на <b>45%</b>."
+      "zh": "<h1><font color='#FFFF00'>主动：时间重置</font></h1>重置所有物品和技能的冷却时间。<br><br>冷却时间：<b>100.0</b>秒<br><h1>被动：时间加速</h1>降低所有技能和物品<b>40%</b>的冷却时间。",
+      "en": "<h1><font color='#FFFF00'>Active: Time Manipulation</font></h1>Reset the cooldowns of all items and abilities.<br><br>Cooldown: <b>100.0</b> seconds<br><h1>Passive: Time Acceleration</h1>Reduces the cooldowns of all abilities and items by <b>40%</b>.",
+      "ru": "<h1><font color='#FFFF00'>Активное: Сброс времени</font></h1>Сбрасывает перезарядку всех предметов и способностей.<br><br>Перезарядка: <b>100.0</b> сек.<br><h1>Пассивное: Ускорение времени</h1>Снижает перезарядку всех способностей и предметов на <b>40%</b>."
     },
     "ability": {
       "behavior": "noTarget",
@@ -8571,7 +8709,7 @@
           },
           "sign": "+",
           "levels": [
-            "80"
+            "70"
           ],
           "percent": false,
           "aoe": false,
@@ -8669,7 +8807,7 @@
           },
           "sign": "+",
           "levels": [
-            "45"
+            "40"
           ],
           "percent": true,
           "aoe": false,
@@ -8683,7 +8821,7 @@
           },
           "sign": "+",
           "levels": [
-            "350"
+            "300"
           ],
           "percent": false,
           "aoe": false,
@@ -8705,9 +8843,9 @@
   },
   "item_switchable_crit_blade": {
     "desc": {
-      "zh": "<h1><font color='#FF0000'>主动: 刀势切换</font></h1>非冷却期间点击切换刀势,获得不同的暴击概率和倍率。<br><br><h1><font color='#FF0000'>被动: 归海一刀</font></h1>每次攻击有概率斩出归海一刀,砍断世界线。<br>长时间的信念凝聚刀意,下一击必然暴击。<br>只有必然暴击未触发时才可切换刀势。<br><br>初式·破浪: <b>15%</b>概率<b>5</b>倍暴击,必然暴击<b>4</b>倍,冷却<b>4</b>秒<br>二式·断流: <b>5%</b>概率<b>13</b>倍暴击,必然暴击<b>12</b>倍,冷却<b>12</b>秒<br>终式·归海: <b>1%</b>概率<b>70</b>倍暴击,必然暴击<b>25</b>倍,冷却<b>30</b>秒",
-      "en": "<h1>Toggle: Switch Mode</h1>Cycles through three critical strike modes, each with different chances and multipliers, as well as differing cooldowns for each.<br><br><h1>Mode 1: Balanced Strike</h1><b>15%</b> chance to deal <b>5</b>x critical damage. Guaranteed critical strikes deal <b>4</b>x damage.<br>Cooldown: <b>4</b> seconds<br><br><h1>Mode 2: Heavy Strike</h1><b>5%</b> chance to deal <b>13</b>x critical damage. Guaranteed critical strikes deal <b>12</b>x damage.<br>Cooldown: <b>12</b> seconds<br><br><h1>Mode 3: Devastating Strike</h1><b>1%</b> chance to deal <b>70</b>x critical damage. Guaranteed critical strikes deal <b>25</b>x damage.<br>Cooldown: <b>30</b> seconds<br><br><h1>Passive: True Strike</h1>Attacks will never miss due to evasion or other effects, unless you attack structures.",
-      "ru": "<h1><font color='#FF0000'>Активное: Смена стойки</font></h1>Вне перезарядки нажатие переключает стойку клинка, давая разный шанс и множитель критического удара.<br><br><h1><font color='#FF0000'>Пассивное: Клинок Гуйхая</font></h1>Каждая атака с некоторой вероятностью обрушивает удар «Клинок Гуйхая», разрубающий нить мира.<br>Долгая концентрация воли собирает силу клинка, и следующий удар станет критическим наверняка.<br>Менять стойку можно, только пока гарантированный критический удар ещё не сработал.<br><br>Первая стойка · Разбивая волны: <b>15%</b> шанс критического удара с множителем <b>5</b>, гарантированный удар — <b>4</b>, перезарядка <b>4</b> сек.<br>Вторая стойка · Обрывая течение: <b>5%</b> шанс критического удара с множителем <b>13</b>, гарантированный удар — <b>12</b>, перезарядка <b>12</b> сек.<br>Третья стойка · Возвращение моря: <b>1%</b> шанс критического удара с множителем <b>70</b>, гарантированный удар — <b>25</b>, перезарядка <b>30</b> сек."
+      "zh": "<h1><font color='#FF0000'>主动: 刀势切换</font></h1>非冷却期间点击切换刀势,获得不同的暴击概率和倍率。<br><br><h1><font color='#FF0000'>被动: 归海一刀</font></h1>每次攻击有概率斩出归海一刀,砍断世界线。<br>长时间的信念凝聚刀意,下一击必然暴击。<br>只有必然暴击未触发时才可切换刀势。<br><br>初式·破浪: <b>15%</b>概率<b>4</b>倍暴击,必然暴击<b>4</b>倍,冷却<b>4</b>秒<br>二式·断流: <b>5%</b>概率<b>10</b>倍暴击,必然暴击<b>10</b>倍,冷却<b>12</b>秒<br>终式·归海: <b>1%</b>概率<b>50</b>倍暴击,必然暴击<b>20</b>倍,冷却<b>30</b>秒",
+      "en": "<h1>Toggle: Switch Mode</h1>Cycles through three critical strike modes, each with different chances and multipliers, as well as differing cooldowns for each.<br><br><h1>Mode 1: Balanced Strike</h1><b>15%</b> chance to deal <b>4</b>x critical damage. Guaranteed critical strikes deal <b>4</b>x damage.<br>Cooldown: <b>4</b> seconds<br><br><h1>Mode 2: Heavy Strike</h1><b>5%</b> chance to deal <b>10</b>x critical damage. Guaranteed critical strikes deal <b>10</b>x damage.<br>Cooldown: <b>12</b> seconds<br><br><h1>Mode 3: Devastating Strike</h1><b>1%</b> chance to deal <b>50</b>x critical damage. Guaranteed critical strikes deal <b>20</b>x damage.<br>Cooldown: <b>30</b> seconds<br><br><h1>Passive: True Strike</h1>Attacks will never miss due to evasion or other effects, unless you attack structures.",
+      "ru": "<h1><font color='#FF0000'>Активное: Смена стойки</font></h1>Вне перезарядки нажатие переключает стойку клинка, давая разный шанс и множитель критического удара.<br><br><h1><font color='#FF0000'>Пассивное: Клинок Гуйхая</font></h1>Каждая атака с некоторой вероятностью обрушивает удар «Клинок Гуйхая», разрубающий нить мира.<br>Долгая концентрация воли собирает силу клинка, и следующий удар станет критическим наверняка.<br>Менять стойку можно, только пока гарантированный критический удар ещё не сработал.<br><br>Первая стойка · Разбивая волны: <b>15%</b> шанс критического удара с множителем <b>4</b>, гарантированный удар — <b>4</b>, перезарядка <b>4</b> сек.<br>Вторая стойка · Обрывая течение: <b>5%</b> шанс критического удара с множителем <b>10</b>, гарантированный удар — <b>10</b>, перезарядка <b>12</b> сек.<br>Третья стойка · Возвращение моря: <b>1%</b> шанс критического удара с множителем <b>50</b>, гарантированный удар — <b>20</b>, перезарядка <b>30</b> сек."
     },
     "ability": {
       "behavior": "noTarget",
@@ -8724,7 +8862,7 @@
           },
           "sign": "+",
           "levels": [
-            "600"
+            "500"
           ],
           "percent": false,
           "aoe": false,
@@ -8766,7 +8904,7 @@
           },
           "sign": "+",
           "levels": [
-            "100"
+            "80"
           ],
           "percent": false,
           "aoe": false,
