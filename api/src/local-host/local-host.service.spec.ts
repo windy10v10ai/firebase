@@ -311,7 +311,7 @@ describe('LocalHostService', () => {
     }
   });
 
-  it('剩余额度部分发放，官方与本地入口共用冷却，保留原值审计', async () => {
+  it('剩余额度部分发放，各入口共用冷却，保留原值审计', async () => {
     const { service, store, playerService, dailyTaskService, bigQueryService } = createService();
     store.set('1', { id: '1', dailyDate: getUtcMidnightForTest(), dailyGameEndSeasonPoint: 4800 });
     const gameEnd = createGameEndDto({
@@ -323,7 +323,7 @@ describe('LocalHostService', () => {
         }),
       ],
     });
-    const context = { gameId: GAME_ID, serverType: SERVER_TYPE.WINDY, route: 'official' as const };
+    const context = { gameId: GAME_ID, serverType: SERVER_TYPE.LOCAL, route: 'local' as const };
     const result = await service.recordGameEnd(gameEnd, GAME_ID, { ip: '203.0.113.1' }, context);
     expect(result.recorded).toBe(true);
     expect(result.analyticsGameEnd.players[0].battlePoints).toBe(200);

@@ -45,7 +45,6 @@ function createGuard(metadata: Record<string, boolean> = {}, hiddenSteamIds: str
   } as unknown as Reflector;
   const secretService = {
     getServerTypeByApiKey: jest.fn((apiKey: string) => {
-      if (apiKey === 'windy-key') return SERVER_TYPE.WINDY;
       if (apiKey === 'local-key') return SERVER_TYPE.LOCAL;
       if (apiKey === 'launcher-key') return SERVER_TYPE.LAUNCHER;
       return SERVER_TYPE.UNKNOWN;
@@ -61,20 +60,27 @@ function createGuard(metadata: Record<string, boolean> = {}, hiddenSteamIds: str
 }
 
 describe('AuthGuard', () => {
-  it('官方 key 放行，并把来源写进 request', async () => {
-    const guard = createGuard();
-    const { context, request } = createContext({ apiKey: 'windy-key' });
+  const ALLOW_KEYS = [
+    ALLOW_LOCAL_KEY,
+    ALLOW_LAUNCHER_KEY,
+    ALLOW_WEB_KEY,
+    ALLOW_VIEW_OTHERS_KEY,
+    ALLOW_QUERY_KEY_KEY,
+  ];
+  const ALLOW_COMBINATIONS = ALLOW_KEYS.reduce<string[][]>(
+    (combinations, key) => combinations.concat(combinations.map((keys) => [...keys, key])),
+    [[]],
+  );
 
-    await expect(guard.canActivate(context)).resolves.toBe(true);
-    expect(request.serverType).toBe(SERVER_TYPE.WINDY);
-  });
+  it.each(ALLOW_COMBINATIONS.map((keys) => [keys.join(',') || '无装饰器', keys] as const))(
+    '未知 key 抛 401（%s）',
+    async (_, keys) => {
+      const guard = createGuard(Object.fromEntries(keys.map((key) => [key, true])));
+      const { context } = createContext({ apiKey: 'nope' });
 
-  it('未知 key 抛 401', async () => {
-    const guard = createGuard();
-    const { context } = createContext({ apiKey: 'nope' });
-
-    await expect(guard.canActivate(context)).rejects.toThrow(UnauthorizedException);
-  });
+      await expect(guard.canActivate(context)).rejects.toThrow(UnauthorizedException);
+    },
+  );
 
   it('本地 key 未挂 AllowLocal 抛 401', async () => {
     const guard = createGuard();
@@ -93,6 +99,13 @@ describe('AuthGuard', () => {
 
   it('启动器 key 未挂 AllowLauncher 抛 401，即使挂了 AllowLocal', async () => {
     const guard = createGuard({ [ALLOW_LOCAL_KEY]: true });
+    const { context } = createContext({ apiKey: 'launcher-key' });
+
+    await expect(guard.canActivate(context)).rejects.toThrow(UnauthorizedException);
+  });
+
+  it('启动器 key 在不挂装饰器的路由抛 401', async () => {
+    const guard = createGuard();
     const { context } = createContext({ apiKey: 'launcher-key' });
 
     await expect(guard.canActivate(context)).rejects.toThrow(UnauthorizedException);
@@ -129,8 +142,8 @@ describe('AuthGuard', () => {
   });
 
   it('请求头带了 key 时，忽略 query 的 apiKey', async () => {
-    const guard = createGuard({ [ALLOW_QUERY_KEY_KEY]: true });
-    const { context } = createContext({ apiKey: 'windy-key', queryApiKey: 'nope' });
+    const guard = createGuard({ [ALLOW_LOCAL_KEY]: true, [ALLOW_QUERY_KEY_KEY]: true });
+    const { context } = createContext({ apiKey: 'local-key', queryApiKey: 'nope' });
 
     await expect(guard.canActivate(context)).resolves.toBe(true);
   });

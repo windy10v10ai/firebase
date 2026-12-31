@@ -1,14 +1,13 @@
 import { INestApplication } from '@nestjs/common';
 import request from 'supertest';
 
-import { getLocalApiKey, getServerApiKey, initTest } from './util/util-http';
+import { getLocalApiKey, initTest } from './util/util-http';
 import { createPlayer } from './util/util-player';
 
 const useUrl = '/api/player/member-points/use';
 const STEAM_IDS = {
   SINGLE_CAP: 310020001,
   DAILY_CAP: 310020002,
-  OFFICIAL_NOT_LIMITED: 310020003,
 } as const;
 
 describe('本地 key 会员积分限额 (e2e)', () => {
@@ -52,14 +51,5 @@ describe('本地 key 会员积分限额 (e2e)', () => {
 
     expect(capped.status).toBe(201);
     expect(capped.body.useableMemberPoint).toBe(capped.body.memberPointTotal - 2000);
-  });
-
-  it('官方 key 不受限额约束', async () => {
-    const res = await request(app.getHttpServer())
-      .post(useUrl)
-      .set('x-api-key', getServerApiKey())
-      .send({ steamId: STEAM_IDS.OFFICIAL_NOT_LIMITED, memberPoint: 200, reason: 'lottery' });
-
-    expect(res.status).toBe(201);
   });
 });

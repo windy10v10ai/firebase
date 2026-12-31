@@ -79,7 +79,7 @@ describe('AlipayController (e2e)', () => {
     verifyMock.mockClear();
   });
 
-  const apiKey = 'Invalid_NotOnDedicatedServer';
+  const apiKey = getLocalApiKey();
 
   const buildNotify = (overrides: Record<string, string> = {}) => ({
     out_trade_no: '',
@@ -104,12 +104,6 @@ describe('AlipayController (e2e)', () => {
       .post(`${prefixPath}/order/create`)
       .set('x-api-key', apiKey)
       .send(body);
-
-  const createOrderWithLocalKey = async (steamId: number) =>
-    request(app.getHttpServer())
-      .post(`${prefixPath}/order/create`)
-      .set('x-api-key', getLocalApiKey())
-      .send({ steamId, productCode: AlipayProductCode.MEMBER_PREMIUM });
 
   const queryOrder = async (outTradeNo: string) =>
     request(app.getHttpServer())
@@ -360,11 +354,17 @@ describe('AlipayController (e2e)', () => {
     it('当日第 11 次下单被拒', async () => {
       const steamId = STEAM_IDS.LOCAL_ORDER_CAP;
       for (let i = 0; i < 10; i++) {
-        const ok = await createOrderWithLocalKey(steamId);
+        const ok = await createOrder({
+          steamId: steamId,
+          productCode: AlipayProductCode.MEMBER_PREMIUM,
+        });
         expect(ok.status).toBe(201);
       }
 
-      const rejected = await createOrderWithLocalKey(steamId);
+      const rejected = await createOrder({
+        steamId: steamId,
+        productCode: AlipayProductCode.MEMBER_PREMIUM,
+      });
 
       expect(rejected.status).toBe(400);
     });
@@ -373,7 +373,10 @@ describe('AlipayController (e2e)', () => {
       const steamId = STEAM_IDS.LOCAL_ORDER_RESET;
       let lastOutTradeNo = '';
       for (let i = 0; i < 10; i++) {
-        const ok = await createOrderWithLocalKey(steamId);
+        const ok = await createOrder({
+          steamId: steamId,
+          productCode: AlipayProductCode.MEMBER_PREMIUM,
+        });
         expect(ok.status).toBe(201);
         lastOutTradeNo = ok.body.outTradeNo;
       }
@@ -381,7 +384,10 @@ describe('AlipayController (e2e)', () => {
       const paid = await postWebhook(buildNotify({ out_trade_no: lastOutTradeNo }));
       expect(paid.text).toBe('success');
 
-      const afterPaid = await createOrderWithLocalKey(steamId);
+      const afterPaid = await createOrder({
+        steamId: steamId,
+        productCode: AlipayProductCode.MEMBER_PREMIUM,
+      });
 
       expect(afterPaid.status).toBe(201);
     });
@@ -417,7 +423,10 @@ describe('AlipayController (e2e)', () => {
     it('与本地来源共用下单次数限额', async () => {
       const steamId = STEAM_IDS.WEB_ORDER_CAP;
       for (let i = 0; i < 10; i++) {
-        const ok = await createOrderWithLocalKey(steamId);
+        const ok = await createOrder({
+          steamId: steamId,
+          productCode: AlipayProductCode.MEMBER_PREMIUM,
+        });
         expect(ok.status).toBe(201);
       }
 
@@ -470,7 +479,10 @@ describe('AlipayController (e2e)', () => {
     it('alipay-order-create-post 与原路由共用本地下单次数限额', async () => {
       const steamId = STEAM_IDS.PROXY_ORDER_CAP;
       for (let i = 0; i < 10; i++) {
-        const ok = await createOrderWithLocalKey(steamId);
+        const ok = await createOrder({
+          steamId: steamId,
+          productCode: AlipayProductCode.MEMBER_PREMIUM,
+        });
         expect(ok.status).toBe(201);
       }
 

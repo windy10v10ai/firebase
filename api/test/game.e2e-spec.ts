@@ -4,7 +4,7 @@ import request from 'supertest';
 import { MemberLevel } from '../src/members/entities/members.entity';
 
 import { getTestFirestore } from './util/util-firestore';
-import { get, getServerApiKey, initTest, mockDate, post, restoreDate } from './util/util-http';
+import { get, getLocalApiKey, initTest, mockDate, post, restoreDate } from './util/util-http';
 import { addMember } from './util/util-member';
 import {
   addPlayerProperty,
@@ -15,25 +15,10 @@ import {
 } from './util/util-player';
 
 const gameStartUrl = '/api/game/start/';
-const gameEndUrl = '/api/game/end';
+const gameEndUrl = '/api/game/end/local';
 
 function callGameStart(app: INestApplication, steamIds: number[]): request.Test {
-  const apiKey = getServerApiKey();
-  const countryCode = 'CN';
-  const headers = {
-    'x-api-key': apiKey,
-    'x-country-code': countryCode,
-  };
-
-  return request(app.getHttpServer())
-    .get(gameStartUrl)
-    .query({ steamIds, matchId: 1 })
-    .set(headers);
-}
-
-// 使用 windy 主机 API key 发起游戏开始请求
-function callGameStartAsWindyHost(app: INestApplication, steamIds: number[]): request.Test {
-  const apiKey = process.env.SERVER_APIKEY ?? 'Invalid_NotOnDedicatedServer';
+  const apiKey = getLocalApiKey();
   const countryCode = 'CN';
   const headers = {
     'x-api-key': apiKey,
@@ -479,12 +464,12 @@ describe('PlayerController (e2e)', () => {
     });
 
     describe('事件奖励', () => {
-      it('windy主机 活动期间内首次登录 获得活动积分', async () => {
+      it('本地主机 活动期间内首次登录 获得活动积分', async () => {
         const steamId = 100000901;
         // 活动期间: 2026-10-24 ~ 2026-10-25
         mockDate('2026-10-24T12:00:00.000Z');
 
-        const result = await callGameStartAsWindyHost(app, [steamId]);
+        const result = await callGameStart(app, [steamId]);
         expect(result.status).toEqual(200);
 
         // 验证获得了活动积分
@@ -502,18 +487,18 @@ describe('PlayerController (e2e)', () => {
         expect(player.memberPointTotal).toEqual(0);
       });
 
-      it('windy主机 活动期间内第二次登录 不重复获得积分', async () => {
+      it('本地主机 活动期间内第二次登录 不重复获得积分', async () => {
         const steamId = 100000902;
         mockDate('2026-10-24T12:00:00.000Z');
 
         // 第一次登录
-        await callGameStartAsWindyHost(app, [steamId]);
+        await callGameStart(app, [steamId]);
         const player1 = await getPlayer(app, steamId);
         expect(player1.seasonPointTotal).toEqual(1000);
         expect(player1.memberPointTotal).toEqual(0);
 
         // 第二次登录
-        const result = await callGameStartAsWindyHost(app, [steamId]);
+        const result = await callGameStart(app, [steamId]);
         expect(result.status).toEqual(200);
 
         // 不应该再获得活动积分
@@ -530,7 +515,7 @@ describe('PlayerController (e2e)', () => {
         expect(player2.memberPointTotal).toEqual(0);
       });
 
-      it('windy主机 已有往期活动记录 第二次登录 不重复获得积分', async () => {
+      it('本地主机 已有往期活动记录 第二次登录 不重复获得积分', async () => {
         const steamId = 100000907;
         mockDate('2026-10-24T12:00:00.000Z');
         await getTestFirestore()
@@ -538,19 +523,19 @@ describe('PlayerController (e2e)', () => {
           .doc(steamId.toString())
           .set({ id: steamId.toString(), steamId, midAutumn2026: true });
 
-        await callGameStartAsWindyHost(app, [steamId]);
-        await callGameStartAsWindyHost(app, [steamId]);
+        await callGameStart(app, [steamId]);
+        await callGameStart(app, [steamId]);
 
         const player = await getPlayer(app, steamId);
         expect(player.seasonPointTotal).toEqual(1000);
       });
 
-      it('windy主机 活动期间外 不获得活动积分', async () => {
+      it('本地主机 活动期间外 不获得活动积分', async () => {
         const steamId = 100000903;
         // 活动期间外
         mockDate('2026-10-26T00:00:00.000Z');
 
-        const result = await callGameStartAsWindyHost(app, [steamId]);
+        const result = await callGameStart(app, [steamId]);
         expect(result.status).toEqual(200);
 
         // 不应该获得活动积分
@@ -602,7 +587,7 @@ describe('PlayerController (e2e)', () => {
     });
   });
 
-  describe('/api/game/end (Post) 游戏结算', () => {
+  describe('/api/game/end/local (Post) 游戏结算', () => {
     // 结算不再自动创建玩家，正式流程里玩家由开局接口创建
     beforeAll(async () => {
       for (const steamId of [
@@ -837,7 +822,7 @@ describe('PlayerController (e2e)', () => {
     });
   });
 
-  describe('/api/game/end (Post) 行为分', () => {
+  describe('/api/game/end/local (Post) 行为分', () => {
     // 结算不再自动创建玩家，正式流程里玩家由开局接口创建
     beforeAll(async () => {
       for (const steamId of [
@@ -927,7 +912,7 @@ describe('PlayerController (e2e)', () => {
     });
   });
 
-  describe('/api/game/end (Post) 响应体验证', () => {
+  describe('/api/game/end/local (Post) 响应体验证', () => {
     it('验证响应返回OK字符串', async () => {
       mockDate('2023-12-01T00:00:00.000Z');
       const result = await post(app, gameEndUrl, createGameEndPayload());
@@ -1005,7 +990,7 @@ describe('PlayerController (e2e)', () => {
     });
   });
 
-  describe('/api/game/end (Post) PlayerStatsLifetime 累计战绩', () => {
+  describe('/api/game/end/local (Post) PlayerStatsLifetime 累计战绩', () => {
     beforeAll(async () => {
       for (const steamId of [
         100003001, 100003002, 100003003, 100003011, 100003012, 100003022, 100003023,

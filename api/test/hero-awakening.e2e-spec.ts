@@ -2,7 +2,7 @@ import { INestApplication } from '@nestjs/common';
 
 import { AWAKEN_HERO_NAMES } from '../src/player-hero-awakening/data/awaken-heroes';
 
-import { initTest, put } from './util/util-http';
+import { initTest, webPut } from './util/util-http';
 import { awakenHero, createPlayer, ensureRandomHeroAwakeningCandidates } from './util/util-player';
 
 describe('HeroAwakeningController (e2e)', () => {
@@ -53,9 +53,14 @@ describe('HeroAwakeningController (e2e)', () => {
       const testPlayer = 300500002;
       await createPlayer(app, { steamId: testPlayer, seasonPointTotal: 100000 });
 
-      const response = await put(app, `${playerUrl}/${testPlayer}/hero-awakening/random`, {
-        candidates: ['npc_dota_hero_not_a_real_hero'],
-      });
+      const response = await webPut(
+        app,
+        testPlayer,
+        `${playerUrl}/${testPlayer}/hero-awakening/random`,
+        {
+          candidates: ['npc_dota_hero_not_a_real_hero'],
+        },
+      );
 
       expect(response.status).toEqual(200);
       expect(response.body.candidates).toHaveLength(3);

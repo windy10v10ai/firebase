@@ -11,7 +11,7 @@ import { PlayerService } from '../../src/player/player.service';
 import { PlayerInfoDto } from '../../src/player-info/dto/player-info.dto';
 import { PlayerInfoService } from '../../src/player-info/player-info.service';
 
-import { put } from './util-http';
+import { webPut } from './util-http';
 
 interface createPlayerParams {
   steamId: number;
@@ -73,7 +73,7 @@ export async function addPlayerProperty(
   property: string,
   value: number,
 ): Promise<void> {
-  const result = await put(app, `/api/player/${steamId}/property`, {
+  const result = await webPut(app, steamId, `/api/player/${steamId}/property`, {
     name: property,
     level: value,
   });
@@ -86,11 +86,14 @@ export async function awakenHero(
   heroName: string,
   useMemberPoint: boolean,
 ) {
-  return put(app, `/api/player/${steamId}/hero-awakening`, { heroName, useMemberPoint });
+  return webPut(app, steamId, `/api/player/${steamId}/hero-awakening`, {
+    heroName,
+    useMemberPoint,
+  });
 }
 
 export async function ensureRandomHeroAwakeningCandidates(app: INestApplication, steamId: number) {
-  return put(app, `/api/player/${steamId}/hero-awakening/random`, {});
+  return webPut(app, steamId, `/api/player/${steamId}/hero-awakening/random`, {});
 }
 
 export async function getPlayerDto(app: INestApplication, steamId: number): Promise<PlayerInfoDto> {

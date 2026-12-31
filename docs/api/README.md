@@ -49,7 +49,7 @@ Steam 这边必须守住的规矩：
 - Hosting 只按 `^/api/.*` 放行，其余路由由 NestJS 自己决定，不存在的路径返回 404。探活用公开端点 `GET /api/hello`，裸 `/api` 不匹配转发规则
 - **管理接口与公开接口分成两个应用**：公开的 `client` 函数只装 `ClientAppModule`，路由表里没有 `/api/admin`；`admin` 函数装全部模块，靠 `invoker: private` 只放行有 GCP 身份的调用。这样新增模块不用再登记任何名单，装错模块的后果是接口 404 而不是管理接口暴露，有单测守着这条
 - 服务端来源用 `x-api-key`，网站用 `Authorization: Bearer`，判定都在 `api/src/util/auth/auth.guard.ts`。公开端点挂 `@Public()`，网站要调的挂 `@AllowWeb()`
-- **装饰器是加法，不是排他**：不挂任何装饰器的路由，官方服务器的 key 就能调；`@AllowWeb()` 额外放行网页，`@AllowLocal()` 额外放行打包进地图、随时可能泄露的本地主机 key。所以路由本身不代表来源，要区分来源取 `@CurrentServerType()`
+- **默认谁都调不了，装饰器逐个放行来源**：不挂任何装饰器的路由一律 401；`@AllowLocal()` 放行打包进地图、随时可能泄露的本地主机 key，`@AllowLauncher()` 放行随 exe 公开分发的启动器 key，`@AllowWeb()` 放行网页登录，可以叠加。没有哪个 key 能调全部接口，对局都由玩家自己的机器当主机。同一条路由可能有多种来源，要区分来源取 `@CurrentServerType()`
 - **归属校验只看路由参数 `:steamId`，不看请求体**。同一个动作给网站开放时，要新开一条把 steamId 放在路径上的路由，而不是给收 body 的那条补 `@AllowWeb()`——后者等于任何登录玩家都能操作别人的账号。每日任务的刷新就是这样分成游戏内的 `POST /daily-task/refresh` 与网站的 `POST /daily-task/:steamId/refresh`
 - **看别人的主页走 `@AllowViewOthers()`**：挂了它的只读路由，未登录或别人的 token 也能读 `:steamId` 的数据；写接口一律不挂。玩家关闭公开（`Player.profileHidden`）时访客一律 403，这个判断放在 guard 里，新加的只读路由挂上装饰器就受约束，代价是访客每次请求多读一次玩家文档。只给本人的字段由 `@CanViewPrivate()` 判断后在 service 里裁掉。每日任务不对访客开放：它的读取会替玩家生成当天任务
 - **`GET /daily-task/:steamId` 有写库副作用**：跨天归档是取快照时懒触发的，纯读会漏掉「昨天打完、今天还没开过游戏」这一段。由此网站来访会给从没开过局的人建一个空文档，**「有每日任务文档」不等于「这人打过游戏」**，别拿它当活跃口径

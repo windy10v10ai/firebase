@@ -8,7 +8,7 @@ import { Member, MemberLevel } from '../src/members/entities/members.entity';
 import { PlayerService } from '../src/player/player.service';
 
 import { createIdTokenForSteamId } from './util/util-auth';
-import { get, getLocalApiKey, initTest, mockDate, post, put, restoreDate } from './util/util-http';
+import { get, getLocalApiKey, initTest, mockDate, post, restoreDate } from './util/util-http';
 import { addPlayerProperty, createPlayer, getPlayer } from './util/util-player';
 
 const NOW = '2026-12-04T08:00:00.000Z';
@@ -358,23 +358,17 @@ describe('6 周年签到板 (e2e)', () => {
       await request(app.getHttpServer()).post(boardUrl(710000200)).expect(401);
     });
 
-    it('游戏服务器 key 与本地主机 key 都能签到，同一天第二次 409 不重复发奖', async () => {
+    it('网页登录与本地主机 key 都能签到，同一天第二次 409 不重复发奖', async () => {
       const steamId = 710000201;
       await createPlayer(app, { steamId });
-      mockDate(NOW);
 
-      const first = expectStatus(await post(app, boardUrl(steamId), {}), 201);
+      const first = expectStatus(await checkIn(steamId), 201);
       expect(first.body.checkInBoard.checkedToday).toBe(true);
       expect(first.body.checkInBoard.flips).toHaveLength(1);
       const afterFirst = await getPlayer(app, steamId);
 
       mockDate(NOW);
-      expectStatus(
-        await request(app.getHttpServer())
-          .post(boardUrl(steamId))
-          .set('x-api-key', getLocalApiKey()),
-        409,
-      );
+      expectStatus(await post(app, boardUrl(steamId), {}), 409);
       const afterSecond = await getPlayer(app, steamId);
       expect(afterSecond.seasonPointTotal).toBe(afterFirst.seasonPointTotal);
       expect(afterSecond.memberPointTotal).toBe(afterFirst.memberPointTotal);
@@ -466,7 +460,7 @@ describe('6 周年签到板 (e2e)', () => {
       expect(await boardRepository.findById(`${steamIdB}_2026-12`)).toBeNull();
     });
 
-    it('访客拿不到签到板与洗点券，游戏服务器 key 能读到', async () => {
+    it('访客拿不到签到板与洗点券，本地主机 key 能读到', async () => {
       const steamId = 710000204;
       await createPlayer(app, { steamId });
       await playerService.addResetVoucher(steamId, 1);
@@ -568,7 +562,7 @@ describe('6 周年签到板 (e2e)', () => {
       expect(player.resetVoucher).toBe(1);
     });
 
-    it('本人加点的响应仍带洗点券，游戏服务器的加点响应不带', async () => {
+    it('本人加点的响应仍带洗点券', async () => {
       const steamId = 710000306;
       await createPlayer(app, { steamId, seasonPointTotal: 100000 });
       await playerService.addResetVoucher(steamId, 1);
@@ -576,9 +570,6 @@ describe('6 周年签到板 (e2e)', () => {
 
       const self = expectStatus(await web('put', propertyUrl(steamId), steamId, NOW, body), 200);
       expect(self.body.resetVoucher).toBe(1);
-
-      const game = expectStatus(await put(app, propertyUrl(steamId), body), 200);
-      expect(game.body.resetVoucher).toBeUndefined();
     });
 
     it('不带 useVoucher 的积分洗点照旧，券不动', async () => {

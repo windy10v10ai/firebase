@@ -145,17 +145,6 @@ describe('GameService', () => {
       jest.clearAllMocks();
     });
 
-    it('should return GA4 config for WINDY server', () => {
-      const result = service.getGA4Config(SERVER_TYPE.WINDY);
-
-      expect(result).toEqual({
-        measurementId: mockMeasurementId,
-        apiSecret: mockApiSecret,
-        serverType: SERVER_TYPE.WINDY,
-      });
-      expect(secretService.getSecretValue).toHaveBeenCalledWith(SECRET.GA4_API_SECRET);
-    });
-
     it('should return GA4 config for LOCAL server', () => {
       const result = service.getGA4Config(SERVER_TYPE.LOCAL);
 
@@ -177,7 +166,7 @@ describe('GameService', () => {
     it('should return undefined when measurementId is not set', () => {
       delete process.env.GA_MEASUREMENT_ID;
 
-      const result = service.getGA4Config(SERVER_TYPE.WINDY);
+      const result = service.getGA4Config(SERVER_TYPE.LOCAL);
 
       expect(result).toBeUndefined();
       expect(secretService.getSecretValue).toHaveBeenCalledWith(SECRET.GA4_API_SECRET);
@@ -188,7 +177,7 @@ describe('GameService', () => {
         throw new Error('Secret not found');
       });
 
-      expect(() => service.getGA4Config(SERVER_TYPE.WINDY)).toThrow('Secret not found');
+      expect(() => service.getGA4Config(SERVER_TYPE.LOCAL)).toThrow('Secret not found');
     });
   });
 
@@ -200,11 +189,11 @@ describe('GameService', () => {
       jest.clearAllMocks();
     });
 
-    it('windy主机 活动期间内 未领取 应发放补偿积分', async () => {
+    it('本地主机 活动期间内 未领取 应发放补偿积分', async () => {
       jest.useFakeTimers().setSystemTime(new Date('2026-10-24T12:00:00.000Z'));
       eventRewardsService.getRewardResults.mockResolvedValue([{ steamId, result: undefined }]);
 
-      const result = await service.giveEventReward([steamId], SERVER_TYPE.WINDY);
+      const result = await service.giveEventReward([steamId], SERVER_TYPE.LOCAL);
 
       expect(playerService.upsertAddPoint).toHaveBeenCalledWith(
         steamId,
@@ -214,31 +203,6 @@ describe('GameService', () => {
         { reason: 'event_reward' },
       );
       expect(eventRewardsService.setReward).toHaveBeenCalledWith(steamId);
-      expect(result).toEqual([
-        {
-          steamId,
-          title: {
-            cn: '服务器波动补偿',
-            en: 'Server Fluctuation Compensation',
-          },
-          seasonPoint: 1000,
-        },
-      ]);
-    });
-
-    it('test主机 活动期间内 未领取 应发放补偿积分', async () => {
-      jest.useFakeTimers().setSystemTime(new Date('2026-10-24T12:00:00.000Z'));
-      eventRewardsService.getRewardResults.mockResolvedValue([{ steamId, result: undefined }]);
-
-      const result = await service.giveEventReward([steamId], SERVER_TYPE.WINDY);
-
-      expect(playerService.upsertAddPoint).toHaveBeenCalledWith(
-        steamId,
-        {
-          seasonPointTotal: 1000,
-        },
-        { reason: 'event_reward' },
-      );
       expect(result).toEqual([
         {
           steamId,
@@ -261,23 +225,23 @@ describe('GameService', () => {
       expect(result).toEqual([]);
     });
 
-    it('windy主机 活动期间外 不应发放', async () => {
+    it('本地主机 活动期间外 不应发放', async () => {
       jest.useFakeTimers().setSystemTime(new Date('2026-10-26T00:00:00.000Z'));
       eventRewardsService.getRewardResults.mockResolvedValue([{ steamId, result: undefined }]);
 
-      const result = await service.giveEventReward([steamId], SERVER_TYPE.WINDY);
+      const result = await service.giveEventReward([steamId], SERVER_TYPE.LOCAL);
 
       expect(playerService.upsertAddPoint).not.toHaveBeenCalled();
       expect(result).toEqual([]);
     });
 
-    it('windy主机 活动期间内 已领取 不应重复发放', async () => {
+    it('本地主机 活动期间内 已领取 不应重复发放', async () => {
       jest.useFakeTimers().setSystemTime(new Date('2026-10-24T12:00:00.000Z'));
       eventRewardsService.getRewardResults.mockResolvedValue([
         { steamId, result: { id: steamId.toString(), steamId, compensation20261024: true } },
       ]);
 
-      const result = await service.giveEventReward([steamId], SERVER_TYPE.WINDY);
+      const result = await service.giveEventReward([steamId], SERVER_TYPE.LOCAL);
 
       expect(playerService.upsertAddPoint).not.toHaveBeenCalled();
       expect(result).toEqual([]);
