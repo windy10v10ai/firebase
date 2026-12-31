@@ -161,7 +161,6 @@ describe('本地 key 放行名单 (e2e)', () => {
     });
   });
 
-  // 打包进旧版地图的 key 仍可能被人拿来调用
   it.each([
     ['get', '/api/game/start?steamIds=1&matchId=1'],
     ['post', '/api/game/end'],

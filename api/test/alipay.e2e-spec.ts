@@ -355,14 +355,14 @@ describe('AlipayController (e2e)', () => {
       const steamId = STEAM_IDS.LOCAL_ORDER_CAP;
       for (let i = 0; i < 10; i++) {
         const ok = await createOrder({
-          steamId: steamId,
+          steamId,
           productCode: AlipayProductCode.MEMBER_PREMIUM,
         });
         expect(ok.status).toBe(201);
       }
 
       const rejected = await createOrder({
-        steamId: steamId,
+        steamId,
         productCode: AlipayProductCode.MEMBER_PREMIUM,
       });
 
@@ -374,7 +374,7 @@ describe('AlipayController (e2e)', () => {
       let lastOutTradeNo = '';
       for (let i = 0; i < 10; i++) {
         const ok = await createOrder({
-          steamId: steamId,
+          steamId,
           productCode: AlipayProductCode.MEMBER_PREMIUM,
         });
         expect(ok.status).toBe(201);
@@ -385,7 +385,7 @@ describe('AlipayController (e2e)', () => {
       expect(paid.text).toBe('success');
 
       const afterPaid = await createOrder({
-        steamId: steamId,
+        steamId,
         productCode: AlipayProductCode.MEMBER_PREMIUM,
       });
 
@@ -424,7 +424,7 @@ describe('AlipayController (e2e)', () => {
       const steamId = STEAM_IDS.WEB_ORDER_CAP;
       for (let i = 0; i < 10; i++) {
         const ok = await createOrder({
-          steamId: steamId,
+          steamId,
           productCode: AlipayProductCode.MEMBER_PREMIUM,
         });
         expect(ok.status).toBe(201);
@@ -480,7 +480,7 @@ describe('AlipayController (e2e)', () => {
       const steamId = STEAM_IDS.PROXY_ORDER_CAP;
       for (let i = 0; i < 10; i++) {
         const ok = await createOrder({
-          steamId: steamId,
+          steamId,
           productCode: AlipayProductCode.MEMBER_PREMIUM,
         });
         expect(ok.status).toBe(201);
