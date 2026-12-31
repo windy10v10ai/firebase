@@ -3,6 +3,7 @@ import { FieldValue } from 'firebase-admin/firestore';
 
 import { SERVER_TYPE } from '../util/secret/secret.service';
 
+import { AWAKEN_HERO_NAMES } from './data/awaken-heroes';
 import { PlayerHeroAwakeningService } from './player-hero-awakening.service';
 
 describe('PlayerHeroAwakeningService', () => {
@@ -25,6 +26,9 @@ describe('PlayerHeroAwakeningService', () => {
         ),
       create: jest.fn().mockImplementation((doc) => Promise.resolve(doc)),
       update: jest.fn().mockImplementation((doc) => Promise.resolve(doc)),
+      runTransaction: jest.fn(<T>(work: (transaction: unknown) => Promise<T>): Promise<T> =>
+        work(playerHeroAwakeningRepository),
+      ),
     };
     const analyticsService = {
       playerUsePoint: jest.fn().mockResolvedValue(undefined),
@@ -268,101 +272,73 @@ describe('PlayerHeroAwakeningService', () => {
   });
 
   describe('ensureRandomCandidates', () => {
-    it('无进行中候选集时，存入并返回入参 candidates', async () => {
-      const { service, playerHeroAwakeningRepository } = createService({
-        seasonPointTotal: 10000,
-      });
-      const candidates = ['npc_dota_hero_axe', 'npc_dota_hero_bane', 'npc_dota_hero_lina'];
+    const awakenAllExcept = (remaining: number) =>
+      AWAKEN_HERO_NAMES.slice(remaining).map((heroName) => ({ heroName }));
 
-      const result = await service.ensureRandomCandidates(steamId, candidates);
+    it('无进行中候选集时，抽 3 个不重复的可觉醒英雄并保存', async () => {
+      const { service, playerService, playerHeroAwakeningRepository } = createService({});
 
-      expect(result).toEqual(candidates);
+      const result = await service.ensureRandomCandidates(steamId);
+
+      expect(new Set(result).size).toBe(3);
+      expect(AWAKEN_HERO_NAMES).toEqual(expect.arrayContaining(result));
       const savedDoc = playerHeroAwakeningRepository.update.mock.calls[0][0];
-      expect(savedDoc.randomCandidates.candidates).toEqual(candidates);
+      expect(savedDoc.randomCandidates.candidates).toEqual(result);
       expect(savedDoc.randomCandidates.createdAt).toBeInstanceOf(Date);
+      expect(playerHeroAwakeningRepository.findById).toHaveBeenCalledTimes(1);
+      expect(playerService.findBySteamId).toHaveBeenCalledTimes(1);
+      expect(playerHeroAwakeningRepository.update).toHaveBeenCalledTimes(1);
+      expect(playerHeroAwakeningRepository.create).not.toHaveBeenCalled();
     });
 
-    it('已有未消费候选集时，原样返回旧值，忽略入参', async () => {
-      const existingCandidates = ['npc_dota_hero_axe', 'npc_dota_hero_bane', 'npc_dota_hero_lina'];
-      const { service, playerHeroAwakeningRepository } = createServiceWithRandomCandidates(
-        { seasonPointTotal: 10000 },
-        existingCandidates,
-      );
-      const newCandidates = ['npc_dota_hero_pudge', 'npc_dota_hero_sven', 'npc_dota_hero_tiny'];
+    it('觉醒文档不存在时一次写完', async () => {
+      const { service, playerHeroAwakeningRepository } = createService({});
+      playerHeroAwakeningRepository.findById.mockResolvedValue(null);
 
-      const result = await service.ensureRandomCandidates(steamId, newCandidates);
+      const result = await service.ensureRandomCandidates(steamId);
+
+      expect(playerHeroAwakeningRepository.create).toHaveBeenCalledTimes(1);
+      expect(playerHeroAwakeningRepository.create.mock.calls[0][0]).toMatchObject({
+        steamId,
+        awakenings: [],
+        randomCandidates: { candidates: result },
+      });
+      expect(playerHeroAwakeningRepository.update).not.toHaveBeenCalled();
+    });
+
+    it('不抽已觉醒的英雄', async () => {
+      const { service } = createService({}, awakenAllExcept(3));
+
+      const result = await service.ensureRandomCandidates(steamId);
+
+      expect([...result].sort()).toEqual(AWAKEN_HERO_NAMES.slice(0, 3).sort());
+    });
+
+    it('剩余不足 3 个应报错，不写入', async () => {
+      const { service, playerHeroAwakeningRepository } = createService({}, awakenAllExcept(2));
+
+      await expect(service.ensureRandomCandidates(steamId)).rejects.toThrow(BadRequestException);
+      expect(playerHeroAwakeningRepository.update).not.toHaveBeenCalled();
+    });
+
+    it('已有未消费候选集时，原样返回旧值，只读觉醒文档', async () => {
+      const existingCandidates = ['npc_dota_hero_axe', 'npc_dota_hero_bane', 'npc_dota_hero_lina'];
+      const { service, playerService, playerHeroAwakeningRepository } =
+        createServiceWithRandomCandidates({}, existingCandidates);
+
+      const result = await service.ensureRandomCandidates(steamId);
 
       expect(result).toEqual(existingCandidates);
+      expect(playerHeroAwakeningRepository.findById).toHaveBeenCalledTimes(1);
+      expect(playerService.findBySteamId).not.toHaveBeenCalled();
+      expect(playerHeroAwakeningRepository.create).not.toHaveBeenCalled();
       expect(playerHeroAwakeningRepository.update).not.toHaveBeenCalled();
     });
 
     it('玩家不存在应报错', async () => {
       const { service } = createService(null);
 
-      await expect(service.ensureRandomCandidates(steamId, ['npc_dota_hero_axe'])).rejects.toThrow(
-        BadRequestException,
-      );
-    });
-
-    it('candidates 含无效英雄名应报错，不写入', async () => {
-      const { service, playerHeroAwakeningRepository } = createService({
-        seasonPointTotal: 10000,
-      });
-
-      await expect(
-        service.ensureRandomCandidates(steamId, [
-          'npc_dota_hero_axe',
-          'npc_dota_hero_not_a_real_hero',
-        ]),
-      ).rejects.toThrow(BadRequestException);
-      expect(playerHeroAwakeningRepository.update).not.toHaveBeenCalled();
-    });
-
-    it('已有未消费候选集时，即使新 body 含无效英雄名也不报错（body 被忽略，不会校验）', async () => {
-      const existingCandidates = ['npc_dota_hero_axe', 'npc_dota_hero_bane', 'npc_dota_hero_lina'];
-      const { service } = createServiceWithRandomCandidates(
-        { seasonPointTotal: 10000 },
-        existingCandidates,
-      );
-
-      const result = await service.ensureRandomCandidates(steamId, [
-        'npc_dota_hero_not_a_real_hero',
-      ]);
-
-      expect(result).toEqual(existingCandidates);
-    });
-
-    it('candidates 含已被该玩家觉醒的英雄应报错，不写入', async () => {
-      const { service, playerHeroAwakeningRepository } = createService(
-        { seasonPointTotal: 10000 },
-        [{ heroName: validHeroName }],
-      );
-
-      await expect(
-        service.ensureRandomCandidates(steamId, [
-          validHeroName,
-          'npc_dota_hero_bane',
-          'npc_dota_hero_lina',
-        ]),
-      ).rejects.toThrow(BadRequestException);
-      expect(playerHeroAwakeningRepository.update).not.toHaveBeenCalled();
-    });
-
-    it('已有未消费候选集时，即使新 body 含已觉醒英雄也不报错（body 被忽略，不会校验）', async () => {
-      const existingCandidates = [
-        'npc_dota_hero_bane',
-        'npc_dota_hero_lina',
-        'npc_dota_hero_pudge',
-      ];
-      const { service } = createServiceWithRandomCandidates(
-        { seasonPointTotal: 10000 },
-        existingCandidates,
-        [{ heroName: validHeroName }],
-      );
-
-      const result = await service.ensureRandomCandidates(steamId, [validHeroName]);
-
-      expect(result).toEqual(existingCandidates);
+      await expect(service.ensureRandomCandidates(steamId)).rejects.toThrow(BadRequestException);
     });
   });
 });
