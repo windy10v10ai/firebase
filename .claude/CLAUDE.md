@@ -238,6 +238,8 @@ feature 分支的中间提交对 `develop` 的历史没有价值，压成一条�
 
 **上线只有这一条路**：Release PR 合入 `main` 后由 `deploy_firebase.yml` 自动部署。不在本机或 feature 分支上跑 `firebase deploy`，用户授权了部署也一样：从别的分支部署会让线上缺掉 `develop` 已合入的改动，游戏依赖的接口可能消失，线上版本也对不上任何一次 Release。
 
+**合入 `develop` 不等于发布**。依赖 game 仓库未发布改动的 PR 照常合入 `develop`，在 Release PR 的 `## Checklist` 写一条「game 版本发布后再审批」。game 由用户在 Dota 2 里手动发布到 Steam，game 仓库的 Release PR 只做版本管理，它合没合并看不出是否已发布，查法见 game 仓库 `.claude/references/release-version.md`。
+
 仓库设置里 rebase 已关闭，不是可选项。
 
 CI 还没跑完时加 `--auto`，让 GitHub 在检查通过后自己合，不用 `--admin` 绕过分支保护。分支保护要求检查通过，此时直接 `gh pr merge` 会被拒绝并提示 `the base branch policy prohibits the merge`，那是还有检查在跑，不是权限不够。
