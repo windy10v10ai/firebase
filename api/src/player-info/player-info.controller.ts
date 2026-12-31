@@ -103,7 +103,10 @@ export class PlayerInfoController {
     @Body() dto: UpgradePlayerPropertyDto,
     @CurrentServerType() serverType: SERVER_TYPE,
   ): Promise<PlayerInfoDto> {
-    await this.playerPropertyService.upgrade({ steamId, ...dto }, serverType);
+    await this.playerPropertyService.upgrade(
+      { steamId, name: dto.name, level: dto.level },
+      serverType,
+    );
     return this.playerInfoService.findPlayerInfoBySteamId(
       steamId,
       serverType === SERVER_TYPE.WEB ? ['property', 'checkInBoard'] : ['property'],

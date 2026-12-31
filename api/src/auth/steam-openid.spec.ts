@@ -5,6 +5,7 @@ import {
   isAllowedReturnTo,
   isValidResponse,
   parseAccountId,
+  parseOpenIdParams,
 } from './steam-openid';
 
 const ALLOWED = ['https://windy10v10ai.com', 'http://localhost:3000'];
@@ -38,6 +39,46 @@ describe('isAllowedReturnTo', () => {
   it('缺失或不是合法 URL 不通过', () => {
     expect(isAllowedReturnTo(null, ALLOWED)).toBe(false);
     expect(isAllowedReturnTo('/login/callback', ALLOWED)).toBe(false);
+  });
+});
+
+describe('parseOpenIdParams', () => {
+  const VALID = new URLSearchParams({
+    'openid.mode': 'id_res',
+    'openid.claimed_id': 'https://steamcommunity.com/openid/id/76561198096673251',
+    'openid.return_to': 'http://localhost:3000/login/callback',
+    'openid.signed': 'signed,op_endpoint,claimed_id,identity,return_to',
+    'openid.sig': 'abc+/=',
+  }).toString();
+
+  it('保留规定的参数与原始取值，其余参数丢弃', () => {
+    const params = parseOpenIdParams(`?next=%2Fmy&${VALID}&openid.extra=1`);
+
+    expect(params?.toString()).toBe(VALID);
+  });
+
+  it.each(['openid.claimed_id', 'openid.return_to', 'openid.signed', 'openid.sig'])(
+    '%s 出现多次时不接受',
+    (key) => {
+      expect(parseOpenIdParams(`${VALID}&${key}=x`)).toBeUndefined();
+    },
+  );
+
+  it.each(['op_endpoint,claimed_id', 'op_endpoint,return_to', ''])(
+    '签名范围缺少必需字段时不接受：%s',
+    (signed) => {
+      const params = new URLSearchParams(VALID);
+      params.set('openid.signed', signed);
+
+      expect(parseOpenIdParams(params.toString())).toBeUndefined();
+    },
+  );
+
+  it('没有签名范围时不接受', () => {
+    const params = new URLSearchParams(VALID);
+    params.delete('openid.signed');
+
+    expect(parseOpenIdParams(params.toString())).toBeUndefined();
   });
 });
 
