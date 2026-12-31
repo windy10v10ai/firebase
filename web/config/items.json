@@ -209,6 +209,12 @@
     "en": "Belt of Strength",
     "ru": "Belt of Strength"
   },
+  "item_berserkers_sabatons": {
+    "icon": "berserkers_sabatons.3e45dea0.webp",
+    "zh": "莫尔迪基安的护足",
+    "en": "Sabatons of Mordiggian",
+    "ru": "Sabatons of Mordiggian"
+  },
   "item_berserkers_sabatons_copy": {
     "icon": "berserkers_sabatons_copy.b6aa7acf.webp",
     "zh": "珍藏·护足",

@@ -919,9 +919,9 @@
   },
   "item_berserkers_sabatons_copy": {
     "desc": {
-      "zh": "<h1>开关：莫尔迪基安之誓</h1>开启后将提供+<b>30</b>点攻击力，+<b>35</b>点力量和+<b>6</b>点护甲，并且可以穿过单位，转身速度更快，额外提升<b>20%</b>移动速度。另外提供最多<b>35%</b>减速抗性，随当前生命值的百分比减少而下降。每秒失去<b>40</b>点生命值。<br><br>生命流失并不会导致死亡，关闭后力量降低也不会导致死亡。多个鞋类物品提供的移动速度加成不叠加。<br><br><h1>被动：古董</h1>只能从宝箱中获得。因为年代久远，属性和效果发生了一些奇特的变化，并且可以做到跨级合成。",
-      "en": "<h1>Toggle: Mordiggian's Oath</h1> While active, grants +<b>30</b> damage, +<b>35</b> Strength, and +<b>6</b> armor, and lets you move through units and turn more quickly with <b>20%</b> increased movement speed. Also grants up to <b>35%</b> slow resistance, scaling down with your current health percentage. Drains <b>40</b> health per second.<br><br>You cannot die from the health drain, nor from the strength loss when deactivated. Movement speed bonuses from multiple pairs of boots do not stack.<br><br><h1>Passive: Antique</h1>Can only be obtained from treasure chests. Over time, its stats and effects have changed in unusual ways, and it can be used to skip upgrade tiers when combining.",
-      "ru": "<h1>Переключение: Клятва Мордиджиана</h1>Включённый предмет даёт +<b>30</b> к урону, +<b>35</b> к силе и +<b>6</b> к броне, позволяет проходить сквозь юнитов и быстрее поворачиваться, а даёт <b>20%</b> к скорости передвижения. Также даёт до <b>35%</b> сопротивления замедлениям, которое уменьшается пропорционально текущему запасу здоровья. Отнимает <b>40</b> здоровья в секунду.<br><br>От потери здоровья нельзя умереть, а при выключении предмета нельзя умереть от потери силы. Бонусы к скорости передвижения от нескольких сапог не складываются.<br><br><h1>Пассивное: Антиквариат</h1>Можно получить только из сундуков с сокровищами. От времени его характеристики и эффекты необычно изменились, и при сборке оно позволяет пропускать ступени улучшения."
+      "zh": "<h1>开关：莫尔迪基安之誓</h1>开启后将提供+<b>30</b>点攻击力，+<b>35</b>点力量和+<b>6</b>点护甲，并且可以穿过单位，转身速度更快，额外提升<b>20%</b>移动速度。另外提供最多<b>35%</b>减速抗性，随当前生命值的百分比减少而下降。每秒失去<b>40</b>点生命值。<br><br>生命流失并不会导致死亡，关闭后力量降低也不会导致死亡。多个鞋类物品提供的移动速度加成不叠加。<br><br><h1>被动：古董</h1>只能从宝箱中获得。因为年代久远，属性和效果发生了一些奇特的变化，并且可以做到跨级合成。<br><br>代替原版护足，加圣光组件、暗影组件向上合成",
+      "en": "<h1>Toggle: Mordiggian's Oath</h1> While active, grants +<b>30</b> damage, +<b>35</b> Strength, and +<b>6</b> armor, and lets you move through units and turn more quickly with <b>20%</b> increased movement speed. Also grants up to <b>35%</b> slow resistance, scaling down with your current health percentage. Drains <b>40</b> health per second.<br><br>You cannot die from the health drain, nor from the strength loss when deactivated. Movement speed bonuses from multiple pairs of boots do not stack.<br><br><h1>Passive: Antique</h1>Can only be obtained from treasure chests. Over time, its stats and effects have changed in unusual ways, and it can be used to skip upgrade tiers when combining.<br><br>Replaces regular Sabatons when combining with Light Part or Dark Part.",
+      "ru": "<h1>Переключение: Клятва Мордиджиана</h1>Включённый предмет даёт +<b>30</b> к урону, +<b>35</b> к силе и +<b>6</b> к броне, позволяет проходить сквозь юнитов и быстрее поворачиваться, а даёт <b>20%</b> к скорости передвижения. Также даёт до <b>35%</b> сопротивления замедлениям, которое уменьшается пропорционально текущему запасу здоровья. Отнимает <b>40</b> здоровья в секунду.<br><br>От потери здоровья нельзя умереть, а при выключении предмета нельзя умереть от потери силы. Бонусы к скорости передвижения от нескольких сапог не складываются.<br><br><h1>Пассивное: Антиквариат</h1>Можно получить только из сундуков с сокровищами. От времени его характеристики и эффекты необычно изменились, и при сборке оно позволяет пропускать ступени улучшения.<br><br>Заменяет обычные сабатоны при сборке с Частицей света или Частицей тьмы."
     },
     "ability": {
       "behavior": "toggle",
@@ -2159,192 +2159,6 @@
       }
     }
   },
-  "item_armlet_plus": {
-    "desc": {
-      "zh": "<h1>开关：莫尔迪基安之誓</h1>开启后将提供+<b>45</b>点攻击力、+<b>50</b>点力量和+<b>8</b>点护甲，并且可以穿过单位，转身速度更快，额外提升<b>20%</b>移动速度。另外提供最多<b>40%</b>减速抗性，随当前生命值的百分比减少而下降。每秒失去<b>25</b>点生命值。<br><br>生命流失并不会导致死亡，关闭后力量降低也不会导致死亡。多个鞋类物品提供的移动速度加成不叠加。",
-      "en": "<h1>Toggle: Mordiggian's Oath</h1> While active, grants +<b>45</b> damage, +<b>50</b> Strength, and +<b>8</b> armor, and lets you move through units and turn more quickly with <b>20%</b> increased movement speed. Also grants up to <b>40%</b> slow resistance, scaling down with your current health percentage. Drains <b>25</b> health per second.<br><br>You cannot die from the health drain, nor from the strength loss when deactivated. Movement speed bonuses from multiple pairs of boots do not stack.",
-      "ru": "<h1>Переключение: Клятва Мордиджиана</h1>Включённый предмет даёт +<b>45</b> к урону, +<b>50</b> к силе и +<b>8</b> к броне, позволяет проходить сквозь юнитов и быстрее поворачиваться, а даёт <b>20%</b> к скорости передвижения. Также даёт до <b>40%</b> сопротивления замедлениям, которое уменьшается пропорционально текущему запасу здоровья. Отнимает <b>25</b> здоровья в секунду.<br><br>От потери здоровья нельзя умереть, а при выключении предмета нельзя умереть от потери силы. Бонусы к скорости передвижения от нескольких сапог не складываются."
-    },
-    "ability": {
-      "behavior": "toggle",
-      "targeting": null,
-      "damageType": null,
-      "piercesImmunity": null,
-      "dispellable": null,
-      "values": [
-        {
-          "label": {
-            "zh": "移动速度",
-            "en": "Move Speed",
-            "ru": "к скорости передвижения"
-          },
-          "sign": "+",
-          "levels": [
-            "50"
-          ],
-          "percent": false,
-          "aoe": false,
-          "spellAmp": false
-        },
-        {
-          "label": {
-            "zh": "攻击力",
-            "en": "Damage",
-            "ru": "к урону"
-          },
-          "sign": "+",
-          "levels": [
-            "30"
-          ],
-          "percent": false,
-          "aoe": false,
-          "spellAmp": false
-        },
-        {
-          "label": {
-            "zh": "攻击速度",
-            "en": "Attack Speed",
-            "ru": "к скорости атаки"
-          },
-          "sign": "+",
-          "levels": [
-            "35"
-          ],
-          "percent": false,
-          "aoe": false,
-          "spellAmp": false
-        },
-        {
-          "label": {
-            "zh": "护甲",
-            "en": "Armor",
-            "ru": "к броне"
-          },
-          "sign": "+",
-          "levels": [
-            "12"
-          ],
-          "percent": false,
-          "aoe": false,
-          "spellAmp": false
-        },
-        {
-          "label": {
-            "zh": "生命恢复",
-            "en": "Health Regeneration",
-            "ru": "к восстановлению здоровья"
-          },
-          "sign": "+",
-          "levels": [
-            "10"
-          ],
-          "percent": false,
-          "aoe": false,
-          "spellAmp": false
-        }
-      ],
-      "cooldown": null,
-      "manaCost": null,
-      "lore": {
-        "zh": "你知道什么是小鸡护足吗？",
-        "en": "Weapon of choice among brutes, the bearer sacrifices his life energy to gain immense strength and power.",
-        "ru": "А вы знаете, что такое Куриные сабатоны?"
-      }
-    }
-  },
-  "item_armlet_pro_max": {
-    "desc": {
-      "zh": "<h1>开关：莫尔迪基安之誓</h1>开启后将提供+<b>55</b>点攻击力、+<b>75</b>点力量和+<b>12</b>点护甲，并且可以穿过单位，转身速度更快，额外提升<b>20%</b>移动速度。另外提供最多<b>45%</b>减速抗性，随当前生命值的百分比减少而下降。每秒失去<b>5</b>点生命值。<br><br>生命流失并不会导致死亡，关闭后力量降低也不会导致死亡。多个鞋类物品提供的移动速度加成不叠加。",
-      "en": "<h1>Toggle: Mordiggian's Oath</h1> While active, grants +<b>55</b> damage, +<b>75</b> Strength, and +<b>12</b> armor, and lets you move through units and turn more quickly with <b>20%</b> increased movement speed. Also grants up to <b>45%</b> slow resistance, scaling down with your current health percentage. Drains <b>5</b> health per second.<br><br>You cannot die from the health drain, nor from the strength loss when deactivated. Movement speed bonuses from multiple pairs of boots do not stack.",
-      "ru": "<h1>Переключение: Клятва Мордиджиана</h1>Включённый предмет даёт +<b>55</b> к урону, +<b>75</b> к силе и +<b>12</b> к броне, позволяет проходить сквозь юнитов и быстрее поворачиваться, а даёт <b>20%</b> к скорости передвижения. Также даёт до <b>45%</b> сопротивления замедлениям, которое уменьшается пропорционально текущему запасу здоровья. Отнимает <b>5</b> здоровья в секунду.<br><br>От потери здоровья нельзя умереть, а при выключении предмета нельзя умереть от потери силы. Бонусы к скорости передвижения от нескольких сапог не складываются."
-    },
-    "ability": {
-      "behavior": "toggle",
-      "targeting": null,
-      "damageType": null,
-      "piercesImmunity": null,
-      "dispellable": null,
-      "values": [
-        {
-          "label": {
-            "zh": "移动速度",
-            "en": "Move Speed",
-            "ru": "к скорости передвижения"
-          },
-          "sign": "+",
-          "levels": [
-            "50"
-          ],
-          "percent": false,
-          "aoe": false,
-          "spellAmp": false
-        },
-        {
-          "label": {
-            "zh": "攻击力",
-            "en": "Damage",
-            "ru": "к урону"
-          },
-          "sign": "+",
-          "levels": [
-            "45"
-          ],
-          "percent": false,
-          "aoe": false,
-          "spellAmp": false
-        },
-        {
-          "label": {
-            "zh": "攻击速度",
-            "en": "Attack Speed",
-            "ru": "к скорости атаки"
-          },
-          "sign": "+",
-          "levels": [
-            "45"
-          ],
-          "percent": false,
-          "aoe": false,
-          "spellAmp": false
-        },
-        {
-          "label": {
-            "zh": "护甲",
-            "en": "Armor",
-            "ru": "к броне"
-          },
-          "sign": "+",
-          "levels": [
-            "18"
-          ],
-          "percent": false,
-          "aoe": false,
-          "spellAmp": false
-        },
-        {
-          "label": {
-            "zh": "生命恢复",
-            "en": "Health Regeneration",
-            "ru": "к восстановлению здоровья"
-          },
-          "sign": "+",
-          "levels": [
-            "15"
-          ],
-          "percent": false,
-          "aoe": false,
-          "spellAmp": false
-        }
-      ],
-      "cooldown": null,
-      "manaCost": null,
-      "lore": {
-        "zh": "小鸡护足本应该不会让你每秒损失血量，但是咱们少扣点意思意思。",
-        "en": "Weapon of choice among brutes, the bearer sacrifices his life energy to gain immense strength and power.",
-        "ru": "Куриный Armlet вообще-то не должен отнимать здоровье каждую секунду, но мы снизили потери чисто символически."
-      }
-    }
-  },
   "item_blade_mail_2": {
     "desc": {
       "zh": "<h1>主动：伤害反弹</h1><b>4</b>秒内，反弹所有来源的伤害提升<b>100%</b>。<br><h1>被动：伤害反弹</h1>每次受到攻击时，反弹<b>60</b> + 所受攻击伤害的<b>20%</b>。",
@@ -2592,6 +2406,95 @@
         "en": "A divine weapon that causes damage and a bright burning effect that lays waste to nearby enemies.",
         "ru": "Божественный меч, окружающий владельца ярким сиянием, которое обращает в пепел всех врагов вокруг."
       }
+    }
+  },
+  "item_berserkers_sabatons": {
+    "desc": {
+      "zh": "<h1>开关：莫尔迪基安之誓</h1>开启后将提供+<b>50</b>点攻击力、+<b>60</b>点力量和+<b>10</b>点护甲，并且可以穿过单位，转身速度更快，额外提升<b>20%</b>移动速度。另外提供最多<b>40%</b>减速抗性，随当前生命值的百分比减少而下降。每秒失去<b>10</b>点生命值。<br><br>生命流失并不会导致死亡，关闭后力量降低也不会导致死亡。多个鞋类物品提供的移动速度加成不叠加。<br><br>可合成：圣光·护足、暗影·护足、神器·光暗护足",
+      "en": "<h1>Toggle: Mordiggian's Oath</h1> While active, grants +<b>50</b> damage, +<b>60</b> Strength, and +<b>10</b> armor, and lets you move through units and turn more quickly with <b>20%</b> increased movement speed. Also grants up to <b>40%</b> slow resistance, scaling down with your current health percentage. Drains <b>10</b> health per second.<br><br>You cannot die from the health drain, nor from the strength loss when deactivated. Movement speed bonuses from multiple pairs of boots do not stack.<br><br>Upgrades into: Light Berserker's Sabatons, Dark Berserker's Sabatons, Artifact Sabatons of Light and Dark",
+      "ru": "<h1>Переключение: Клятва Мордиджиана</h1>Включённый предмет даёт +<b>50</b> к урону, +<b>60</b> к силе и +<b>10</b> к броне, позволяет проходить сквозь юнитов и быстрее поворачиваться, а даёт <b>20%</b> к скорости передвижения. Также даёт до <b>40%</b> сопротивления замедлениям, которое уменьшается пропорционально текущему запасу здоровья. Отнимает <b>10</b> здоровья в секунду.<br><br>От потери здоровья нельзя умереть, а при выключении предмета нельзя умереть от потери силы. Бонусы к скорости передвижения от нескольких сапог не складываются.<br><br>Можно улучшить в: Светлые сабатоны, Тёмные сабатоны, «Артефакт: сабатоны света и тьмы»"
+    },
+    "ability": {
+      "behavior": "toggle",
+      "targeting": null,
+      "damageType": null,
+      "piercesImmunity": null,
+      "dispellable": "no",
+      "values": [
+        {
+          "label": {
+            "zh": "移动速度",
+            "en": "Move Speed",
+            "ru": "к скорости передвижения"
+          },
+          "sign": "+",
+          "levels": [
+            "50"
+          ],
+          "percent": false,
+          "aoe": false,
+          "spellAmp": false
+        },
+        {
+          "label": {
+            "zh": "攻击力",
+            "en": "Damage",
+            "ru": "к урону"
+          },
+          "sign": "+",
+          "levels": [
+            "40"
+          ],
+          "percent": false,
+          "aoe": false,
+          "spellAmp": false
+        },
+        {
+          "label": {
+            "zh": "攻击速度",
+            "en": "Attack Speed",
+            "ru": "к скорости атаки"
+          },
+          "sign": "+",
+          "levels": [
+            "40"
+          ],
+          "percent": false,
+          "aoe": false,
+          "spellAmp": false
+        },
+        {
+          "label": {
+            "zh": "护甲",
+            "en": "Armor",
+            "ru": "к броне"
+          },
+          "sign": "+",
+          "levels": [
+            "15"
+          ],
+          "percent": false,
+          "aoe": false,
+          "spellAmp": false
+        },
+        {
+          "label": {
+            "zh": "生命恢复",
+            "en": "Health Regeneration",
+            "ru": "к восстановлению здоровья"
+          },
+          "sign": "+",
+          "levels": [
+            "10"
+          ],
+          "percent": false,
+          "aoe": false,
+          "spellAmp": false
+        }
+      ],
+      "cooldown": null,
+      "manaCost": null,
+      "lore": null
     }
   },
   "item_sphere_2": {
@@ -5548,9 +5451,9 @@
   },
   "item_armlet_light": {
     "desc": {
-      "zh": "<h1>开关：莫尔迪基安之誓</h1>开启后将提供+<b>55</b>点攻击力、+<b>75</b>点力量和+<b>12</b>点护甲，并且可以穿过单位，转身速度更快，额外提升<b>20%</b>移动速度。另外提供最多<b>45%</b>减速抗性，随当前生命值的百分比减少而下降。每秒失去<b>5</b>点生命值。<br><br>生命流失并不会导致死亡，关闭后力量降低也不会导致死亡。多个鞋类物品提供的移动速度加成不叠加。",
-      "en": "<h1>Toggle: Mordiggian's Oath</h1> While active, grants +<b>55</b> damage, +<b>75</b> Strength, and +<b>12</b> armor, and lets you move through units and turn more quickly with <b>20%</b> increased movement speed. Also grants up to <b>45%</b> slow resistance, scaling down with your current health percentage. Drains <b>5</b> health per second.<br><br>You cannot die from the health drain, nor from the strength loss when deactivated. Movement speed bonuses from multiple pairs of boots do not stack.",
-      "ru": "<h1>Переключение: Клятва Мордиджиана</h1>Включённый предмет даёт +<b>55</b> к урону, +<b>75</b> к силе и +<b>12</b> к броне, позволяет проходить сквозь юнитов и быстрее поворачиваться, а даёт <b>20%</b> к скорости передвижения. Также даёт до <b>45%</b> сопротивления замедлениям, которое уменьшается пропорционально текущему запасу здоровья. Отнимает <b>5</b> здоровья в секунду.<br><br>От потери здоровья нельзя умереть, а при выключении предмета нельзя умереть от потери силы. Бонусы к скорости передвижения от нескольких сапог не складываются."
+      "zh": "<h1>开关：莫尔迪基安之誓</h1>开启后将提供+<b>50</b>点攻击力、+<b>60</b>点力量和+<b>10</b>点护甲，并且可以穿过单位，转身速度更快，额外提升<b>20%</b>移动速度。另外提供最多<b>45%</b>减速抗性，随当前生命值的百分比减少而下降。每秒失去<b>10</b>点生命值。<br><br>生命流失并不会导致死亡，关闭后力量降低也不会导致死亡。多个鞋类物品提供的移动速度加成不叠加。",
+      "en": "<h1>Toggle: Mordiggian's Oath</h1> While active, grants +<b>50</b> damage, +<b>60</b> Strength, and +<b>10</b> armor, and lets you move through units and turn more quickly with <b>20%</b> increased movement speed. Also grants up to <b>45%</b> slow resistance, scaling down with your current health percentage. Drains <b>10</b> health per second.<br><br>You cannot die from the health drain, nor from the strength loss when deactivated. Movement speed bonuses from multiple pairs of boots do not stack.",
+      "ru": "<h1>Переключение: Клятва Мордиджиана</h1>Включённый предмет даёт +<b>50</b> к урону, +<b>60</b> к силе и +<b>10</b> к броне, позволяет проходить сквозь юнитов и быстрее поворачиваться, а даёт <b>20%</b> к скорости передвижения. Также даёт до <b>45%</b> сопротивления замедлениям, которое уменьшается пропорционально текущему запасу здоровья. Отнимает <b>10</b> здоровья в секунду.<br><br>От потери здоровья нельзя умереть, а при выключении предмета нельзя умереть от потери силы. Бонусы к скорости передвижения от нескольких сапог не складываются."
     },
     "ability": {
       "behavior": "toggle",
@@ -5581,7 +5484,7 @@
           },
           "sign": "+",
           "levels": [
-            "90"
+            "80"
           ],
           "percent": false,
           "aoe": false,
@@ -5595,7 +5498,7 @@
           },
           "sign": "+",
           "levels": [
-            "90"
+            "80"
           ],
           "percent": false,
           "aoe": false,
@@ -5609,7 +5512,7 @@
           },
           "sign": "+",
           "levels": [
-            "36"
+            "30"
           ],
           "percent": false,
           "aoe": false,
@@ -5623,7 +5526,7 @@
           },
           "sign": "+",
           "levels": [
-            "30"
+            "20"
           ],
           "percent": false,
           "aoe": false,
@@ -5641,9 +5544,9 @@
   },
   "item_armlet_dark": {
     "desc": {
-      "zh": "<h1>开关：莫尔迪基安之誓</h1>开启后将提供+<b>220</b>点攻击力、+<b>300</b>点力量和+<b>48</b>点护甲，并且可以穿过单位，转身速度更快，额外提升<b>20%</b>移动速度。另外提供最多<b>90%</b>减速抗性，随当前生命值的百分比减少而下降。每秒失去<b>360</b>点生命值。<br><br>生命流失并不会导致死亡，关闭后力量降低也不会导致死亡。多个鞋类物品提供的移动速度加成不叠加。",
-      "en": "<h1>Toggle: Mordiggian's Oath</h1> While active, grants +<b>220</b> damage, +<b>300</b> Strength, and +<b>48</b> armor, and lets you move through units and turn more quickly with <b>20%</b> increased movement speed. Also grants up to <b>90%</b> slow resistance, scaling down with your current health percentage. Drains <b>360</b> health per second.<br><br>You cannot die from the health drain, nor from the strength loss when deactivated. Movement speed bonuses from multiple pairs of boots do not stack.",
-      "ru": "<h1>Переключение: Клятва Мордиджиана</h1>Включённый предмет даёт +<b>220</b> к урону, +<b>300</b> к силе и +<b>48</b> к броне, позволяет проходить сквозь юнитов и быстрее поворачиваться, а даёт <b>20%</b> к скорости передвижения. Также даёт до <b>90%</b> сопротивления замедлениям, которое уменьшается пропорционально текущему запасу здоровья. Отнимает <b>360</b> здоровья в секунду.<br><br>От потери здоровья нельзя умереть, а при выключении предмета нельзя умереть от потери силы. Бонусы к скорости передвижения от нескольких сапог не складываются."
+      "zh": "<h1>开关：莫尔迪基安之誓</h1>开启后将提供+<b>200</b>点攻击力、+<b>240</b>点力量和+<b>40</b>点护甲，并且可以穿过单位，转身速度更快，额外提升<b>20%</b>移动速度。另外提供最多<b>90%</b>减速抗性，随当前生命值的百分比减少而下降。每秒失去<b>300</b>点生命值。<br><br>生命流失并不会导致死亡，关闭后力量降低也不会导致死亡。多个鞋类物品提供的移动速度加成不叠加。",
+      "en": "<h1>Toggle: Mordiggian's Oath</h1> While active, grants +<b>200</b> damage, +<b>240</b> Strength, and +<b>40</b> armor, and lets you move through units and turn more quickly with <b>20%</b> increased movement speed. Also grants up to <b>90%</b> slow resistance, scaling down with your current health percentage. Drains <b>300</b> health per second.<br><br>You cannot die from the health drain, nor from the strength loss when deactivated. Movement speed bonuses from multiple pairs of boots do not stack.",
+      "ru": "<h1>Переключение: Клятва Мордиджиана</h1>Включённый предмет даёт +<b>200</b> к урону, +<b>240</b> к силе и +<b>40</b> к броне, позволяет проходить сквозь юнитов и быстрее поворачиваться, а даёт <b>20%</b> к скорости передвижения. Также даёт до <b>90%</b> сопротивления замедлениям, которое уменьшается пропорционально текущему запасу здоровья. Отнимает <b>300</b> здоровья в секунду.<br><br>От потери здоровья нельзя умереть, а при выключении предмета нельзя умереть от потери силы. Бонусы к скорости передвижения от нескольких сапог не складываются."
     },
     "ability": {
       "behavior": "toggle",
@@ -5674,7 +5577,7 @@
           },
           "sign": "+",
           "levels": [
-            "45"
+            "40"
           ],
           "percent": false,
           "aoe": false,
@@ -5688,7 +5591,7 @@
           },
           "sign": "+",
           "levels": [
-            "45"
+            "40"
           ],
           "percent": false,
           "aoe": false,
@@ -5702,7 +5605,7 @@
           },
           "sign": "+",
           "levels": [
-            "18"
+            "15"
           ],
           "percent": false,
           "aoe": false,
@@ -5716,7 +5619,7 @@
           },
           "sign": "+",
           "levels": [
-            "15"
+            "10"
           ],
           "percent": false,
           "aoe": false,
@@ -5734,9 +5637,9 @@
   },
   "item_armlet_artifact": {
     "desc": {
-      "zh": "<h1>开关：莫尔迪基安之誓</h1>开启后将提供+<b>220</b>点攻击力、+<b>300</b>点力量和+<b>48</b>点护甲，并且可以穿过单位，转身速度更快，额外提升<b>20%</b>移动速度。另外提供最多<b>90%</b>减速抗性，随当前生命值的百分比减少而下降。每秒失去<b>450</b>点生命值。<br><br>生命流失并不会导致死亡，关闭后力量降低也不会导致死亡。多个鞋类物品提供的移动速度加成不叠加。",
-      "en": "<h1>Toggle: Mordiggian's Oath</h1> While active, grants +<b>220</b> damage, +<b>300</b> Strength, and +<b>48</b> armor, and lets you move through units and turn more quickly with <b>20%</b> increased movement speed. Also grants up to <b>90%</b> slow resistance, scaling down with your current health percentage. Drains <b>450</b> health per second.<br><br>You cannot die from the health drain, nor from the strength loss when deactivated. Movement speed bonuses from multiple pairs of boots do not stack.",
-      "ru": "<h1>Переключение: Клятва Мордиджиана</h1>Включённый предмет даёт +<b>220</b> к урону, +<b>300</b> к силе и +<b>48</b> к броне, позволяет проходить сквозь юнитов и быстрее поворачиваться, а даёт <b>20%</b> к скорости передвижения. Также даёт до <b>90%</b> сопротивления замедлениям, которое уменьшается пропорционально текущему запасу здоровья. Отнимает <b>450</b> здоровья в секунду.<br><br>От потери здоровья нельзя умереть, а при выключении предмета нельзя умереть от потери силы. Бонусы к скорости передвижения от нескольких сапог не складываются."
+      "zh": "<h1>开关：莫尔迪基安之誓</h1>开启后将提供+<b>200</b>点攻击力、+<b>240</b>点力量和+<b>40</b>点护甲，并且可以穿过单位，转身速度更快，额外提升<b>20%</b>移动速度。另外提供最多<b>90%</b>减速抗性，随当前生命值的百分比减少而下降。每秒失去<b>300</b>点生命值。<br><br>生命流失并不会导致死亡，关闭后力量降低也不会导致死亡。多个鞋类物品提供的移动速度加成不叠加。<br><br>可合成：无限手套",
+      "en": "<h1>Toggle: Mordiggian's Oath</h1> While active, grants +<b>200</b> damage, +<b>240</b> Strength, and +<b>40</b> armor, and lets you move through units and turn more quickly with <b>20%</b> increased movement speed. Also grants up to <b>90%</b> slow resistance, scaling down with your current health percentage. Drains <b>300</b> health per second.<br><br>You cannot die from the health drain, nor from the strength loss when deactivated. Movement speed bonuses from multiple pairs of boots do not stack.<br><br>Upgrades into: Swift Glove",
+      "ru": "<h1>Переключение: Клятва Мордиджиана</h1>Включённый предмет даёт +<b>200</b> к урону, +<b>240</b> к силе и +<b>40</b> к броне, позволяет проходить сквозь юнитов и быстрее поворачиваться, а даёт <b>20%</b> к скорости передвижения. Также даёт до <b>90%</b> сопротивления замедлениям, которое уменьшается пропорционально текущему запасу здоровья. Отнимает <b>300</b> здоровья в секунду.<br><br>От потери здоровья нельзя умереть, а при выключении предмета нельзя умереть от потери силы. Бонусы к скорости передвижения от нескольких сапог не складываются.<br><br>Можно улучшить в: Перчатка бесконечности"
     },
     "ability": {
       "behavior": "toggle",
@@ -5767,7 +5670,7 @@
           },
           "sign": "+",
           "levels": [
-            "135"
+            "120"
           ],
           "percent": false,
           "aoe": false,
@@ -5781,7 +5684,7 @@
           },
           "sign": "+",
           "levels": [
-            "135"
+            "120"
           ],
           "percent": false,
           "aoe": false,
@@ -5795,7 +5698,7 @@
           },
           "sign": "+",
           "levels": [
-            "54"
+            "42"
           ],
           "percent": false,
           "aoe": false,
@@ -5809,7 +5712,7 @@
           },
           "sign": "+",
           "levels": [
-            "45"
+            "30"
           ],
           "percent": false,
           "aoe": false,
@@ -8547,7 +8450,7 @@
           },
           "sign": "+",
           "levels": [
-            "150"
+            "140"
           ],
           "percent": false,
           "aoe": false,
@@ -8575,7 +8478,7 @@
           },
           "sign": "+",
           "levels": [
-            "400"
+            "360"
           ],
           "percent": false,
           "aoe": false,

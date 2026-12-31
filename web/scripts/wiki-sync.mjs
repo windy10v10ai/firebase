@@ -57,17 +57,13 @@ const SHOP_EXCLUDED = [
 // game 把一些高级版与原版对调了名字，高级版写在原版覆盖文件里；凭 game 本地化给它起了自己的名字认出来
 const OVERRIDE_ITEM_KV = 'npc_items_override.txt';
 const ADDON_ZH = 'game/resource/addon_schinese.txt';
+// 沿用原版名字、但是自定义装备合成起点的原版物品，单凭改名认不出来
+const MODIFIED_VANILLA = ['item_berserkers_sabatons'];
 // 同一系列在同一价格档里排在一起，系列内按升级顺序；跨档的仍各待各的档
 const SHOP_SERIES = [
   ['item_overwhelming_blink_2', 'item_swift_blink_2', 'item_arcane_blink'],
   ['item_jump_jump_jump', 'item_fall_fall_fall'],
-  [
-    'item_armlet_plus',
-    'item_armlet_pro_max',
-    'item_armlet_light',
-    'item_armlet_dark',
-    'item_armlet_artifact',
-  ],
+  ['item_berserkers_sabatons', 'item_armlet_light', 'item_armlet_dark', 'item_armlet_artifact'],
   ['item_kaya_and_sange_1', 'item_sange_and_yasha_1', 'item_yasha_and_kaya_1'],
   ['item_wasp_callous', 'item_wasp_despotic', 'item_wasp_golden'],
   ['item_shotgun', 'item_shotgun_v2'],
@@ -194,6 +190,7 @@ function readShop(game, version, lotteryNames, errors) {
   const customKv = customItemKv(game);
   const isCustom = (name) =>
     customKv.has(kv.get(name)?.source) ||
+    MODIFIED_VANILLA.includes(name) ||
     (kv.get(name)?.source === OVERRIDE_ITEM_KV && renamed.has(`dota_tooltip_ability_${name}`));
   const recipes = [...kv.entries()].filter(([, v]) => v.recipe && v.result);
 
