@@ -25,34 +25,14 @@ export function awakenHero(steamId: string, heroName: string, useMemberPoint: bo
 }
 
 /**
- * 候选由客户端摇好后上传，后端只负责存。
- * 幂等：账号里已有未认领的候选时，后端忽略上传值、原样返回旧的那份，
- * 所以调用方必须渲染返回值——游戏里摇好没认领的名单就是这样回到网站的。
+ * 候选由后端抽选。
+ * 幂等：账号里已有未认领的候选时原样返回那一份，
+ * 所以界面必须展示返回值——游戏里摇好没认领的名单就是这样回到网站的。
  */
-export function ensureRandomCandidates(steamId: string, candidates: string[]) {
+export function ensureRandomCandidates(steamId: string) {
   return apiFetch<{ candidates: string[] }>(`/api/player/${steamId}/hero-awakening/random`, {
     method: 'PUT',
-    body: JSON.stringify({ candidates }),
   });
-}
-
-/** 从可觉醒池里排除已觉醒后随机取 count 个；剩余不足时返回空数组，调用方据此禁用抽选 */
-export function pickRandomCandidates(
-  allHeroNames: string[],
-  awakenedHeroNames: string[],
-  count: number = AWAKEN_RANDOM_CANDIDATE_COUNT,
-): string[] {
-  const pool = allHeroNames.filter((name) => !awakenedHeroNames.includes(name));
-  if (pool.length < count) {
-    return [];
-  }
-  const picked: string[] = [];
-  for (let i = 0; i < count; i++) {
-    const index = Math.floor(Math.random() * pool.length);
-    picked.push(pool[index]);
-    pool.splice(index, 1);
-  }
-  return picked;
 }
 
 /** public/dota/ 下的文件名转成可直接用的地址 */
