@@ -22,7 +22,7 @@ Firestore
 - **Next.js** 只负责出页面。用户相关页面是静态外壳，数据由浏览器登录后调 API 获取。服务端只读一个 uid 提示 cookie 决定首屏渲染哪套形态，不碰用户数据，见第 5 节「加载态」。
 - **App Hosting** 的 Node 版本在各后端的设置页管理，必须与 `web/package.json` 的版本约束一致。
 - **NestJS API** 是唯一的数据入口。游戏客户端和网站调同一套接口，差别只在鉴权方式。
-- **Firebase Auth** 只用来签发和续期 ID Token，网站不直接读写 Firestore。
+- **Firebase Auth** 只用来签发和续期 ID Token，网站不直接读写 Firestore，`firestore.rules` 也拒绝一切客户端直连，数据只经后端读写。
 - **浏览器用相对路径调 API**，由 `web/next.config.ts` 的 rewrite 转发，页面只跟本站域名打交道。理由见 [api-entry/README.md](../design/api-entry/README.md)。
 
 启动器内嵌网站的已确认设计见 [内嵌浏览器与网页加速](../launcher/web-browser.md)（尚未实现）：继续使用本站域名、页面和鉴权，内嵌浏览器按需选择直连或代理。
