@@ -28,7 +28,12 @@ import { GAME_ICON } from '@/config/game-icons';
 
 import BoardCell from './CheckInBoardCell';
 import { GiftBar, GiftCelebration } from './CheckInGift';
-import { useCheckInSkin, usePrizeName, usePrizeSentence } from './use-check-in-text';
+import {
+  useCheckInSkin,
+  usePrizeName,
+  usePrizeSentence,
+  usePrizeShortName,
+} from './use-check-in-text';
 
 interface CheckInBoardDialogProps {
   open: boolean;
@@ -317,6 +322,8 @@ function DialogBody({ steamId, board, onClose, onFlipped }: Omit<CheckInBoardDia
   const skin = useCheckInSkin(board?.period ?? currentPeriod());
   const queryClient = useQueryClient();
   const rewardText = useRewardText();
+  const prizeName = usePrizeName();
+  const prizeShort = usePrizeShortName();
   const cardRef = useRef<HTMLDivElement>(null);
   const albumRef = useRef<HTMLDivElement>(null);
   const tapRef = useRef<(() => void) | null>(null);
@@ -335,11 +342,22 @@ function DialogBody({ steamId, board, onClose, onFlipped }: Omit<CheckInBoardDia
   const count = board?.flips.length ?? 0;
   const full = count >= CHECK_IN_BOARD_SIZE;
   const checkedToday = board?.checkedToday ?? false;
+  const giftText = (gift: CheckInGift): string => {
+    const rewards =
+      gift.rewards.length > 1
+        ? gift.rewards.map((reward) => `+${prizeShort(reward)}`).join(' ')
+        : gift.rewards[0].type === 'season'
+          ? `+${gift.rewards[0].amount} ${t('unitSeason')}`
+          : prizeName(gift.rewards[0]);
+    return `${t(`gift.title.${gift.id}`)} ${rewards}`;
+  };
   const status = result
     ? [
         t('resultLive', { reward: rewardText(result) }),
-        celebration ? t('gift.arrived', { name: t(`gift.name.${celebration.gift.id}`) }) : '',
-      ].join(' ')
+        celebration ? giftText(celebration.gift) : '',
+      ]
+        .filter(Boolean)
+        .join(' ')
     : failed && !checkedToday
       ? t('failed')
       : unconfirmed

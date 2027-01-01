@@ -1164,7 +1164,7 @@
     "prizeShort": {
       "memberDays": "{days, plural, one {# день} few {# дня} many {# дней} other {# дня}}",
       "resetVoucher": "Купон",
-      "battle": "{amount} очков"
+      "battle": "{amount} оч."
     },
     "tapToday": "Нажмите на сегодняшнюю клетку, чтобы отметиться",
     "todayCell": "Отметиться сегодня",
@@ -1208,8 +1208,7 @@
       "claimable": "Отметьтесь сегодня и заберите подарок, доступен по {date}",
       "tomorrow": "Отметьтесь завтра и заберите подарок, доступен по {date}",
       "claimed": "Получено",
-      "plus": "+",
-      "arrived": "{name} ваш"
+      "plus": "+"
     }
   },
   "shareCard": {

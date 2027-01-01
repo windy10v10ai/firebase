@@ -8,7 +8,7 @@ import { useEffect } from 'react';
 
 import { GAME_ICON } from '@/config/game-icons';
 
-import { usePrizeName } from './use-check-in-text';
+import { usePrizeName, usePrizeShortName } from './use-check-in-text';
 
 import type { CheckInGift, CheckInGiftReward } from '@/app/lib/player-info';
 
@@ -75,11 +75,14 @@ export function GiftCelebration({
 }) {
   const t = useTranslations('checkInBoard');
   const prizeName = usePrizeName();
+  const prizeShort = usePrizeShortName();
 
   useEffect(() => {
     const timer = setTimeout(() => onDone(null), CELEBRATE_MS);
     return () => clearTimeout(timer);
   }, [onDone]);
+
+  const [reward] = gift.rewards;
 
   return (
     <button type="button" className="fixed inset-0 z-30 bg-black/60" onClick={() => onDone(null)}>
@@ -88,36 +91,38 @@ export function GiftCelebration({
         style={{ left: center.x, top: center.y }}
       >
         <span className="check-in-gift-card">
-          <span className="check-in-gift-card-title font-black text-heading">
+          <span className="check-in-gift-card-title text-member-strong">
             {t(`gift.title.${gift.id}`)}
           </span>
           {gift.rewards.length > 1 ? (
-            gift.rewards.map((reward) => (
-              <span key={reward.type} className="check-in-gift-card-row font-bold text-heading">
-                <RewardIcon type={reward.type} className="check-in-gift-card-icon" />
-                <span>{prizeName(reward)}</span>
+            gift.rewards.map((item) => (
+              <span key={item.type} className="check-in-gift-card-row font-bold text-heading">
+                <RewardIcon type={item.type} className="check-in-gift-card-row-icon" />
+                <span>+{prizeShort(item)}</span>
               </span>
             ))
           ) : (
             <>
-              <RewardIcon type={gift.rewards[0].type} className="check-in-gift-card-icon" />
-              {gift.rewards[0].type === 'season' ? (
+              <RewardIcon
+                type={reward.type}
+                className={reward.type === 'season' ? 'w-7' : 'size-8'}
+              />
+              {reward.type === 'season' ? (
                 <>
                   <span className="check-in-gift-card-amount font-bold text-heading">
-                    {gift.rewards[0].amount}
+                    +{reward.amount}
                   </span>
-                  <span className="font-bold text-member">{t('unitSeason')}</span>
+                  <span className="check-in-gift-card-unit font-bold text-member">
+                    {t('unitSeason')}
+                  </span>
                 </>
               ) : (
-                <span className="check-in-gift-card-title font-bold text-heading">
-                  {prizeName(gift.rewards[0])}
+                <span className="text-sm leading-tight font-bold text-member">
+                  {prizeName(reward)}
                 </span>
               )}
             </>
           )}
-          <span className="text-member">
-            {t('gift.arrived', { name: t(`gift.name.${gift.id}`) })}
-          </span>
         </span>
       </span>
     </button>

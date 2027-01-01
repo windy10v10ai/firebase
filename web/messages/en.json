@@ -1208,8 +1208,7 @@
       "claimable": "Check in today to claim, available through {date}",
       "tomorrow": "Check in tomorrow to claim, available through {date}",
       "claimed": "Claimed",
-      "plus": "+",
-      "arrived": "{name} is yours"
+      "plus": "+"
     }
   },
   "shareCard": {

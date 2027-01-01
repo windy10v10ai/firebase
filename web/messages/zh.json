@@ -1208,8 +1208,7 @@
       "claimable": "今天签到就能领，{date}截止",
       "tomorrow": "明天签到就能领，{date}截止",
       "claimed": "已领取",
-      "plus": "+",
-      "arrived": "{name}已到账"
+      "plus": "+"
     }
   },
   "shareCard": {
