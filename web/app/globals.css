@@ -978,11 +978,11 @@ header[data-transparent] .header-divider {
 
   .check-in-hero {
     --check-in-hero-image: url(/images/check-in/header.webp);
-    height: 96px;
+    height: 120px;
     background:
       linear-gradient(90deg, transparent 38%, rgba(0, 0, 0, 0.5) 70%, rgba(0, 0, 0, 0.75)),
-      linear-gradient(180deg, transparent 50%, var(--color-hero) 100%),
-      var(--check-in-hero-image) -64px 22% / auto 200% no-repeat,
+      linear-gradient(180deg, transparent 72%, var(--color-hero) 100%),
+      var(--check-in-hero-image) -34px 30% / auto 140% no-repeat,
       var(--color-hero);
   }
 
@@ -1018,11 +1018,11 @@ header[data-transparent] .header-divider {
   /* 矮屏手机要打开弹层就能点到牌，头图与牌一起收小 */
   @media (max-height: 699px) {
     .check-in-hero {
-      height: 72px;
+      height: 88px;
       background-position:
         0 0,
         0 0,
-        -40px 22%,
+        -26px 30%,
         0 0;
     }
 
@@ -1037,8 +1037,13 @@ header[data-transparent] .header-divider {
       background-position:
         0 0,
         0 0,
-        0 18%,
+        -16px 30%,
         0 0;
+      background-size:
+        auto,
+        auto,
+        auto 150%,
+        auto;
       background-size: auto, auto, cover, auto;
     }
 
