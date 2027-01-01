@@ -1204,7 +1204,7 @@
         "anniversary": "Happy anniversary!",
         "christmas": "Merry Christmas!"
       },
-      "upcoming": "Starts {date}. Check in once during the event to claim",
+      "upcoming": "Starts {date}",
       "claimable": "Check in today to claim, available through {date}",
       "tomorrow": "Check in tomorrow to claim, available through {date}",
       "claimed": "Claimed"
