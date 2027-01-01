@@ -1,6 +1,6 @@
 import { Collection } from 'fireorm';
 
-import { CheckInFlipType, CheckInPrizeType } from '../check-in-board.config';
+import { CheckInFlipType, CheckInPrizeType, HolidayGiftId } from '../check-in-board.config';
 
 export interface CheckInFlip {
   /** UTC 日期，YYYY-MM-DD */
@@ -20,4 +20,6 @@ export class CheckInBoard {
   /** UTC 月份，YYYY-MM */
   period!: string;
   flips!: CheckInFlip[];
+  /** 当月已领取的节日礼包 */
+  claimedGifts?: HolidayGiftId[];
 }

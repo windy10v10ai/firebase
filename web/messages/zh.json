@@ -1137,7 +1137,6 @@
     "todayReward": "今日奖励",
     "unitSeason": "勇士积分",
     "unitMember": "会员积分",
-    "today": "今天",
     "complete": "本月已签满",
     "refresh": "每天早上8点刷新（北京时间）",
     "failed": "签到失败，请重试",
@@ -1175,7 +1174,41 @@
     "cellSeason": "第{n}次签到，获得{amount}勇士积分",
     "cellMember": "第{n}次签到，获得{amount}会员积分",
     "cellPrizeDone": "第{n}次签到，领取了{prize}",
-    "cellPrizeLocked": "累计签到{n}天，可以领取{prize}"
+    "cellPrizeLocked": "累计签到{n}天，可以领取{prize}",
+    "gift": {
+      "name": {
+        "springFestival": "春节礼包",
+        "springBonus": "春季福利礼包",
+        "aprilFools": "愚人节礼包",
+        "labourDay": "劳动节礼包",
+        "dragonBoat": "端午礼包",
+        "summerBonus": "暑假福利礼包",
+        "qixi": "七夕礼包",
+        "midAutumn": "中秋礼包",
+        "nationalDay": "国庆礼包",
+        "autumnBonus": "秋季福利礼包",
+        "anniversary": "周年庆礼包",
+        "christmas": "圣诞礼包"
+      },
+      "title": {
+        "springFestival": "春节快乐！",
+        "springBonus": "春季福利",
+        "aprilFools": "愚人节快乐！",
+        "labourDay": "劳动节快乐！",
+        "dragonBoat": "端午快乐！",
+        "summerBonus": "暑假福利",
+        "qixi": "七夕快乐！",
+        "midAutumn": "中秋快乐！",
+        "nationalDay": "国庆快乐！",
+        "autumnBonus": "秋季福利",
+        "anniversary": "周年庆快乐！",
+        "christmas": "圣诞快乐！"
+      },
+      "upcoming": "{date}开始",
+      "claimable": "今天签到就能领，{date}截止",
+      "tomorrow": "明天签到就能领，{date}截止",
+      "claimed": "已领取"
+    }
   },
   "shareCard": {
     "siteDescription": "DOTA2 10v10 AI 自定义地图官网：查看战绩、属性加点、英雄觉醒",

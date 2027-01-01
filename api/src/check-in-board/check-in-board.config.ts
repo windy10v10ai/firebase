@@ -34,14 +34,67 @@ export const ANNIVERSARY_PRIZES: readonly CheckInPrize[] = [
   { at: 28, type: 'memberDays', amount: 3 },
 ];
 
-/** 节日大奖按 UTC 月份配置；农历节日每年日期不同，需要每年更新 */
+/** 按 UTC 月份附加的大奖格，已有玩家领取的月份不能删 */
 export const HOLIDAY_PRIZES: Readonly<Record<string, readonly CheckInPrize[]>> = {
   '2027-01': [{ at: 1, type: 'season', amount: 2000 }],
-  '2027-02': [{ at: 6, type: 'season', amount: 2000 }],
-  '2027-05': [{ at: 1, type: 'season', amount: 2000 }],
-  '2027-06': [{ at: 9, type: 'season', amount: 2000 }],
-  '2027-10': [{ at: 1, type: 'season', amount: 2000 }],
 };
+
+export const HOLIDAY_GIFT_IDS = [
+  'springFestival',
+  'springBonus',
+  'aprilFools',
+  'labourDay',
+  'dragonBoat',
+  'summerBonus',
+  'qixi',
+  'midAutumn',
+  'nationalDay',
+  'autumnBonus',
+  'anniversary',
+  'christmas',
+] as const;
+export type HolidayGiftId = (typeof HOLIDAY_GIFT_IDS)[number];
+
+export interface HolidayGiftReward {
+  type: 'season' | 'memberDays';
+  amount: number;
+}
+
+export interface HolidayGift {
+  id: HolidayGiftId;
+  /** 节日开始日，UTC 日期 */
+  start: string;
+  rewards: readonly HolidayGiftReward[];
+}
+
+export const HOLIDAY_GIFT_CLAIM_DAYS = 7;
+export const HOLIDAY_GIFT_PREVIEW_DAYS = 5;
+
+/**
+ * 节日礼包逐年配置：春节、端午、七夕、中秋是农历节日，公历日期每年不同，每年要补下一年的整张表。
+ * 领取记录跟着当月签到板，领取期不能跨月；相邻节日的预告期与领取期不能重叠。
+ */
+export const HOLIDAY_GIFTS: readonly HolidayGift[] = [
+  { id: 'springFestival', start: '2027-02-06', rewards: [{ type: 'season', amount: 5000 }] },
+  { id: 'springBonus', start: '2027-03-01', rewards: [{ type: 'season', amount: 2000 }] },
+  { id: 'aprilFools', start: '2027-04-01', rewards: [{ type: 'season', amount: 1000 }] },
+  { id: 'labourDay', start: '2027-05-01', rewards: [{ type: 'season', amount: 5000 }] },
+  { id: 'dragonBoat', start: '2027-06-09', rewards: [{ type: 'season', amount: 2000 }] },
+  { id: 'summerBonus', start: '2027-07-01', rewards: [{ type: 'season', amount: 2000 }] },
+  { id: 'qixi', start: '2027-08-08', rewards: [{ type: 'season', amount: 2000 }] },
+  { id: 'midAutumn', start: '2027-09-15', rewards: [{ type: 'season', amount: 2000 }] },
+  { id: 'nationalDay', start: '2027-10-01', rewards: [{ type: 'season', amount: 5000 }] },
+  { id: 'autumnBonus', start: '2027-11-11', rewards: [{ type: 'season', amount: 2000 }] },
+  {
+    id: 'anniversary',
+    start: '2027-12-04',
+    rewards: [
+      { type: 'memberDays', amount: 3 },
+      { type: 'season', amount: 2000 },
+    ],
+  },
+  { id: 'christmas', start: '2027-12-25', rewards: [{ type: 'season', amount: 3000 }] },
+];
 
 export const DAILY_PRIZES: readonly CheckInPrize[] = [
   { at: 12, type: 'memberDays', amount: 1 },
@@ -57,4 +110,22 @@ export function prizesFor(period: string): readonly CheckInPrize[] {
     return DAILY_PRIZES;
   }
   return [...holidayPrizes, ...DAILY_PRIZES].sort((a, b) => a.at - b.at);
+}
+
+function addDays(day: string, days: number): string {
+  const date = new Date(`${day}T00:00:00.000Z`);
+  date.setUTCDate(date.getUTCDate() + days);
+  return date.toISOString().slice(0, 10);
+}
+
+/** 领取期最后一天，UTC 日期 */
+export function holidayGiftEnd(gift: HolidayGift): string {
+  return addDays(gift.start, HOLIDAY_GIFT_CLAIM_DAYS - 1);
+}
+
+/** 当天处于预告期或领取期的节日礼包，day 为 UTC 日期 */
+export function holidayGiftOn(day: string): HolidayGift | undefined {
+  return HOLIDAY_GIFTS.find(
+    (gift) => day >= addDays(gift.start, -HOLIDAY_GIFT_PREVIEW_DAYS) && day <= holidayGiftEnd(gift),
+  );
 }

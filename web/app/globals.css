@@ -926,21 +926,7 @@ header[data-transparent] .header-divider {
     }
   }
 
-  .check-in-cell-check {
-    position: absolute;
-    top: 2px;
-    right: 2px;
-    display: grid;
-    width: 12px;
-    height: 12px;
-    place-items: center;
-    border-radius: 50%;
-    background: var(--color-member-strong);
-    color: var(--color-primary-text);
-  }
-
   .check-in-cell-today {
-    justify-content: flex-end;
     border: 1px solid color-mix(in srgb, var(--check-in-cream) 25%, transparent);
     background: url(/images/check-in/card-back.webp) center / cover;
   }
@@ -958,26 +944,9 @@ header[data-transparent] .header-divider {
     }
   }
 
-  .check-in-cell-today-label {
-    position: absolute;
-    inset-inline: 0;
-    bottom: 0;
-    padding: 6px 0 2px;
-    background: linear-gradient(transparent, rgba(0, 0, 0, 0.8) 45%);
-    font-size: 9px;
-    font-weight: 500;
-    color: var(--color-heading);
-  }
-
-  /* 大奖格底边压着奖品贴签，图标与「今天」上移，免得被贴签盖住 */
-  .check-in-cell-prize.is-today {
-    justify-content: flex-start;
-    padding-top: 14%;
-  }
-
-  .check-in-cell-prize .check-in-cell-today-label {
-    padding-bottom: 8px;
-    background: none;
+  /* 大奖日的今天格仍是牌背，金框配贴签表示今天领大奖 */
+  .check-in-cell-today.is-prize {
+    border-color: var(--check-in-gold-line);
   }
 
   .check-in-ribbon {
@@ -1009,16 +978,36 @@ header[data-transparent] .header-divider {
 
   .check-in-hero {
     --check-in-hero-image: url(/images/check-in/header.webp);
-    height: 96px;
+    height: 120px;
     background:
       linear-gradient(90deg, transparent 38%, rgba(0, 0, 0, 0.5) 70%, rgba(0, 0, 0, 0.75)),
-      linear-gradient(180deg, transparent 50%, var(--color-hero) 100%),
-      var(--check-in-hero-image) -64px 22% / auto 200% no-repeat,
+      linear-gradient(180deg, transparent 72%, var(--color-hero) 100%),
+      var(--check-in-hero-image) -34px 30% / auto 140% no-repeat,
       var(--color-hero);
   }
 
   .check-in-hero-daily {
     --check-in-hero-image: url(/images/check-in/header-daily.webp);
+  }
+
+  .check-in-hero-winter {
+    --check-in-hero-image: url(/images/check-in/header-winter.webp);
+  }
+
+  .check-in-hero-spring-festival {
+    --check-in-hero-image: url(/images/check-in/header-spring-festival.webp);
+  }
+
+  .check-in-hero-spring {
+    --check-in-hero-image: url(/images/check-in/header-spring.webp);
+  }
+
+  .check-in-hero-summer {
+    --check-in-hero-image: url(/images/check-in/header-summer.webp);
+  }
+
+  .check-in-hero-autumn {
+    --check-in-hero-image: url(/images/check-in/header-autumn.webp);
   }
 
   .check-in-cards {
@@ -1029,11 +1018,11 @@ header[data-transparent] .header-divider {
   /* 矮屏手机要打开弹层就能点到牌，头图与牌一起收小 */
   @media (max-height: 699px) {
     .check-in-hero {
-      height: 72px;
+      height: 88px;
       background-position:
         0 0,
         0 0,
-        -40px 22%,
+        -26px 30%,
         0 0;
     }
 
@@ -1048,8 +1037,13 @@ header[data-transparent] .header-divider {
       background-position:
         0 0,
         0 0,
-        0 18%,
+        -16px 30%,
         0 0;
+      background-size:
+        auto,
+        auto,
+        auto 150%,
+        auto;
       background-size: auto, auto, cover, auto;
     }
 
@@ -1228,6 +1222,91 @@ header[data-transparent] .header-divider {
     animation: check-in-pop 0.4s ease-out 0.45s both;
   }
 
+  .check-in-gift {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 2px solid color-mix(in srgb, var(--check-in-ribbon-border) 55%, transparent);
+    background: var(--check-in-gold-bottom);
+    color: var(--color-muted);
+  }
+
+  .check-in-gift.is-claimable {
+    border-color: var(--check-in-gold-line);
+    box-shadow: 0 0 14px color-mix(in srgb, var(--check-in-gold-line) 35%, transparent);
+  }
+
+  .check-in-gift.is-claimable .check-in-gift-value {
+    color: var(--color-heading);
+  }
+
+  .check-in-gift.is-claimable .check-in-gift-hint {
+    font-weight: 700;
+    color: var(--color-member-strong);
+  }
+
+  .check-in-gift.is-upcoming .check-in-gift-icons {
+    opacity: 0.5;
+  }
+
+  .check-in-gift.is-claimed {
+    border-color: var(--check-in-gold-border);
+  }
+
+  .check-in-gift.is-claimed .check-in-gift-value {
+    color: var(--color-heading);
+  }
+
+  /* 与每日翻牌的大牌同尺寸，版式与字号对齐「今日奖励」那张 */
+  .check-in-gift-card {
+    display: flex;
+    width: var(--card-w);
+    height: calc(var(--card-w) * 4 / 3);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 0 4px;
+    overflow: hidden;
+    border-radius: 10px;
+    border: 2px solid var(--check-in-gold-line);
+    background: linear-gradient(160deg, var(--check-in-gold-top), var(--check-in-gold-bottom));
+    box-shadow: 0 0 24px color-mix(in srgb, var(--check-in-gold-line) 55%, transparent);
+    text-align: center;
+    text-wrap: balance;
+    animation: check-in-pop 0.4s ease-out both;
+  }
+
+  .check-in-gift-card-title,
+  .check-in-gift-card-unit {
+    font-size: 0.75rem;
+    line-height: calc(1 / 0.75);
+  }
+
+  .check-in-gift-card-amount {
+    font-size: calc(var(--card-w) * 0.3);
+    line-height: 1.25;
+  }
+
+  .check-in-gift-card-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: calc(var(--card-w) * 0.03);
+    font-size: calc(var(--card-w) * 0.12);
+    line-height: 1.25;
+  }
+
+  .check-in-gift-card-row-icon {
+    width: calc(var(--card-w) * 0.16);
+    height: calc(var(--card-w) * 0.16);
+    flex: none;
+    object-fit: contain;
+  }
+
   .check-in-loot {
     position: relative;
     border-radius: 12px;
@@ -1246,7 +1325,8 @@ header[data-transparent] .header-divider {
     .check-in-card.is-charging .check-in-card-back,
     .check-in-card.is-open,
     .check-in-card.is-open .check-in-card-back,
-    .check-in-rare-tag {
+    .check-in-rare-tag,
+    .check-in-gift-card {
       animation: none;
     }
 

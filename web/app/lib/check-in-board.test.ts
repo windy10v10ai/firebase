@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
-import { nextPrize, todayPrize } from './check-in-board';
+import { checkInHeroClass, claimedGift, nextPrize, todayPrize } from './check-in-board';
 
-import type { CheckInBoard } from './player-info';
+import type { CheckInBoard, CheckInGift } from './player-info';
 
 const PRIZES = [
   { at: 4, type: 'memberDays' as const, amount: 3 },
@@ -23,6 +23,25 @@ function boardWith(count: number): CheckInBoard {
     prizes: PRIZES,
   };
 }
+
+describe('checkInHeroClass', () => {
+  it.each([
+    ['2026-01', 'check-in-hero-winter'],
+    ['2026-02', 'check-in-hero-spring-festival'],
+    ['2026-03', 'check-in-hero-spring'],
+    ['2026-04', 'check-in-hero-daily'],
+    ['2026-05', 'check-in-hero-daily'],
+    ['2026-06', 'check-in-hero-daily'],
+    ['2026-07', 'check-in-hero-summer'],
+    ['2026-08', 'check-in-hero-summer'],
+    ['2026-09', 'check-in-hero-autumn'],
+    ['2026-10', 'check-in-hero-autumn'],
+    ['2026-11', 'check-in-hero-daily'],
+    ['2026-12', ''],
+  ])('按月份选头图 %s', (period, className) => {
+    expect(checkInHeroClass(period)).toBe(className);
+  });
+});
 
 describe('nextPrize', () => {
   it('还没签：下一个大奖是第一格大奖', () => {
@@ -59,5 +78,33 @@ describe('todayPrize', () => {
   it('今天要签的是节日大奖格：返回该大奖', () => {
     const board = { ...boardWith(0), period: '2027-01', prizes: HOLIDAY_PRIZES };
     expect(todayPrize(board)).toEqual(HOLIDAY_PRIZES[0]);
+  });
+});
+
+describe('claimedGift', () => {
+  const gift: CheckInGift = {
+    id: 'springFestival',
+    start: '2027-02-06',
+    end: '2027-02-12',
+    rewards: [{ type: 'season', amount: 5000 }],
+    status: 'claimable',
+  };
+  const claimable = { ...boardWith(0), gift };
+  const claimed = { ...boardWith(1), gift: { ...gift, status: 'claimed' as const } };
+
+  it('本次签到领到：返回礼包', () => {
+    expect(claimedGift(claimable, claimed)).toEqual(claimed.gift);
+  });
+
+  it('签到前的空签到板没有礼包信息：返回礼包', () => {
+    expect(claimedGift(boardWith(0), claimed)).toEqual(claimed.gift);
+  });
+
+  it('之前已领过：null', () => {
+    expect(claimedGift(claimed, claimed)).toBeNull();
+  });
+
+  it('没有节日礼包：null', () => {
+    expect(claimedGift(boardWith(0), boardWith(1))).toBeNull();
   });
 });

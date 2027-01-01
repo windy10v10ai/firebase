@@ -10,6 +10,7 @@ import { useLayoutEffect, useRef, useState, type RefObject } from 'react';
 import { ApiError } from '@/app/lib/api';
 import {
   CHECK_IN_BOARD_SIZE,
+  claimedGift,
   currentPeriod,
   nextPrize,
   todayPrize,
@@ -18,6 +19,7 @@ import {
   flipCheckInBoard,
   type CheckInBoard,
   type CheckInFlip,
+  type CheckInGift,
   type CheckInPrize,
   type PlayerInfo,
 } from '@/app/lib/player-info';
@@ -25,7 +27,13 @@ import { playerStateKey } from '@/app/lib/queries';
 import { GAME_ICON } from '@/config/game-icons';
 
 import BoardCell from './CheckInBoardCell';
-import { useCheckInSkin, usePrizeName, usePrizeSentence } from './use-check-in-text';
+import { GiftBar, GiftCelebration } from './CheckInGift';
+import {
+  useCheckInSkin,
+  usePrizeName,
+  usePrizeSentence,
+  usePrizeShortName,
+} from './use-check-in-text';
 
 interface CheckInBoardDialogProps {
   open: boolean;
@@ -314,6 +322,8 @@ function DialogBody({ steamId, board, onClose, onFlipped }: Omit<CheckInBoardDia
   const skin = useCheckInSkin(board?.period ?? currentPeriod());
   const queryClient = useQueryClient();
   const rewardText = useRewardText();
+  const prizeName = usePrizeName();
+  const prizeShort = usePrizeShortName();
   const cardRef = useRef<HTMLDivElement>(null);
   const albumRef = useRef<HTMLDivElement>(null);
   const tapRef = useRef<(() => void) | null>(null);
@@ -324,12 +334,30 @@ function DialogBody({ steamId, board, onClose, onFlipped }: Omit<CheckInBoardDia
   const [failed, setFailed] = useState(false);
   const [unconfirmed, setUnconfirmed] = useState(false);
   const [result, setResult] = useState<CheckInFlip | null>(null);
+  const [celebration, setCelebration] = useState<{
+    gift: CheckInGift;
+    center: { x: number; y: number };
+  } | null>(null);
 
   const count = board?.flips.length ?? 0;
   const full = count >= CHECK_IN_BOARD_SIZE;
   const checkedToday = board?.checkedToday ?? false;
+  const giftText = (gift: CheckInGift): string => {
+    const rewards =
+      gift.rewards.length > 1
+        ? gift.rewards.map((reward) => `+${prizeShort(reward)}`).join(' ')
+        : gift.rewards[0].type === 'season'
+          ? `+${gift.rewards[0].amount} ${t('unitSeason')}`
+          : prizeName(gift.rewards[0]);
+    return `${t(`gift.title.${gift.id}`)} ${rewards}`;
+  };
   const status = result
-    ? t('resultLive', { reward: rewardText(result) })
+    ? [
+        t('resultLive', { reward: rewardText(result) }),
+        celebration ? giftText(celebration.gift) : '',
+      ]
+        .filter(Boolean)
+        .join(' ')
     : failed && !checkedToday
       ? t('failed')
       : unconfirmed
@@ -389,12 +417,18 @@ function DialogBody({ steamId, board, onClose, onFlipped }: Omit<CheckInBoardDia
       setPending(false);
       setFlight({ flip, prize: flip.prize !== undefined, center });
       onFlipped(player);
-      await Promise.race([wait(REVEAL_HOLD_MS), new Promise<void>((r) => (tapRef.current = r))]);
+      const claimed = claimedGift(board, player.checkInBoard);
+      const tapped = new Promise<void>((r) => (tapRef.current = r));
+      // 后面还有礼包大牌时等玩家点，平常的日子到时间自动收起
+      await (claimed ? tapped : Promise.race([wait(REVEAL_HOLD_MS), tapped]));
       tapRef.current = null;
       // 签到板在揭晓时已更新，格子位置可能变了，缩回去之前重新量
       const target = document.querySelector(`dialog[open] [data-check-in-cell="${n}"]`);
       await moveCard(target?.getBoundingClientRect() ?? from, 'out');
       setStamped(true);
+      if (claimed) {
+        setCelebration({ gift: claimed, center });
+      }
     } catch (error) {
       // 没拿到明确结果时先向服务器确认，确认期间格子保持不可点，免得重复签
       try {
@@ -446,6 +480,9 @@ function DialogBody({ steamId, board, onClose, onFlipped }: Omit<CheckInBoardDia
       </div>
 
       <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto px-4 pt-2 pb-4 [scrollbar-width:none] md:px-6 md:pb-5">
+        {board?.gift ? (
+          <GiftBar gift={board.gift} checkedToday={checkedToday} onClaim={() => void onToday()} />
+        ) : null}
         <div ref={albumRef}>
           <Album board={board} fresh={stamped} hiddenN={flightN} onToday={() => void onToday()} />
         </div>
@@ -464,6 +501,13 @@ function DialogBody({ steamId, board, onClose, onFlipped }: Omit<CheckInBoardDia
           pending={pending}
           onTap={() => tapRef.current?.()}
           cardRef={cardRef}
+        />
+      ) : null}
+      {celebration ? (
+        <GiftCelebration
+          gift={celebration.gift}
+          center={celebration.center}
+          onDone={setCelebration}
         />
       ) : null}
     </div>

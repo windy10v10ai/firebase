@@ -44,6 +44,8 @@ async function loadSharp() {
 }
 
 const hash8 = (buf) => crypto.createHash('sha256').update(buf).digest('hex').slice(0, 8);
+// game 已删掉的自定义物品：历史战绩还要显示，清单条目和图标原样保留
+const RETIRED_ITEMS = new Set(['item_armlet_plus', 'item_armlet_pro_max']);
 const isRecipe = (name) => name.startsWith('item_recipe_');
 
 /** KeyValues 顶层之下一层的块，取出其中的扁平键值；注释按词法跳过，引号里的 // 不受影响 */
@@ -197,6 +199,11 @@ async function buildManifest({
   const missing = [];
 
   for (const name of [...names].sort()) {
+    if (RETIRED_ITEMS.has(name) && previous[name]) {
+      manifest[name] = previous[name];
+      continue;
+    }
+
     const short = stripPrefix ? name.replace(/^item_/, '') : name;
     const unprefix = (value) => (stripPrefix ? value.replace(/^item_/, '') : value);
     const texture = unprefix(kv.get(name)?.AbilityTextureName ?? name);
@@ -327,7 +334,8 @@ function collectItems(npc, scripts, kv, dotaNames, csvFile) {
 
   // game 里删掉、Dota 也没有的物品不会再出现在新场次里
   for (const name of names) {
-    if (isRecipe(name) || (!kv.has(name) && !dotaNames.en.has(name))) names.delete(name);
+    const known = kv.has(name) || dotaNames.en.has(name) || RETIRED_ITEMS.has(name);
+    if (isRecipe(name) || !known) names.delete(name);
   }
   return names;
 }
