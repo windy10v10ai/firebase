@@ -38,7 +38,7 @@ jobs:
         run: npm ci --prefix api
 
       - name: Deploy to Firebase
-        uses: w9jds/firebase-action@e01972352bce28ca4658ce13d6abefd26053a4e2 # v15.37.0
+        uses: w9jds/firebase-action@1e119a521bc08f3473e7c7b882df84924449f283 # v16.0.1
         with:
           args: deploy --only functions,hosting,firestore
         env:
