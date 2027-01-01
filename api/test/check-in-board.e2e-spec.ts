@@ -172,31 +172,22 @@ describe('6 周年签到板 (e2e)', () => {
       expect(afterPlayer.memberPointTotal).toBe(beforePlayer.memberPointTotal);
     });
 
-    it('节日月份的大奖表各加一个 2000 勇士积分大奖，普通月份仍为常驻表', async () => {
+    it('1 月多一个 2000 勇士积分大奖，其他月份为常驻表', async () => {
       const steamId = 710000008;
       await createPlayer(app, { steamId });
-      const holidayMonths: [string, number][] = [
-        ['2027-01-10T08:00:00.000Z', 1],
-        ['2027-02-10T08:00:00.000Z', 6],
-        ['2027-05-10T08:00:00.000Z', 1],
-        ['2027-06-10T08:00:00.000Z', 9],
-        ['2027-10-10T08:00:00.000Z', 1],
-      ];
-
-      for (const [time, at] of holidayMonths) {
-        const response = expectStatus(await info(steamId, time), 200);
-        expect(response.body.checkInBoard.prizes).toEqual([
-          { at, type: 'season', amount: 2000 },
-          { at: 12, type: 'memberDays', amount: 1 },
-          { at: 24, type: 'resetVoucher', amount: 1 },
-        ]);
-      }
-
-      const normal = expectStatus(await info(steamId, '2027-03-10T08:00:00.000Z'), 200);
-      expect(normal.body.checkInBoard.prizes).toEqual([
+      const daily = [
         { at: 12, type: 'memberDays', amount: 1 },
         { at: 24, type: 'resetVoucher', amount: 1 },
+      ];
+
+      const january = expectStatus(await info(steamId, '2027-01-10T08:00:00.000Z'), 200);
+      expect(january.body.checkInBoard.prizes).toEqual([
+        { at: 1, type: 'season', amount: 2000 },
+        ...daily,
       ]);
+      const february = expectStatus(await info(steamId, '2027-02-20T08:00:00.000Z'), 200);
+      expect(february.body.checkInBoard.prizes).toEqual(daily);
+      expect(february.body.checkInBoard.gift).toBeUndefined();
     });
 
     it('写入后跨过 UTC 0 点：响应仍是刚写入的签到板，不是「今天未签」', async () => {
@@ -332,24 +323,40 @@ describe('6 周年签到板 (e2e)', () => {
     });
   });
 
-  describe('节日大奖', () => {
-    it('2027-02 第 6 次签到：只发 2000 勇士积分，记录里只有大奖', async () => {
+  describe('节日礼包', () => {
+    it('周年庆：预告、领取、次日不重复发，会员与积分到账', async () => {
       const steamId = 710000180;
       await createPlayer(app, { steamId });
-      await seedBoard(steamId, 5, '2027-02');
+      const gift = {
+        id: 'anniversary',
+        start: '2027-12-04',
+        end: '2027-12-10',
+        rewards: [
+          { type: 'memberDays', amount: 3 },
+          { type: 'season', amount: 2000 },
+        ],
+      };
 
-      const response = expectStatus(await checkIn(steamId, '2027-02-06T08:00:00.000Z'), 201);
+      const preview = expectStatus(await info(steamId, '2027-11-29T00:00:00.000Z'), 200);
+      expect(preview.body.checkInBoard.gift).toEqual({ ...gift, status: 'upcoming' });
+      const before = expectStatus(await info(steamId, '2027-12-04T08:00:00.000Z'), 200);
+      expect(before.body.checkInBoard.gift).toEqual({ ...gift, status: 'claimable' });
 
-      const flips = response.body.checkInBoard.flips;
-      expect(flips).toHaveLength(6);
-      expect(flips[5]).toEqual({
-        day: '2027-02-06',
-        prize: { type: 'season', amount: 2000 },
-      });
+      const first = expectStatus(await checkIn(steamId, '2027-12-04T08:00:00.000Z'), 201);
+      expect(first.body.checkInBoard.gift).toEqual({ ...gift, status: 'claimed' });
+      const second = expectStatus(await checkIn(steamId, '2027-12-05T08:00:00.000Z'), 201);
+      expect(second.body.checkInBoard.gift).toEqual({ ...gift, status: 'claimed' });
+
+      const flips: CheckInFlip[] = second.body.checkInBoard.flips;
+      const flipped = (type: string) =>
+        flips.reduce((sum, flip) => sum + (flip.type === type ? flip.amount : 0), 0);
       const player = await getPlayer(app, steamId);
-      expect(player.seasonPointTotal).toBe(2000);
-      expect(player.memberPointTotal).toBe(0);
-      expect(player.resetVoucher ?? 0).toBe(0);
+      expect(player.seasonPointTotal).toBe(2000 + flipped('season'));
+      expect(player.memberPointTotal).toBe(flipped('member'));
+      const member = await membersRepository.findById(steamId.toString());
+      expect(member.expireDate).toEqual(new Date('2027-12-07T00:00:00.000Z'));
+      const board = await boardRepository.findById(`${steamId}_2027-12`);
+      expect(board.claimedGifts).toEqual(['anniversary']);
     });
   });
 

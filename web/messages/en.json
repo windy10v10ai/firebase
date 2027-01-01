@@ -1174,7 +1174,41 @@
     "cellSeason": "Check-in #{n}: got {amount} Battle Points",
     "cellMember": "Check-in #{n}: got {amount} Member Points",
     "cellPrizeDone": "Check-in #{n}: claimed {prize}",
-    "cellPrizeLocked": "Check in {n, plural, one {# day} other {# days}} in total to claim {prize}"
+    "cellPrizeLocked": "Check in {n, plural, one {# day} other {# days}} in total to claim {prize}",
+    "gift": {
+      "name": {
+        "springFestival": "Spring Festival Gift",
+        "springBonus": "Spring Bonus Gift",
+        "aprilFools": "April Fools' Gift",
+        "labourDay": "Labour Day Gift",
+        "dragonBoat": "Holiday Gift",
+        "summerBonus": "Summer Bonus Gift",
+        "qixi": "Holiday Gift",
+        "midAutumn": "Holiday Gift",
+        "nationalDay": "Holiday Gift",
+        "autumnBonus": "Autumn Bonus Gift",
+        "anniversary": "Anniversary Gift",
+        "christmas": "Christmas Gift"
+      },
+      "title": {
+        "springFestival": "Happy Spring Festival!",
+        "springBonus": "Spring Bonus",
+        "aprilFools": "Happy April Fools' Day!",
+        "labourDay": "Happy Labour Day!",
+        "dragonBoat": "Happy holidays!",
+        "summerBonus": "Summer Bonus",
+        "qixi": "Happy holidays!",
+        "midAutumn": "Happy holidays!",
+        "nationalDay": "Happy holidays!",
+        "autumnBonus": "Autumn Bonus",
+        "anniversary": "Happy anniversary!",
+        "christmas": "Merry Christmas!"
+      },
+      "upcoming": "Starts {date}",
+      "claimable": "Check in today to claim, available through {date}",
+      "tomorrow": "Check in tomorrow to claim, available through {date}",
+      "claimed": "Claimed"
+    }
   },
   "shareCard": {
     "siteDescription": "Official site of the DOTA2 10v10 AI custom map: stats, attributes and hero awakening",

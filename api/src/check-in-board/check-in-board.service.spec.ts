@@ -1,6 +1,14 @@
 import { ConflictException, ForbiddenException } from '@nestjs/common';
+import { logger } from 'firebase-functions';
 
-import { ANNIVERSARY_PRIZES, DAILY_PRIZES, prizesFor } from './check-in-board.config';
+import {
+  ANNIVERSARY_PRIZES,
+  DAILY_PRIZES,
+  HOLIDAY_GIFTS,
+  holidayGiftEnd,
+  holidayGiftOn,
+  prizesFor,
+} from './check-in-board.config';
 import { CheckInBoardService, pickFlipCard, toDay, toPeriod } from './check-in-board.service';
 import { CheckInBoard, CheckInFlip } from './entities/check-in-board.entity';
 
@@ -49,18 +57,31 @@ describe('prizesFor', () => {
     ]);
   });
 
-  it.each([
-    ['2027-01', 1],
-    ['2027-02', 6],
-    ['2027-05', 1],
-    ['2027-06', 9],
-    ['2027-10', 1],
-  ])('%s 在常驻大奖外加第 %i 次 2000 勇士积分大奖', (period, at) => {
-    expect(prizesFor(period)).toEqual([
-      { at, type: 'season', amount: 2000 },
+  it('2027-01 在常驻大奖外加第 1 次 2000 勇士积分大奖', () => {
+    expect(prizesFor('2027-01')).toEqual([
+      { at: 1, type: 'season', amount: 2000 },
       { at: 12, type: 'memberDays', amount: 1 },
       { at: 24, type: 'resetVoucher', amount: 1 },
     ]);
+  });
+
+  it.each(['2027-02', '2027-05', '2027-06', '2027-10'])('%s 只有常驻大奖', (period) => {
+    expect(prizesFor(period)).toBe(DAILY_PRIZES);
+  });
+});
+
+describe('节日礼包配置', () => {
+  it('领取期都在单月内，预告期不与上一个节日的领取期重叠', () => {
+    HOLIDAY_GIFTS.forEach((gift, index) => {
+      expect(holidayGiftEnd(gift).slice(0, 7)).toBe(gift.start.slice(0, 7));
+      expect(holidayGiftOn(gift.start)).toBe(gift);
+      const previous = HOLIDAY_GIFTS[index - 1];
+      if (previous) {
+        const previewStart = new Date(`${gift.start}T00:00:00Z`);
+        previewStart.setUTCDate(previewStart.getUTCDate() - 5);
+        expect(toDay(previewStart) > holidayGiftEnd(previous)).toBe(true);
+      }
+    });
   });
 });
 
@@ -209,26 +230,6 @@ describe('CheckInBoardService', () => {
     });
   });
 
-  it('2027 年 2 月第 6 次签到：只发 2000 勇士积分，不抽积分牌', async () => {
-    seed(5, '2027-02-05', '2027-02');
-    const random = jest.fn(() => 0);
-
-    const board = await service.checkIn(1, new Date('2027-02-06T08:00:00Z'), random);
-
-    expect(playerService.upsertAddPoint).toHaveBeenCalledWith(
-      1,
-      { seasonPointTotal: 2000 },
-      { reason: 'check_in_board' },
-    );
-    expect(playerService.addResetVoucher).not.toHaveBeenCalled();
-    expect(membersService.addGiftDays).not.toHaveBeenCalled();
-    expect(random).not.toHaveBeenCalled();
-    expect(board.flips[5]).toEqual({
-      day: '2027-02-06',
-      prize: { type: 'season', amount: 2000 },
-    });
-  });
-
   it('1 月第 24 次签到：只发 1 张洗点券', async () => {
     seed(23, '2027-01-23', '2027-01');
 
@@ -279,5 +280,147 @@ describe('CheckInBoardService', () => {
     expect(board?.period).toBe('2026-12');
     expect(board?.prizes.map((prize) => prize.at)).toEqual([4, 12, 20, 28]);
     expect((await service.getBoard(1, new Date('2026-12-05T00:00:00Z')))?.checkedToday).toBe(false);
+  });
+
+  describe('节日礼包', () => {
+    const at = (day: string) => new Date(`${day}T08:00:00Z`);
+    const giftStatus = async (day: string) => (await service.getBoard(1, at(day)))?.gift?.status;
+
+    it('提前 5 天预告，可跨月；领取期首尾日都可领，之后不返回', async () => {
+      expect(await giftStatus('2027-04-25')).toBeUndefined();
+      expect((await service.getBoard(1, at('2027-04-26')))?.gift).toEqual({
+        id: 'labourDay',
+        start: '2027-05-01',
+        end: '2027-05-07',
+        rewards: [{ type: 'season', amount: 5000 }],
+        status: 'upcoming',
+      });
+      expect(await giftStatus('2027-04-30')).toBe('upcoming');
+      expect(await giftStatus('2027-05-01')).toBe('claimable');
+      expect(await giftStatus('2027-05-07')).toBe('claimable');
+      const after = await service.getBoard(1, at('2027-05-08'));
+      expect(after).not.toHaveProperty('gift');
+    });
+
+    it.each(['2027-05-01T00:00:00.000Z', '2027-05-07T23:59:59.999Z'])(
+      '%s 签到：翻牌照常，礼包与翻牌同一次写入并到账',
+      async (time) => {
+        const board = await service.checkIn(1, new Date(time), () => 0);
+
+        const flips = [{ day: time.slice(0, 10), type: 'season', amount: 50 }];
+        expect(board.flips).toEqual(flips);
+        expect(board.gift?.status).toBe('claimed');
+        expect(repository.create).toHaveBeenCalledTimes(1);
+        expect(repository.create).toHaveBeenCalledWith({
+          id: '1_2027-05',
+          steamId: 1,
+          period: '2027-05',
+          flips,
+          claimedGifts: ['labourDay'],
+        });
+        expect(repository.update).not.toHaveBeenCalled();
+        expect(playerService.upsertAddPoint.mock.calls.map((call) => call[1])).toEqual([
+          { seasonPointTotal: 50 },
+          { seasonPointTotal: 5000 },
+        ]);
+      },
+    );
+
+    it.each([
+      ['2027-04-30', 'upcoming'],
+      ['2027-05-08', undefined],
+    ])('领取期外 %s 签到：只发翻牌，不记领取', async (day, status) => {
+      const board = await service.checkIn(1, at(day), () => 0);
+
+      expect(board.gift?.status).toBe(status);
+      expect(repository.create.mock.calls[0][0]).not.toHaveProperty('claimedGifts');
+      expect(playerService.upsertAddPoint).toHaveBeenCalledTimes(1);
+    });
+
+    it('领取后再签到不重复发，领取期内一直返回已领取', async () => {
+      seed(1, '2027-05-01', '2027-05');
+      stored!.claimedGifts = ['labourDay'];
+      expect(await giftStatus('2027-05-07')).toBe('claimed');
+
+      const board = await service.checkIn(1, at('2027-05-02'), () => 0);
+
+      expect(board.gift?.status).toBe('claimed');
+      expect(repository.update.mock.calls[0][0].claimedGifts).toEqual(['labourDay']);
+      expect(playerService.upsertAddPoint).toHaveBeenCalledTimes(1);
+      expect(await giftStatus('2027-05-08')).toBeUndefined();
+    });
+
+    it('没有领取记录字段的已有签到板：领取期内首次签到照常领礼包', async () => {
+      seed(5, '2027-02-05', '2027-02');
+
+      const board = await service.checkIn(1, at('2027-02-06'), () => 0);
+
+      expect(board.flips[5]).toEqual({ day: '2027-02-06', type: 'season', amount: 50 });
+      expect(board.gift).toMatchObject({ id: 'springFestival', status: 'claimed' });
+      expect(repository.update.mock.calls[0][0]).toMatchObject({
+        flips: expect.arrayContaining(board.flips),
+        claimedGifts: ['springFestival'],
+      });
+      expect(playerService.upsertAddPoint).toHaveBeenLastCalledWith(
+        1,
+        { seasonPointTotal: 5000 },
+        { reason: 'check_in_board' },
+      );
+    });
+
+    it('与第 12 次大奖同一天：两份都发', async () => {
+      seed(11, '2027-11-11', '2027-11');
+
+      const board = await service.checkIn(1, at('2027-11-12'), () => 0);
+
+      expect(board.flips[11].prize).toEqual({ type: 'memberDays', amount: 1 });
+      expect(membersService.addGiftDays).toHaveBeenCalledWith(1, 1, { reason: 'check_in_board' });
+      expect(playerService.upsertAddPoint.mock.calls.map((call) => call[1])).toEqual([
+        { seasonPointTotal: 2000 },
+      ]);
+    });
+
+    it('周年庆：3 天会员和 2000 勇士积分都到账；同月的圣诞另领一次', async () => {
+      await service.checkIn(1, at('2027-12-04'), () => 0);
+
+      expect(membersService.addGiftDays).toHaveBeenCalledWith(1, 3, { reason: 'check_in_board' });
+      expect(playerService.upsertAddPoint).toHaveBeenLastCalledWith(
+        1,
+        { seasonPointTotal: 2000 },
+        { reason: 'check_in_board' },
+      );
+
+      seed(1, '2027-12-04', '2027-12');
+      stored!.claimedGifts = ['anniversary'];
+      await service.checkIn(1, at('2027-12-25'), () => 0);
+
+      expect(repository.update.mock.calls[0][0].claimedGifts).toEqual(['anniversary', 'christmas']);
+      expect(playerService.upsertAddPoint).toHaveBeenLastCalledWith(
+        1,
+        { seasonPointTotal: 3000 },
+        { reason: 'check_in_board' },
+      );
+    });
+
+    it('礼包发到一半出错：领取记录已写入，日志只列没到账的部分，错误继续抛出', async () => {
+      const errorLog = jest.spyOn(logger, 'error').mockImplementation();
+      playerService.upsertAddPoint
+        .mockResolvedValueOnce(undefined)
+        .mockRejectedValueOnce(new Error('boom'));
+
+      await expect(service.checkIn(1, at('2027-12-04'), () => 0)).rejects.toThrow('boom');
+
+      expect(repository.create.mock.calls[0][0].claimedGifts).toEqual(['anniversary']);
+      expect(membersService.addGiftDays).toHaveBeenCalledTimes(1);
+      expect(errorLog).toHaveBeenCalledWith(
+        '[Check In Board] grant failed, needs manual compensation',
+        expect.objectContaining({
+          steamId: 1,
+          giftId: 'anniversary',
+          ungranted: [{ day: '2027-12-04', prize: { type: 'season', amount: 2000 } }],
+        }),
+      );
+      errorLog.mockRestore();
+    });
   });
 });

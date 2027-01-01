@@ -11,9 +11,12 @@ import {
   CHECK_IN_BOARD_START,
   FLIP_POOL,
   FlipCard,
+  HolidayGiftId,
+  holidayGiftEnd,
+  holidayGiftOn,
   prizesFor,
 } from './check-in-board.config';
-import { CheckInBoardDto } from './dto/check-in-board.dto';
+import { CheckInBoardDto, CheckInGiftDto } from './dto/check-in-board.dto';
 import { CheckInBoard, CheckInFlip } from './entities/check-in-board.entity';
 
 const CHECK_IN_BOARD_REASON = 'check_in_board';
@@ -61,10 +64,10 @@ export class CheckInBoardService {
     }
     const period = toPeriod(now);
     const board = await this.boardRepository.findById(boardId(steamId, period));
-    return toBoardDto(period, board?.flips ?? [], now);
+    return toBoardDto(period, board?.flips ?? [], board?.claimedGifts ?? [], now);
   }
 
-  /** 完成今天的签到：大奖格只发大奖，其余由服务器抽一张积分牌，返回刚写入的签到板。 */
+  /** 完成今天的签到：大奖格只发大奖，其余由服务器抽一张积分牌，领取期内附带节日礼包，返回刚写入的签到板。 */
   async checkIn(steamId: number, now = new Date(), random = Math.random): Promise<CheckInBoardDto> {
     if (!isOpen(now)) {
       throw new ForbiddenException('check_in_closed');
@@ -93,27 +96,49 @@ export class CheckInBoardService {
       flip = { day, type: card.type, amount: card.amount };
     }
 
+    const claimedGifts = board?.claimedGifts ?? [];
+    const gift = giftDto(day, claimedGifts);
+    const claimedGift = gift?.status === 'claimable' ? gift : undefined;
+    const nextClaimedGifts = claimedGift ? [...claimedGifts, claimedGift.id] : claimedGifts;
+
     // 先落签到板再发奖：发奖中途出错最多少给一次，不会重复发
     const nextFlips = [...flips, flip];
     if (board) {
       board.flips = nextFlips;
+      if (claimedGift) {
+        board.claimedGifts = nextClaimedGifts;
+      }
       await this.boardRepository.update(board);
     } else {
-      await this.boardRepository.create({ id, steamId, period, flips: nextFlips });
-    }
-
-    try {
-      await this.grant(steamId, flip);
-    } catch (error) {
-      logger.error('[Check In Board] grant failed, needs manual compensation', {
+      await this.boardRepository.create({
+        id,
         steamId,
         period,
-        flip,
-        error,
+        flips: nextFlips,
+        ...(claimedGift && { claimedGifts: nextClaimedGifts }),
       });
-      throw error;
     }
-    return toBoardDto(period, nextFlips, now);
+
+    const grants: CheckInFlip[] = [
+      flip,
+      ...(claimedGift?.rewards ?? []).map((reward) => ({ day, prize: reward })),
+    ];
+    for (const [index, item] of grants.entries()) {
+      try {
+        await this.grant(steamId, item);
+      } catch (error) {
+        logger.error('[Check In Board] grant failed, needs manual compensation', {
+          steamId,
+          period,
+          flip,
+          giftId: claimedGift?.id,
+          ungranted: grants.slice(index),
+          error,
+        });
+        throw error;
+      }
+    }
+    return toBoardDto(period, nextFlips, nextClaimedGifts, now);
   }
 
   private async grant(steamId: number, flip: CheckInFlip): Promise<void> {
@@ -140,12 +165,40 @@ export class CheckInBoardService {
   }
 }
 
-function toBoardDto(period: string, flips: CheckInFlip[], now: Date): CheckInBoardDto {
+function toBoardDto(
+  period: string,
+  flips: CheckInFlip[],
+  claimedGifts: HolidayGiftId[],
+  now: Date,
+): CheckInBoardDto {
+  const day = toDay(now);
+  const gift = giftDto(day, claimedGifts);
   return {
     period,
-    checkedToday: flips[flips.length - 1]?.day === toDay(now),
+    checkedToday: flips[flips.length - 1]?.day === day,
     flips,
     prizes: [...prizesFor(period)],
+    ...(gift && { gift }),
+  };
+}
+
+function giftDto(day: string, claimedGifts: HolidayGiftId[]): CheckInGiftDto | undefined {
+  const gift = holidayGiftOn(day);
+  if (!gift) {
+    return undefined;
+  }
+  let status: CheckInGiftDto['status'] = 'claimable';
+  if (claimedGifts.includes(gift.id)) {
+    status = 'claimed';
+  } else if (day < gift.start) {
+    status = 'upcoming';
+  }
+  return {
+    id: gift.id,
+    start: gift.start,
+    end: holidayGiftEnd(gift),
+    rewards: [...gift.rewards],
+    status,
   };
 }
 
