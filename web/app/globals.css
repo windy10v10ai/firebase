@@ -1230,19 +1230,54 @@ header[data-transparent] .header-divider {
     filter: grayscale(1);
   }
 
+  /* 与每日翻牌的大牌同尺寸，字号与图标跟着牌宽缩放 */
   .check-in-gift-card {
     display: flex;
-    width: 13rem;
+    width: var(--card-w);
+    height: calc(var(--card-w) * 4 / 3);
     flex-direction: column;
     align-items: center;
-    gap: 12px;
-    padding: 20px 14px;
-    border-radius: 14px;
+    justify-content: center;
+    gap: calc(var(--card-w) * 0.02);
+    padding: calc(var(--card-w) * 0.04);
+    border-radius: 10px;
     border: 2px solid var(--check-in-gold-line);
     background: linear-gradient(160deg, var(--check-in-gold-top), var(--check-in-gold-bottom));
-    box-shadow: 0 0 28px color-mix(in srgb, var(--check-in-gold-line) 55%, transparent);
+    box-shadow: 0 0 24px color-mix(in srgb, var(--check-in-gold-line) 55%, transparent);
+    font-size: calc(var(--card-w) * 0.08);
+    line-height: 1.2;
     text-align: center;
+    text-wrap: balance;
     animation: check-in-pop 0.4s ease-out both;
+  }
+
+  .check-in-gift-card-title {
+    font-size: calc(var(--card-w) * 0.11);
+  }
+
+  .check-in-gift-card-amount {
+    font-size: calc(var(--card-w) * 0.22);
+    line-height: 1;
+  }
+
+  .check-in-gift-card-icon {
+    width: calc(var(--card-w) * 0.24);
+    height: calc(var(--card-w) * 0.2);
+    object-fit: contain;
+  }
+
+  /* 两项奖励时一项一行，牌高放不下两组大图标 */
+  .check-in-gift-card-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: calc(var(--card-w) * 0.04);
+  }
+
+  .check-in-gift-card-row .check-in-gift-card-icon {
+    width: calc(var(--card-w) * 0.16);
+    height: calc(var(--card-w) * 0.16);
+    flex: none;
   }
 
   .check-in-loot {

@@ -84,31 +84,38 @@ export function GiftCelebration({
   return (
     <button type="button" className="fixed inset-0 z-30 bg-black/60" onClick={() => onDone(null)}>
       <span
-        className="absolute block -translate-x-1/2 -translate-y-1/2"
+        className="check-in-cards absolute block -translate-x-1/2 -translate-y-1/2"
         style={{ left: center.x, top: center.y }}
       >
         <span className="check-in-gift-card">
-          <span className="text-xl leading-tight font-black text-balance text-heading">
+          <span className="check-in-gift-card-title font-black text-heading">
             {t(`gift.title.${gift.id}`)}
           </span>
-          {gift.rewards.map((reward) => (
-            <span key={reward.type} className="flex flex-col items-center gap-1">
-              <RewardIcon type={reward.type} className="size-12 object-contain" />
-              {reward.type === 'season' ? (
+          {gift.rewards.length > 1 ? (
+            gift.rewards.map((reward) => (
+              <span key={reward.type} className="check-in-gift-card-row font-bold text-heading">
+                <RewardIcon type={reward.type} className="check-in-gift-card-icon" />
+                <span>{prizeName(reward)}</span>
+              </span>
+            ))
+          ) : (
+            <>
+              <RewardIcon type={gift.rewards[0].type} className="check-in-gift-card-icon" />
+              {gift.rewards[0].type === 'season' ? (
                 <>
-                  <span className="text-4xl leading-none font-bold text-heading">
-                    {reward.amount}
+                  <span className="check-in-gift-card-amount font-bold text-heading">
+                    {gift.rewards[0].amount}
                   </span>
-                  <span className="text-base font-bold text-member">{t('unitSeason')}</span>
+                  <span className="font-bold text-member">{t('unitSeason')}</span>
                 </>
               ) : (
-                <span className="text-2xl leading-tight font-bold text-heading">
-                  {prizeName(reward)}
+                <span className="check-in-gift-card-title font-bold text-heading">
+                  {prizeName(gift.rewards[0])}
                 </span>
               )}
-            </span>
-          ))}
-          <span className="text-xs text-balance text-member">
+            </>
+          )}
+          <span className="text-member">
             {t('gift.arrived', { name: t(`gift.name.${gift.id}`) })}
           </span>
         </span>
