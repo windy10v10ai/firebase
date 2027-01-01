@@ -10,6 +10,7 @@ import { useLayoutEffect, useRef, useState, type RefObject } from 'react';
 import { ApiError } from '@/app/lib/api';
 import {
   CHECK_IN_BOARD_SIZE,
+  claimedGift,
   currentPeriod,
   nextPrize,
   todayPrize,
@@ -18,6 +19,7 @@ import {
   flipCheckInBoard,
   type CheckInBoard,
   type CheckInFlip,
+  type CheckInGift,
   type CheckInPrize,
   type PlayerInfo,
 } from '@/app/lib/player-info';
@@ -25,6 +27,7 @@ import { playerStateKey } from '@/app/lib/queries';
 import { GAME_ICON } from '@/config/game-icons';
 
 import BoardCell from './CheckInBoardCell';
+import { GiftBar, GiftCelebration } from './CheckInGift';
 import { useCheckInSkin, usePrizeName, usePrizeSentence } from './use-check-in-text';
 
 interface CheckInBoardDialogProps {
@@ -324,12 +327,19 @@ function DialogBody({ steamId, board, onClose, onFlipped }: Omit<CheckInBoardDia
   const [failed, setFailed] = useState(false);
   const [unconfirmed, setUnconfirmed] = useState(false);
   const [result, setResult] = useState<CheckInFlip | null>(null);
+  const [celebration, setCelebration] = useState<{
+    gift: CheckInGift;
+    center: { x: number; y: number };
+  } | null>(null);
 
   const count = board?.flips.length ?? 0;
   const full = count >= CHECK_IN_BOARD_SIZE;
   const checkedToday = board?.checkedToday ?? false;
   const status = result
-    ? t('resultLive', { reward: rewardText(result) })
+    ? [
+        t('resultLive', { reward: rewardText(result) }),
+        celebration ? t('gift.arrived', { name: t(`gift.name.${celebration.gift.id}`) }) : '',
+      ].join(' ')
     : failed && !checkedToday
       ? t('failed')
       : unconfirmed
@@ -395,6 +405,10 @@ function DialogBody({ steamId, board, onClose, onFlipped }: Omit<CheckInBoardDia
       const target = document.querySelector(`dialog[open] [data-check-in-cell="${n}"]`);
       await moveCard(target?.getBoundingClientRect() ?? from, 'out');
       setStamped(true);
+      const claimed = claimedGift(board, player.checkInBoard);
+      if (claimed) {
+        setCelebration({ gift: claimed, center });
+      }
     } catch (error) {
       // 没拿到明确结果时先向服务器确认，确认期间格子保持不可点，免得重复签
       try {
@@ -446,6 +460,7 @@ function DialogBody({ steamId, board, onClose, onFlipped }: Omit<CheckInBoardDia
       </div>
 
       <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto px-4 pt-2 pb-4 [scrollbar-width:none] md:px-6 md:pb-5">
+        {board?.gift ? <GiftBar gift={board.gift} checkedToday={checkedToday} /> : null}
         <div ref={albumRef}>
           <Album board={board} fresh={stamped} hiddenN={flightN} onToday={() => void onToday()} />
         </div>
@@ -464,6 +479,13 @@ function DialogBody({ steamId, board, onClose, onFlipped }: Omit<CheckInBoardDia
           pending={pending}
           onTap={() => tapRef.current?.()}
           cardRef={cardRef}
+        />
+      ) : null}
+      {celebration ? (
+        <GiftCelebration
+          gift={celebration.gift}
+          center={celebration.center}
+          onDone={setCelebration}
         />
       ) : null}
     </div>

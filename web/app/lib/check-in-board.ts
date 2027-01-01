@@ -1,4 +1,4 @@
-import type { CheckInBoard, CheckInPrize } from './player-info';
+import type { CheckInBoard, CheckInGift, CheckInPrize } from './player-info';
 
 /** 与 api 的 check-in-board.config.ts 的格数一致，只用来判断「已集齐」 */
 export const CHECK_IN_BOARD_SIZE = 28;
@@ -33,4 +33,12 @@ export function todayPrize(board: CheckInBoard): CheckInPrize | null {
     return null;
   }
   return board.prizes.find((item) => item.at === count + 1) ?? null;
+}
+
+/**
+ * 本次签到刚领到的节日礼包，没领到返回 null。
+ * 签到前可以没有 gift：新账号的空签到板不带礼包信息。
+ */
+export function claimedGift(before: CheckInBoard, after: CheckInBoard): CheckInGift | null {
+  return after.gift?.status === 'claimed' && before.gift?.status !== 'claimed' ? after.gift : null;
 }

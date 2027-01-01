@@ -1174,7 +1174,43 @@
     "cellSeason": "Отметка №{n}: {amount} боевых очков",
     "cellMember": "Отметка №{n}: {amount} очков подписки",
     "cellPrizeDone": "Отметка №{n}: получено — {prize}",
-    "cellPrizeLocked": "Нужно {n, plural, one {# день} few {# дня} many {# дней} other {# дня}} отметок, чтобы получить {prize}"
+    "cellPrizeLocked": "Нужно {n, plural, one {# день} few {# дня} many {# дней} other {# дня}} отметок, чтобы получить {prize}",
+    "gift": {
+      "name": {
+        "springFestival": "Подарок к китайскому Новому году",
+        "springBonus": "Весенний подарок",
+        "aprilFools": "Подарок ко Дню смеха",
+        "labourDay": "Подарок к Празднику труда",
+        "dragonBoat": "Праздничный подарок",
+        "summerBonus": "Летний подарок",
+        "qixi": "Праздничный подарок",
+        "midAutumn": "Праздничный подарок",
+        "nationalDay": "Праздничный подарок",
+        "autumnBonus": "Осенний подарок",
+        "anniversary": "Подарок к годовщине",
+        "christmas": "Рождественский подарок"
+      },
+      "title": {
+        "springFestival": "С китайским Новым годом!",
+        "springBonus": "Весенний бонус",
+        "aprilFools": "С Днём смеха!",
+        "labourDay": "С Праздником труда!",
+        "dragonBoat": "С праздником!",
+        "summerBonus": "Летний бонус",
+        "qixi": "С праздником!",
+        "midAutumn": "С праздником!",
+        "nationalDay": "С праздником!",
+        "autumnBonus": "Осенний бонус",
+        "anniversary": "С годовщиной!",
+        "christmas": "С Рождеством!"
+      },
+      "upcoming": "Начало {date}. Отметьтесь один раз в эти дни, чтобы получить подарок",
+      "claimable": "Отметьтесь сегодня и получите подарок, действует по {date}",
+      "tomorrow": "Отметьтесь завтра и получите подарок, действует по {date}",
+      "claimed": "Получено",
+      "plus": "+",
+      "arrived": "{name} уже у вас"
+    }
   },
   "shareCard": {
     "siteDescription": "Официальный сайт пользовательской карты DOTA2 10v10 AI: статистика, атрибуты и пробуждение героев",

@@ -1197,6 +1197,54 @@ header[data-transparent] .header-divider {
     animation: check-in-pop 0.4s ease-out 0.45s both;
   }
 
+  .check-in-gift {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 2px solid color-mix(in srgb, var(--check-in-ribbon-border) 55%, transparent);
+    background: var(--check-in-gold-bottom);
+    color: var(--color-muted);
+  }
+
+  .check-in-gift.is-claimable {
+    border-color: var(--check-in-gold-line);
+    box-shadow: 0 0 14px color-mix(in srgb, var(--check-in-gold-line) 35%, transparent);
+  }
+
+  .check-in-gift.is-claimable .check-in-gift-value {
+    color: var(--color-heading);
+  }
+
+  .check-in-gift.is-claimable .check-in-gift-hint {
+    font-weight: 700;
+    color: var(--color-member-strong);
+  }
+
+  .check-in-gift:not(.is-claimable) .check-in-gift-icons {
+    opacity: 0.5;
+  }
+
+  .check-in-gift.is-claimed {
+    filter: grayscale(1);
+  }
+
+  .check-in-gift-card {
+    display: flex;
+    width: 13rem;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 20px 14px;
+    border-radius: 14px;
+    border: 2px solid var(--check-in-gold-line);
+    background: linear-gradient(160deg, var(--check-in-gold-top), var(--check-in-gold-bottom));
+    box-shadow: 0 0 28px color-mix(in srgb, var(--check-in-gold-line) 55%, transparent);
+    text-align: center;
+    animation: check-in-pop 0.4s ease-out both;
+  }
+
   .check-in-loot {
     position: relative;
     border-radius: 12px;
@@ -1215,7 +1263,8 @@ header[data-transparent] .header-divider {
     .check-in-card.is-charging .check-in-card-back,
     .check-in-card.is-open,
     .check-in-card.is-open .check-in-card-back,
-    .check-in-rare-tag {
+    .check-in-rare-tag,
+    .check-in-gift-card {
       animation: none;
     }
 
