@@ -11,6 +11,28 @@ export function currentPeriod(now = new Date()): string {
   return now.toISOString().slice(0, 7);
 }
 
+/** 签到弹层头图按月份选，空类名表示沿用周年庆头图，12 月也用它 */
+export function checkInHeroClass(period: string): string {
+  switch (period.slice(5, 7)) {
+    case '01':
+      return 'check-in-hero-winter';
+    case '02':
+      return 'check-in-hero-spring-festival';
+    case '03':
+      return 'check-in-hero-spring';
+    case '07':
+    case '08':
+      return 'check-in-hero-summer';
+    case '09':
+    case '10':
+      return 'check-in-hero-autumn';
+    case '12':
+      return '';
+    default:
+      return 'check-in-hero-daily';
+  }
+}
+
 /** 新账号还没有玩家档案时的空签到板，第一次签到后由接口返回真正的签到板 */
 export function emptyCheckInBoard(): CheckInBoard {
   return { period: currentPeriod(), checkedToday: false, flips: [], prizes: [] };

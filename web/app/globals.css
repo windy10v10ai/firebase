@@ -990,6 +990,26 @@ header[data-transparent] .header-divider {
     --check-in-hero-image: url(/images/check-in/header-daily.webp);
   }
 
+  .check-in-hero-winter {
+    --check-in-hero-image: url(/images/check-in/header-winter.webp);
+  }
+
+  .check-in-hero-spring-festival {
+    --check-in-hero-image: url(/images/check-in/header-spring-festival.webp);
+  }
+
+  .check-in-hero-spring {
+    --check-in-hero-image: url(/images/check-in/header-spring.webp);
+  }
+
+  .check-in-hero-summer {
+    --check-in-hero-image: url(/images/check-in/header-summer.webp);
+  }
+
+  .check-in-hero-autumn {
+    --check-in-hero-image: url(/images/check-in/header-autumn.webp);
+  }
+
   .check-in-cards {
     --card-w: 100px;
     perspective: 900px;

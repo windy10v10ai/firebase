@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { nextPrize, todayPrize } from './check-in-board';
+import { checkInHeroClass, nextPrize, todayPrize } from './check-in-board';
 
 import type { CheckInBoard } from './player-info';
 
@@ -23,6 +23,25 @@ function boardWith(count: number): CheckInBoard {
     prizes: PRIZES,
   };
 }
+
+describe('checkInHeroClass', () => {
+  it.each([
+    ['2026-01', 'check-in-hero-winter'],
+    ['2026-02', 'check-in-hero-spring-festival'],
+    ['2026-03', 'check-in-hero-spring'],
+    ['2026-04', 'check-in-hero-daily'],
+    ['2026-05', 'check-in-hero-daily'],
+    ['2026-06', 'check-in-hero-daily'],
+    ['2026-07', 'check-in-hero-summer'],
+    ['2026-08', 'check-in-hero-summer'],
+    ['2026-09', 'check-in-hero-autumn'],
+    ['2026-10', 'check-in-hero-autumn'],
+    ['2026-11', 'check-in-hero-daily'],
+    ['2026-12', ''],
+  ])('按月份选头图 %s', (period, className) => {
+    expect(checkInHeroClass(period)).toBe(className);
+  });
+});
 
 describe('nextPrize', () => {
   it('还没签：下一个大奖是第一格大奖', () => {
