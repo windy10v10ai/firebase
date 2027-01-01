@@ -926,21 +926,7 @@ header[data-transparent] .header-divider {
     }
   }
 
-  .check-in-cell-check {
-    position: absolute;
-    top: 2px;
-    right: 2px;
-    display: grid;
-    width: 12px;
-    height: 12px;
-    place-items: center;
-    border-radius: 50%;
-    background: var(--color-member-strong);
-    color: var(--color-primary-text);
-  }
-
   .check-in-cell-today {
-    justify-content: flex-end;
     border: 1px solid color-mix(in srgb, var(--check-in-cream) 25%, transparent);
     background: url(/images/check-in/card-back.webp) center / cover;
   }
@@ -958,26 +944,9 @@ header[data-transparent] .header-divider {
     }
   }
 
-  .check-in-cell-today-label {
-    position: absolute;
-    inset-inline: 0;
-    bottom: 0;
-    padding: 6px 0 2px;
-    background: linear-gradient(transparent, rgba(0, 0, 0, 0.8) 45%);
-    font-size: 9px;
-    font-weight: 500;
-    color: var(--color-heading);
-  }
-
-  /* 大奖格底边压着奖品贴签，图标与「今天」上移，免得被贴签盖住 */
-  .check-in-cell-prize.is-today {
-    justify-content: flex-start;
-    padding-top: 14%;
-  }
-
-  .check-in-cell-prize .check-in-cell-today-label {
-    padding-bottom: 8px;
-    background: none;
+  /* 大奖日的今天格仍是牌背，金框配贴签表示今天领大奖 */
+  .check-in-cell-today.is-prize {
+    border-color: var(--check-in-gold-line);
   }
 
   .check-in-ribbon {

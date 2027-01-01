@@ -2,7 +2,7 @@
 
 /* eslint-disable @next/next/no-img-element -- 积分图标是本地静态小图，不必过 next/image 优化器 */
 
-import { Check, Crown, Ticket } from 'lucide-react';
+import { Crown, Ticket } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
 import { GAME_ICON } from '@/config/game-icons';
@@ -46,39 +46,35 @@ export default function BoardCell({
   let todayLabel: string | null = null;
   if (prize) {
     const PrizeIcon = prize.type === 'memberDays' ? Crown : Ticket;
-    tone = `check-in-cell-prize ${flip ? 'is-got' : ''} ${today ? 'is-today' : ''}`;
+    const icon =
+      prize.type === 'season' ? (
+        <img
+          src={GAME_ICON.battlePoint}
+          alt=""
+          width={32}
+          height={27}
+          className="h-[18px] w-auto"
+        />
+      ) : (
+        <PrizeIcon className="size-[18px]" aria-hidden="true" />
+      );
     if (flip) {
+      tone = 'check-in-cell-prize is-got';
       hint = t('cellPrizeDone', { n, prize: prizeName(prize) });
+      content = icon;
     } else if (today) {
+      tone = 'check-in-cell-today is-prize';
       todayLabel = t('todayCellPrize', { prize: prizeName(prize) });
+      content = null;
     } else {
+      tone = 'check-in-cell-prize';
       hint = t('cellPrizeLocked', { n, prize: prizeName(prize) });
+      content = icon;
     }
-    content = (
-      <>
-        {prize.type === 'season' ? (
-          <img
-            src={GAME_ICON.battlePoint}
-            alt=""
-            width={32}
-            height={27}
-            className="h-[18px] w-auto"
-          />
-        ) : (
-          <PrizeIcon className="size-[18px]" aria-hidden="true" />
-        )}
-        {today ? <span className="check-in-cell-today-label">{t('today')}</span> : null}
-        {flip ? (
-          <span className="check-in-cell-check">
-            <Check className="size-2" strokeWidth={4} aria-hidden="true" />
-          </span>
-        ) : null}
-      </>
-    );
   } else if (today) {
     tone = 'check-in-cell-today';
     todayLabel = t('todayCell');
-    content = <span className="check-in-cell-today-label">{t('today')}</span>;
+    content = null;
   } else if (flip) {
     tone = 'check-in-cell-done';
     const member = flip.type === 'member';
