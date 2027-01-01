@@ -417,13 +417,15 @@ function DialogBody({ steamId, board, onClose, onFlipped }: Omit<CheckInBoardDia
       setPending(false);
       setFlight({ flip, prize: flip.prize !== undefined, center });
       onFlipped(player);
-      await Promise.race([wait(REVEAL_HOLD_MS), new Promise<void>((r) => (tapRef.current = r))]);
+      const claimed = claimedGift(board, player.checkInBoard);
+      const tapped = new Promise<void>((r) => (tapRef.current = r));
+      // 后面还有礼包大牌时等玩家点，平常的日子到时间自动收起
+      await (claimed ? tapped : Promise.race([wait(REVEAL_HOLD_MS), tapped]));
       tapRef.current = null;
       // 签到板在揭晓时已更新，格子位置可能变了，缩回去之前重新量
       const target = document.querySelector(`dialog[open] [data-check-in-cell="${n}"]`);
       await moveCard(target?.getBoundingClientRect() ?? from, 'out');
       setStamped(true);
-      const claimed = claimedGift(board, player.checkInBoard);
       if (claimed) {
         setCelebration({ gift: claimed, center });
       }

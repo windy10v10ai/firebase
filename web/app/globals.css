@@ -1222,12 +1222,16 @@ header[data-transparent] .header-divider {
     color: var(--color-member-strong);
   }
 
-  .check-in-gift:not(.is-claimable) .check-in-gift-icons {
+  .check-in-gift.is-upcoming .check-in-gift-icons {
     opacity: 0.5;
   }
 
   .check-in-gift.is-claimed {
-    filter: grayscale(1);
+    border-color: var(--check-in-gold-border);
+  }
+
+  .check-in-gift.is-claimed .check-in-gift-value {
+    color: var(--color-heading);
   }
 
   /* 与每日翻牌的大牌同尺寸，版式与字号对齐「今日奖励」那张 */

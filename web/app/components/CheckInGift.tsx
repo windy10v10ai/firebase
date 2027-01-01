@@ -4,15 +4,12 @@
 
 import { Crown } from 'lucide-react';
 import { useFormatter, useTranslations } from 'next-intl';
-import { useEffect } from 'react';
 
 import { GAME_ICON } from '@/config/game-icons';
 
 import { usePrizeName, usePrizeShortName } from './use-check-in-text';
 
 import type { CheckInGift, CheckInGiftReward } from '@/app/lib/player-info';
-
-const CELEBRATE_MS = 3000;
 
 function RewardIcon({ type, className }: { type: CheckInGiftReward['type']; className: string }) {
   return type === 'season' ? (
@@ -63,7 +60,7 @@ export function GiftBar({ gift, checkedToday }: { gift: CheckInGift; checkedToda
   );
 }
 
-/** 领到礼包时的金色大牌，到时间自动收起，点一下提前收起 */
+/** 领到礼包时的金色大牌，玩家点一下收起 */
 export function GiftCelebration({
   gift,
   center,
@@ -71,17 +68,11 @@ export function GiftCelebration({
 }: {
   gift: CheckInGift;
   center: { x: number; y: number };
-  /** 要传稳定的引用，否则重渲染会让倒计时重来 */
   onDone: (next: null) => void;
 }) {
   const t = useTranslations('checkInBoard');
   const prizeName = usePrizeName();
   const prizeShort = usePrizeShortName();
-
-  useEffect(() => {
-    const timer = setTimeout(() => onDone(null), CELEBRATE_MS);
-    return () => clearTimeout(timer);
-  }, [onDone]);
 
   const [reward] = gift.rewards;
 
