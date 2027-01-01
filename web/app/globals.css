@@ -1217,6 +1217,91 @@ header[data-transparent] .header-divider {
     animation: check-in-pop 0.4s ease-out 0.45s both;
   }
 
+  .check-in-gift {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 2px solid color-mix(in srgb, var(--check-in-ribbon-border) 55%, transparent);
+    background: var(--check-in-gold-bottom);
+    color: var(--color-muted);
+  }
+
+  .check-in-gift.is-claimable {
+    border-color: var(--check-in-gold-line);
+    box-shadow: 0 0 14px color-mix(in srgb, var(--check-in-gold-line) 35%, transparent);
+  }
+
+  .check-in-gift.is-claimable .check-in-gift-value {
+    color: var(--color-heading);
+  }
+
+  .check-in-gift.is-claimable .check-in-gift-hint {
+    font-weight: 700;
+    color: var(--color-member-strong);
+  }
+
+  .check-in-gift.is-upcoming .check-in-gift-icons {
+    opacity: 0.5;
+  }
+
+  .check-in-gift.is-claimed {
+    border-color: var(--check-in-gold-border);
+  }
+
+  .check-in-gift.is-claimed .check-in-gift-value {
+    color: var(--color-heading);
+  }
+
+  /* 与每日翻牌的大牌同尺寸，版式与字号对齐「今日奖励」那张 */
+  .check-in-gift-card {
+    display: flex;
+    width: var(--card-w);
+    height: calc(var(--card-w) * 4 / 3);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 0 4px;
+    overflow: hidden;
+    border-radius: 10px;
+    border: 2px solid var(--check-in-gold-line);
+    background: linear-gradient(160deg, var(--check-in-gold-top), var(--check-in-gold-bottom));
+    box-shadow: 0 0 24px color-mix(in srgb, var(--check-in-gold-line) 55%, transparent);
+    text-align: center;
+    text-wrap: balance;
+    animation: check-in-pop 0.4s ease-out both;
+  }
+
+  .check-in-gift-card-title,
+  .check-in-gift-card-unit {
+    font-size: 0.75rem;
+    line-height: calc(1 / 0.75);
+  }
+
+  .check-in-gift-card-amount {
+    font-size: calc(var(--card-w) * 0.3);
+    line-height: 1.25;
+  }
+
+  .check-in-gift-card-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: calc(var(--card-w) * 0.03);
+    font-size: calc(var(--card-w) * 0.12);
+    line-height: 1.25;
+  }
+
+  .check-in-gift-card-row-icon {
+    width: calc(var(--card-w) * 0.16);
+    height: calc(var(--card-w) * 0.16);
+    flex: none;
+    object-fit: contain;
+  }
+
   .check-in-loot {
     position: relative;
     border-radius: 12px;
@@ -1235,7 +1320,8 @@ header[data-transparent] .header-divider {
     .check-in-card.is-charging .check-in-card-back,
     .check-in-card.is-open,
     .check-in-card.is-open .check-in-card-back,
-    .check-in-rare-tag {
+    .check-in-rare-tag,
+    .check-in-gift-card {
       animation: none;
     }
 

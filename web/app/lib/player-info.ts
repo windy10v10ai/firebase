@@ -54,11 +54,42 @@ export interface CheckInPrize {
   amount: number;
 }
 
+export type CheckInGiftId =
+  | 'springFestival'
+  | 'springBonus'
+  | 'aprilFools'
+  | 'labourDay'
+  | 'dragonBoat'
+  | 'summerBonus'
+  | 'qixi'
+  | 'midAutumn'
+  | 'nationalDay'
+  | 'autumnBonus'
+  | 'anniversary'
+  | 'christmas';
+
+export interface CheckInGiftReward {
+  type: 'season' | 'memberDays';
+  amount: number;
+}
+
+/** 节日礼包，只在预告期与领取期内返回 */
+export interface CheckInGift {
+  id: CheckInGiftId;
+  /** UTC 日期 YYYY-MM-DD */
+  start: string;
+  /** 领取期最后一天（含） */
+  end: string;
+  rewards: CheckInGiftReward[];
+  status: 'upcoming' | 'claimable' | 'claimed';
+}
+
 export interface CheckInBoard {
   period: string;
   checkedToday: boolean;
   flips: CheckInFlip[];
   prizes: CheckInPrize[];
+  gift?: CheckInGift;
 }
 
 export interface PropertyItem {
