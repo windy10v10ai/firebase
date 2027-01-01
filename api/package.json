@@ -39,7 +39,7 @@
     "firebase-admin": "^14.5.1",
     "firebase-functions": "^7.4.0",
     "nestjs-fireorm": "^1.1.1",
-    "rimraf": "^6.1.4",
+    "rimraf": "^6.1.6",
     "rxjs": "^7.8.2",
     "stripe": "^23.2.0"
   },
