@@ -318,7 +318,9 @@ describe('DailyTaskService', () => {
       })),
     });
     await service.recordGameEnd([
-      createPlayer({ dailyTask: { dayId: TODAY, taskId: 'new', star: 1, seasonPoint: 60 } }),
+      createPlayer({
+        dailyTask: { dayId: TODAY, taskId: 'general_last_hits', star: 1, seasonPoint: 60 },
+      }),
     ]);
     expect(written).toBeUndefined();
   });
@@ -368,7 +370,7 @@ describe('DailyTaskService', () => {
         createPlayer(),
         createPlayer({
           steamId: STEAM_ID + 1,
-          dailyTask: { dayId: TODAY, taskId: 'second', star: 1, seasonPoint: 60 },
+          dailyTask: { dayId: TODAY, taskId: 'general_last_hits', star: 1, seasonPoint: 60 },
         }),
       ]),
     ).resolves.toBeUndefined();

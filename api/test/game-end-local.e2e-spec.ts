@@ -3,8 +3,10 @@ import { BaseFirestoreRepository } from 'fireorm';
 import { getRepositoryToken } from 'nestjs-fireorm';
 import request from 'supertest';
 
+import { BigQueryService } from '../src/bigquery/bigquery.service';
 import { LocalRateLimit } from '../src/local-host/entities/local-rate-limit.entity';
 
+import { getTestFirestore } from './util/util-firestore';
 import {
   get,
   getLauncherApiKey,
@@ -91,6 +93,7 @@ describe('POST /api/game/end/local (e2e)', () => {
 
   afterEach(() => {
     restoreDate();
+    jest.restoreAllMocks();
   });
 
   afterAll(async () => {
@@ -455,6 +458,153 @@ describe('POST /api/game/end/local (e2e)', () => {
     expect(nextSnapshot.completedTasks).toHaveLength(1);
     expect(nextSnapshot.completedTasks[0].taskId).toBe(candidate.taskId);
   });
+
+  it('每日任务分值超过星级奖励：返回 401，整份请求的积分、任务、统计、BigQuery 与限流都不写', async () => {
+    const validSteamId = 105620071;
+    const invalidSteamId = 105620072;
+    mockDate('2026-08-16T01:00:00.000Z');
+    await createPlayer(app, { steamId: validSteamId, matchCount: 20 });
+    await createPlayer(app, { steamId: invalidSteamId, matchCount: 20 });
+    const bigQueryService = app.get(BigQueryService);
+    const recordGameEndSpy = jest.spyOn(bigQueryService, 'recordGameEnd');
+    const recordGameEndAuditSpy = jest.spyOn(bigQueryService, 'recordGameEndAudit');
+    const rateLimitRepository = app.get<BaseFirestoreRepository<LocalRateLimit>>(
+      getRepositoryToken(LocalRateLimit),
+    );
+
+    const result = await postAsLocalHost(
+      app,
+      createGameEndLocalPayload({
+        matchId: '9100000071',
+        players: [
+          {
+            steamId: validSteamId,
+            battlePoints: 260,
+            dailyTask: {
+              dayId: '20260816',
+              taskId: 'general_kills',
+              star: 1,
+              seasonPoint: 60,
+            },
+          },
+          {
+            steamId: invalidSteamId,
+            battlePoints: 261,
+            dailyTask: {
+              dayId: '20260816',
+              taskId: 'general_kills',
+              star: 1,
+              seasonPoint: 61,
+            },
+          },
+        ],
+      }),
+    );
+
+    expect(result.status).toBe(401);
+    for (const steamId of [validSteamId, invalidSteamId]) {
+      const player = await getPlayer(app, steamId);
+      expect(player.seasonPointTotal).toBe(0);
+      expect(player.matchCount).toBe(20);
+      expect(await getPlayerStatsLifetime(app, steamId)).toBeFalsy();
+      const taskDocument = await getTestFirestore()
+        .collection('PlayerDailyTasks')
+        .doc(steamId.toString())
+        .get();
+      expect(taskDocument.exists).toBe(false);
+      expect(await rateLimitRepository.findById(steamId.toString())).toBeFalsy();
+    }
+    expect(recordGameEndSpy).not.toHaveBeenCalled();
+    expect(recordGameEndAuditSpy).not.toHaveBeenCalled();
+  });
+
+  it('每日任务 ID 不在任务库：返回 401，不写任何数据', async () => {
+    const steamId = 105620073;
+    mockDate('2026-08-16T01:00:00.000Z');
+    await createPlayer(app, { steamId, matchCount: 20 });
+    const bigQueryService = app.get(BigQueryService);
+    const recordGameEndSpy = jest.spyOn(bigQueryService, 'recordGameEnd');
+    const recordGameEndAuditSpy = jest.spyOn(bigQueryService, 'recordGameEndAudit');
+    const rateLimitRepository = app.get<BaseFirestoreRepository<LocalRateLimit>>(
+      getRepositoryToken(LocalRateLimit),
+    );
+
+    const result = await postAsLocalHost(
+      app,
+      createGameEndLocalPayload({
+        matchId: '9100000073',
+        players: [
+          {
+            steamId,
+            battlePoints: 260,
+            dailyTask: {
+              dayId: '20260816',
+              taskId: 'unknown_task',
+              star: 1,
+              seasonPoint: 60,
+            },
+          },
+        ],
+      }),
+    );
+
+    expect(result.status).toBe(401);
+    const player = await getPlayer(app, steamId);
+    expect(player.seasonPointTotal).toBe(0);
+    expect(player.matchCount).toBe(20);
+    expect(await getPlayerStatsLifetime(app, steamId)).toBeFalsy();
+    const taskDocument = await getTestFirestore()
+      .collection('PlayerDailyTasks')
+      .doc(steamId.toString())
+      .get();
+    expect(taskDocument.exists).toBe(false);
+    expect(await rateLimitRepository.findById(steamId.toString())).toBeFalsy();
+    expect(recordGameEndSpy).not.toHaveBeenCalled();
+    expect(recordGameEndAuditSpy).not.toHaveBeenCalled();
+  });
+
+  it('合法的每日任务上报照常结算并记录任务', async () => {
+    const steamId = 105620074;
+    mockDate('2026-08-16T10:00:00.000Z');
+    const startResult = await get(app, gameStartUrl, { steamIds: [steamId], matchId: 9100000074 });
+    const snapshot = startResult.body.dailyTasks.find(
+      (s: { steamId: number }) => s.steamId === steamId,
+    );
+    const candidate = snapshot.candidates[0];
+
+    const result = await postAsLocalHost(
+      app,
+      createGameEndLocalPayload({
+        matchId: '9100000074',
+        players: [
+          {
+            steamId,
+            battlePoints: 100 + candidate.rewardSeasonPoint,
+            dailyTask: {
+              dayId: snapshot.dayId,
+              taskId: candidate.taskId,
+              star: candidate.star,
+              seasonPoint: candidate.rewardSeasonPoint,
+            },
+          },
+        ],
+      }),
+    );
+
+    expect(result.status).toBe(201);
+    const player = await getPlayer(app, steamId);
+    expect(player.seasonPointTotal).toBe(100 + candidate.rewardSeasonPoint);
+    expect(player.matchCount).toBe(1);
+    const taskDocument = await getTestFirestore()
+      .collection('PlayerDailyTasks')
+      .doc(steamId.toString())
+      .get();
+    expect(taskDocument.get('completedTasks')).toEqual([
+      { taskId: candidate.taskId, star: candidate.star },
+    ]);
+    expect(taskDocument.get('todaySeasonPoint')).toBe(candidate.rewardSeasonPoint);
+  });
+
   it('记录边缘透传的来源地址与国家', async () => {
     const steamId = 105620020;
     await createPlayer(app, { steamId, matchCount: 20 });
@@ -496,6 +646,7 @@ describe('POST /api/game/end/local 启动器来源 (e2e)', () => {
 
   afterEach(() => {
     restoreDate();
+    jest.restoreAllMocks();
   });
 
   afterAll(async () => {

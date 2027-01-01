@@ -1,4 +1,5 @@
-import { BadRequestException } from '@nestjs/common';
+import { BadRequestException, UnauthorizedException } from '@nestjs/common';
+import { logger } from 'firebase-functions';
 
 import { GameEndDto, GameEndPlayerDto } from '../analytics/dto/game-end-dto';
 import { SERVER_TYPE } from '../util/secret/secret.service';
@@ -153,6 +154,133 @@ describe('LocalHostService', () => {
 
     expect(playerService.upsertGameEnd).not.toHaveBeenCalled();
     expect(dailyTaskService.recordGameEnd).not.toHaveBeenCalled();
+  });
+
+  describe('每日任务上报校验', () => {
+    const overLimitCases: [number, number][] = [
+      [1, 61],
+      [2, 81],
+      [3, 101],
+    ];
+    const validCases: [number, number][] = [
+      [1, 60],
+      [2, 80],
+      [3, 100],
+      [3, 50],
+    ];
+
+    afterEach(() => {
+      jest.restoreAllMocks();
+    });
+
+    it.each(overLimitCases)(
+      '%i 星上报 %i 分：返回 401，不写任何数据并记录 warn',
+      async (star, seasonPoint) => {
+        const warnSpy = jest.spyOn(logger, 'warn').mockImplementation(() => undefined);
+        const { service, playerService, dailyTaskService, bigQueryService, store } =
+          createService();
+        const gameEnd = createGameEndDto({
+          players: [
+            createPlayerDto({
+              dailyTask: { dayId: '20261021', taskId: 'general_kills', star, seasonPoint },
+            }),
+          ],
+        });
+
+        await expect(service.recordGameEnd(gameEnd, GAME_ID)).rejects.toThrow(
+          UnauthorizedException,
+        );
+
+        expect(warnSpy).toHaveBeenCalledWith('game/end: invalid daily task', {
+          steamId: 1,
+          taskId: 'general_kills',
+          star,
+          seasonPoint,
+        });
+        expect(playerService.findBySteamId).not.toHaveBeenCalled();
+        expect(playerService.upsertGameEnd).not.toHaveBeenCalled();
+        expect(dailyTaskService.recordGameEnd).not.toHaveBeenCalled();
+        expect(bigQueryService.recordGameEndAudit).not.toHaveBeenCalled();
+        expect(store.size).toBe(0);
+      },
+    );
+
+    it('未知任务 ID：返回 401，不写任何数据并记录 warn', async () => {
+      const warnSpy = jest.spyOn(logger, 'warn').mockImplementation(() => undefined);
+      const { service, playerService, dailyTaskService, bigQueryService, store } = createService();
+      const gameEnd = createGameEndDto({
+        players: [
+          createPlayerDto({
+            dailyTask: {
+              dayId: '20261021',
+              taskId: 'unknown_task',
+              star: 1,
+              seasonPoint: 60,
+            },
+          }),
+        ],
+      });
+
+      await expect(service.recordGameEnd(gameEnd, GAME_ID)).rejects.toThrow(UnauthorizedException);
+
+      expect(warnSpy).toHaveBeenCalledWith('game/end: invalid daily task', {
+        steamId: 1,
+        taskId: 'unknown_task',
+        star: 1,
+        seasonPoint: 60,
+      });
+      expect(playerService.upsertGameEnd).not.toHaveBeenCalled();
+      expect(dailyTaskService.recordGameEnd).not.toHaveBeenCalled();
+      expect(bigQueryService.recordGameEndAudit).not.toHaveBeenCalled();
+      expect(store.size).toBe(0);
+    });
+
+    it('任一玩家每日任务非法时整份请求都不写入', async () => {
+      const warnSpy = jest.spyOn(logger, 'warn').mockImplementation(() => undefined);
+      const { service, playerService, dailyTaskService, bigQueryService, store } = createService();
+      const gameEnd = createGameEndDto({
+        players: [
+          createPlayerDto({
+            steamId: 1,
+            dailyTask: { dayId: '20261021', taskId: 'general_kills', star: 1, seasonPoint: 60 },
+          }),
+          createPlayerDto({
+            steamId: 2,
+            dailyTask: { dayId: '20261021', taskId: 'general_kills', star: 1, seasonPoint: 61 },
+          }),
+        ],
+      });
+
+      await expect(service.recordGameEnd(gameEnd, GAME_ID)).rejects.toThrow(UnauthorizedException);
+
+      expect(warnSpy).toHaveBeenCalledTimes(1);
+      expect(warnSpy).toHaveBeenCalledWith('game/end: invalid daily task', {
+        steamId: 2,
+        taskId: 'general_kills',
+        star: 1,
+        seasonPoint: 61,
+      });
+      expect(playerService.upsertGameEnd).not.toHaveBeenCalled();
+      expect(dailyTaskService.recordGameEnd).not.toHaveBeenCalled();
+      expect(bigQueryService.recordGameEndAudit).not.toHaveBeenCalled();
+      expect(store.size).toBe(0);
+    });
+
+    it.each(validCases)('%i 星上报 %i 分：照常结算', async (star, seasonPoint) => {
+      const { service, playerService, dailyTaskService } = createService();
+      const gameEnd = createGameEndDto({
+        players: [
+          createPlayerDto({
+            dailyTask: { dayId: '20261021', taskId: 'general_kills', star, seasonPoint },
+          }),
+        ],
+      });
+
+      await service.recordGameEnd(gameEnd, GAME_ID);
+
+      expect(playerService.upsertGameEnd).toHaveBeenCalledWith(1, true, 200, false, false, GAME_ID);
+      expect(dailyTaskService.recordGameEnd).toHaveBeenCalledWith(gameEnd.players);
+    });
   });
 
   it('冷却窗口内重复结算（不同 matchId）拒绝', async () => {
@@ -319,7 +447,7 @@ describe('LocalHostService', () => {
       players: [
         createPlayerDto({
           battlePoints: 20000000,
-          dailyTask: { dayId: '20261021', taskId: 'kills', star: 1, seasonPoint: 100 },
+          dailyTask: { dayId: '20261021', taskId: 'general_kills', star: 1, seasonPoint: 60 },
         }),
       ],
     });
