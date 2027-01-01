@@ -47,10 +47,11 @@ export function GiftBar({ gift, checkedToday }: { gift: CheckInGift; checkedToda
       <div className="flex min-w-0 flex-col gap-0.5">
         <p className="flex flex-wrap items-baseline gap-x-2.5 text-sm font-bold">
           <span className="text-heading">{t(`name.${gift.id}`)}</span>
-          <span className="check-in-gift-value flex flex-wrap items-baseline gap-x-1">
-            {gift.rewards.map((reward, index) => (
+          <span
+            className={`check-in-gift-value flex flex-col ${gift.rewards.length > 1 ? 'basis-full' : ''}`}
+          >
+            {gift.rewards.map((reward) => (
               <span key={reward.type} className="whitespace-nowrap">
-                {index > 0 ? <span className="mr-1 font-normal">{t('plus')}</span> : null}
                 {prizeName(reward)}
               </span>
             ))}
@@ -98,7 +99,7 @@ export function GiftCelebration({
             gift.rewards.map((item) => (
               <span key={item.type} className="check-in-gift-card-row font-bold text-heading">
                 <RewardIcon type={item.type} className="check-in-gift-card-row-icon" />
-                <span>+{prizeShort(item)}</span>
+                <span>{prizeShort(item)}</span>
               </span>
             ))
           ) : (
