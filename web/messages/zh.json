@@ -1204,11 +1204,11 @@
         "anniversary": "周年庆快乐！",
         "christmas": "圣诞快乐！"
       },
-      "upcoming": "{date}开始，期间签到一次即可领取",
-      "claimable": "今天签到即可领取，{date}前有效",
-      "tomorrow": "明天签到即可领取，{date}前有效",
+      "upcoming": "{date}开始，活动期间签到一次就能领",
+      "claimable": "今天签到就能领，{date}截止",
+      "tomorrow": "明天签到就能领，{date}截止",
       "claimed": "已领取",
-      "plus": "加",
+      "plus": "+",
       "arrived": "{name}已到账"
     }
   },
