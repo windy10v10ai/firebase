@@ -4,7 +4,7 @@
 
 /** 生成时 game 仓库的位置，下次同步时用它算出变更说明。必定是 develop 上的提交 */
 export const AWAKEN_SOURCE = {
-  gameCommit: '87bc43b631623f936587ae2b2816cef810182588',
+  gameCommit: '9490ed149e183fffecfb48d66ef3bf77a0bc4957',
   dotaVersion: '7.42a',
 } as const;
 
@@ -85,6 +85,35 @@ export interface AwakenHero {
 
 /** 顺序照 game 的 AWAKEN_ABILITIES，排序规则见 game 仓库 awaken-ability skill */
 export const AWAKEN_HEROES: AwakenHero[] = [
+  {
+    heroName: 'npc_dota_hero_wisp',
+    abilityName: 'special_bonus_unique_wisp_upgrade',
+    freeTrial: true,
+    art: 'wisp.ecd824d6.webp',
+    icon: 'wisp_tether.bf34ecc9.webp',
+    name: { zh: '艾欧', en: 'Io', ru: 'Io' },
+    title: {
+      zh: "<font color='#d000ff'>羁绊 觉醒</font>",
+      en: "<font color='#d000ff'>Tether Awakened</font>",
+      ru: "<font color='#d000ff'>Tether: пробуждение</font>",
+    },
+    desc: {
+      zh: '羁绊连接期间，艾欧的移动速度与队友一致，不受上限限制。<br>队友受到的伤害降低 20%，其中一半由艾欧承担。<br>艾欧承担的伤害不受自身护甲和魔抗影响，也不会使艾欧阵亡。<br>羁绊的生命/魔法恢复传递提高 40%。',
+      en: "While tethered, Io's movement speed matches its ally's and ignores the movement speed limit.<br>The tethered ally takes 20% less damage, and Io bears half of the prevented damage.<br>Damage Io bears ignores Io's own armor and magic resistance and cannot kill Io.<br>Tether's health and mana transfer is increased by 40%.",
+      ru: 'Пока действует Tether, скорость передвижения Io равна скорости союзника и не ограничена пределом.<br>Получаемый союзником урон снижен на 20%, при этом Io берёт на себя половину предотвращённого урона.<br>Урон, который берёт на себя Io, не снижается его бронёй и сопротивлением магии и не может убить Io.<br>Передача здоровья и маны от Tether увеличена на 40%.',
+    },
+    ability: {
+      behavior: 'passive',
+      targeting: null,
+      damageType: null,
+      piercesImmunity: null,
+      dispellable: null,
+      values: [],
+      cooldown: null,
+      manaCost: null,
+      lore: null,
+    },
+  },
   {
     heroName: 'npc_dota_hero_medusa',
     abilityName: 'medusa_split_shot_awaken',
@@ -334,35 +363,6 @@ export const AWAKEN_HEROES: AwakenHero[] = [
       ],
       cooldown: ['22', '19', '16', '13', '10'],
       manaCost: ['90', '100', '110', '120', '130'],
-      lore: null,
-    },
-  },
-  {
-    heroName: 'npc_dota_hero_antimage',
-    abilityName: 'special_bonus_unique_antimage_mana_suppression_awaken',
-    freeTrial: true,
-    art: 'antimage.4b96c7dc.webp',
-    icon: 'antimage_blink.1e48365e.webp',
-    name: { zh: '敌法师', en: 'Anti-Mage', ru: 'Anti-Mage' },
-    title: {
-      zh: "<font color='#d000ff'>法力禁域 觉醒</font>",
-      en: "<font color='#d000ff'>Mana Suppression Awakened</font>",
-      ru: "<font color='#d000ff'>Подавление маны: пробуждение</font>",
-    },
-    desc: {
-      zh: "施放闪烁后，附近<font color='#FFFFFF'><b>600</b></font>范围内的敌方英雄立刻损失<font color='#FFFFFF'><b>50%</b></font>当前魔法，<font color='#FFFFFF'><b>4</b></font>秒内无法回复魔法。<br>法力虚空对范围内每个敌方英雄按其自身损失的魔法造成伤害。<br>施放闪烁后，自动施放法术反制。",
-      en: "After casting Blink, enemy heroes within <font color='#FFFFFF'><b>600</b></font> instantly lose <font color='#FFFFFF'><b>50%</b></font> of their current mana and cannot regain mana for <font color='#FFFFFF'><b>4</b></font> seconds.<br>Mana Void deals damage to each enemy hero in the area based on that hero's own missing mana.<br>After casting Blink, Counterspell is cast automatically.",
-      ru: "После применения Скачка вражеские герои в радиусе <font color='#FFFFFF'><b>600</b></font> мгновенно теряют <font color='#FFFFFF'><b>50%</b></font> текущей маны и не могут восстанавливать ману <font color='#FFFFFF'><b>4</b></font> сек.<br>Пустота маны наносит урон каждому вражескому герою в области по его собственной недостающей мане.<br>После применения Скачка автоматически применяется Контрзаклинание.",
-    },
-    ability: {
-      behavior: 'passive',
-      targeting: null,
-      damageType: null,
-      piercesImmunity: null,
-      dispellable: null,
-      values: [],
-      cooldown: null,
-      manaCost: null,
       lore: null,
     },
   },
@@ -659,6 +659,35 @@ export const AWAKEN_HEROES: AwakenHero[] = [
       zh: "球状闪电伤害敌方英雄后，将其拉向蓝猫并使其无法行动，持续时间为电子涡流的<font color='#FFFFFF'><b>50%</b></font>。<br>需已学习电子涡流。同一英雄在3秒内最多触发一次，小兵、幻象和<font color='#FFCC66'>魔法免疫</font>的单位不会触发。",
       en: "After Ball Lightning damages an enemy hero, that hero is pulled toward Storm Spirit and cannot act for <font color='#FFFFFF'><b>50%</b></font> of Electric Vortex's duration.<br>Requires Electric Vortex to be learned. Each hero can be triggered at most once every 3 seconds. Creeps, illusions and <font color='#FFCC66'>spell immune</font> units are not affected.",
       ru: "После того как Шаровая молния наносит урон вражескому герою, он притягивается к Storm Spirit и не может действовать в течение <font color='#FFFFFF'><b>50%</b></font> длительности Электрического вихря.<br>Требуется изученный Электрический вихрь. Каждый герой может быть затронут не чаще одного раза за 3 сек. Крипы, иллюзии и цели с <font color='#FFCC66'>невосприимчивостью к магии</font> не затрагиваются.",
+    },
+    ability: {
+      behavior: 'passive',
+      targeting: null,
+      damageType: null,
+      piercesImmunity: null,
+      dispellable: null,
+      values: [],
+      cooldown: null,
+      manaCost: null,
+      lore: null,
+    },
+  },
+  {
+    heroName: 'npc_dota_hero_antimage',
+    abilityName: 'special_bonus_unique_antimage_mana_suppression_awaken',
+    freeTrial: false,
+    art: 'antimage.4b96c7dc.webp',
+    icon: 'antimage_blink.1e48365e.webp',
+    name: { zh: '敌法师', en: 'Anti-Mage', ru: 'Anti-Mage' },
+    title: {
+      zh: "<font color='#d000ff'>法力禁域 觉醒</font>",
+      en: "<font color='#d000ff'>Mana Suppression Awakened</font>",
+      ru: "<font color='#d000ff'>Подавление маны: пробуждение</font>",
+    },
+    desc: {
+      zh: "施放闪烁后，附近<font color='#FFFFFF'><b>600</b></font>范围内的敌方英雄立刻损失<font color='#FFFFFF'><b>50%</b></font>当前魔法，<font color='#FFFFFF'><b>4</b></font>秒内无法回复魔法。<br>法力虚空对范围内每个敌方英雄按其自身损失的魔法造成伤害。<br>施放闪烁后，自动施放法术反制。",
+      en: "After casting Blink, enemy heroes within <font color='#FFFFFF'><b>600</b></font> instantly lose <font color='#FFFFFF'><b>50%</b></font> of their current mana and cannot regain mana for <font color='#FFFFFF'><b>4</b></font> seconds.<br>Mana Void deals damage to each enemy hero in the area based on that hero's own missing mana.<br>After casting Blink, Counterspell is cast automatically.",
+      ru: "После применения Скачка вражеские герои в радиусе <font color='#FFFFFF'><b>600</b></font> мгновенно теряют <font color='#FFFFFF'><b>50%</b></font> текущей маны и не могут восстанавливать ману <font color='#FFFFFF'><b>4</b></font> сек.<br>Пустота маны наносит урон каждому вражескому герою в области по его собственной недостающей мане.<br>После применения Скачка автоматически применяется Контрзаклинание.",
     },
     ability: {
       behavior: 'passive',
