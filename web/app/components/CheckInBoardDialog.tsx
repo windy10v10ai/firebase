@@ -480,7 +480,9 @@ function DialogBody({ steamId, board, onClose, onFlipped }: Omit<CheckInBoardDia
       </div>
 
       <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto px-4 pt-2 pb-4 [scrollbar-width:none] md:px-6 md:pb-5">
-        {board?.gift ? <GiftBar gift={board.gift} checkedToday={checkedToday} /> : null}
+        {board?.gift ? (
+          <GiftBar gift={board.gift} checkedToday={checkedToday} onClaim={() => void onToday()} />
+        ) : null}
         <div ref={albumRef}>
           <Album board={board} fresh={stamped} hiddenN={flightN} onToday={() => void onToday()} />
         </div>

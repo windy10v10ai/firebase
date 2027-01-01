@@ -20,7 +20,16 @@ function RewardIcon({ type, className }: { type: CheckInGiftReward['type']; clas
 }
 
 /** 签到板上方的节日礼包条 */
-export function GiftBar({ gift, checkedToday }: { gift: CheckInGift; checkedToday: boolean }) {
+export function GiftBar({
+  gift,
+  checkedToday,
+  onClaim,
+}: {
+  gift: CheckInGift;
+  checkedToday: boolean;
+  /** 今天签到就能领时，点礼包条等同点今天的格子 */
+  onClaim: () => void;
+}) {
   const t = useTranslations('checkInBoard.gift');
   const format = useFormatter();
   const prizeName = usePrizeName();
@@ -56,6 +65,14 @@ export function GiftBar({ gift, checkedToday }: { gift: CheckInGift; checkedToda
         </p>
         <p className="check-in-gift-hint text-xs">{hint}</p>
       </div>
+      {gift.status === 'claimable' && !checkedToday ? (
+        <button
+          type="button"
+          className="absolute inset-0 cursor-pointer rounded-[inherit]"
+          aria-label={`${t(`name.${gift.id}`)} ${hint}`}
+          onClick={onClaim}
+        />
+      ) : null}
     </div>
   );
 }
