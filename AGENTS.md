@@ -8,14 +8,11 @@ Reusable task instructions live in `.claude/skills/<name>/SKILL.md`. Read the ma
 
 | Skill | Task |
 |---|---|
-| `account-migration` | Move a player's data from one Steam ID to another |
-| `cheat-handling` | Handle accounts that abused settlement or tampered with reported points |
 | `debug-evidence` | Investigate production faults, local failures, login problems, slow endpoints |
 | `dependency-upgrade` | Triage Dependabot PRs and security alerts |
 | `deploy-monitor` | Watch the API after a deploy for new problems |
 | `design-docs` | Decide where `docs/` content goes, slim finished design docs |
 | `doc-update` | Record corrections and new conventions in CLAUDE.md or SKILL.md |
-| `feedback-review` | Summarize and analyze player feedback |
 | `game-sync` | Sync awakening, item, wiki and hero data from the game repo into the website |
 | `impeccable` | Design critique, audit, polish or redesign of website or launcher UI |
 | `issue-spec`, `issue-impl`, `issue-autorun` | Hand issues to agents: write the spec, implement one, run a batch |
