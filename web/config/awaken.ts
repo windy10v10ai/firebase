@@ -98,9 +98,9 @@ export const AWAKEN_HEROES: AwakenHero[] = [
       ru: "<font color='#d000ff'>Tether: пробуждение</font>",
     },
     desc: {
-      zh: '羁绊连接期间，艾欧的移动速度与队友一致，不受上限限制。<br>队友受到的伤害降低 20%，其中一半由艾欧承担。<br>艾欧承担的伤害不受自身护甲和魔抗影响，也不会使艾欧阵亡。<br>羁绊的生命/魔法恢复传递提高 40%。',
-      en: "While tethered, Io's movement speed matches its ally's and ignores the movement speed limit.<br>The tethered ally takes 20% less damage, and Io bears half of the prevented damage.<br>Damage Io bears ignores Io's own armor and magic resistance and cannot kill Io.<br>Tether's health and mana transfer is increased by 40%.",
-      ru: 'Пока действует Tether, скорость передвижения Io равна скорости союзника и не ограничена пределом.<br>Получаемый союзником урон снижен на 20%, при этом Io берёт на себя половину предотвращённого урона.<br>Урон, который берёт на себя Io, не снижается его бронёй и сопротивлением магии и не может убить Io.<br>Передача здоровья и маны от Tether увеличена на 40%.',
+      zh: '羁绊连接期间，艾欧的移动速度与队友一致，不受上限限制。<br>队友受到的伤害降低 20%，其中一半由艾欧承担。<br>艾欧承担的伤害不受自身护甲和魔抗影响，也不会使艾欧阵亡。<br>羁绊的生命/魔法恢复传递提高 40%。<br>羁绊的断开距离提高 600。',
+      en: "While tethered, Io's movement speed matches its ally's and ignores the movement speed limit.<br>The tethered ally takes 20% less damage, and Io bears half of the prevented damage.<br>Damage Io bears ignores Io's own armor and magic resistance and cannot kill Io.<br>Tether's health and mana transfer is increased by 40%.<br>Tether's break distance is increased by 600.",
+      ru: 'Пока действует Tether, скорость передвижения Io равна скорости союзника и не ограничена пределом.<br>Получаемый союзником урон снижен на 20%, при этом Io берёт на себя половину предотвращённого урона.<br>Урон, который берёт на себя Io, не снижается его бронёй и сопротивлением магии и не может убить Io.<br>Передача здоровья и маны от Tether увеличена на 40%.<br>Дистанция разрыва Tether увеличена на 600.',
     },
     ability: {
       behavior: 'passive',
