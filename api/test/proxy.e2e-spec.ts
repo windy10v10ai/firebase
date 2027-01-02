@@ -271,6 +271,46 @@ describe('ProxyController (e2e)', () => {
       expect(res.status).toBe(200);
       expect(res.text).toContain('ERR:bad_request');
     });
+
+    it('每日任务分值超额时代发返回 ERR:unauthorized，不写任何数据', async () => {
+      const invalidSteamId = 310030007;
+      await createPlayer(app, { steamId: invalidSteamId, matchCount: 20 });
+      const res = await request(app.getHttpServer())
+        .get('/api/proxy/game-end-local-post')
+        .query({
+          requestId: 'p_2_3',
+          body: encode({
+            ...payload,
+            matchId: '9200000003',
+            players: [
+              {
+                ...payload.players[0],
+                steamId: invalidSteamId,
+                battlePoints: 261,
+                dailyTask: {
+                  dayId: '20260816',
+                  taskId: 'general_kills',
+                  star: 1,
+                  seasonPoint: 61,
+                },
+              },
+            ],
+          }),
+          apiKey: localKey,
+        });
+
+      expect(res.status).toBe(200);
+      expect(res.text).toContain('ERR:unauthorized');
+      const player = await getPlayer(app, invalidSteamId);
+      expect(player.seasonPointTotal).toBe(0);
+      expect(player.matchCount).toBe(20);
+      expect(await getPlayerStatsLifetime(app, invalidSteamId)).toBeFalsy();
+      const taskDocument = await getTestFirestore()
+        .collection('PlayerDailyTasks')
+        .doc(invalidSteamId.toString())
+        .get();
+      expect(taskDocument.exists).toBe(false);
+    });
   });
 
   describe('玩家写入', () => {

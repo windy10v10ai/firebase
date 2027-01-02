@@ -1,11 +1,11 @@
 {
   "art": {
+    "npc_dota_hero_wisp": "wisp.ecd824d6.webp",
     "npc_dota_hero_medusa": "medusa.50f5a0c3.webp",
     "npc_dota_hero_huskar": "huskar.8424523f.webp",
     "npc_dota_hero_tidehunter": "tidehunter.4adeefe6.webp",
     "npc_dota_hero_monkey_king": "monkey_king.c1d91ac3.webp",
     "npc_dota_hero_spirit_breaker": "spirit_breaker.8e691f0e.webp",
-    "npc_dota_hero_antimage": "antimage.4b96c7dc.webp",
     "npc_dota_hero_phantom_assassin": "phantom_assassin.46cbb659.webp",
     "npc_dota_hero_morphling": "morphling.8de7549f.webp",
     "npc_dota_hero_juggernaut": "juggernaut.3e6f5235.webp",
@@ -13,6 +13,7 @@
     "npc_dota_hero_centaur": "centaur.e5d6c053.webp",
     "npc_dota_hero_rattletrap": "rattletrap.d675296a.webp",
     "npc_dota_hero_storm_spirit": "storm_spirit.d1a722c4.webp",
+    "npc_dota_hero_antimage": "antimage.4b96c7dc.webp",
     "npc_dota_hero_terrorblade": "terrorblade.38c7a323.webp",
     "npc_dota_hero_bounty_hunter": "bounty_hunter.a8cac8de.webp",
     "npc_dota_hero_nyx_assassin": "nyx_assassin.29612b0f.webp",
@@ -50,12 +51,12 @@
     "npc_dota_hero_slark": "slark.af0aa43b.webp"
   },
   "icons": {
+    "wisp_tether": "wisp_tether.bf34ecc9.webp",
     "medusa_split_shot": "medusa_split_shot.3ddfcaec.webp",
     "huskar_life_break": "huskar_life_break.8ceaf97a.webp",
     "tidehunter_anchor_smash": "tidehunter_anchor_smash.ed73b9c5.webp",
     "monkey_king_wukongs_command_ti9": "monkey_king_wukongs_command_ti9.153fc5d1.webp",
     "spirit_breaker_charge_of_darkness": "spirit_breaker_charge_of_darkness.00290727.webp",
-    "antimage_blink": "antimage_blink.1e48365e.webp",
     "phantom_assassin_stifling_dagger": "phantom_assassin_stifling_dagger.184b8fd5.webp",
     "morphling_replicate": "morphling_replicate.7442be5a.webp",
     "juggernaut_blade_fury_immortal_crimson": "juggernaut_blade_fury_immortal_crimson.65715ed0.webp",
@@ -63,6 +64,7 @@
     "centaur_double_edge": "centaur_double_edge.26a131eb.webp",
     "rattletrap_overclocking": "rattletrap_overclocking.6017c7b3.webp",
     "storm_spirit_ball_lightning": "storm_spirit_ball_lightning.e60832b8.webp",
+    "antimage_blink": "antimage_blink.1e48365e.webp",
     "terrorblade_sunder": "terrorblade_sunder.81abec5d.webp",
     "bounty_hunter_track": "bounty_hunter_track.ee84d8d3.webp",
     "nyx_assassin_burrow": "nyx_assassin_burrow.a289b3f2.webp",

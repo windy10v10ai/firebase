@@ -1,12 +1,12 @@
 // 本文件由 web/scripts/awaken-sync.mjs 生成，不要手改。
 
 export const AWAKEN_HERO_NAMES: readonly string[] = [
+  'npc_dota_hero_wisp',
   'npc_dota_hero_medusa',
   'npc_dota_hero_huskar',
   'npc_dota_hero_tidehunter',
   'npc_dota_hero_monkey_king',
   'npc_dota_hero_spirit_breaker',
-  'npc_dota_hero_antimage',
   'npc_dota_hero_phantom_assassin',
   'npc_dota_hero_morphling',
   'npc_dota_hero_juggernaut',
@@ -14,6 +14,7 @@ export const AWAKEN_HERO_NAMES: readonly string[] = [
   'npc_dota_hero_centaur',
   'npc_dota_hero_rattletrap',
   'npc_dota_hero_storm_spirit',
+  'npc_dota_hero_antimage',
   'npc_dota_hero_terrorblade',
   'npc_dota_hero_bounty_hunter',
   'npc_dota_hero_nyx_assassin',

@@ -41,7 +41,7 @@ describe('buildGameEndRows', () => {
         totalGoldEarned: 40_000,
         stuns: 12.5,
         items: ['item_blink', ''],
-        dailyTask: { dayId: '20260930', taskId: 't', star: 3, seasonPoint: 50 },
+        dailyTask: { dayId: '20260930', taskId: 'general_kills', star: 3, seasonPoint: 50 },
       },
       {
         steamId: 0,

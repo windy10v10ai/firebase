@@ -1,4 +1,4 @@
-import { BadRequestException, Injectable } from '@nestjs/common';
+import { BadRequestException, Injectable, UnauthorizedException } from '@nestjs/common';
 import { logger } from 'firebase-functions';
 import { BaseFirestoreRepository } from 'fireorm';
 import { InjectRepository } from 'nestjs-fireorm';
@@ -7,6 +7,7 @@ import { GameEndDto, GameEndPlayerDto } from '../analytics/dto/game-end-dto';
 import { BigQueryService } from '../bigquery/bigquery.service';
 import { GameEndAuditDecision } from '../bigquery/game-end-audit-row';
 import { GameEndRecordContext } from '../bigquery/game-end-rows';
+import { DAILY_TASKS, STAR_REWARDS } from '../daily-task/config/tasks';
 import { DailyTaskService } from '../daily-task/services/daily-task.service';
 import { GameEndSettlement, buildSettledGameEnd } from '../game/game-end-settlement';
 import { PlayerService } from '../player/player.service';
@@ -25,6 +26,7 @@ const LOCAL_DAILY_ORDER_CAP = 10;
 const IP_ACTIVITY_MAX = 30;
 const IP_ACTIVITY_STALE_MS = 30 * 24 * 60 * 60 * 1000;
 const OTHER_IP = 'other';
+const DAILY_TASK_IDS = new Set(DAILY_TASKS.map((task) => task.id));
 
 // 检查结果：ok=false 时 reason 说明原因；ok=true 时 current/counters
 // 是 savePlayerGameEnd 落盘要用的数据。不管 ok 是什么，两个字段都在，
@@ -139,6 +141,27 @@ function mergeIpActivity(
   return entries;
 }
 
+// 每日任务奖励由客户端上报，异常值按非法请求整单拒绝，且必须早于任何落库与限流占位
+function assertValidDailyTasks(gameEnd: GameEndDto): void {
+  let invalid = false;
+  for (const player of gameEnd.players) {
+    const dailyTask = player.dailyTask;
+    if (player.steamId <= 0 || !dailyTask) continue;
+    const maxReward = STAR_REWARDS[dailyTask.star as keyof typeof STAR_REWARDS];
+    if (DAILY_TASK_IDS.has(dailyTask.taskId) && dailyTask.seasonPoint <= maxReward) continue;
+    invalid = true;
+    logger.warn('game/end: invalid daily task', {
+      steamId: player.steamId,
+      taskId: dailyTask.taskId,
+      star: dailyTask.star,
+      seasonPoint: dailyTask.seasonPoint,
+    });
+  }
+  if (invalid) {
+    throw new UnauthorizedException();
+  }
+}
+
 @Injectable()
 export class LocalHostService {
   constructor(
@@ -156,6 +179,8 @@ export class LocalHostService {
     origin: ClientOrigin = {},
     context: GameEndRecordContext = { gameId, serverType: SERVER_TYPE.LOCAL, route: 'local' },
   ): Promise<GameEndSettlement> {
+    assertValidDailyTasks(gameEnd);
+
     // 每个玩家要读限流记录和玩家档案各一次，10 人局顺序检查就是 20 次往返
     const qualifiedPlayers = gameEnd.players.filter((player) => player.steamId > 0);
     const checks = await Promise.all(
